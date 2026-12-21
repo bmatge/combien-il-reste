@@ -189,8 +189,7 @@ private struct QuizRound: View {
           Spacer()
         }
 
-        if case .qcm(let subtitle, let image, _, _, _) = question.kind {
-          if image != nil { CelebImage(image: image, name: "", size: 96) }
+        if case .qcm(let subtitle, _, _, _, _) = question.kind {
           Text(question.question).font(.title3.bold()).foregroundStyle(Theme.noir).multilineTextAlignment(.center)
           if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(Theme.gris) }
         } else {
@@ -288,8 +287,7 @@ private struct QuizReveal: View {
           .padding(.vertical, 12)
           .background(Theme.noir, in: RoundedRectangle(cornerRadius: 16))
           .accessibilityElement(children: .combine)
-        case .qcm(_, let image, _, _, let explanation):
-          if image != nil { CelebImage(image: image, name: "", size: 80) }
+        case .qcm(_, _, _, _, let explanation):
           Text(explanation).font(.subheadline).foregroundStyle(Theme.gris).multilineTextAlignment(.center)
         }
 

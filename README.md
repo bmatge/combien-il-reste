@@ -50,7 +50,7 @@ combien-il-reste/
 ├── api/prenom.js                # API : lit stats.db, aucun calcul
 ├── src/                         # front React (textes et couleurs lus dans shared/)
 ├── tests/                       # tests web (node:test) sur shared/fixtures
-├── public/celebrites/           # photos des personnalités (web et iOS)
+├── public/celebrites/           # photos des personnalités (web seulement)
 └── ios/                         # app SwiftUI (projet XcodeGen)
     ├── CombienKit/              # package Swift : modèles, base, contenus, règles, quiz + tests
     ├── CombienIlReste/          # vues SwiftUI
@@ -65,7 +65,7 @@ combien-il-reste/
 | Statistiques | `data/stats.db` via `shared/stats/store.js` | `data/stats.db` via `CombienKit/StatsStore.swift` |
 | Textes, seuils, easter eggs, quiz | `shared/content.fr.json` | `shared/content.fr.json` |
 | Couleurs | `src/tokens.generated.css` / `.js` | `ios/CombienIlReste/Theme.generated.swift` |
-| Photos | `public/celebrites/` | `public/celebrites/` (référence de dossier) |
+| Photos | `public/celebrites/` | non embarquées (initiales à la place) |
 | Tests | `npm test` | `swift test` (mêmes fixtures) |
 
 Seule l'interface est écrite deux fois (React et SwiftUI).
@@ -229,7 +229,7 @@ vercel deploy
 
 ## App iOS
 
-App native SwiftUI, utilisable hors ligne : la base `stats.db`, les contenus et les photos sont embarqués (≈ 40 Mo).
+App native SwiftUI, utilisable hors ligne : la base `stats.db` et les contenus sont embarqués. Les photos des personnalités ne le sont pas : leurs droits de diffusion ne sont pas établis, l'app affiche des initiales.
 
 ```bash
 brew install xcodegen
@@ -248,7 +248,7 @@ open CombienIlReste.xcodeproj
 
 Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleurs), puis les deux interfaces dans la même PR.
 
-**Avant publication sur l'App Store** : vérifier les droits de diffusion des photos de personnalités (provenance et licence non documentées), puis fournir les captures d'écran.
+**Publication sur l'App Store** : textes de la fiche et captures d'écran dans `ios/AppStore/`.
 
 ## Quiz
 

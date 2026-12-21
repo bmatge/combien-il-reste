@@ -96,40 +96,20 @@ struct MeterBar: View {
   }
 }
 
-/// Photo ronde d'une personnalité, ou son initiale s'il n'y a pas de photo.
-struct CelebImage: View {
-  let image: String?
+/// Pastille ronde d'une personnalité : son initiale. L'app n'embarque pas de
+/// photos (droits de diffusion non établis).
+struct CelebAvatar: View {
   let name: String
   var size: CGFloat = 40
 
   var body: some View {
-    Group {
-      if let image, let ui = CelebImageCache.image(named: image) {
-        Image(uiImage: ui).resizable().scaledToFill()
-      } else {
-        ZStack {
-          Theme.grisClair
-          Text(name.prefix(1)).font(.system(size: size * 0.4, weight: .bold)).foregroundStyle(Theme.gris)
-        }
-      }
+    ZStack {
+      Theme.grisClair
+      Text(name.prefix(1)).font(.system(size: size * 0.4, weight: .bold)).foregroundStyle(Theme.gris)
     }
     .frame(width: size, height: size)
     .clipShape(Circle())
     .accessibilityHidden(true)
-  }
-}
-
-@MainActor
-enum CelebImageCache {
-  private static let cache = NSCache<NSString, UIImage>()
-
-  static func image(named name: String) -> UIImage? {
-    if let hit = cache.object(forKey: name as NSString) { return hit }
-    guard let url = Bundle.main.url(forResource: name, withExtension: nil, subdirectory: "celebrites"),
-          let img = UIImage(contentsOfFile: url.path)
-    else { return nil }
-    cache.setObject(img, forKey: name as NSString)
-    return img
   }
 }
 

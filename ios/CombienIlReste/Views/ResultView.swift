@@ -231,7 +231,7 @@ struct CelebritesView: View {
 
       ForEach(Array(visible.enumerated()), id: \.offset) { _, celeb in
         HStack(spacing: 12) {
-          CelebImage(image: celeb.image, name: celeb.nomComplet)
+          CelebAvatar(name: celeb.nomComplet)
           VStack(alignment: .leading, spacing: 2) {
             Text(celeb.nomComplet)
               .font(.subheadline.weight(.semibold))

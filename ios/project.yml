@@ -36,9 +36,6 @@ targets:
         buildPhase: resources
       - path: ../shared/content.fr.json
         buildPhase: resources
-      - path: ../public/celebrites
-        type: folder
-        buildPhase: resources
     dependencies:
       - package: CombienKit
       - target: CombienWidget
