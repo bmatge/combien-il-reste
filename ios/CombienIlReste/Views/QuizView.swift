@@ -11,6 +11,7 @@ struct QuizView: View {
       ScrollView {
         VStack(spacing: 20) {
           if let model {
+            if model.game.phase == .setup, !model.loading { DefiCard() }
             QuizContent(model: model)
           }
         }
@@ -153,6 +154,13 @@ private struct QuizSetup: View {
         .buttonStyle(PrimaryButtonStyle())
         .disabled(validNames.isEmpty)
         .padding(.top, 6)
+
+        if app.progress.progress.quizRecord > 0 {
+          Label(Format.fill(t.record, ["score": Format.number(app.progress.progress.quizRecord)]), systemImage: "trophy")
+            .font(.footnote)
+            .foregroundStyle(Theme.gris)
+            .frame(maxWidth: .infinity)
+        }
       }
       .padding(24)
     }
@@ -305,7 +313,7 @@ private struct QuizReveal: View {
           .accessibilityElement(children: .combine)
         }
 
-        Button(game.isLastRound ? t.voirClassement : t.suivante) { model.next() }
+        Button(game.isLastRound ? t.voirClassement : t.suivante) { model.next(progress: app.progress) }
           .buttonStyle(PrimaryButtonStyle())
       }
       .padding(24)
@@ -334,6 +342,14 @@ private struct QuizFinal: View {
     Card {
       VStack(spacing: 14) {
         Text(t.classement).font(.title.weight(.black)).foregroundStyle(Theme.noir)
+        if model.isNewRecord {
+          Label(t.nouveauRecord, systemImage: "trophy.fill")
+            .font(.subheadline.bold())
+            .foregroundStyle(Theme.ambre)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .background(Theme.ambreClair, in: Capsule())
+        }
         Text(Format.fill(t.bilan, ["rounds": String(game.questions.count), "max": Format.number(game.questions.count * app.content.quiz.scoreMax)]))
           .font(.subheadline)
           .foregroundStyle(Theme.gris)

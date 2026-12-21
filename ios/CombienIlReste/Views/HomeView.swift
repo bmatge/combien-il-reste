@@ -1,0 +1,134 @@
+import CombienKit
+import SwiftUI
+
+/// Accueil de l'onglet Consulter, tant qu'aucun prénom n'est affiché :
+/// logo, prénom du jour, défi, prénoms récents et suggestions.
+struct HomeView: View {
+  @Environment(AppModel.self) private var app
+  let onSelect: (String) -> Void
+  @State private var essais: [String] = []
+
+  var body: some View {
+    let texts = app.content.app
+    let a = app.content.accueil
+    let recents = Array(app.progress.progress.consultes.prefix(8))
+
+    VStack(spacing: 20) {
+      VStack(spacing: 10) {
+        SkullLogo(size: 64)
+        Text(texts.videTitre).font(.title3.weight(.semibold)).foregroundStyle(Theme.noir)
+        Text(texts.videLignes.joined(separator: "\n"))
+          .font(.footnote)
+          .foregroundStyle(Theme.gris)
+      }
+      .multilineTextAlignment(.center)
+      .padding(.top, 12)
+
+      if let jour = app.widgetData?.prenomDuJour(.now) {
+        Button {
+          onSelect(jour.prenom)
+        } label: {
+          Card {
+            HStack(spacing: 12) {
+              VStack(alignment: .leading, spacing: 4) {
+                Text(a.prenomDuJour.uppercased())
+                  .font(.caption.weight(.heavy))
+                  .foregroundStyle(Theme.gris)
+                Text(Format.titleCase(jour.prenom))
+                  .font(.title.weight(.black))
+                  .foregroundStyle(Theme.noir)
+              }
+              Spacer()
+              StatusBadge(style: app.rules.statusStyle(jour.statut))
+              Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.gris)
+            }
+            .padding(18)
+          }
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Ouvre la fiche")
+      }
+
+      DefiCard()
+
+      if !recents.isEmpty {
+        chips(title: a.recents, prenoms: recents)
+      }
+
+      VStack(spacing: 10) {
+        chips(title: a.essayer, prenoms: essais)
+        Button {
+          if let p = app.widgetData?.prenoms.randomElement()?.prenom ?? app.content.samplePrenoms.randomElement() {
+            onSelect(p)
+          }
+        } label: {
+          Label(a.hasard, systemImage: "dice").font(.subheadline.weight(.semibold))
+        }
+        .buttonStyle(.bordered)
+        .tint(Theme.noir)
+      }
+    }
+    .onAppear {
+      if essais.isEmpty { essais = Array(app.content.samplePrenoms.shuffled().prefix(6)) }
+    }
+  }
+
+  private func chips(title: String, prenoms: [String]) -> some View {
+    VStack(alignment: .leading, spacing: 8) {
+      SectionTitle(text: title)
+      FlowLayout(spacing: 8) {
+        ForEach(prenoms, id: \.self) { prenom in
+          Button(Format.titleCase(prenom)) { onSelect(prenom) }
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(Theme.noir)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(Theme.blanc, in: Capsule())
+            .overlay(Capsule().stroke(Theme.bordure))
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+    }
+  }
+}
+
+/// Disposition en lignes qui passe à la ligne quand la largeur manque (étiquettes).
+struct FlowLayout: Layout {
+  var spacing: CGFloat = 8
+
+  func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+    let rows = arrange(width: proposal.width ?? .infinity, subviews: subviews)
+    return CGSize(width: proposal.width ?? rows.width, height: rows.height)
+  }
+
+  func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+    let result = arrange(width: bounds.width, subviews: subviews)
+    for (index, point) in result.points.enumerated() {
+      subviews[index].place(
+        at: CGPoint(x: bounds.minX + point.x, y: bounds.minY + point.y),
+        proposal: .unspecified
+      )
+    }
+  }
+
+  private func arrange(width: CGFloat, subviews: Subviews) -> (points: [CGPoint], width: CGFloat, height: CGFloat) {
+    var points: [CGPoint] = []
+    var x: CGFloat = 0
+    var y: CGFloat = 0
+    var rowHeight: CGFloat = 0
+    var maxX: CGFloat = 0
+    for subview in subviews {
+      let size = subview.sizeThatFits(.unspecified)
+      if x > 0, x + size.width > width {
+        x = 0
+        y += rowHeight + spacing
+        rowHeight = 0
+      }
+      points.append(CGPoint(x: x, y: y))
+      x += size.width + spacing
+      rowHeight = max(rowHeight, size.height)
+      maxX = max(maxX, x - spacing)
+    }
+    return (points, maxX, y + rowHeight)
+  }
+}

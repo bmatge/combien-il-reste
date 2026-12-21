@@ -247,7 +247,62 @@
       "voir_classement": "Voir le classement final",
       "classement": "Classement final",
       "bilan": "Sur {rounds} questions — score max : {max}",
-      "rejouer": "Rejouer"
+      "rejouer": "Rejouer",
+      "record": "Record solo : {score}",
+      "nouveau_record": "Nouveau record !"
     }
-  }
+  },
+
+  "accueil": {
+    "prenom_du_jour": "Prénom du jour",
+    "recents": "Consultés récemment",
+    "essayer": "À essayer",
+    "hasard": "Un prénom au hasard"
+  },
+
+  "defi": {
+    "titre": "Défi du jour",
+    "question": "Combien de {prenom} sont encore en vie en France ?",
+    "consigne": "Une seule tentative par jour.",
+    "placeholder": "Votre estimation",
+    "valider": "Valider",
+    "jouer": "Relever le défi",
+    "resultat": "Il en reste {actual}. Vous aviez dit {guess}.",
+    "points": "{score} points",
+    "revenir": "Revenez demain pour un nouveau prénom.",
+    "voir_fiche": "Voir la fiche de {prenom}",
+    "serie_un": "1 jour de suite",
+    "serie": "{n} jours de suite"
+  },
+
+  "progres": {
+    "onglet": "Trophées",
+    "serie": "Série en cours",
+    "record_serie": "Meilleure série",
+    "consultes": "Prénoms consultés",
+    "defis": "Défis relevés",
+    "record_quiz": "Record au quiz",
+    "badges": "Badges",
+    "debloque": "Badge débloqué",
+    "compteur": "{n} / {total}"
+  },
+
+  "badges": [
+    { "id": "premier", "icone": "magnifyingglass", "titre": "Premier pas", "description": "Consulter un premier prénom.", "type": "consultes", "seuil": 1 },
+    { "id": "curieux", "icone": "eyeglasses", "titre": "Curieux", "description": "Consulter 10 prénoms.", "type": "consultes", "seuil": 10 },
+    { "id": "demographe", "icone": "chart.bar.xaxis", "titre": "Démographe", "description": "Consulter 50 prénoms.", "type": "consultes", "seuil": 50 },
+    { "id": "insee", "icone": "building.columns", "titre": "Agent de l'INSEE", "description": "Consulter 200 prénoms.", "type": "consultes", "seuil": 200 },
+    { "id": "extinction", "icone": "leaf", "titre": "Naturaliste", "description": "Trouver un prénom en voie d'extinction.", "type": "statut", "valeur": "En voie d'extinction" },
+    { "id": "menace", "icone": "exclamationmark.triangle", "titre": "Lanceur d'alerte", "description": "Trouver un prénom menacé.", "type": "statut", "valeur": "Menacé" },
+    { "id": "quatre_statuts", "icone": "square.grid.2x2", "titre": "Tour d'horizon", "description": "Voir les quatre statuts : commun, rare, menacé, en voie d'extinction.", "type": "statuts", "seuil": 4 },
+    { "id": "oeuf", "icone": "sparkles", "titre": "Fouineur", "description": "Découvrir un message caché.", "type": "eggs", "seuil": 1 },
+    { "id": "oeufs", "icone": "wand.and.stars", "titre": "Archéologue", "description": "Découvrir 5 messages cachés différents.", "type": "eggs", "seuil": 5 },
+    { "id": "defi", "icone": "calendar", "titre": "Ponctuel", "description": "Relever un défi du jour.", "type": "defis", "seuil": 1 },
+    { "id": "serie3", "icone": "flame", "titre": "Régulier", "description": "Relever le défi 3 jours de suite.", "type": "serie", "seuil": 3 },
+    { "id": "serie7", "icone": "flame.fill", "titre": "Assidu", "description": "Relever le défi 7 jours de suite.", "type": "serie", "seuil": 7 },
+    { "id": "serie30", "icone": "crown", "titre": "Fonctionnaire modèle", "description": "Relever le défi 30 jours de suite.", "type": "serie", "seuil": 30 },
+    { "id": "mille", "icone": "scope", "titre": "Dans le mille", "description": "Marquer 900 points ou plus à un défi du jour.", "type": "defi_score", "seuil": 900 },
+    { "id": "quiz4000", "icone": "target", "titre": "Fin limier", "description": "Marquer 4 000 points en solo au quiz.", "type": "quiz_record", "seuil": 4000 },
+    { "id": "quiz5000", "icone": "trophy", "titre": "Statisticien en chef", "description": "Marquer 5 000 points en solo au quiz.", "type": "quiz_record", "seuil": 5000 }
+  ]
 }

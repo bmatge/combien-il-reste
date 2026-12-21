@@ -11,6 +11,8 @@ final class QuizModel {
   /// Incrémentés pour déclencher le retour haptique.
   private(set) var goodAnswers = 0
   private(set) var badAnswers = 0
+  /// Vrai si la partie qui vient de finir bat le record solo.
+  private(set) var isNewRecord = false
 
   init(rules: Rules) {
     game = QuizGame(rules: rules)
@@ -37,6 +39,16 @@ final class QuizModel {
     }
   }
 
-  func next() { game.next() }
-  func restart() { game.restart() }
+  func next(progress: ProgressStore) {
+    game.next()
+    if game.phase == .final {
+      isNewRecord = progress.quizFinished(score: game.scores.first ?? 0, players: game.players.count)
+      if isNewRecord { goodAnswers += 1 }
+    }
+  }
+
+  func restart() {
+    isNewRecord = false
+    game.restart()
+  }
 }

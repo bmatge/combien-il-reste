@@ -83,6 +83,7 @@ targets:
     sources:
       - path: CombienWidget
       - path: CombienIlReste/Theme.generated.swift
+      - path: CombienIlReste/Views/Logo.swift
       - path: ../data/widget.json
         buildPhase: resources
     dependencies:

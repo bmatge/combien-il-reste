@@ -242,11 +242,13 @@ open CombienIlReste.xcodeproj
 - **Tests** : `cd ios/CombienKit && swift test` (mêmes fixtures que le web), et le scheme `CombienIlReste` pour les tests d'interface.
 - **Lien profond** : `combien://prenom/GERARD`.
 - **Widget** « Prénom du jour » (petit et moyen) : lit `data/widget.json`.
-- En debug, `-prenom GERARD`, `-onglet quiz` et `-partage YES` en arguments de lancement ouvrent directement un écran (captures d'écran).
+- **Jeu** : défi du jour (une estimation par jour, série de jours consécutifs), badges et record solo au quiz. Les règles sont dans `CombienKit/Progression.swift`, les badges et leurs seuils dans `shared/content.fr.json`. La progression reste sur l'appareil (UserDefaults).
+- **Icône** : `python3 scripts/gen_app_icon.py` (tête de mort du logo, même tracé que le site).
+- En debug, `-prenom GERARD`, `-onglet quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran).
 
 Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleurs), puis les deux interfaces dans la même PR.
 
-**Avant publication sur l'App Store** : vérifier les droits de diffusion des photos de personnalités (provenance et licence non documentées), fournir une icône 1024 px, puis les captures d'écran.
+**Avant publication sur l'App Store** : vérifier les droits de diffusion des photos de personnalités (provenance et licence non documentées), puis fournir les captures d'écran.
 
 ## Quiz
 

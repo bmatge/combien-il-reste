@@ -29,7 +29,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testPartieDeQuizComplete() {
     let app = XCUIApplication()
-    app.launchArguments = ["-onglet", "quiz"]
+    app.launchArguments = ["-onglet", "quiz", "-reset", "YES"]
     app.launch()
 
     let joueur1 = app.textFields["joueur-1"]
@@ -67,5 +67,29 @@ final class CombienIlResteUITests: XCTestCase {
 
     XCTAssertTrue(app.staticTexts["Classement final"].waitForExistence(timeout: 5))
     XCTAssertTrue(app.buttons["Rejouer"].exists)
+  }
+
+  /// Défi du jour : une estimation, un score, un badge, puis plus de saisie possible.
+  @MainActor
+  func testDefiDuJourEtBadge() {
+    let app = XCUIApplication()
+    app.launchArguments = ["-reset", "YES"]
+    app.launch()
+
+    let champ = app.textFields["defi-estimation"]
+    XCTAssertTrue(champ.waitForExistence(timeout: 10))
+    champ.tap()
+    champ.typeText("50000")
+    app.buttons["Valider"].tap()
+
+    let points = app.staticTexts.containing(NSPredicate(format: "label ENDSWITH %@", " points")).firstMatch
+    XCTAssertTrue(points.waitForExistence(timeout: 5), "le score du défi est affiché")
+    XCTAssertFalse(champ.exists, "une seule tentative par jour")
+    XCTAssertTrue(app.staticTexts["1 jour de suite"].exists, "la série démarre")
+
+    // Le badge « Ponctuel » est acquis et visible dans les trophées
+    app.tabBars.buttons["Trophées"].tap()
+    let badge = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Ponctuel, débloqué")).firstMatch
+    XCTAssertTrue(badge.waitForExistence(timeout: 5))
   }
 }
