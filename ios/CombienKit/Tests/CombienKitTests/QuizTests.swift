@@ -28,6 +28,20 @@ final class QuizTests: XCTestCase {
     }
   }
 
+  func testYearChoicesNeverInTheFuture() {
+    var rng = SeededRNG(state: 7)
+    for correct in [2026, 2025, 2024, 2020] {
+      for maxOffset in [1, 2, 8] {
+        for _ in 0..<200 {
+          let choices = QuizBuilder.yearChoices(correct: correct, maxOffset: maxOffset, latest: 2026, using: &rng)
+          XCTAssertEqual(Set(choices).count, 4)
+          XCTAssertTrue(choices.contains(correct))
+          XCTAssertTrue(choices.allSatisfy { $0 <= 2026 }, "année future proposée : \(choices)")
+        }
+      }
+    }
+  }
+
   func testBuildQuestions() async throws {
     let size = (try? FileManager.default.attributesOfItem(atPath: SharedFixturesTests.statsDB.path)[.size] as? Int) ?? 0
     try XCTSkipIf(size < 1_000_000, "data/stats.db absente ou pointeur LFS")

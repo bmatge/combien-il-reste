@@ -156,15 +156,22 @@ public enum QuizBuilder {
     return Array(questions.shuffled(using: &rng).prefix(q.rounds))
   }
 
-  /// 4 années distinctes, dont la bonne, à ±1…maxOffset ans.
+  /// 4 années distinctes, dont la bonne, à ±1…maxOffset ans, sans jamais dépasser `latest`
+  /// (l'année en cours) : une année de décès future se repère sans rien savoir.
   public static func yearChoices<G: RandomNumberGenerator>(
-    correct: Int, maxOffset: Int, using rng: inout G
+    correct: Int, maxOffset: Int, latest: Int = currentYear, using rng: inout G
   ) -> [Int] {
+    // 3 écarts au moins, pour qu'il reste 3 mauvaises réponses quand seules les années passées sont permises.
+    let reach = max(maxOffset, 3)
     var choices: Set<Int> = [correct]
     while choices.count < 4 {
-      let offset = Int.random(in: 1...max(maxOffset, 2), using: &rng) * (Bool.random(using: &rng) ? 1 : -1)
-      choices.insert(correct + offset)
+      let offset = Int.random(in: 1...reach, using: &rng) * (Bool.random(using: &rng) ? 1 : -1)
+      let year = correct + offset
+      if year <= max(latest, correct) { choices.insert(year) }
     }
     return Array(choices).shuffled(using: &rng)
   }
+
+  /// Année en cours, plafond des années proposées.
+  public static var currentYear: Int { Calendar.current.component(.year, from: Date()) }
 }
