@@ -1,31 +1,16 @@
 import { useRef, useCallback, useState } from 'react'
 import { titleCase, formatNumber } from '../utils/prenomUtils'
+import { statusConfig, isExtinctionLointaine, survivalRate as computeSurvivalRate } from '../utils/rules'
+import { COLORS, color } from '../tokens.generated'
+import content, { fill } from '../utils/content'
 
-const COLORS = {
-  noir: '#1a1a2e',
-  creme: '#faf9f6',
-  gris: '#6b7280',
-  grisClair: '#e5e7eb',
-  blanc: '#ffffff',
-  vert: '#16a34a',
-  vertClair: '#dcfce7',
-  rouge: '#dc2626',
-  rougeClair: '#fee2e2',
-  orange: '#ea580c',
-  orangeClair: '#fff7ed',
-  ambre: '#d97706',
-  ambreClair: '#fef3c7',
-}
+const P = content.partage
+const K = content.kpis
 
-const STATUS_COLORS = {
-  "En voie d'extinction": { bg: COLORS.rougeClair, text: COLORS.rouge, dot: COLORS.rouge },
-  'Menacé': { bg: COLORS.orangeClair, text: COLORS.orange, dot: COLORS.orange },
-  'Rare': { bg: COLORS.ambreClair, text: COLORS.ambre, dot: COLORS.ambre },
-  'Commun': { bg: COLORS.vertClair, text: COLORS.vert, dot: COLORS.vert },
-}
-
-function getStatusLabel(statut) {
-  return statut.replace(/^[^\w\s]*\s*/, '').replace(/^(🔴|🟠|🟡|🟢)\s*/, '')
+/** Couleurs du badge de statut, résolues depuis les jetons. */
+function statusColors(statut) {
+  const c = statusConfig(statut)
+  return { label: c.label, bg: color(c.fond), text: color(c.texte), dot: color(c.point) }
 }
 
 function drawRoundRect(ctx, x, y, w, h, r) {
@@ -84,7 +69,7 @@ function drawCard(canvas, data, prenom, format) {
   drawRoundRect(ctx, cardX, cardY, cardW, cardH, 32)
   ctx.fillStyle = COLORS.blanc
   ctx.fill()
-  ctx.strokeStyle = COLORS.grisClair
+  ctx.strokeStyle = COLORS.bordure
   ctx.lineWidth = 2
   ctx.stroke()
 
@@ -96,7 +81,7 @@ function drawCard(canvas, data, prenom, format) {
     ctx.font = '900 28px Inter, system-ui, sans-serif'
     ctx.fillStyle = COLORS.gris
     ctx.textAlign = 'center'
-    ctx.fillText('COMBIEN IL EN RESTE ?', cx, cardY + 70)
+    ctx.fillText(P.surtitre, cx, cardY + 70)
 
     // Prenom
     ctx.font = '900 96px Inter, system-ui, sans-serif'
@@ -104,8 +89,8 @@ function drawCard(canvas, data, prenom, format) {
     ctx.fillText(titleCase(prenom), cx, cardY + 210)
 
     // Badge
-    const statusLabel = getStatusLabel(data.statut)
-    const sc = STATUS_COLORS[statusLabel] || STATUS_COLORS['Commun']
+    const sc = statusColors(data.statut)
+    const statusLabel = sc.label
     ctx.textAlign = 'left'
     const badgeW = (() => {
       ctx.font = '600 24px Inter, system-ui, sans-serif'
@@ -122,26 +107,24 @@ function drawCard(canvas, data, prenom, format) {
     // "en vie en France"
     ctx.font = '500 32px Inter, system-ui, sans-serif'
     ctx.fillStyle = COLORS.gris
-    ctx.fillText('en vie en France', cx, cardY + 475)
+    ctx.fillText(P.en_vie, cx, cardY + 475)
 
     // Separator
     ctx.beginPath()
     ctx.moveTo(cardX + 80, cardY + 520)
     ctx.lineTo(cardX + cardW - 80, cardY + 520)
-    ctx.strokeStyle = COLORS.grisClair
+    ctx.strokeStyle = COLORS.bordure
     ctx.lineWidth = 2
     ctx.stroke()
 
     // Stats row
     const stats = []
-    if (data.age_median != null) stats.push({ label: 'Âge médian', value: `${data.age_median} ans` })
+    if (data.age_median != null) stats.push({ label: K.age_median.label, value: `${data.age_median} ans` })
     if (data.pic_annee) stats.push({ label: 'Pic', value: `${data.pic_annee}` })
     if (data.total_naissances > 0) stats.push({ label: 'Naissances', value: formatNumber(data.total_naissances) })
 
-    const survivalRate = data.total_naissances > 0
-      ? Math.round((data.vivants / data.total_naissances) * 100)
-      : null
-    if (survivalRate != null) stats.push({ label: 'Taux de survie', value: `${survivalRate} %` })
+    const survivalRate = computeSurvivalRate(data)
+    if (survivalRate != null) stats.push({ label: K.survie.label, value: `${survivalRate} %` })
     if (data.deces_par_an > 0) stats.push({ label: 'Décès/an', value: `~${formatNumber(data.deces_par_an)}` })
 
     const visibleStats = stats.slice(0, 4)
@@ -161,7 +144,7 @@ function drawCard(canvas, data, prenom, format) {
     ctx.font = '500 22px Inter, system-ui, sans-serif'
     ctx.fillStyle = COLORS.gris
     ctx.textAlign = 'center'
-    ctx.fillText('Combien il en reste ? · Estimation statistique', cx, cardY + cardH - 30)
+    ctx.fillText(P.pied, cx, cardY + cardH - 30)
 
   } else {
     // --- LANDSCAPE (Twitter / OG) ---
@@ -173,7 +156,7 @@ function drawCard(canvas, data, prenom, format) {
     ctx.font = '800 22px Inter, system-ui, sans-serif'
     ctx.fillStyle = COLORS.gris
     ctx.textAlign = 'left'
-    ctx.fillText('COMBIEN IL EN RESTE ?', leftX, cardY + 60)
+    ctx.fillText(P.surtitre, leftX, cardY + 60)
 
     // Prenom
     ctx.font = '900 72px Inter, system-ui, sans-serif'
@@ -181,8 +164,8 @@ function drawCard(canvas, data, prenom, format) {
     ctx.fillText(titleCase(prenom), leftX, cardY + 145)
 
     // Badge
-    const statusLabel = getStatusLabel(data.statut)
-    const sc = STATUS_COLORS[statusLabel] || STATUS_COLORS['Commun']
+    const sc = statusColors(data.statut)
+    const statusLabel = sc.label
     drawBadge(ctx, statusLabel, leftX, cardY + 165, sc)
 
     // Big number
@@ -193,35 +176,33 @@ function drawCard(canvas, data, prenom, format) {
 
     ctx.font = '500 28px Inter, system-ui, sans-serif'
     ctx.fillStyle = COLORS.gris
-    ctx.fillText('en vie en France', leftX, cardY + 350)
+    ctx.fillText(P.en_vie, leftX, cardY + 350)
 
     // Footer
     ctx.font = '500 20px Inter, system-ui, sans-serif'
     ctx.fillStyle = COLORS.gris
     ctx.textAlign = 'left'
-    ctx.fillText('Combien il en reste ? · Estimation statistique', leftX, cardY + cardH - 30)
+    ctx.fillText(P.pied, leftX, cardY + cardH - 30)
 
     // Right side — stats
     const rsX = cx + 80
     ctx.beginPath()
     ctx.moveTo(cx + 40, cardY + 40)
     ctx.lineTo(cx + 40, cardY + cardH - 40)
-    ctx.strokeStyle = COLORS.grisClair
+    ctx.strokeStyle = COLORS.bordure
     ctx.lineWidth = 2
     ctx.stroke()
 
     const stats = []
-    if (data.age_median != null) stats.push({ label: 'Âge médian', value: `${data.age_median} ans` })
-    if (data.pic_annee) stats.push({ label: 'Pic de naissances', value: `${data.pic_annee}` })
-    if (data.total_naissances > 0) stats.push({ label: 'Naissances depuis 1900', value: formatNumber(data.total_naissances) })
+    if (data.age_median != null) stats.push({ label: K.age_median.label, value: `${data.age_median} ans` })
+    if (data.pic_annee) stats.push({ label: K.pic.label, value: `${data.pic_annee}` })
+    if (data.total_naissances > 0) stats.push({ label: K.naissances.label, value: formatNumber(data.total_naissances) })
 
-    const survivalRate = data.total_naissances > 0
-      ? Math.round((data.vivants / data.total_naissances) * 100)
-      : null
-    if (survivalRate != null) stats.push({ label: 'Taux de survie', value: `${survivalRate} %` })
+    const survivalRate = computeSurvivalRate(data)
+    if (survivalRate != null) stats.push({ label: K.survie.label, value: `${survivalRate} %` })
     if (data.deces_par_an > 0) stats.push({ label: 'Décès par an', value: `~${formatNumber(data.deces_par_an)}` })
-    if (data.annee_extinction && data.annee_extinction <= 2226)
-      stats.push({ label: 'Extinction estimée', value: `~${data.annee_extinction}` })
+    if (data.annee_extinction && !isExtinctionLointaine(data.annee_extinction))
+      stats.push({ label: K.extinction.label, value: `~${data.annee_extinction}` })
 
     const visibleStats = stats.slice(0, 6)
     const rowH = (cardH - 80) / visibleStats.length
@@ -284,7 +265,7 @@ export default function ShareCard({ prenom, data, onClose }) {
       const file = new File([blob], `${prenom.toLowerCase()}.png`, { type: 'image/png' })
       await navigator.share({
         title: `${titleCase(prenom)} — Combien il en reste ?`,
-        text: `Encore ${formatNumber(data.vivants)} ${titleCase(prenom)} en France !`,
+        text: fill(P.texte, { vivants: formatNumber(data.vivants), prenom: titleCase(prenom) }),
         files: [file],
       })
     } catch {

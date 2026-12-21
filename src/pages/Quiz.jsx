@@ -1,22 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { titleCase, formatNumber } from '../utils/prenomUtils'
 import Header from '../components/Header'
+import { computeScore, scoreLabel } from '../utils/rules'
+import { TEXT } from '../utils/theme'
+import content, { fill } from '../utils/content'
 
 const API_BASE = '/api/prenom'
-const ROUNDS = 6
-const SCORE_MAX = 1000
-
-// Pools split by rarity for balanced quiz
-const PRENOMS_COMMUNS = [
-  'JEAN', 'MARIE', 'PIERRE', 'PHILIPPE', 'NICOLAS', 'NATHALIE', 'MICHEL',
-  'CHRISTOPHE', 'SYLVIE', 'PATRICK', 'ALAIN', 'BERNARD', 'GERARD', 'KEVIN',
-  'JACQUES', 'FRANCOISE', 'MONIQUE', 'SANDRINE', 'THIERRY', 'STEPHANIE',
-]
-const PRENOMS_RARES = [
-  'YVETTE', 'MARCEL', 'RENE', 'ALBERT', 'SIMONE', 'DENISE', 'BERTHE',
-  'FERNAND', 'GASTON', 'LUCIENNE', 'COLETTE', 'GERMAINE', 'RAYMONDE',
-  'VIRGINIE', 'ELODIE', 'CLAUDE', 'ODETTE', 'LEONTINE', 'ARISTIDE',
-]
+const Q = content.quiz
+const T = Q.textes
+const ROUNDS = Q.rounds
+const SCORE_MAX = Q.score_max
 
 function shuffle(arr) {
   const a = [...arr]
@@ -27,32 +20,10 @@ function shuffle(arr) {
   return a
 }
 
-/**
- * Score: logarithmic proximity. Never 0.
- * ratio = guess / actual (clamped to avoid log(0))
- * error = |log10(ratio)|  → 0 = perfect, 1 = off by 10x, 2 = off by 100x
- * score = max(1, round(1000 * e^(-2 * error)))
- */
-function computeScore(guess, actual) {
-  if (actual <= 0 || guess <= 0) return 1
-  const ratio = guess / actual
-  const error = Math.abs(Math.log10(ratio))
-  const score = Math.round(SCORE_MAX * Math.exp(-2 * error))
-  return Math.max(1, score)
-}
-
-function scoreLabel(score) {
-  if (score >= 900) return { text: 'Incroyable !', color: 'text-vert' }
-  if (score >= 700) return { text: 'Excellent', color: 'text-vert' }
-  if (score >= 400) return { text: 'Pas mal', color: 'text-bleu' }
-  if (score >= 150) return { text: 'Bof', color: 'text-orange' }
-  return { text: 'Aïe', color: 'text-rouge' }
-}
-
 function generateYearChoices(correct) {
   const choices = new Set([correct])
   while (choices.size < 4) {
-    const offset = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 8) + 1)
+    const offset = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * Q.ecart_annee_max) + 1)
     choices.add(correct + offset)
   }
   return shuffle([...choices])
@@ -72,7 +43,8 @@ function generateAgeChoices(correct) {
 function makeHowManyQuestion(prenom, vivants) {
   return {
     type: 'estimate',
-    question: `Combien de ${titleCase(prenom)} sont encore en vie en France ?`,
+    question: fill(T.question_combien, { prenom: titleCase(prenom) }),
+    prenom: titleCase(prenom),
     subtitle: null,
     image: null,
     actual: vivants,
@@ -82,13 +54,13 @@ function makeHowManyQuestion(prenom, vivants) {
 function makeDeathYearQuestion(celeb) {
   return {
     type: 'qcm',
-    question: `En quelle année ${celeb.nom_complet} est-il/elle décédé(e) ?`,
+    question: fill(T.question_annee, { nom: celeb.nom_complet }),
     subtitle: celeb.categorie,
     image: celeb.image ? `/celebrites/${celeb.image}` : null,
     correct: celeb.annee_deces,
     choices: generateYearChoices(celeb.annee_deces),
     format: (v) => v.toString(),
-    explanation: `${celeb.nom_complet} est décédé(e) en ${celeb.annee_deces}, à l'âge de ${celeb.age_deces} ans.`,
+    explanation: fill(T.explication_annee, { nom: celeb.nom_complet, annee: celeb.annee_deces, age: celeb.age_deces }),
   }
 }
 
@@ -121,8 +93,8 @@ function SetupScreen({ onStart }) {
 
   return (
     <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-md mx-auto">
-      <h2 className="text-2xl font-bold text-noir mb-1">Qui joue ?</h2>
-      <p className="text-gris text-sm mb-6">Entrez les noms des joueurs. Minimum 1.</p>
+      <h2 className="text-2xl font-bold text-noir mb-1">{T.qui_joue}</h2>
+      <p className="text-gris text-sm mb-6">{T.consigne}</p>
       <div className="space-y-3">
         {names.map((name, i) => (
           <div key={i} className="flex gap-2">
@@ -132,7 +104,7 @@ function SetupScreen({ onStart }) {
               value={name}
               onChange={(e) => update(i, e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && canStart && onStart(validNames)}
-              placeholder={`Joueur ${i + 1}`}
+              placeholder={fill(T.joueur, { n: i + 1 })}
               className="flex-1 px-4 py-2 rounded-xl border border-gris-clair bg-creme text-noir focus:outline-none focus:ring-2 focus:ring-bleu"
             />
             {names.length > 1 && (
@@ -141,13 +113,13 @@ function SetupScreen({ onStart }) {
           </div>
         ))}
       </div>
-      <button onClick={addPlayer} className="mt-3 text-sm text-bleu hover:underline cursor-pointer">+ Ajouter un joueur</button>
+      <button onClick={addPlayer} className="mt-3 text-sm text-bleu hover:underline cursor-pointer">{T.ajouter}</button>
       <button
         onClick={() => canStart && onStart(validNames)}
         disabled={!canStart}
         className="mt-6 w-full py-3 bg-noir text-white font-bold rounded-2xl hover:bg-noir/90 disabled:opacity-40 transition-all cursor-pointer"
       >
-        C'est parti !
+        {T.demarrer}
       </button>
     </div>
   )
@@ -179,7 +151,7 @@ function EstimateRound({ question, round, total, players, onSubmit }) {
   return (
     <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-lg mx-auto">
       <div className="flex justify-between items-center mb-6">
-        <span className="text-sm text-gris font-medium">Round {round}/{total}</span>
+        <span className="text-sm text-gris font-medium">{fill(T.round, { n: round, total })}</span>
         <span className="text-xs text-gris bg-gris-clair px-3 py-1 rounded-full">{players.length} joueur{players.length > 1 ? 's' : ''}</span>
       </div>
       <div className="text-center mb-8">
@@ -188,7 +160,7 @@ function EstimateRound({ question, round, total, players, onSubmit }) {
       <div className="space-y-4">
         <div className="text-center">
           <span className="inline-block bg-bleu-clair text-bleu font-bold px-4 py-1 rounded-full text-sm">
-            Au tour de {players[currentPlayer]}
+            {fill(T.au_tour_de, { joueur: players[currentPlayer] })}
           </span>
         </div>
         {submitted.length > 0 && (
@@ -204,7 +176,7 @@ function EstimateRound({ question, round, total, players, onSubmit }) {
             value={guesses[currentPlayer]}
             onChange={(e) => { const c = [...guesses]; c[currentPlayer] = e.target.value; setGuesses(c) }}
             onKeyDown={(e) => e.key === 'Enter' && handleSubmitGuess()}
-            placeholder="Votre estimation"
+            placeholder={T.estimation}
             className="flex-1 px-4 py-3 rounded-xl border border-gris-clair bg-creme text-noir text-lg font-bold text-center focus:outline-none focus:ring-2 focus:ring-bleu [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           />
           <button onClick={handleSubmitGuess} className="px-6 py-3 bg-noir text-white font-bold rounded-xl hover:bg-noir/90 transition-all cursor-pointer">OK</button>
@@ -242,7 +214,7 @@ function QCMRound({ question, round, total, players, onSubmit }) {
   return (
     <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-lg mx-auto">
       <div className="flex justify-between items-center mb-6">
-        <span className="text-sm text-gris font-medium">Round {round}/{total}</span>
+        <span className="text-sm text-gris font-medium">{fill(T.round, { n: round, total })}</span>
       </div>
       {question.image && (
         <div className="flex justify-center mb-4">
@@ -255,7 +227,7 @@ function QCMRound({ question, round, total, players, onSubmit }) {
       {!allDone && (
         <div className="text-center mb-4">
           <span className="inline-block bg-bleu-clair text-bleu font-bold px-4 py-1 rounded-full text-sm">
-            Au tour de {players[currentPlayer]}
+            {fill(T.au_tour_de, { joueur: players[currentPlayer] })}
           </span>
         </div>
       )}
@@ -291,10 +263,10 @@ function RevealScreen({ question, players, results, onNext, isLast }) {
       <div className="text-center mb-6">
         {question.type === 'estimate' && (
           <>
-            <h2 className="text-2xl font-black text-noir">{question.question.split(' de ').pop()?.replace(' ?', '') || ''}</h2>
+            <h2 className="text-2xl font-black text-noir">{question.prenom}</h2>
             <div className="mt-3 inline-block bg-noir text-white rounded-2xl px-6 py-3">
               <span className="text-3xl font-black tabular-nums">{formatNumber(question.actual)}</span>
-              <span className="block text-xs opacity-70 mt-1">en vie en France</span>
+              <span className="block text-xs opacity-70 mt-1">{T.en_vie}</span>
             </div>
           </>
         )}
@@ -316,12 +288,12 @@ function RevealScreen({ question, players, results, onNext, isLast }) {
               <div>
                 <span className="font-bold text-noir">{name}{isBest && ' 👑'}</span>
                 <span className="text-gris text-sm ml-2">
-                  {question.type === 'estimate' ? `a dit ${formatNumber(guess)}` : score === SCORE_MAX ? '✓' : '✗'}
+                  {question.type === 'estimate' ? fill(T.a_dit, { estimation: formatNumber(guess) }) : score === SCORE_MAX ? '✓' : '✗'}
                 </span>
               </div>
               <div className="text-right">
                 <span className="font-black text-lg text-noir">{score}</span>
-                <span className={`block text-xs font-medium ${label.color}`}>{label.text}</span>
+                <span className={`block text-xs font-medium ${TEXT[label.couleur]}`}>{label.text}</span>
               </div>
             </div>
           )
@@ -329,7 +301,7 @@ function RevealScreen({ question, players, results, onNext, isLast }) {
       </div>
 
       <button onClick={onNext} className="mt-6 w-full py-3 bg-noir text-white font-bold rounded-2xl hover:bg-noir/90 transition-all cursor-pointer">
-        {isLast ? 'Voir le classement final' : 'Question suivante →'}
+        {isLast ? T.voir_classement : T.suivante}
       </button>
     </div>
   )
@@ -341,8 +313,8 @@ function FinalScreen({ players, scores, onRestart }) {
 
   return (
     <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-md mx-auto text-center">
-      <h2 className="text-3xl font-black text-noir mb-2">Classement final</h2>
-      <p className="text-gris text-sm mb-8">Sur {ROUNDS} questions — score max : {formatNumber(ROUNDS * SCORE_MAX)}</p>
+      <h2 className="text-3xl font-black text-noir mb-2">{T.classement}</h2>
+      <p className="text-gris text-sm mb-8">{fill(T.bilan, { rounds: ROUNDS, max: formatNumber(ROUNDS * SCORE_MAX) })}</p>
       <div className="space-y-3">
         {ranked.map((p, i) => (
           <div key={p.name} className={`flex items-center justify-between p-4 rounded-xl ${i === 0 ? 'bg-vert-clair border border-vert/30' : 'bg-gris-clair'}`}>
@@ -351,7 +323,7 @@ function FinalScreen({ players, scores, onRestart }) {
           </div>
         ))}
       </div>
-      <button onClick={onRestart} className="mt-8 w-full py-3 bg-noir text-white font-bold rounded-2xl hover:bg-noir/90 transition-all cursor-pointer">Rejouer</button>
+      <button onClick={onRestart} className="mt-8 w-full py-3 bg-noir text-white font-bold rounded-2xl hover:bg-noir/90 transition-all cursor-pointer">{T.rejouer}</button>
     </div>
   )
 }
@@ -376,23 +348,23 @@ export default function Quiz() {
         const res = await fetch(`${API_BASE}?q=${prenom}`)
         if (!res.ok) return null
         const data = await res.json()
-        if (data.vivants > 50) return { q: makeHowManyQuestion(data.prenom, data.vivants), data }
+        if (data.vivants > Q.vivants_min) return { q: makeHowManyQuestion(data.prenom, data.vivants), data }
       } catch { /* skip */ }
       return null
     }
 
     // 1. Pick 3 communs
     const communs = []
-    for (const p of shuffle(PRENOMS_COMMUNS)) {
-      if (communs.length >= 3) break
+    for (const p of shuffle(Q.prenoms_communs)) {
+      if (communs.length >= Q.nb_communs) break
       const r = await fetchEstimate(p)
       if (r) communs.push(r)
     }
 
     // 2. Pick 2 rares
     const rares = []
-    for (const p of shuffle(PRENOMS_RARES)) {
-      if (rares.length >= 2) break
+    for (const p of shuffle(Q.prenoms_rares)) {
+      if (rares.length >= Q.nb_rares) break
       const r = await fetchEstimate(p)
       if (r) rares.push(r)
     }
@@ -458,7 +430,7 @@ export default function Quiz() {
   if (loading) {
     return (
       <div className="min-h-screen bg-creme flex items-center justify-center">
-        <p className="text-gris text-lg animate-pulse">Préparation du quiz...</p>
+        <p className="text-gris text-lg animate-pulse">{T.preparation}</p>
       </div>
     )
   }

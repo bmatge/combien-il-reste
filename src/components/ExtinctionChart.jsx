@@ -3,12 +3,16 @@ import {
   ResponsiveContainer, Area, ComposedChart, Legend,
 } from 'recharts'
 import { formatNumber } from '../utils/prenomUtils'
+import { isExtinctionLointaine } from '../utils/rules'
+import { COLORS } from '../tokens.generated'
+import content from '../utils/content'
 
+const G = content.graphique
 const LABEL_MAP = {
-  naissances: 'Naissances',
-  naissances_h: 'Naissances (H)',
-  naissances_f: 'Naissances (F)',
-  vivants: 'Population vivante',
+  naissances: G.naissances,
+  naissances_h: G.naissances_h,
+  naissances_f: G.naissances_f,
+  vivants: G.vivants,
 }
 
 function CustomTooltip({ active, payload, label }) {
@@ -33,18 +37,18 @@ export default function ExtinctionChart({ courbe, picAnnee, anneeExtinction, mix
   return (
     <div className="mt-3">
       <h3 className="text-sm font-semibold text-gris uppercase tracking-wide mb-3">
-        Naissances par décennie vs population vivante
+        {G.titre}
       </h3>
       <div className="h-[220px] lg:h-[260px]">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={courbe} margin={{ top: 5, right: 5, left: -10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+            <CartesianGrid strokeDasharray="3 3" stroke={COLORS.bordure} />
             <XAxis
               dataKey="decade"
-              tick={{ fontSize: 12, fill: '#6b7280' }}
+              tick={{ fontSize: 12, fill: COLORS.gris }}
             />
             <YAxis
-              tick={{ fontSize: 12, fill: '#6b7280' }}
+              tick={{ fontSize: 12, fill: COLORS.gris }}
               tickFormatter={(v) => v >= 1000 ? `${Math.round(v / 1000)}k` : v}
             />
             <Tooltip content={<CustomTooltip />} />
@@ -53,33 +57,33 @@ export default function ExtinctionChart({ courbe, picAnnee, anneeExtinction, mix
                 <Bar
                   dataKey="naissances_h"
                   stackId="naissances"
-                  fill="#93c5fd"
-                  name="Naissances (H)"
+                  fill={COLORS.naissancesH}
+                  name={G.naissances_h}
                 />
                 <Bar
                   dataKey="naissances_f"
                   stackId="naissances"
-                  fill="#f9a8d4"
+                  fill={COLORS.naissancesF}
                   radius={[4, 4, 0, 0]}
-                  name="Naissances (F)"
+                  name={G.naissances_f}
                 />
               </>
             ) : (
               <Bar
                 dataKey="naissances"
-                fill="#93c5fd"
+                fill={COLORS.naissancesH}
                 radius={[4, 4, 0, 0]}
-                name="Naissances"
+                name={G.naissances}
               />
             )}
             <Area
               type="monotone"
               dataKey="vivants"
-              fill="#bbf7d0"
-              stroke="#16a34a"
+              fill={COLORS.vivantsFond}
+              stroke={COLORS.vert}
               strokeWidth={2}
               fillOpacity={0.5}
-              name="Population vivante"
+              name={G.vivants}
             />
             {hasGenderData && (
               <Legend
@@ -92,9 +96,9 @@ export default function ExtinctionChart({ courbe, picAnnee, anneeExtinction, mix
         </ResponsiveContainer>
       </div>
       <p className="text-xs text-gris text-center mt-2">
-        Pic : {picAnnee}
-        {anneeExtinction && anneeExtinction <= 2226 && ` · Extinction estimée : ~${anneeExtinction}`}
-        {anneeExtinction && anneeExtinction > 2226 && ' · Extinction lointaine'}
+        {G.pic} : {picAnnee}
+        {anneeExtinction && !isExtinctionLointaine(anneeExtinction) && ` · ${G.extinction_estimee} : ~${anneeExtinction}`}
+        {isExtinctionLointaine(anneeExtinction) && ` · ${G.extinction_lointaine}`}
       </p>
     </div>
   )
