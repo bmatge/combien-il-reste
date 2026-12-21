@@ -4,7 +4,7 @@ services:
       context: .
       target: api
     volumes:
-      - ./data/prenoms.db:/app/data/prenoms.db:ro
+      - ./data/stats.db:/app/data/stats.db:ro
     restart: unless-stopped
     deploy:
       resources:

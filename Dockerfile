@@ -13,6 +13,7 @@ RUN apk add --no-cache python3 make g++
 COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev
 COPY api/ ./api/
+COPY shared/stats/ ./shared/stats/
 COPY scripts/serve-api.js ./scripts/serve-api.js
 EXPOSE 3001
 CMD ["node", "scripts/serve-api.js"]
