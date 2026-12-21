@@ -24,7 +24,7 @@ struct HomeView: View {
       .multilineTextAlignment(.center)
       .padding(.top, 12)
 
-      if let jour = app.widgetData?.prenomDuJour(.now) {
+      if let jour = app.widgetData?.prenomDuJour(Horloge.now) {
         Button {
           onSelect(jour.prenom)
         } label: {

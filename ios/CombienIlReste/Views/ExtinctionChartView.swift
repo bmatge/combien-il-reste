@@ -7,9 +7,16 @@ struct ExtinctionChartView: View {
   @Environment(AppModel.self) private var app
   let stats: PrenomStats
   @State private var selected: String?
+  @Environment(\.horizontalSizeClass) private var sizeClass
 
   private var hasGender: Bool {
     stats.mixte && stats.courbe.contains { $0.naissancesH > 0 && $0.naissancesF > 0 }
+  }
+
+  /// Décennies étiquetées sur l'axe : toutes en grande largeur, une sur trois sinon.
+  private var labelled: Set<String> {
+    let step = sizeClass == .regular ? 1 : 3
+    return Set(stats.courbe.enumerated().filter { $0.offset % step == 0 }.map(\.element.decade))
   }
 
   var body: some View {
@@ -50,9 +57,10 @@ struct ExtinctionChartView: View {
       }
       .chartXSelection(value: $selected)
       .chartXAxis {
-        AxisMarks(values: stats.courbe.enumerated().filter { $0.offset % 2 == 0 }.map(\.element.decade)) { value in
-          AxisValueLabel {
-            if let decade = value.as(String.self) { Text(decade.dropLast()) }
+        // Une étiquette par décennie ne tient pas sur un iPhone : on n'en garde qu'une sur trois.
+        AxisMarks { value in
+          if let decade = value.as(String.self), labelled.contains(decade) {
+            AxisValueLabel { Text(decade.dropLast()) }
           }
         }
       }

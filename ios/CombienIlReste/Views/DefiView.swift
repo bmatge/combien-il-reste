@@ -12,9 +12,9 @@ struct DefiCard: View {
   var body: some View {
     let d = app.content.defi
     let progress = app.progress.progress
-    let streak = progress.streak(today: .now)
+    let streak = progress.streak(today: Horloge.now)
 
-    if let entry = app.widgetData?.defiDuJour(.now) {
+    if let entry = app.widgetData?.defiDuJour(Horloge.now) {
       let prenom = Format.titleCase(entry.prenom)
       Card {
         VStack(alignment: .leading, spacing: 12) {
@@ -33,7 +33,7 @@ struct DefiCard: View {
             }
           }
 
-          if let result = progress.defi(on: .now) {
+          if let result = progress.defi(on: Horloge.now) {
             played(result, prenom: prenom, d: d)
           } else {
             Text(Format.fill(d.question, ["prenom": prenom]))

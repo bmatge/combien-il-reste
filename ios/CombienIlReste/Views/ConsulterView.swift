@@ -5,7 +5,7 @@ import SwiftUI
 struct ConsulterView: View {
   @Environment(AppModel.self) private var app
   @State private var model = ConsulterModel()
-  @State private var isSearching = false
+  @FocusState private var isSearching: Bool
   @State private var showMethode = false
   @State private var shareStats: PrenomStats?
 
@@ -67,24 +67,9 @@ struct ConsulterView: View {
           }
         }
       }
-      .searchable(
-        text: $model.query,
-        isPresented: $isSearching,
-        placement: .navigationBarDrawer(displayMode: .always),
-        prompt: texts.recherchePlaceholder
-      )
-      .searchSuggestions {
-        ForEach(model.suggestions, id: \.self) { prenom in
-          Button {
-            choose(prenom)
-          } label: {
-            Text(Format.titleCase(prenom)).foregroundStyle(Theme.noir)
-          }
-        }
-      }
-      .autocorrectionDisabled()
-      .textInputAutocapitalization(.words)
-      .onSubmit(of: .search) { choose(model.query) }
+      .safeAreaInset(edge: .top, spacing: 0) { searchBar(prompt: texts.recherchePlaceholder) }
+      .toolbarBackground(Theme.creme, for: .navigationBar)
+      .toolbarBackground(.visible, for: .navigationBar)
       .onChange(of: model.query) { model.queryChanged(store: app.store) }
       .onChange(of: app.pendingPrenom, initial: true) { openPending() }
       #if DEBUG
@@ -96,6 +81,76 @@ struct ConsulterView: View {
       .sheet(isPresented: $showMethode) { MethodeView() }
       .sheet(item: $shareStats) { ShareSheetView(stats: $0) }
     }
+  }
+
+  /// Champ de recherche opaque, fixé sous la barre de titre, et ses suggestions.
+  private func searchBar(prompt: String) -> some View {
+    @Bindable var model = model
+    return VStack(spacing: 8) {
+      HStack(spacing: 10) {
+        Image(systemName: "magnifyingglass")
+          .font(.body.weight(.semibold))
+          .foregroundStyle(Theme.noir)
+          .accessibilityHidden(true)
+        TextField("", text: $model.query, prompt: Text(prompt).foregroundStyle(Theme.gris))
+          .font(.body.weight(.medium))
+          .foregroundStyle(Theme.noir)
+          .tint(Theme.noir)
+          .focused($isSearching)
+          .autocorrectionDisabled()
+          .textInputAutocapitalization(.words)
+          .submitLabel(.search)
+          .onSubmit { choose(model.query) }
+          .accessibilityLabel(prompt)
+          .accessibilityAddTraits(.isSearchField)
+          .accessibilityIdentifier("recherche")
+        if !model.query.isEmpty {
+          Button {
+            model.query = ""
+            isSearching = true
+          } label: {
+            Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.gris)
+          }
+          .accessibilityLabel("Effacer")
+        }
+      }
+      .padding(.horizontal, 14)
+      .frame(minHeight: 48)
+      .background(Theme.blanc, in: RoundedRectangle(cornerRadius: 14))
+      .overlay(
+        RoundedRectangle(cornerRadius: 14)
+          .stroke(isSearching ? Theme.noir : Theme.gris.opacity(0.45), lineWidth: isSearching ? 2 : 1)
+      )
+
+      if isSearching, !model.suggestions.isEmpty {
+        VStack(spacing: 0) {
+          ForEach(model.suggestions.prefix(6), id: \.self) { prenom in
+            Button {
+              choose(prenom)
+            } label: {
+              Text(Format.titleCase(prenom))
+                .font(.body)
+                .foregroundStyle(Theme.noir)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 11)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            if prenom != model.suggestions.prefix(6).last { Divider().padding(.leading, 14) }
+          }
+        }
+        .background(Theme.blanc, in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.bordure))
+        .shadow(color: .black.opacity(0.08), radius: 10, y: 4)
+      }
+    }
+    .padding(.horizontal, 16)
+    .padding(.top, 6)
+    .padding(.bottom, 10)
+    .frame(maxWidth: 760)
+    .frame(maxWidth: .infinity)
+    .background(Theme.creme)
   }
 
   private var footer: some View {

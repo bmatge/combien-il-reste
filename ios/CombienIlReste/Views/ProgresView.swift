@@ -16,7 +16,7 @@ struct ProgresView: View {
       ScrollView {
         VStack(spacing: 16) {
           LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
-            tile(p.serie, "\(progress.streak(today: .now))", "flame.fill", Theme.orange)
+            tile(p.serie, "\(progress.streak(today: Horloge.now))", "flame.fill", Theme.orange)
             tile(p.recordSerie, "\(progress.bestStreak())", "crown", Theme.ambre)
             tile(p.consultes, Format.number(progress.consultes.count), "magnifyingglass", Theme.bleu)
             tile(p.defis, Format.number(progress.defis.count), "calendar", Theme.vert)

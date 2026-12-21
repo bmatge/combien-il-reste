@@ -4,6 +4,8 @@ import XCTest
 /// est défini : voir `scripts/store_screenshots.sh`.
 final class StoreScreenshots: XCTestCase {
   private var directory: URL!
+  /// Date figée des captures : le 19 février, le prénom du jour est Bertrand.
+  private let jour = ["-jour", "2027-02-19"]
 
   override func setUpWithError() throws {
     guard let path = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"], !path.isEmpty else {
@@ -18,7 +20,7 @@ final class StoreScreenshots: XCTestCase {
   func testCaptures() throws {
     // 1. Accueil, progression vierge
     let app = XCUIApplication()
-    app.launchArguments = ["-reset", "YES"]
+    app.launchArguments = jour + ["-reset", "YES"]
     app.launch()
     let champ = app.textFields["defi-estimation"]
     XCTAssertTrue(champ.waitForExistence(timeout: 15))
@@ -33,7 +35,7 @@ final class StoreScreenshots: XCTestCase {
     // Quelques fiches consultées, pour peupler les trophées
     for prenom in ["KEVIN", "YVETTE", "ADOLPHE", "CLAUDE", "BERNARD"] {
       app.terminate()
-      app.launchArguments = ["-prenom", prenom]
+      app.launchArguments = jour + ["-prenom", prenom]
       app.launch()
       XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15), prenom)
     }
@@ -82,7 +84,7 @@ final class StoreScreenshots: XCTestCase {
 
     // 6. Carte à partager
     app.terminate()
-    app.launchArguments = ["-prenom", "BERNARD", "-partage", "YES"]
+    app.launchArguments = jour + ["-prenom", "BERNARD", "-partage", "YES"]
     app.launch()
     XCTAssertTrue(app.buttons["partager-image"].waitForExistence(timeout: 15))
     sleep(1)

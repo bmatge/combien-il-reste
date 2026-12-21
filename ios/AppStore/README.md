@@ -28,10 +28,16 @@ y joue le parcours `CombienIlResteUITests/StoreScreenshots`, puis le supprime.
 | Dossier | Appareil | Taille |
 |---|---|---|
 | `iphone-6.9/` | iPhone 17 Pro Max | 1320 × 2868 |
+| `iphone-6.3/` | iPhone 17 Pro | 1206 × 2622 |
 | `ipad-13/` | iPad Pro 13 pouces | 2064 × 2752 |
 
-Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trophées, quiz, carte à partager. Le prénom du jour et le défi
-dépendent de la date de la capture.
+Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trophées, quiz, carte à partager. Le parcours fige la date au
+19 février (`-jour 2027-02-19`) : le prénom du jour est Bertrand, le défi porte sur Manon.
+
+## Bannières
+
+`header/make_header.py` (Pillow) dessine les bannières dans `header/` : en-tête de page produit
+(5244 × 2950 et 3840 × 1646) et visuel des résultats de recherche (3840 × 2560 et 1920 × 1280).
 
 ## Informations sur l'app
 

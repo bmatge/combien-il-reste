@@ -2,7 +2,7 @@
 # Captures d'écran de la fiche App Store, dans ios/AppStore/screenshots/.
 # Crée un simulateur par format, y joue le parcours StoreScreenshots, puis le supprime.
 #
-# Usage : scripts/store_screenshots.sh
+# Usage : scripts/store_screenshots.sh [dossier]   (ex. iphone-6.3 ; sans argument, tous les formats)
 set -euo pipefail
 cd "$(dirname "$0")/../ios"
 OUT="$PWD/AppStore/screenshots"
@@ -27,5 +27,8 @@ capture() { # <dossier> <type de simulateur>
 SIM=""
 trap '[ -z "$SIM" ] || { xcrun simctl shutdown "$SIM"; xcrun simctl delete "$SIM"; } >/dev/null 2>&1 || true' EXIT
 xcodegen >/dev/null
-capture iphone-6.9 "iPhone 17 Pro Max"
-capture ipad-13 "iPad Pro 13-inch (M5)"
+ONLY="${1:-}"
+run() { [ -n "$ONLY" ] && [ "$ONLY" != "$1" ] || capture "$@"; }
+run iphone-6.9 "iPhone 17 Pro Max"
+run iphone-6.3 "iPhone 17 Pro"
+run ipad-13 "iPad Pro 13-inch (M5)"
