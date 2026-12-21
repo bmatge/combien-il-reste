@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { titleCase, formatNumber } from '../utils/prenomUtils'
 import { getEasterEgg } from '../utils/easterEggs'
+import { isExtinctionLointaine, survivalRate as computeSurvivalRate, ageMedianSub, survivalSub } from '../utils/rules'
+import content, { fill } from '../utils/content'
 import StatusBadge from './StatusBadge'
 import ExtinctionChart from './ExtinctionChart'
 import PouvoirMeter from './PouvoirMeter'
@@ -14,7 +16,7 @@ import {
   IconShare,
 } from './Icons'
 
-const EXTINCTION_UNRELIABLE_AFTER = 2226
+const K = content.kpis
 
 function KpiCard({ icon, label, value, sub }) {
   return (
@@ -35,16 +37,16 @@ function buildKpis(data, extinctionLointaine, survivalRate, yearsLeft) {
   if (data.age_median != null) {
     kpis.push({
       icon: <IconCalendar className="w-4 h-4" />,
-      label: 'Âge médian',
+      label: K.age_median.label,
       value: `${data.age_median} ans`,
-      sub: data.age_median < 25 ? 'Prénom jeune' : data.age_median > 60 ? 'Prénom vieillissant' : null,
+      sub: ageMedianSub(data.age_median),
     })
   }
 
   if (data.pic_annee) {
     kpis.push({
       icon: <IconTrendUp className="w-4 h-4" />,
-      label: 'Pic de naissances',
+      label: K.pic.label,
       value: `${data.pic_annee}`,
       sub: `${formatNumber(data.pic_naissances)}/an`,
     })
@@ -53,7 +55,7 @@ function buildKpis(data, extinctionLointaine, survivalRate, yearsLeft) {
   if (data.total_naissances > 0) {
     kpis.push({
       icon: <IconBaby className="w-4 h-4" />,
-      label: 'Naissances depuis 1900',
+      label: K.naissances.label,
       value: formatNumber(data.total_naissances),
     })
   }
@@ -61,16 +63,16 @@ function buildKpis(data, extinctionLointaine, survivalRate, yearsLeft) {
   if (survivalRate != null) {
     kpis.push({
       icon: <IconPercent className="w-4 h-4" />,
-      label: 'Taux de survie',
+      label: K.survie.label,
       value: `${survivalRate} %`,
-      sub: survivalRate > 90 ? 'Quasi tous en vie' : survivalRate < 30 ? 'Génération en déclin' : null,
+      sub: survivalSub(survivalRate),
     })
   }
 
   if (data.deces_par_an > 0) {
     kpis.push({
       icon: <IconTrendDown className="w-4 h-4" />,
-      label: 'Rythme de décès',
+      label: K.deces.label,
       value: `~${formatNumber(data.deces_par_an)}/an`,
     })
   }
@@ -78,7 +80,7 @@ function buildKpis(data, extinctionLointaine, survivalRate, yearsLeft) {
   if (data.annee_extinction && !extinctionLointaine) {
     kpis.push({
       icon: <IconClock className="w-4 h-4" />,
-      label: 'Extinction estimée',
+      label: K.extinction.label,
       value: `~${data.annee_extinction}`,
       sub: yearsLeft > 0 ? `dans ~${yearsLeft} ans` : null,
     })
@@ -87,16 +89,16 @@ function buildKpis(data, extinctionLointaine, survivalRate, yearsLeft) {
   if (extinctionLointaine) {
     kpis.push({
       icon: <IconClock className="w-4 h-4" />,
-      label: 'Extinction',
-      value: 'Lointaine',
-      sub: 'Prénom encore jeune',
+      label: K.extinction_lointaine.label,
+      value: K.extinction_lointaine.valeur,
+      sub: K.extinction_lointaine.sous_titre,
     })
   }
 
   if (data.mixte && data.vivants_h > 0 && data.vivants_f > 0) {
     kpis.push({
       icon: <IconUsers className="w-4 h-4" />,
-      label: 'Répartition H/F',
+      label: K.repartition.label,
       value: `${formatNumber(data.vivants_h)} / ${formatNumber(data.vivants_f)}`,
       sub: (
         <span className="inline-flex items-center gap-2">
@@ -113,10 +115,8 @@ function buildKpis(data, extinctionLointaine, survivalRate, yearsLeft) {
 export default function ResultCard({ prenom, data }) {
   const [showShare, setShowShare] = useState(false)
   const egg = getEasterEgg(prenom, data)
-  const extinctionLointaine = data.annee_extinction && data.annee_extinction > EXTINCTION_UNRELIABLE_AFTER
-  const survivalRate = data.total_naissances > 0
-    ? Math.round((data.vivants / data.total_naissances) * 100)
-    : null
+  const extinctionLointaine = isExtinctionLointaine(data.annee_extinction)
+  const survivalRate = computeSurvivalRate(data)
   const currentYear = new Date().getFullYear()
   const yearsLeft = data.annee_extinction ? data.annee_extinction - currentYear : null
   const kpis = buildKpis(data, extinctionLointaine, survivalRate, yearsLeft)
@@ -130,7 +130,7 @@ export default function ResultCard({ prenom, data }) {
         <button
           onClick={() => setShowShare(true)}
           className="absolute top-4 right-4 p-2 rounded-full text-gris hover:text-noir hover:bg-gris-clair transition-all cursor-pointer"
-          title="Partager"
+          title={content.resultat.partager}
         >
           <IconShare className="w-5 h-5" />
         </button>
@@ -141,7 +141,7 @@ export default function ResultCard({ prenom, data }) {
           <StatusBadge statut={data.statut} blink={egg?.blink} />
         </div>
         <p className="mt-2 text-lg text-gris">
-          Encore <span className="text-2xl md:text-3xl font-black text-noir tabular-nums">{formatNumber(data.vivants)}</span> en France
+          {content.resultat.encore} <span className="text-2xl md:text-3xl font-black text-noir tabular-nums">{formatNumber(data.vivants)}</span> {content.resultat.en_france}
         </p>
       </div>
 
@@ -173,8 +173,7 @@ export default function ResultCard({ prenom, data }) {
 
           {extinctionLointaine && (
             <p className="mx-5 mt-3 text-xs text-gris italic">
-              * Projection basée sur le rythme actuel de décès ({formatNumber(data.deces_par_an)}/an).
-              Ce prénom est encore jeune — le vrai pic de mortalité est à venir.
+              {fill(content.resultat.note_extinction_lointaine, { deces_par_an: formatNumber(data.deces_par_an) })}
             </p>
           )}
 

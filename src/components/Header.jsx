@@ -2,14 +2,9 @@ import { useState, useEffect, useCallback } from 'react'
 import NavTabs from './NavTabs'
 import { IconSkull } from './Icons'
 import { titleCase } from '../utils/prenomUtils'
+import content from '../utils/content'
 
-const SAMPLE_PRENOMS = [
-  'JEAN', 'MARIE', 'KEVIN', 'GERARD', 'JADE', 'MARCEL',
-  'NATHALIE', 'PHILIPPE', 'MONIQUE', 'LUCAS', 'YVETTE',
-  'NICOLAS', 'SYLVIE', 'PATRICK', 'BERNARD', 'EMMA',
-  'CHRISTOPHE', 'SIMONE', 'THIERRY', 'SANDRINE', 'RENE',
-  'ELODIE', 'PIERRE', 'FRANCOISE', 'ALBERT', 'VIRGINIE',
-]
+const SAMPLE_PRENOMS = content.sample_prenoms
 
 function RotatingPrenom() {
   const [index, setIndex] = useState(() => Math.floor(Math.random() * SAMPLE_PRENOMS.length))
@@ -45,12 +40,12 @@ export default function Header() {
       <div className="flex items-center gap-4 flex-wrap justify-center">
         <h1 className="text-3xl md:text-4xl font-black text-noir tracking-tight flex items-center gap-2">
           <IconSkull className="w-7 h-7 md:w-8 md:h-8" />
-          Combien il en reste ?
+          {content.app.titre}
         </h1>
         <NavTabs />
       </div>
       <p className="text-gris text-sm italic">
-        Combien de <RotatingPrenom /> reste-t-il en France ?
+        {content.app.accroche_avant} <RotatingPrenom /> {content.app.accroche_apres}
       </p>
     </header>
   )

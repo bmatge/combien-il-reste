@@ -1,0 +1,142 @@
+{
+  "prenom": "JADE",
+  "vivants": 107695,
+  "vivants_h": 295,
+  "vivants_f": 107400,
+  "total_naissances": 107695,
+  "deces_par_an": 20,
+  "annee_extinction": 7411,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "F",
+  "mixte": false,
+  "pic_annee": 2009,
+  "pic_naissances": 5505,
+  "age_median": 15,
+  "age_moyen_deces": 5,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 414
+    },
+    {
+      "tranche": "10-19",
+      "total": 45
+    },
+    {
+      "tranche": "20-29",
+      "total": 40
+    },
+    {
+      "tranche": "30-39",
+      "total": 5
+    },
+    {
+      "tranche": "40-49",
+      "total": 3
+    },
+    {
+      "tranche": "70-79",
+      "total": 3
+    }
+  ],
+  "quotient_pouvoir": 0.03,
+  "qp_par_niveau": {
+    "municipal": 0.03,
+    "intercommunal": 0.02
+  },
+  "nb_elus_total": 27,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1910s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1920s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1930s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1940s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1950s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1960s",
+      "naissances": 15,
+      "naissances_h": 0,
+      "naissances_f": 15,
+      "vivants": 5
+    },
+    {
+      "decade": "1970s",
+      "naissances": 95,
+      "naissances_h": 5,
+      "naissances_f": 90,
+      "vivants": 60
+    },
+    {
+      "decade": "1980s",
+      "naissances": 1005,
+      "naissances_h": 20,
+      "naissances_f": 985,
+      "vivants": 305
+    },
+    {
+      "decade": "1990s",
+      "naissances": 7655,
+      "naissances_h": 90,
+      "naissances_f": 7565,
+      "vivants": 3904
+    },
+    {
+      "decade": "2000s",
+      "naissances": 39025,
+      "naissances_h": 95,
+      "naissances_f": 38930,
+      "vivants": 27788
+    },
+    {
+      "decade": "2010s",
+      "naissances": 42875,
+      "naissances_h": 45,
+      "naissances_f": 42830,
+      "vivants": 74634
+    },
+    {
+      "decade": "2020s",
+      "naissances": 17025,
+      "naissances_h": 40,
+      "naissances_f": 16985,
+      "vivants": 107546
+    }
+  ],
+  "celebrites": []
+}

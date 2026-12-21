@@ -1,0 +1,123 @@
+# Projet XcodeGen : le .xcodeproj n'est pas versionné.
+#   brew install xcodegen && cd ios && xcodegen
+name: CombienIlReste
+
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: fr
+
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+
+packages:
+  CombienKit:
+    path: CombienKit
+
+targets:
+  CombienIlReste:
+    type: application
+    platform: iOS
+    sources:
+      - path: CombienIlReste
+      # Ressources partagées avec le web : référencées, pas copiées dans ios/.
+      - path: ../data/stats.db
+        buildPhase: resources
+      - path: ../data/widget.json
+        buildPhase: resources
+      - path: ../shared/content.fr.json
+        buildPhase: resources
+    dependencies:
+      - package: CombienKit
+      - target: CombienWidget
+    preBuildScripts:
+      - name: Vérifier stats.db (Git LFS)
+        basedOnDependencyAnalysis: false
+        script: |
+          DB="${SRCROOT}/../data/stats.db"
+          SIZE=$(stat -f%z "$DB" 2>/dev/null || echo 0)
+          if [ "$SIZE" -lt 1000000 ]; then
+            echo "error: data/stats.db est absent ou n'est qu'un pointeur Git LFS. Lancer « git lfs pull », ou « npm run build:appdb » à la racine du dépôt."
+            exit 1
+          fi
+    info:
+      path: CombienIlReste/Info.plist
+      properties:
+        CFBundleDisplayName: Combien il reste
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        # Mode clair imposé pour l'instant : la palette n'a pas de déclinaison sombre.
+        UIUserInterfaceStyle: Light
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [combien]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  CombienWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CombienWidget
+      - path: CombienIlReste/Theme.generated.swift
+      - path: CombienIlReste/Views/Logo.swift
+      - path: ../data/widget.json
+        buildPhase: resources
+    dependencies:
+      - package: CombienKit
+    info:
+      path: CombienWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Prénom du jour
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID).widget
+
+  CombienIlResteUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CombienIlResteUITests
+    dependencies:
+      - target: CombienIlReste
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  CombienIlReste:
+    build:
+      targets:
+        CombienIlReste: all
+        CombienIlResteUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CombienIlResteUITests

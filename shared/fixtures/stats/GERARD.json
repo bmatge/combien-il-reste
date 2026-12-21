@@ -1,0 +1,246 @@
+{
+  "prenom": "GERARD",
+  "vivants": 231910,
+  "vivants_h": 231790,
+  "vivants_f": 119,
+  "total_naissances": 379670,
+  "deces_par_an": 6705,
+  "annee_extinction": 2061,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "M",
+  "mixte": false,
+  "pic_annee": 1949,
+  "pic_naissances": 20010,
+  "age_median": 75,
+  "age_moyen_deces": 67,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 232
+    },
+    {
+      "tranche": "10-19",
+      "total": 736
+    },
+    {
+      "tranche": "20-29",
+      "total": 3030
+    },
+    {
+      "tranche": "30-39",
+      "total": 5617
+    },
+    {
+      "tranche": "40-49",
+      "total": 13300
+    },
+    {
+      "tranche": "50-59",
+      "total": 25692
+    },
+    {
+      "tranche": "60-69",
+      "total": 39147
+    },
+    {
+      "tranche": "70-79",
+      "total": 44217
+    },
+    {
+      "tranche": "80-89",
+      "total": 28922
+    },
+    {
+      "tranche": "90-99",
+      "total": 7377
+    },
+    {
+      "tranche": "100+",
+      "total": 123
+    }
+  ],
+  "quotient_pouvoir": 2.38,
+  "qp_par_niveau": {
+    "municipal": 2.26,
+    "intercommunal": 3.35,
+    "departemental": 1.96,
+    "regional": 0.84,
+    "national": 0.95
+  },
+  "nb_elus_total": 4800,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 2375,
+      "naissances_h": 2360,
+      "naissances_f": 15,
+      "vivants": 1135
+    },
+    {
+      "decade": "1910s",
+      "naissances": 4615,
+      "naissances_h": 4590,
+      "naissances_f": 25,
+      "vivants": 5318
+    },
+    {
+      "decade": "1920s",
+      "naissances": 19765,
+      "naissances_h": 19715,
+      "naissances_f": 50,
+      "vivants": 15250
+    },
+    {
+      "decade": "1930s",
+      "naissances": 56655,
+      "naissances_h": 56595,
+      "naissances_f": 60,
+      "vivants": 55676
+    },
+    {
+      "decade": "1940s",
+      "naissances": 137760,
+      "naissances_h": 137715,
+      "naissances_f": 45,
+      "vivants": 142169
+    },
+    {
+      "decade": "1950s",
+      "naissances": 120115,
+      "naissances_h": 120070,
+      "naissances_f": 45,
+      "vivants": 309499
+    },
+    {
+      "decade": "1960s",
+      "naissances": 30930,
+      "naissances_h": 30920,
+      "naissances_f": 10,
+      "vivants": 363604
+    },
+    {
+      "decade": "1970s",
+      "naissances": 5365,
+      "naissances_h": 5365,
+      "naissances_f": 0,
+      "vivants": 372020
+    },
+    {
+      "decade": "1980s",
+      "naissances": 1455,
+      "naissances_h": 1455,
+      "naissances_f": 0,
+      "vivants": 367622
+    },
+    {
+      "decade": "1990s",
+      "naissances": 430,
+      "naissances_h": 430,
+      "naissances_f": 0,
+      "vivants": 353603
+    },
+    {
+      "decade": "2000s",
+      "naissances": 135,
+      "naissances_h": 135,
+      "naissances_f": 0,
+      "vivants": 323835
+    },
+    {
+      "decade": "2010s",
+      "naissances": 50,
+      "naissances_h": 50,
+      "naissances_f": 0,
+      "vivants": 269111
+    },
+    {
+      "decade": "2020s",
+      "naissances": 20,
+      "naissances_h": 20,
+      "naissances_f": 0,
+      "vivants": 186397
+    }
+  ],
+  "celebrites": [
+    {
+      "nom_complet": "Gérard Collomb",
+      "categorie": "Homme politique",
+      "annee_naissance": 1947,
+      "annee_deces": 2023,
+      "age_deces": 76,
+      "image": null
+    },
+    {
+      "nom_complet": "Gérard Filippelli",
+      "categorie": "Acteur",
+      "annee_naissance": 1943,
+      "annee_deces": 2021,
+      "age_deces": 78,
+      "image": null
+    },
+    {
+      "nom_complet": "Gérard Houllier",
+      "categorie": "Sportif",
+      "annee_naissance": 1947,
+      "annee_deces": 2020,
+      "age_deces": 73,
+      "image": "gerard-houllier.jpg"
+    },
+    {
+      "nom_complet": "Gérard Palaprat",
+      "categorie": "Chanteur",
+      "annee_naissance": 1950,
+      "annee_deces": 2017,
+      "age_deces": 67,
+      "image": "gerard-palaprat.jpg"
+    },
+    {
+      "nom_complet": "Gérard Calvi",
+      "categorie": "Compositeur",
+      "annee_naissance": 1923,
+      "annee_deces": 2015,
+      "age_deces": 92,
+      "image": "gerard-calvi.jpg"
+    },
+    {
+      "nom_complet": "Gérard de Villiers",
+      "categorie": "Écrivain",
+      "annee_naissance": 1930,
+      "annee_deces": 2013,
+      "age_deces": 83,
+      "image": "gerard-de-villiers.jpg"
+    },
+    {
+      "nom_complet": "Gérard Rinaldi",
+      "categorie": "Acteur",
+      "annee_naissance": 1943,
+      "annee_deces": 2012,
+      "age_deces": 69,
+      "image": "gerard-rinaldi.jpg"
+    },
+    {
+      "nom_complet": "Gérard Blanc",
+      "categorie": "Chanteur",
+      "annee_naissance": 1948,
+      "annee_deces": 2009,
+      "age_deces": 61,
+      "image": "gerard-blanc.jpg"
+    },
+    {
+      "nom_complet": "Gérard Oury",
+      "categorie": "Réalisateur",
+      "annee_naissance": 1919,
+      "annee_deces": 2006,
+      "age_deces": 87,
+      "image": "gerard-oury.jpg"
+    },
+    {
+      "nom_complet": "Gérard Blain",
+      "categorie": "Acteur",
+      "annee_naissance": 1930,
+      "annee_deces": 2000,
+      "age_deces": 70,
+      "image": "gerard-blain.jpg"
+    }
+  ]
+}

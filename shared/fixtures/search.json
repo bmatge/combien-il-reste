@@ -1,0 +1,162 @@
+[
+  {
+    "query": "je",
+    "expected": [
+      "JEAN",
+      "JEANNE",
+      "JEANNINE",
+      "JEAN-PIERRE",
+      "JEROME",
+      "JEAN-CLAUDE",
+      "JEREMY",
+      "JEAN-LUC"
+    ]
+  },
+  {
+    "query": "JEAN",
+    "expected": [
+      "JEAN",
+      "JEANNE",
+      "JEANNINE",
+      "JEAN-PIERRE",
+      "JEAN-CLAUDE",
+      "JEAN-LUC",
+      "JEAN-FRANCOIS",
+      "JEAN-MARC"
+    ]
+  },
+  {
+    "query": "jean-",
+    "expected": [
+      "JEAN-PIERRE",
+      "JEAN-CLAUDE",
+      "JEAN-LUC",
+      "JEAN-FRANCOIS",
+      "JEAN-MARC",
+      "JEAN-PAUL",
+      "JEAN-MICHEL",
+      "JEAN-MARIE"
+    ]
+  },
+  {
+    "query": "Gér",
+    "expected": [
+      "GERARD",
+      "GERMAINE",
+      "GERALDINE",
+      "GERMAIN",
+      "GERALD",
+      "GERVAIS",
+      "GERTRUDE",
+      "GERAUD"
+    ]
+  },
+  {
+    "query": "élo",
+    "expected": [
+      "ELODIE",
+      "ELOISE",
+      "ELOI",
+      "ELOUAN",
+      "ELORA",
+      "ELOANE",
+      "ELOAN",
+      "ELONA"
+    ]
+  },
+  {
+    "query": "yvette",
+    "expected": [
+      "YVETTE"
+    ]
+  },
+  {
+    "query": " luc ",
+    "expected": [
+      "LUC",
+      "LUCIEN",
+      "LUCIE",
+      "LUCAS",
+      "LUCIENNE",
+      "LUCETTE",
+      "LUCILE",
+      "LUCA"
+    ]
+  },
+  {
+    "query": "ma",
+    "expected": [
+      "MA",
+      "MARIE",
+      "MARCEL",
+      "MAURICE",
+      "MARTINE",
+      "MADELEINE",
+      "MARGUERITE",
+      "MARC"
+    ]
+  },
+  {
+    "query": "mar",
+    "expected": [
+      "MARIE",
+      "MARCEL",
+      "MARTINE",
+      "MARGUERITE",
+      "MARC",
+      "MARCELLE",
+      "MARIA",
+      "MARION"
+    ]
+  },
+  {
+    "query": "k",
+    "expected": [
+      "KEVIN",
+      "KARINE",
+      "KARIM",
+      "KATIA",
+      "KYLIAN",
+      "KELLY",
+      "KILLIAN",
+      "KAIS"
+    ]
+  },
+  {
+    "query": "d'",
+    "expected": []
+  },
+  {
+    "query": "anne-m",
+    "expected": [
+      "ANNE-MARIE",
+      "ANNE-MICHELE",
+      "ANNE-MAUD",
+      "ANNE-MARY",
+      "ANNE-MARGUERITE",
+      "ANNE-MARINE",
+      "ANNE-MARIA",
+      "ANNE-MATHILDE"
+    ]
+  },
+  {
+    "query": "%",
+    "expected": []
+  },
+  {
+    "query": "_",
+    "expected": []
+  },
+  {
+    "query": "a%",
+    "expected": []
+  },
+  {
+    "query": "zzzz",
+    "expected": []
+  },
+  {
+    "query": "",
+    "expected": []
+  }
+]

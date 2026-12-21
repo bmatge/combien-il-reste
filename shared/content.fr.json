@@ -1,0 +1,308 @@
+{
+  "app": {
+    "titre": "Combien il en reste ?",
+    "accroche_avant": "Combien de",
+    "accroche_apres": "reste-t-il en France ?",
+    "recherche_placeholder": "Tapez un prénom...",
+    "chargement": "Chargement...",
+    "vide_titre": "Tapez un prénom pour commencer.",
+    "vide_lignes": [
+      "Construit avec les données de l'État.",
+      "Toute ressemblance avec un Gérard de votre entourage est purement statistique."
+    ],
+    "introuvable_titre": "Prénom introuvable.",
+    "introuvable_detail": "Les prénoms très rares (< 20 naissances/an) sont regroupés par l'INSEE.",
+    "pied_methode": "Estimation statistique — voir la méthode",
+    "pied_sources": "Sources : INSEE · Ministère de l'Intérieur · Licence Ouverte v2",
+    "onglets": { "consulter": "Consulter", "quiz": "Quiz" }
+  },
+
+  "sample_prenoms": [
+    "JEAN", "MARIE", "KEVIN", "GERARD", "JADE", "MARCEL",
+    "NATHALIE", "PHILIPPE", "MONIQUE", "LUCAS", "YVETTE",
+    "NICOLAS", "SYLVIE", "PATRICK", "BERNARD", "EMMA",
+    "CHRISTOPHE", "SIMONE", "THIERRY", "SANDRINE", "RENE",
+    "ELODIE", "PIERRE", "FRANCOISE", "ALBERT", "VIRGINIE"
+  ],
+
+  "extinction_unreliable_after": 2226,
+
+  "statuts": [
+    { "label": "En voie d'extinction", "fond": "rouge-clair", "texte": "rouge", "point": "rouge" },
+    { "label": "Menacé", "fond": "orange-clair", "texte": "orange", "point": "orange" },
+    { "label": "Rare", "fond": "ambre-clair", "texte": "ambre", "point": "ambre-vif" },
+    { "label": "Commun", "fond": "vert-clair", "texte": "vert", "point": "vert" }
+  ],
+  "statut_defaut": "Commun",
+
+  "easter_eggs": {
+    "prenoms": {
+      "CLAUDE": {
+        "message": "Claude est un prénom épicène — et visiblement immortel. QP : incalculable.",
+        "icon": "🤖"
+      },
+      "JESUS": {
+        "message": "Plus que vous ne le pensez. Vive l'état civil.",
+        "icon": "✝️"
+      },
+      "KEVIN": {
+        "message": "Les Kevin ont encore 70 ans devant eux. Aucun sénateur pour l'instant. Patience.",
+        "icon": "📱"
+      },
+      "YVETTE": {
+        "message": "Alerte espèce en danger critique.",
+        "icon": "🚨",
+        "blink": true
+      },
+      "NAPOLEON": {
+        "message": "Il a quand même bien vécu. QP historique : immesurable.",
+        "icon": "👑"
+      },
+      "MARINE": {
+        "message": null,
+        "icon": null
+      },
+      "JEAN-MARIE": {
+        "message": null,
+        "icon": "🏛️",
+        "si": {
+          "when": [{ "field": "quotient_pouvoir", "gt": 3 }],
+          "message": "Le Sénat apprécie ce prénom."
+        }
+      }
+    },
+    "generiques": [
+      {
+        "when": [{ "field": "vivants", "lt": 1000 }, { "field": "vivants", "gt": 0 }],
+        "message": "Prénom en voie d'extinction — signalez-le à l'INSEE.",
+        "icon": "🆘"
+      },
+      {
+        "when": [{ "field": "vivants", "gt": 100000 }, { "field": "nb_elus_total", "eq": 0 }],
+        "message": "{vivants}+ vivants, 0 élu. La République ne vous a pas encore trouvés.",
+        "icon": "😶"
+      },
+      {
+        "when": [{ "field": "pic_annee", "gte": 2015 }],
+        "message": "Il est trop tôt pour s'inquiéter. Revenez en 2090.",
+        "icon": "👶"
+      }
+    ]
+  },
+
+  "resultat": {
+    "encore": "Encore",
+    "en_france": "en France",
+    "partager": "Partager",
+    "note_extinction_lointaine": "* Projection basée sur le rythme actuel de décès ({deces_par_an}/an). Ce prénom est encore jeune — le vrai pic de mortalité est à venir."
+  },
+
+  "kpis": {
+    "age_median": {
+      "label": "Âge médian",
+      "jeune_lt": 25,
+      "jeune": "Prénom jeune",
+      "vieillissant_gt": 60,
+      "vieillissant": "Prénom vieillissant"
+    },
+    "pic": { "label": "Pic de naissances" },
+    "naissances": { "label": "Naissances depuis 1900" },
+    "survie": {
+      "label": "Taux de survie",
+      "haut_gt": 90,
+      "haut": "Quasi tous en vie",
+      "bas_lt": 30,
+      "bas": "Génération en déclin"
+    },
+    "deces": { "label": "Rythme de décès" },
+    "extinction": { "label": "Extinction estimée" },
+    "extinction_lointaine": { "label": "Extinction", "valeur": "Lointaine", "sous_titre": "Prénom encore jeune" },
+    "repartition": { "label": "Répartition H/F" }
+  },
+
+  "graphique": {
+    "titre": "Naissances par décennie vs population vivante",
+    "naissances": "Naissances",
+    "naissances_h": "Naissances (H)",
+    "naissances_f": "Naissances (F)",
+    "vivants": "Population vivante",
+    "pic": "Pic",
+    "extinction_estimee": "Extinction estimée",
+    "extinction_lointaine": "Extinction lointaine"
+  },
+
+  "pouvoir": {
+    "titre": "Quotient de Pouvoir",
+    "description": "Ratio entre la part d'élus portant ce prénom et sa part dans la population. 1x = représentation parfaite.",
+    "barre_max": 5,
+    "largeur_min": 0.04,
+    "aucun": { "label": "La démocratie vous boude.", "couleur": "gris-clair" },
+    "paliers": [
+      { "gt": 3, "label": "Ce prénom gouverne la France.", "couleur": "rouge" },
+      { "gt": 1.5, "label": "Bien installé au pouvoir.", "couleur": "orange" },
+      { "gt": 0.5, "label": "Fait de la figuration.", "couleur": "bleu" }
+    ],
+    "defaut": { "label": "Pas encore l'oreille de la République.", "couleur": "gris" },
+    "niveaux": {
+      "municipal": "Maires & conseillers",
+      "intercommunal": "Intercommunal",
+      "departemental": "Départemental",
+      "regional": "Régional",
+      "national": "Députés & sénateurs",
+      "europeen": "Parlement européen"
+    }
+  },
+
+  "celebrites": {
+    "titre": "Ils nous ont quittés",
+    "compare": "Comparé à l'âge médian des {age_median} ans du prénom.",
+    "visibles": 6,
+    "longevite": {
+      "paliers": [
+        { "lte": -15, "text": "Parti trop tôt", "couleur": "rouge" },
+        { "lte": -5, "text": "Parti tôt", "couleur": "orange" },
+        { "gte": 15, "text": "Doyen", "couleur": "vert" },
+        { "gte": 5, "text": "Belle longévité", "couleur": "bleu" }
+      ],
+      "defaut": { "text": "Dans la moyenne", "couleur": "gris" }
+    }
+  },
+
+  "methode": {
+    "titre": "Méthode de calcul",
+    "sections": [
+      {
+        "titre": "Survie estimée",
+        "texte": "Croisement du fichier des prénoms (INSEE, naissances 1900–2024) et des estimations de population officielle INSEE 2026 par cohorte de naissance et sexe. Ce calcul intègre le solde migratoire estimé par l'INSEE."
+      },
+      {
+        "titre": "Vitesse d'extinction",
+        "texte": "Calculée à partir du fichier des personnes décédées (INSEE, décès 2020–2025), moyennée sur 5 ans."
+      },
+      {
+        "titre": "Quotient de Pouvoir",
+        "texte": "Rapport entre la part d'un prénom parmi les ~500 000 élus du Répertoire National des Élus (Ministère de l'Intérieur, 12/2025) et sa part dans la population française estimée. Un QP de 2 signifie que ce prénom est deux fois plus représenté parmi les élus que dans la population."
+      },
+      {
+        "titre": "Biais connus",
+        "liste": [
+          "Prénoms rares regroupés par l'INSEE (< 20 occurrences/an)",
+          "Exhaustivité partielle de l'état civil avant 1946",
+          "Décès à l'étranger partiellement couverts"
+        ]
+      }
+    ],
+    "conclusion_titre": "Ce n'est pas un recensement.",
+    "conclusion_texte": "C'est une estimation fun à partir de données officielles libres. Licences : Licence Ouverte v2.0 (Etalab) pour toutes les sources."
+  },
+
+  "partage": {
+    "surtitre": "COMBIEN IL EN RESTE ?",
+    "en_vie": "en vie en France",
+    "pied": "Combien il en reste ? · Estimation statistique",
+    "texte": "Encore {vivants} {prenom} en France !"
+  },
+
+  "quiz": {
+    "rounds": 6,
+    "score_max": 1000,
+    "nb_communs": 3,
+    "nb_rares": 2,
+    "nb_celebrites": 1,
+    "vivants_min": 50,
+    "ecart_annee_max": 8,
+    "prenoms_communs": [
+      "JEAN", "MARIE", "PIERRE", "PHILIPPE", "NICOLAS", "NATHALIE", "MICHEL",
+      "CHRISTOPHE", "SYLVIE", "PATRICK", "ALAIN", "BERNARD", "GERARD", "KEVIN",
+      "JACQUES", "FRANCOISE", "MONIQUE", "SANDRINE", "THIERRY", "STEPHANIE"
+    ],
+    "prenoms_rares": [
+      "YVETTE", "MARCEL", "RENE", "ALBERT", "SIMONE", "DENISE", "BERTHE",
+      "FERNAND", "GASTON", "LUCIENNE", "COLETTE", "GERMAINE", "RAYMONDE",
+      "VIRGINIE", "ELODIE", "CLAUDE", "ODETTE", "LEONTINE", "ARISTIDE"
+    ],
+    "paliers_score": [
+      { "gte": 900, "text": "Incroyable !", "couleur": "vert" },
+      { "gte": 700, "text": "Excellent", "couleur": "vert" },
+      { "gte": 400, "text": "Pas mal", "couleur": "bleu" },
+      { "gte": 150, "text": "Bof", "couleur": "orange" }
+    ],
+    "score_defaut": { "text": "Aïe", "couleur": "rouge" },
+    "textes": {
+      "qui_joue": "Qui joue ?",
+      "consigne": "Entrez les noms des joueurs. Minimum 1.",
+      "joueur": "Joueur {n}",
+      "ajouter": "+ Ajouter un joueur",
+      "demarrer": "C'est parti !",
+      "preparation": "Préparation du quiz...",
+      "round": "Round {n}/{total}",
+      "au_tour_de": "Au tour de {joueur}",
+      "estimation": "Votre estimation",
+      "question_combien": "Combien de {prenom} sont encore en vie en France ?",
+      "question_annee": "En quelle année {nom} est-il/elle décédé(e) ?",
+      "explication_annee": "{nom} est décédé(e) en {annee}, à l'âge de {age} ans.",
+      "en_vie": "en vie en France",
+      "a_dit": "a dit {estimation}",
+      "suivante": "Question suivante →",
+      "voir_classement": "Voir le classement final",
+      "classement": "Classement final",
+      "bilan": "Sur {rounds} questions — score max : {max}",
+      "rejouer": "Rejouer",
+      "record": "Record solo : {score}",
+      "nouveau_record": "Nouveau record !"
+    }
+  },
+
+  "accueil": {
+    "prenom_du_jour": "Prénom du jour",
+    "recents": "Consultés récemment",
+    "essayer": "À essayer",
+    "hasard": "Un prénom au hasard"
+  },
+
+  "defi": {
+    "titre": "Défi du jour",
+    "question": "Combien de {prenom} sont encore en vie en France ?",
+    "consigne": "Une seule tentative par jour.",
+    "placeholder": "Votre estimation",
+    "valider": "Valider",
+    "jouer": "Relever le défi",
+    "resultat": "Il en reste {actual}. Vous aviez dit {guess}.",
+    "points": "{score} points",
+    "revenir": "Revenez demain pour un nouveau prénom.",
+    "voir_fiche": "Voir la fiche de {prenom}",
+    "serie_un": "1 jour de suite",
+    "serie": "{n} jours de suite"
+  },
+
+  "progres": {
+    "onglet": "Trophées",
+    "serie": "Série en cours",
+    "record_serie": "Meilleure série",
+    "consultes": "Prénoms consultés",
+    "defis": "Défis relevés",
+    "record_quiz": "Record au quiz",
+    "badges": "Badges",
+    "debloque": "Badge débloqué",
+    "compteur": "{n} / {total}"
+  },
+
+  "badges": [
+    { "id": "premier", "icone": "magnifyingglass", "titre": "Premier pas", "description": "Consulter un premier prénom.", "type": "consultes", "seuil": 1 },
+    { "id": "curieux", "icone": "eyeglasses", "titre": "Curieux", "description": "Consulter 10 prénoms.", "type": "consultes", "seuil": 10 },
+    { "id": "demographe", "icone": "chart.bar.xaxis", "titre": "Démographe", "description": "Consulter 50 prénoms.", "type": "consultes", "seuil": 50 },
+    { "id": "insee", "icone": "building.columns", "titre": "Agent de l'INSEE", "description": "Consulter 200 prénoms.", "type": "consultes", "seuil": 200 },
+    { "id": "extinction", "icone": "leaf", "titre": "Naturaliste", "description": "Trouver un prénom en voie d'extinction.", "type": "statut", "valeur": "En voie d'extinction" },
+    { "id": "menace", "icone": "exclamationmark.triangle", "titre": "Lanceur d'alerte", "description": "Trouver un prénom menacé.", "type": "statut", "valeur": "Menacé" },
+    { "id": "quatre_statuts", "icone": "square.grid.2x2", "titre": "Tour d'horizon", "description": "Voir les quatre statuts : commun, rare, menacé, en voie d'extinction.", "type": "statuts", "seuil": 4 },
+    { "id": "oeuf", "icone": "sparkles", "titre": "Fouineur", "description": "Découvrir un message caché.", "type": "eggs", "seuil": 1 },
+    { "id": "oeufs", "icone": "wand.and.stars", "titre": "Archéologue", "description": "Découvrir 5 messages cachés différents.", "type": "eggs", "seuil": 5 },
+    { "id": "defi", "icone": "calendar", "titre": "Ponctuel", "description": "Relever un défi du jour.", "type": "defis", "seuil": 1 },
+    { "id": "serie3", "icone": "flame", "titre": "Régulier", "description": "Relever le défi 3 jours de suite.", "type": "serie", "seuil": 3 },
+    { "id": "serie7", "icone": "flame.fill", "titre": "Assidu", "description": "Relever le défi 7 jours de suite.", "type": "serie", "seuil": 7 },
+    { "id": "serie30", "icone": "crown", "titre": "Fonctionnaire modèle", "description": "Relever le défi 30 jours de suite.", "type": "serie", "seuil": 30 },
+    { "id": "mille", "icone": "scope", "titre": "Dans le mille", "description": "Marquer 900 points ou plus à un défi du jour.", "type": "defi_score", "seuil": 900 },
+    { "id": "quiz4000", "icone": "target", "titre": "Fin limier", "description": "Marquer 4 000 points en solo au quiz.", "type": "quiz_record", "seuil": 4000 },
+    { "id": "quiz5000", "icone": "trophy", "titre": "Statisticien en chef", "description": "Marquer 5 000 points en solo au quiz.", "type": "quiz_record", "seuil": 5000 }
+  ]
+}

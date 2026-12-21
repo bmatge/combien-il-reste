@@ -1,0 +1,256 @@
+[
+  {
+    "prenom": "JEAN",
+    "stats": "JEAN",
+    "expected": null
+  },
+  {
+    "prenom": "MARIE",
+    "stats": "MARIE",
+    "expected": null
+  },
+  {
+    "prenom": "YVETTE",
+    "stats": "YVETTE",
+    "expected": {
+      "message": "Alerte espèce en danger critique.",
+      "icon": "🚨",
+      "blink": true
+    }
+  },
+  {
+    "prenom": "KEVIN",
+    "stats": "KEVIN",
+    "expected": {
+      "message": "Les Kevin ont encore 70 ans devant eux. Aucun sénateur pour l'instant. Patience.",
+      "icon": "📱"
+    }
+  },
+  {
+    "prenom": "CLAUDE",
+    "stats": "CLAUDE",
+    "expected": {
+      "message": "Claude est un prénom épicène — et visiblement immortel. QP : incalculable.",
+      "icon": "🤖"
+    }
+  },
+  {
+    "prenom": "JEAN-MARIE",
+    "stats": "JEAN-MARIE",
+    "expected": {
+      "message": "Le Sénat apprécie ce prénom.",
+      "icon": "🏛️"
+    }
+  },
+  {
+    "prenom": "MARINE",
+    "stats": "MARINE",
+    "expected": null
+  },
+  {
+    "prenom": "NAPOLEON",
+    "stats": "NAPOLEON",
+    "expected": {
+      "message": "Il a quand même bien vécu. QP historique : immesurable.",
+      "icon": "👑"
+    }
+  },
+  {
+    "prenom": "JESUS",
+    "stats": "JESUS",
+    "expected": {
+      "message": "Plus que vous ne le pensez. Vive l'état civil.",
+      "icon": "✝️"
+    }
+  },
+  {
+    "prenom": "JADE",
+    "stats": "JADE",
+    "expected": null
+  },
+  {
+    "prenom": "GERARD",
+    "stats": "GERARD",
+    "expected": null
+  },
+  {
+    "prenom": "CAMILLE",
+    "stats": "CAMILLE",
+    "expected": null
+  },
+  {
+    "prenom": "JEAN-PIERRE",
+    "stats": "JEAN-PIERRE",
+    "expected": null
+  },
+  {
+    "prenom": "CLAUDIUS",
+    "stats": "CLAUDIUS",
+    "expected": {
+      "message": "Prénom en voie d'extinction — signalez-le à l'INSEE.",
+      "icon": "🆘"
+    }
+  },
+  {
+    "prenom": "ADOLPHE",
+    "stats": "ADOLPHE",
+    "expected": null
+  },
+  {
+    "prenom": "ETHAN",
+    "stats": "ETHAN",
+    "expected": null
+  },
+  {
+    "prenom": "GABRIEL",
+    "stats": "GABRIEL",
+    "expected": {
+      "message": "Il est trop tôt pour s'inquiéter. Revenez en 2090.",
+      "icon": "👶"
+    }
+  },
+  {
+    "prenom": "ALEXANE",
+    "stats": "ALEXANE",
+    "expected": null
+  },
+  {
+    "prenom": "LAURENCIE",
+    "stats": "LAURENCIE",
+    "expected": null
+  },
+  {
+    "prenom": "TIMEO",
+    "stats": "TIMEO",
+    "expected": null
+  },
+  {
+    "prenom": "INCONNU",
+    "data": {
+      "vivants": 150000,
+      "nb_elus_total": 0,
+      "pic_annee": 1990,
+      "quotient_pouvoir": null
+    },
+    "expected": {
+      "message": "150 000+ vivants, 0 élu. La République ne vous a pas encore trouvés.",
+      "icon": "😶"
+    }
+  },
+  {
+    "prenom": "INCONNU",
+    "data": {
+      "vivants": 1234567,
+      "nb_elus_total": 0,
+      "pic_annee": 2020,
+      "quotient_pouvoir": null
+    },
+    "expected": {
+      "message": "1 234 567+ vivants, 0 élu. La République ne vous a pas encore trouvés.",
+      "icon": "😶"
+    }
+  },
+  {
+    "prenom": "INCONNU",
+    "data": {
+      "vivants": 150000,
+      "nb_elus_total": 3,
+      "pic_annee": 1990,
+      "quotient_pouvoir": 0.1
+    },
+    "expected": null
+  },
+  {
+    "prenom": "INCONNU",
+    "data": {
+      "vivants": 999,
+      "nb_elus_total": 0,
+      "pic_annee": 2020,
+      "quotient_pouvoir": null
+    },
+    "expected": {
+      "message": "Prénom en voie d'extinction — signalez-le à l'INSEE.",
+      "icon": "🆘"
+    }
+  },
+  {
+    "prenom": "INCONNU",
+    "data": {
+      "vivants": 1000,
+      "nb_elus_total": 2,
+      "pic_annee": 2015,
+      "quotient_pouvoir": 0.2
+    },
+    "expected": {
+      "message": "Il est trop tôt pour s'inquiéter. Revenez en 2090.",
+      "icon": "👶"
+    }
+  },
+  {
+    "prenom": "INCONNU",
+    "data": {
+      "vivants": 0,
+      "nb_elus_total": 0,
+      "pic_annee": 1910,
+      "quotient_pouvoir": null
+    },
+    "expected": null
+  },
+  {
+    "prenom": "INCONNU",
+    "data": {
+      "vivants": 5000,
+      "nb_elus_total": 1,
+      "pic_annee": 2014,
+      "quotient_pouvoir": 0.2
+    },
+    "expected": null
+  },
+  {
+    "prenom": "JEAN-MARIE",
+    "data": {
+      "vivants": 64045,
+      "nb_elus_total": 100,
+      "pic_annee": 1950,
+      "quotient_pouvoir": 3
+    },
+    "expected": null
+  },
+  {
+    "prenom": "JEAN-MARIE",
+    "data": {
+      "vivants": 64045,
+      "nb_elus_total": 100,
+      "pic_annee": 1950,
+      "quotient_pouvoir": 3.01
+    },
+    "expected": {
+      "message": "Le Sénat apprécie ce prénom.",
+      "icon": "🏛️"
+    }
+  },
+  {
+    "prenom": "YVETTE",
+    "data": {
+      "vivants": 500,
+      "nb_elus_total": 0,
+      "pic_annee": 1930,
+      "quotient_pouvoir": null
+    },
+    "expected": {
+      "message": "Alerte espèce en danger critique.",
+      "icon": "🚨",
+      "blink": true
+    }
+  },
+  {
+    "prenom": "MARINE",
+    "data": {
+      "vivants": 500,
+      "nb_elus_total": 0,
+      "pic_annee": 2020,
+      "quotient_pouvoir": null
+    },
+    "expected": null
+  }
+]

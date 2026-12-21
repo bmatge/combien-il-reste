@@ -1,0 +1,262 @@
+{
+  "prenom": "JEAN",
+  "vivants": 770868,
+  "vivants_h": 770571,
+  "vivants_f": 297,
+  "total_naissances": 1910930,
+  "deces_par_an": 3328,
+  "annee_extinction": 2258,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "M",
+  "mixte": false,
+  "pic_annee": 1946,
+  "pic_naissances": 53400,
+  "age_median": 75,
+  "age_moyen_deces": 76,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 312
+    },
+    {
+      "tranche": "10-19",
+      "total": 199
+    },
+    {
+      "tranche": "20-29",
+      "total": 708
+    },
+    {
+      "tranche": "30-39",
+      "total": 1621
+    },
+    {
+      "tranche": "40-49",
+      "total": 6255
+    },
+    {
+      "tranche": "50-59",
+      "total": 16795
+    },
+    {
+      "tranche": "60-69",
+      "total": 36607
+    },
+    {
+      "tranche": "70-79",
+      "total": 67137
+    },
+    {
+      "tranche": "80-89",
+      "total": 77821
+    },
+    {
+      "tranche": "90-99",
+      "total": 28506
+    },
+    {
+      "tranche": "100+",
+      "total": 992
+    }
+  ],
+  "quotient_pouvoir": 0.42,
+  "qp_par_niveau": {
+    "municipal": 0.41,
+    "intercommunal": 0.56,
+    "departemental": 0.46,
+    "regional": 0.25,
+    "national": 0.48
+  },
+  "nb_elus_total": 2849,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 174725,
+      "naissances_h": 174655,
+      "naissances_f": 70,
+      "vivants": 97604
+    },
+    {
+      "decade": "1910s",
+      "naissances": 175390,
+      "naissances_h": 175345,
+      "naissances_f": 45,
+      "vivants": 295360
+    },
+    {
+      "decade": "1920s",
+      "naissances": 303910,
+      "naissances_h": 303845,
+      "naissances_f": 65,
+      "vivants": 526245
+    },
+    {
+      "decade": "1930s",
+      "naissances": 339840,
+      "naissances_h": 339775,
+      "naissances_f": 65,
+      "vivants": 852279
+    },
+    {
+      "decade": "1940s",
+      "naissances": 420220,
+      "naissances_h": 420125,
+      "naissances_f": 95,
+      "vivants": 1215043
+    },
+    {
+      "decade": "1950s",
+      "naissances": 276210,
+      "naissances_h": 276065,
+      "naissances_f": 145,
+      "vivants": 1587998
+    },
+    {
+      "decade": "1960s",
+      "naissances": 121410,
+      "naissances_h": 121385,
+      "naissances_f": 25,
+      "vivants": 1735538
+    },
+    {
+      "decade": "1970s",
+      "naissances": 37460,
+      "naissances_h": 37450,
+      "naissances_f": 10,
+      "vivants": 1738794
+    },
+    {
+      "decade": "1980s",
+      "naissances": 28400,
+      "naissances_h": 28395,
+      "naissances_f": 5,
+      "vivants": 1650924
+    },
+    {
+      "decade": "1990s",
+      "naissances": 13300,
+      "naissances_h": 13300,
+      "naissances_f": 0,
+      "vivants": 1471213
+    },
+    {
+      "decade": "2000s",
+      "naissances": 9115,
+      "naissances_h": 9110,
+      "naissances_f": 5,
+      "vivants": 1224197
+    },
+    {
+      "decade": "2010s",
+      "naissances": 7990,
+      "naissances_h": 7990,
+      "naissances_f": 0,
+      "vivants": 928496
+    },
+    {
+      "decade": "2020s",
+      "naissances": 2960,
+      "naissances_h": 2960,
+      "naissances_f": 0,
+      "vivants": 616689
+    }
+  ],
+  "celebrites": [
+    {
+      "nom_complet": "Jean Pormanove",
+      "categorie": "Influenceur",
+      "annee_naissance": 1979,
+      "annee_deces": 2025,
+      "age_deces": 46,
+      "image": "jean-pormanove.jpg"
+    },
+    {
+      "nom_complet": "Jean Tiberi",
+      "categorie": "Homme politique",
+      "annee_naissance": 1935,
+      "annee_deces": 2025,
+      "age_deces": 90,
+      "image": "jean-tiberi.jpg"
+    },
+    {
+      "nom_complet": "Jean Sarrus",
+      "categorie": "Acteur",
+      "annee_naissance": 1946,
+      "annee_deces": 2025,
+      "age_deces": 79,
+      "image": "jean-sarrus.jpg"
+    },
+    {
+      "nom_complet": "Jean Malaurie",
+      "categorie": "Scientifique",
+      "annee_naissance": 1923,
+      "annee_deces": 2024,
+      "age_deces": 101,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean Teulé",
+      "categorie": "Écrivain",
+      "annee_naissance": 1953,
+      "annee_deces": 2022,
+      "age_deces": 69,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean Josselin",
+      "categorie": "Sportif",
+      "annee_naissance": 1940,
+      "annee_deces": 2021,
+      "age_deces": 81,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean Raspail",
+      "categorie": "Écrivain",
+      "annee_naissance": 1926,
+      "annee_deces": 2020,
+      "age_deces": 94,
+      "image": "jean-raspail.jpg"
+    },
+    {
+      "nom_complet": "Jean Lanzi",
+      "categorie": "Journaliste",
+      "annee_naissance": 1934,
+      "annee_deces": 2018,
+      "age_deces": 84,
+      "image": "jean-lanzi.jpg"
+    },
+    {
+      "nom_complet": "Jean Piat",
+      "categorie": "Acteur",
+      "annee_naissance": 1925,
+      "annee_deces": 2018,
+      "age_deces": 93,
+      "image": "jean-piat.jpg"
+    },
+    {
+      "nom_complet": "Jean d'Ormesson",
+      "categorie": "Écrivain",
+      "annee_naissance": 1925,
+      "annee_deces": 2017,
+      "age_deces": 92,
+      "image": "jean-dormesson.jpg"
+    },
+    {
+      "nom_complet": "Jean Anglade",
+      "categorie": "Écrivain",
+      "annee_naissance": 1915,
+      "annee_deces": 2017,
+      "age_deces": 102,
+      "image": "jean-anglade.jpg"
+    },
+    {
+      "nom_complet": "Jean Vuarnet",
+      "categorie": "Sportif",
+      "annee_naissance": 1934,
+      "annee_deces": 2017,
+      "age_deces": 83,
+      "image": "jean-vuarnet.jpg"
+    }
+  ]
+}

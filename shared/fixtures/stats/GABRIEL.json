@@ -1,0 +1,174 @@
+{
+  "prenom": "GABRIEL",
+  "vivants": 141616,
+  "vivants_h": 141475,
+  "vivants_f": 141,
+  "total_naissances": 207675,
+  "deces_par_an": 956,
+  "annee_extinction": 2174,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "M",
+  "mixte": false,
+  "pic_annee": 2016,
+  "pic_naissances": 5880,
+  "age_median": 15,
+  "age_moyen_deces": 75,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 771
+    },
+    {
+      "tranche": "10-19",
+      "total": 145
+    },
+    {
+      "tranche": "20-29",
+      "total": 358
+    },
+    {
+      "tranche": "30-39",
+      "total": 488
+    },
+    {
+      "tranche": "40-49",
+      "total": 1715
+    },
+    {
+      "tranche": "50-59",
+      "total": 4665
+    },
+    {
+      "tranche": "60-69",
+      "total": 10907
+    },
+    {
+      "tranche": "70-79",
+      "total": 20488
+    },
+    {
+      "tranche": "80-89",
+      "total": 23249
+    },
+    {
+      "tranche": "90-99",
+      "total": 8611
+    },
+    {
+      "tranche": "100+",
+      "total": 324
+    }
+  ],
+  "quotient_pouvoir": 0.33,
+  "qp_par_niveau": {
+    "municipal": 0.33,
+    "intercommunal": 0.35,
+    "departemental": 0.12,
+    "regional": 0.27,
+    "national": 1.04
+  },
+  "nb_elus_total": 406,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 16590,
+      "naissances_h": 16565,
+      "naissances_f": 25,
+      "vivants": 9389
+    },
+    {
+      "decade": "1910s",
+      "naissances": 15085,
+      "naissances_h": 15070,
+      "naissances_f": 15,
+      "vivants": 27072
+    },
+    {
+      "decade": "1920s",
+      "naissances": 18760,
+      "naissances_h": 18760,
+      "naissances_f": 0,
+      "vivants": 43675
+    },
+    {
+      "decade": "1930s",
+      "naissances": 13475,
+      "naissances_h": 13470,
+      "naissances_f": 5,
+      "vivants": 59124
+    },
+    {
+      "decade": "1940s",
+      "naissances": 9245,
+      "naissances_h": 9240,
+      "naissances_f": 5,
+      "vivants": 68582
+    },
+    {
+      "decade": "1950s",
+      "naissances": 6485,
+      "naissances_h": 6485,
+      "naissances_f": 0,
+      "vivants": 76208
+    },
+    {
+      "decade": "1960s",
+      "naissances": 3725,
+      "naissances_h": 3720,
+      "naissances_f": 5,
+      "vivants": 78688
+    },
+    {
+      "decade": "1970s",
+      "naissances": 4145,
+      "naissances_h": 4145,
+      "naissances_f": 0,
+      "vivants": 77331
+    },
+    {
+      "decade": "1980s",
+      "naissances": 6425,
+      "naissances_h": 6425,
+      "naissances_f": 0,
+      "vivants": 73781
+    },
+    {
+      "decade": "1990s",
+      "naissances": 9845,
+      "naissances_h": 9800,
+      "naissances_f": 45,
+      "vivants": 67461
+    },
+    {
+      "decade": "2000s",
+      "naissances": 27940,
+      "naissances_h": 27865,
+      "naissances_f": 75,
+      "vivants": 69013
+    },
+    {
+      "decade": "2010s",
+      "naissances": 52465,
+      "naissances_h": 52460,
+      "naissances_f": 5,
+      "vivants": 102218
+    },
+    {
+      "decade": "2020s",
+      "naissances": 23490,
+      "naissances_h": 23485,
+      "naissances_f": 5,
+      "vivants": 137065
+    }
+  ],
+  "celebrites": [
+    {
+      "nom_complet": "Gabriel García Márquez",
+      "categorie": "Écrivain",
+      "annee_naissance": 1927,
+      "annee_deces": 2014,
+      "age_deces": 87,
+      "image": "gabriel-garcia-marquez.jpg"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "formatNumber": [
+    {
+      "input": 0,
+      "expected": "0"
+    },
+    {
+      "input": 7,
+      "expected": "7"
+    },
+    {
+      "input": 999,
+      "expected": "999"
+    },
+    {
+      "input": 1000,
+      "expected": "1 000"
+    },
+    {
+      "input": 86347,
+      "expected": "86 347"
+    },
+    {
+      "input": 1234567,
+      "expected": "1 234 567"
+    },
+    {
+      "input": 906883,
+      "expected": "906 883"
+    },
+    {
+      "input": 1234.5,
+      "expected": "1 235"
+    },
+    {
+      "input": 1234.4,
+      "expected": "1 234"
+    },
+    {
+      "input": null,
+      "expected": "—"
+    }
+  ],
+  "titleCase": [
+    {
+      "input": "JEAN",
+      "expected": "Jean"
+    },
+    {
+      "input": "JEAN-PIERRE",
+      "expected": "Jean-Pierre"
+    },
+    {
+      "input": "ABD'ALLAH",
+      "expected": "Abd'Allah"
+    },
+    {
+      "input": "MARIE ANGE",
+      "expected": "Marie Ange"
+    },
+    {
+      "input": "jean-marie",
+      "expected": "Jean-Marie"
+    },
+    {
+      "input": "ÉLODIE",
+      "expected": "élodie"
+    },
+    {
+      "input": "ANNE-ÉLISE",
+      "expected": "Anne-élise"
+    },
+    {
+      "input": "X",
+      "expected": "X"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
 import { IconSearch, IconTarget } from './Icons'
+import content from '../utils/content'
 
 const tabs = [
-  { to: '/', label: 'Consulter', Icon: IconSearch },
-  { to: '/quiz', label: 'Quiz', Icon: IconTarget },
+  { to: '/', label: content.app.onglets.consulter, Icon: IconSearch },
+  { to: '/quiz', label: content.app.onglets.quiz, Icon: IconTarget },
 ]
 
 export default function NavTabs() {

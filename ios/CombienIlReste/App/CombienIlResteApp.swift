@@ -1,0 +1,40 @@
+import CombienKit
+import SwiftUI
+
+@main
+struct CombienIlResteApp: App {
+  @State private var app = AppModel()
+
+  var body: some Scene {
+    WindowGroup {
+      RootView()
+        .environment(app)
+        .tint(Theme.bleu)
+        .onOpenURL { app.open($0) }
+    }
+  }
+}
+
+struct RootView: View {
+  @Environment(AppModel.self) private var app
+
+  var body: some View {
+    @Bindable var app = app
+    if let error = app.loadError {
+      ContentUnavailableView("Données indisponibles", systemImage: "exclamationmark.triangle", description: Text(error))
+    } else {
+      TabView(selection: $app.tab) {
+        ConsulterView()
+          .tabItem { Label(app.content.app.onglets.consulter, systemImage: "magnifyingglass") }
+          .tag(AppModel.Tab.consulter)
+        QuizView()
+          .tabItem { Label(app.content.app.onglets.quiz, systemImage: "target") }
+          .tag(AppModel.Tab.quiz)
+        ProgresView()
+          .tabItem { Label(app.content.progres.onglet, systemImage: "trophy") }
+          .tag(AppModel.Tab.progres)
+      }
+      .overlay(alignment: .top) { BadgeBanner() }
+    }
+  }
+}

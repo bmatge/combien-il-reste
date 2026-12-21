@@ -1,0 +1,25 @@
+/* Généré par scripts/gen_tokens.js depuis shared/tokens.json — ne pas modifier à la main. */
+@theme {
+  --color-noir: #1a1a2e;
+  --color-creme: #faf9f6;
+  --color-blanc: #ffffff;
+  --color-bleu: #2563eb;
+  --color-bleu-clair: #dbeafe;
+  --color-rouge: #dc2626;
+  --color-rouge-clair: #fee2e2;
+  --color-orange: #ea580c;
+  --color-orange-clair: #fff7ed;
+  --color-vert: #16a34a;
+  --color-vert-clair: #dcfce7;
+  --color-ambre: #d97706;
+  --color-ambre-vif: #f59e0b;
+  --color-ambre-clair: #fffbeb;
+  --color-ambre-bordure: #fde68a;
+  --color-ambre-fonce: #92400e;
+  --color-gris: #6b7280;
+  --color-gris-clair: #f3f4f6;
+  --color-bordure: #e5e7eb;
+  --color-naissances-h: #93c5fd;
+  --color-naissances-f: #f9a8d4;
+  --color-vivants-fond: #bbf7d0;
+}

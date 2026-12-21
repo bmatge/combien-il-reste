@@ -9,6 +9,10 @@
     "dev:front": "vite",
     "build": "vite build",
     "build:db": "python scripts/build_db.py",
+    "build:appdb": "node scripts/build_app_db.js",
+    "gen:tokens": "node scripts/gen_tokens.js",
+    "gen:fixtures": "node scripts/gen_fixtures.js",
+    "test": "node --test tests/*.test.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },

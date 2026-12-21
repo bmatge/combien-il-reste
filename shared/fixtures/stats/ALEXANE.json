@@ -1,0 +1,125 @@
+{
+  "prenom": "ALEXANE",
+  "vivants": 3705,
+  "vivants_h": 0,
+  "vivants_f": 3705,
+  "total_naissances": 3705,
+  "deces_par_an": 0,
+  "annee_extinction": null,
+  "statut": "🟡 Rare",
+  "sexe_majoritaire": "F",
+  "mixte": false,
+  "pic_annee": 2003,
+  "pic_naissances": 190,
+  "age_median": 24,
+  "age_moyen_deces": 5,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 14
+    },
+    {
+      "tranche": "10-19",
+      "total": 4
+    }
+  ],
+  "quotient_pouvoir": 0.03,
+  "qp_par_niveau": {
+    "municipal": 0.04
+  },
+  "nb_elus_total": 1,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1910s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1920s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1930s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1940s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1950s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1960s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1970s",
+      "naissances": 20,
+      "naissances_h": 0,
+      "naissances_f": 20,
+      "vivants": 5
+    },
+    {
+      "decade": "1980s",
+      "naissances": 150,
+      "naissances_h": 0,
+      "naissances_f": 150,
+      "vivants": 60
+    },
+    {
+      "decade": "1990s",
+      "naissances": 1290,
+      "naissances_h": 0,
+      "naissances_f": 1290,
+      "vivants": 745
+    },
+    {
+      "decade": "2000s",
+      "naissances": 1520,
+      "naissances_h": 0,
+      "naissances_f": 1520,
+      "vivants": 2419
+    },
+    {
+      "decade": "2010s",
+      "naissances": 630,
+      "naissances_h": 0,
+      "naissances_f": 630,
+      "vivants": 3441
+    },
+    {
+      "decade": "2020s",
+      "naissances": 95,
+      "naissances_h": 0,
+      "naissances_f": 95,
+      "vivants": 3693
+    }
+  ],
+  "celebrites": []
+}

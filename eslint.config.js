@@ -26,4 +26,9 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
+  {
+    // Code exécuté par Node : API, scripts de build, calcul partagé, tests
+    files: ['api/**/*.js', 'scripts/**/*.js', 'shared/**/*.js', 'tests/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
 ])

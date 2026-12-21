@@ -1,0 +1,173 @@
+[
+  {
+    "guess": 0,
+    "actual": 100,
+    "score": 1,
+    "label": {
+      "text": "Aïe",
+      "couleur": "rouge"
+    }
+  },
+  {
+    "guess": 100,
+    "actual": 0,
+    "score": 1,
+    "label": {
+      "text": "Aïe",
+      "couleur": "rouge"
+    }
+  },
+  {
+    "guess": 100,
+    "actual": 100,
+    "score": 1000,
+    "label": {
+      "text": "Incroyable !",
+      "couleur": "vert"
+    }
+  },
+  {
+    "guess": 1000,
+    "actual": 100,
+    "score": 135,
+    "label": {
+      "text": "Aïe",
+      "couleur": "rouge"
+    }
+  },
+  {
+    "guess": 10,
+    "actual": 100,
+    "score": 135,
+    "label": {
+      "text": "Aïe",
+      "couleur": "rouge"
+    }
+  },
+  {
+    "guess": 10000,
+    "actual": 100,
+    "score": 18,
+    "label": {
+      "text": "Aïe",
+      "couleur": "rouge"
+    }
+  },
+  {
+    "guess": 1,
+    "actual": 100,
+    "score": 18,
+    "label": {
+      "text": "Aïe",
+      "couleur": "rouge"
+    }
+  },
+  {
+    "guess": 90,
+    "actual": 100,
+    "score": 913,
+    "label": {
+      "text": "Incroyable !",
+      "couleur": "vert"
+    }
+  },
+  {
+    "guess": 110,
+    "actual": 100,
+    "score": 921,
+    "label": {
+      "text": "Incroyable !",
+      "couleur": "vert"
+    }
+  },
+  {
+    "guess": 50,
+    "actual": 100,
+    "score": 548,
+    "label": {
+      "text": "Pas mal",
+      "couleur": "bleu"
+    }
+  },
+  {
+    "guess": 200,
+    "actual": 100,
+    "score": 548,
+    "label": {
+      "text": "Pas mal",
+      "couleur": "bleu"
+    }
+  },
+  {
+    "guess": 50000,
+    "actual": 86347,
+    "score": 622,
+    "label": {
+      "text": "Pas mal",
+      "couleur": "bleu"
+    }
+  },
+  {
+    "guess": 85000,
+    "actual": 86347,
+    "score": 986,
+    "label": {
+      "text": "Incroyable !",
+      "couleur": "vert"
+    }
+  },
+  {
+    "guess": 1,
+    "actual": 906883,
+    "score": 1,
+    "label": {
+      "text": "Aïe",
+      "couleur": "rouge"
+    }
+  },
+  {
+    "guess": 200000,
+    "actual": 231910,
+    "score": 879,
+    "label": {
+      "text": "Excellent",
+      "couleur": "vert"
+    }
+  },
+  {
+    "guess": 1000000,
+    "actual": 770868,
+    "score": 798,
+    "label": {
+      "text": "Excellent",
+      "couleur": "vert"
+    }
+  },
+  {
+    "guess": 300,
+    "actual": 83,
+    "score": 328,
+    "label": {
+      "text": "Bof",
+      "couleur": "orange"
+    }
+  },
+  {
+    "guess": 140,
+    "actual": 100,
+    "score": 747,
+    "label": {
+      "text": "Excellent",
+      "couleur": "vert"
+    }
+  },
+  {
+    "guess": 72,
+    "actual": 100,
+    "score": 752,
+    "label": {
+      "text": "Excellent",
+      "couleur": "vert"
+    }
+  }
+]

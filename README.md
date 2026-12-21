@@ -14,49 +14,61 @@ Résultat : vous tapez **YVETTE**, vous apprenez qu'il en reste 87 000, qu'elles
 
 ## Stack technique
 
-- **Frontend** : React + Vite + Tailwind CSS + Recharts
-- **Backend** : API serverless (Vercel) + SQLite (better-sqlite3)
-- **Données** : 4 sources INSEE/Intérieur pré-traitées dans une base SQLite
+- **Web** : React + Vite + Tailwind CSS + Recharts, API serverless (Vercel) ou conteneur Node
+- **iOS** : app native SwiftUI (iOS 17+), hors ligne, sans serveur — voir [App iOS](#app-ios)
+- **Données** : 4 sources INSEE/Intérieur pré-traitées, puis **statistiques pré-calculées** dans une base SQLite compacte lue par le web **et** par iOS
 
 ## Architecture
 
+Les statistiques de chaque prénom sont calculées **une seule fois, au build**, par `shared/stats/compute.js`, et stockées dans `data/stats.db` (≈ 19 Mo). L'API web et l'app iOS lisent cette même base : il n'y a aucun calcul statistique ailleurs, ni en Swift.
+
+```
+sources INSEE ──build_db.py──▶ data/prenoms.db ──build_app_db.js──▶ data/stats.db ──▶ API web (api/prenom.js)
+                                (90 Mo, source)   (shared/stats)     (19 Mo)       └─▶ app iOS (ios/)
+```
+
 ```
 combien-il-reste/
-├── api/
-│   └── prenom.js               # API Vercel serverless
+├── shared/                      # partagé entre le web et iOS
+│   ├── stats/                   # calcul (compute.js), lecture de stats.db (store.js), normalize
+│   ├── content.fr.json          # textes, seuils, easter eggs, listes du quiz, « Méthode »
+│   ├── tokens.json              # couleurs (une seule palette)
+│   └── fixtures/                # résultats attendus, vérifiés par les tests web ET iOS
 ├── scripts/
-│   ├── download_data.sh         # Téléchargement des 4 sources
-│   ├── build_db.py              # Construction de la base SQLite
-│   └── dev-api.js               # Serveur API local (dev)
-├── data/                        # Données brutes (.gitignore)
-│   ├── prenoms-2024-nat.csv     # Source A
-│   ├── pop_age_2026.xlsx        # Source C
-│   ├── deces/                   # Source B (1970-2025)
-│   ├── rne/                     # Source D
-│   ├── celebrities/             # Personnalités décédées
-│   └── prenoms.db               # Base SQLite générée
-├── public/
-│   └── celebrites/              # Photos des personnalités
-├── src/
-│   ├── App.jsx                  # Routing + layout principal
-│   ├── components/
-│   │   ├── SearchBar.jsx        # Autocomplete (appel API)
-│   │   ├── ResultCard.jsx       # Fiche résultat complète
-│   │   ├── ExtinctionChart.jsx  # Courbe naissances vs population
-│   │   ├── PouvoirMeter.jsx     # Jauge Quotient de Pouvoir
-│   │   ├── PouvoirBreakdown.jsx # Détail QP par niveau de mandat
-│   │   ├── Celebrites.jsx       # Personnalités décédées
-│   │   ├── StatusBadge.jsx      # Badge Commun/Rare/Menacé/Extinction
-│   │   ├── EasterEgg.jsx        # Messages easter eggs
-│   │   └── Methode.jsx          # Modal disclaimers
-│   ├── pages/
-│   │   └── Quiz.jsx             # Quiz multijoueur
-│   └── utils/
-│       ├── prenomUtils.js       # Normalisation, recherche, formatage
-│       └── easterEggs.js        # Définition des easter eggs
-├── vercel.json                  # Config déploiement Vercel
-└── package.json
+│   ├── download_data.sh         # téléchargement des 4 sources
+│   ├── build_db.py              # sources → data/prenoms.db
+│   ├── build_app_db.js          # prenoms.db → data/stats.db + data/widget.json
+│   ├── gen_tokens.js            # tokens.json → CSS Tailwind, JS et Swift
+│   ├── gen_fixtures.js          # stats.db + règles JS → shared/fixtures
+│   ├── check_parity.js          # non-régression : deux versions de l'API sur tous les prénoms
+│   ├── dev-api.js / serve-api.js
+├── data/
+│   ├── prenoms.db               # base source (Git LFS)
+│   ├── stats.db                 # stats pré-calculées (Git LFS), lue par le web et iOS
+│   ├── widget.json              # 366 prénoms pour le widget iOS
+│   └── …                        # données brutes (.gitignore)
+├── api/prenom.js                # API : lit stats.db, aucun calcul
+├── src/                         # front React (textes et couleurs lus dans shared/)
+├── tests/                       # tests web (node:test) sur shared/fixtures
+├── public/celebrites/           # photos des personnalités (web seulement)
+└── ios/                         # app SwiftUI (projet XcodeGen)
+    ├── CombienKit/              # package Swift : modèles, base, contenus, règles, quiz + tests
+    ├── CombienIlReste/          # vues SwiftUI
+    ├── CombienWidget/           # widget « Prénom du jour »
+    └── CombienIlResteUITests/
 ```
+
+### Qui lit quoi
+
+| | Web | iOS |
+|---|---|---|
+| Statistiques | `data/stats.db` via `shared/stats/store.js` | `data/stats.db` via `CombienKit/StatsStore.swift` |
+| Textes, seuils, easter eggs, quiz | `shared/content.fr.json` | `shared/content.fr.json` |
+| Couleurs | `src/tokens.generated.css` / `.js` | `ios/CombienIlReste/Theme.generated.swift` |
+| Photos | `public/celebrites/` | non embarquées (initiales à la place) |
+| Tests | `npm test` | `swift test` (mêmes fixtures) |
+
+Seule l'interface est écrite deux fois (React et SwiftUI).
 
 ## Sources de données
 
@@ -94,7 +106,26 @@ Un QP de 2 = ce prénom est 2× plus représenté chez les élus que dans la pop
 ### Courbe population
 Pour chaque décennie (1900s-2020s), estimation du stock total de porteurs vivants à cette époque via un modèle de survie Gompertz.
 
-## Base SQLite
+## Bases SQLite
+
+### `data/stats.db` (lue par le web et iOS)
+
+```sql
+stats(prenom TEXT PRIMARY KEY, total_naissances INTEGER, data BLOB)
+meta(key TEXT PRIMARY KEY, value TEXT)  -- schema_version, build_date, current_year, source_sha256, nb_prenoms
+```
+
+`data` est le JSON de la réponse `/api/prenom?q=`, compressé en **DEFLATE brut** (RFC 1951, sans en-tête zlib ni gzip) : `zlib.inflateRawSync` côté Node, `NSData.decompressed(using: .zlib)` côté Apple. Une photo de personnalité absente de `public/celebrites` y vaut `null`.
+
+À régénérer après chaque `build_db.py` ou changement dans `shared/stats/compute.js` :
+
+```bash
+npm run build:appdb     # prenoms.db → stats.db + widget.json (~5 s)
+npm run gen:fixtures    # met à jour shared/fixtures (relire le diff)
+npm test
+```
+
+### `data/prenoms.db` (source du pré-calcul)
 
 Tables :
 - `naissances` (prenom, sexe, annee, nombre)
@@ -118,6 +149,8 @@ python scripts/build_db.py --full          # full rebuild
 |----------|-------------|
 | `GET /api/prenom?q=BERNARD` | Stats complètes pour un prénom |
 | `GET /api/prenom?search=BER` | Autocomplete (8 résultats max) |
+
+L'API ne calcule rien : elle lit `data/stats.db`.
 
 Réponse `?q=` :
 ```json
@@ -146,6 +179,8 @@ Réponse `?q=` :
 - Python 3.9+ avec pandas, numpy, openpyxl
 - ~6 Go d'espace disque (données brutes)
 
+Pour simplement lancer le site ou l'app, les étapes 2 à 5 sont inutiles : `data/stats.db` est versionnée (Git LFS, `git lfs pull`).
+
 ### Setup
 ```bash
 # 1. Installer les dépendances
@@ -161,7 +196,10 @@ python scripts/build_db.py --full
 # 4. Extraire les images célébrités
 unzip data/celebrities/images_celebrites_francaises.zip -d public/celebrites/
 
-# 5. Lancer en dev
+# 5. Pré-calculer les statistiques (après les images : les photos absentes sont mises à null)
+npm run build:appdb
+
+# 6. Lancer en dev
 npm run dev
 ```
 
@@ -172,6 +210,10 @@ npm run dev:api      # API seule (port 3001)
 npm run dev:front    # Vite seul (port 5173)
 npm run build        # Build production
 npm run build:db     # Alias pour python scripts/build_db.py
+npm run build:appdb  # prenoms.db → stats.db + widget.json
+npm run gen:tokens   # shared/tokens.json → CSS, JS et Swift
+npm run gen:fixtures # régénère shared/fixtures
+npm test             # tests web sur shared/fixtures
 ```
 
 ## Déploiement (Vercel)
@@ -179,11 +221,34 @@ npm run build:db     # Alias pour python scripts/build_db.py
 Le projet est configuré pour Vercel :
 - Le frontend est buildé par Vite
 - `api/prenom.js` est déployé comme serverless function
-- `data/prenoms.db` est inclus dans le bundle serverless (via `vercel.json`)
+- `data/stats.db` est inclus dans le bundle serverless (via `vercel.json`)
 
 ```bash
 vercel deploy
 ```
+
+## App iOS
+
+App native SwiftUI, utilisable hors ligne : la base `stats.db` et les contenus sont embarqués. Les photos des personnalités ne le sont pas : leurs droits de diffusion ne sont pas établis, l'app affiche des initiales.
+
+```bash
+brew install xcodegen
+git lfs pull                      # data/stats.db
+cd ios && xcodegen                # génère CombienIlReste.xcodeproj (non versionné)
+open CombienIlReste.xcodeproj
+```
+
+- **Signature** : copier `ios/Config/Local.example.xcconfig` en `Local.xcconfig` (ignoré par git) et y mettre l'identifiant de bundle et l'équipe.
+- **Tests** : `cd ios/CombienKit && swift test` (mêmes fixtures que le web), et le scheme `CombienIlReste` pour les tests d'interface.
+- **Lien profond** : `combien://prenom/GERARD`.
+- **Widget** « Prénom du jour » (petit et moyen) : lit `data/widget.json`.
+- **Jeu** : défi du jour (une estimation par jour, série de jours consécutifs), badges et record solo au quiz. Les règles sont dans `CombienKit/Progression.swift`, les badges et leurs seuils dans `shared/content.fr.json`. La progression reste sur l'appareil (UserDefaults).
+- **Icône** : `python3 scripts/gen_app_icon.py` (tête de mort du logo, même tracé que le site).
+- En debug, `-prenom GERARD`, `-onglet quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran).
+
+Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleurs), puis les deux interfaces dans la même PR.
+
+**Publication sur l'App Store** : textes de la fiche et captures d'écran dans `ios/AppStore/`.
 
 ## Quiz
 

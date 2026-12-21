@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { titleCase } from '../utils/prenomUtils'
 import { IconSearch } from './Icons'
+import content from '../utils/content'
 
 export default function SearchBar({ onSelect, searchFn, initialValue }) {
   const [query, setQuery] = useState(initialValue ? titleCase(initialValue) : '')
@@ -86,7 +87,7 @@ export default function SearchBar({ onSelect, searchFn, initialValue }) {
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
-          placeholder="Tapez un prénom..."
+          placeholder={content.app.recherche_placeholder}
           className="w-full pl-12 pr-4 py-3 text-lg rounded-2xl border-2 border-gris-clair bg-white shadow-sm focus:border-bleu focus:outline-none transition-colors"
           autoComplete="off"
           spellCheck="false"

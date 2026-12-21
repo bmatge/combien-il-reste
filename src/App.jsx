@@ -6,6 +6,9 @@ import Methode from './components/Methode'
 import Header from './components/Header'
 import Quiz from './pages/Quiz'
 import { normalize } from './utils/prenomUtils'
+import content from './utils/content'
+
+const A = content.app
 
 const API_BASE = '/api/prenom'
 
@@ -93,7 +96,7 @@ function Home() {
 
         {loading && (
           <div className="mt-12 text-center text-gris">
-            <p className="text-lg animate-pulse">Chargement...</p>
+            <p className="text-lg animate-pulse">{A.chargement}</p>
           </div>
         )}
 
@@ -106,19 +109,19 @@ function Home() {
 
         {notFound && !loading && (
           <div className="mt-8 text-center text-gris">
-            <p className="text-xl">Prénom introuvable.</p>
+            <p className="text-xl">{A.introuvable_titre}</p>
             <p className="text-sm mt-1">
-              Les prénoms très rares (&lt; 20 naissances/an) sont regroupés par l'INSEE.
+              {A.introuvable_detail}
             </p>
           </div>
         )}
 
         {!selectedPrenom && !loading && (
           <div className="mt-12 text-center text-gris">
-            <p className="text-lg">Tapez un prénom pour commencer.</p>
+            <p className="text-lg">{A.vide_titre}</p>
             <p className="text-sm mt-4 opacity-60">
-              Construit avec les données de l'État.<br />
-              Toute ressemblance avec un Gérard de votre entourage est purement statistique.
+              {A.vide_lignes[0]}<br />
+              {A.vide_lignes[1]}
             </p>
           </div>
         )}
@@ -129,10 +132,10 @@ function Home() {
           onClick={() => setShowMethode(true)}
           className="text-sm text-gris hover:text-noir transition-colors cursor-pointer"
         >
-          Estimation statistique — voir la méthode
+          {A.pied_methode}
         </button>
         <p className="text-xs text-gris mt-2 opacity-60">
-          Sources : INSEE · Ministère de l'Intérieur · Licence Ouverte v2
+          {A.pied_sources}
         </p>
       </footer>
 

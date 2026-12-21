@@ -1,0 +1,182 @@
+{
+  "prenom": "JEAN-MARIE",
+  "vivants": 64045,
+  "vivants_h": 64045,
+  "vivants_f": 0,
+  "total_naissances": 86980,
+  "deces_par_an": 2653,
+  "annee_extinction": 2050,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "M",
+  "mixte": false,
+  "pic_annee": 1948,
+  "pic_naissances": 3510,
+  "age_median": 69,
+  "age_moyen_deces": 73,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 267
+    },
+    {
+      "tranche": "10-19",
+      "total": 397
+    },
+    {
+      "tranche": "20-29",
+      "total": 1261
+    },
+    {
+      "tranche": "30-39",
+      "total": 2211
+    },
+    {
+      "tranche": "40-49",
+      "total": 5460
+    },
+    {
+      "tranche": "50-59",
+      "total": 12190
+    },
+    {
+      "tranche": "60-69",
+      "total": 23297
+    },
+    {
+      "tranche": "70-79",
+      "total": 37021
+    },
+    {
+      "tranche": "80-89",
+      "total": 36598
+    },
+    {
+      "tranche": "90-99",
+      "total": 12118
+    },
+    {
+      "tranche": "100+",
+      "total": 412
+    }
+  ],
+  "quotient_pouvoir": 3.89,
+  "qp_par_niveau": {
+    "municipal": 3.67,
+    "intercommunal": 5.81,
+    "departemental": 2.63,
+    "regional": 3.04,
+    "national": 2.3
+  },
+  "nb_elus_total": 2171,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 1655,
+      "naissances_h": 1655,
+      "naissances_f": 0,
+      "vivants": 925
+    },
+    {
+      "decade": "1910s",
+      "naissances": 1445,
+      "naissances_h": 1445,
+      "naissances_f": 0,
+      "vivants": 2709
+    },
+    {
+      "decade": "1920s",
+      "naissances": 2440,
+      "naissances_h": 2440,
+      "naissances_f": 0,
+      "vivants": 4439
+    },
+    {
+      "decade": "1930s",
+      "naissances": 4790,
+      "naissances_h": 4790,
+      "naissances_f": 0,
+      "vivants": 7887
+    },
+    {
+      "decade": "1940s",
+      "naissances": 19060,
+      "naissances_h": 19060,
+      "naissances_f": 0,
+      "vivants": 16122
+    },
+    {
+      "decade": "1950s",
+      "naissances": 30350,
+      "naissances_h": 30350,
+      "naissances_f": 0,
+      "vivants": 48706
+    },
+    {
+      "decade": "1960s",
+      "naissances": 16790,
+      "naissances_h": 16790,
+      "naissances_f": 0,
+      "vivants": 70945
+    },
+    {
+      "decade": "1970s",
+      "naissances": 6255,
+      "naissances_h": 6255,
+      "naissances_f": 0,
+      "vivants": 80022
+    },
+    {
+      "decade": "1980s",
+      "naissances": 2985,
+      "naissances_h": 2985,
+      "naissances_f": 0,
+      "vivants": 82369
+    },
+    {
+      "decade": "1990s",
+      "naissances": 895,
+      "naissances_h": 895,
+      "naissances_f": 0,
+      "vivants": 81272
+    },
+    {
+      "decade": "2000s",
+      "naissances": 230,
+      "naissances_h": 230,
+      "naissances_f": 0,
+      "vivants": 77181
+    },
+    {
+      "decade": "2010s",
+      "naissances": 65,
+      "naissances_h": 65,
+      "naissances_f": 0,
+      "vivants": 69279
+    },
+    {
+      "decade": "2020s",
+      "naissances": 20,
+      "naissances_h": 20,
+      "naissances_f": 0,
+      "vivants": 55672
+    }
+  ],
+  "celebrites": [
+    {
+      "nom_complet": "Jean-Marie Pelt",
+      "categorie": "Scientifique",
+      "annee_naissance": 1933,
+      "annee_deces": 2015,
+      "age_deces": 82,
+      "image": "jean-marie-pelt.jpg"
+    },
+    {
+      "nom_complet": "Jean-Marie Lustiger",
+      "categorie": "Religieux",
+      "annee_naissance": 1927,
+      "annee_deces": 2007,
+      "age_deces": 80,
+      "image": "jean-marie-lustiger.jpg"
+    }
+  ]
+}

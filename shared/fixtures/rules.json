@@ -1,0 +1,401 @@
+{
+  "statut": [
+    {
+      "input": "🔴 En voie d'extinction",
+      "expected": {
+        "label": "En voie d'extinction",
+        "fond": "rouge-clair",
+        "texte": "rouge",
+        "point": "rouge"
+      }
+    },
+    {
+      "input": "🟠 Menacé",
+      "expected": {
+        "label": "Menacé",
+        "fond": "orange-clair",
+        "texte": "orange",
+        "point": "orange"
+      }
+    },
+    {
+      "input": "🟡 Rare",
+      "expected": {
+        "label": "Rare",
+        "fond": "ambre-clair",
+        "texte": "ambre",
+        "point": "ambre-vif"
+      }
+    },
+    {
+      "input": "🟢 Commun",
+      "expected": {
+        "label": "Commun",
+        "fond": "vert-clair",
+        "texte": "vert",
+        "point": "vert"
+      }
+    },
+    {
+      "input": "Inconnu",
+      "expected": {
+        "label": "Inconnu",
+        "fond": "vert-clair",
+        "texte": "vert",
+        "point": "vert"
+      }
+    }
+  ],
+  "qp": [
+    {
+      "input": null,
+      "expected": {
+        "label": "La démocratie vous boude.",
+        "couleur": "gris-clair",
+        "width": 0
+      },
+      "barre": null
+    },
+    {
+      "input": 0,
+      "expected": {
+        "label": "Pas encore l'oreille de la République.",
+        "couleur": "gris",
+        "width": 0.04
+      },
+      "barre": "gris"
+    },
+    {
+      "input": 0.1,
+      "expected": {
+        "label": "Pas encore l'oreille de la République.",
+        "couleur": "gris",
+        "width": 0.04
+      },
+      "barre": "gris"
+    },
+    {
+      "input": 0.5,
+      "expected": {
+        "label": "Pas encore l'oreille de la République.",
+        "couleur": "gris",
+        "width": 0.1
+      },
+      "barre": "gris"
+    },
+    {
+      "input": 0.51,
+      "expected": {
+        "label": "Fait de la figuration.",
+        "couleur": "bleu",
+        "width": 0.10200000000000001
+      },
+      "barre": "bleu"
+    },
+    {
+      "input": 1.5,
+      "expected": {
+        "label": "Fait de la figuration.",
+        "couleur": "bleu",
+        "width": 0.3
+      },
+      "barre": "bleu"
+    },
+    {
+      "input": 1.51,
+      "expected": {
+        "label": "Bien installé au pouvoir.",
+        "couleur": "orange",
+        "width": 0.302
+      },
+      "barre": "orange"
+    },
+    {
+      "input": 3,
+      "expected": {
+        "label": "Bien installé au pouvoir.",
+        "couleur": "orange",
+        "width": 0.6
+      },
+      "barre": "orange"
+    },
+    {
+      "input": 3.01,
+      "expected": {
+        "label": "Ce prénom gouverne la France.",
+        "couleur": "rouge",
+        "width": 0.602
+      },
+      "barre": "rouge"
+    },
+    {
+      "input": 4.15,
+      "expected": {
+        "label": "Ce prénom gouverne la France.",
+        "couleur": "rouge",
+        "width": 0.8300000000000001
+      },
+      "barre": "rouge"
+    },
+    {
+      "input": 5,
+      "expected": {
+        "label": "Ce prénom gouverne la France.",
+        "couleur": "rouge",
+        "width": 1
+      },
+      "barre": "rouge"
+    },
+    {
+      "input": 7.2,
+      "expected": {
+        "label": "Ce prénom gouverne la France.",
+        "couleur": "rouge",
+        "width": 1
+      },
+      "barre": "rouge"
+    }
+  ],
+  "longevite": [
+    {
+      "age_deces": 50,
+      "age_median": 70,
+      "expected": {
+        "text": "Parti trop tôt",
+        "couleur": "rouge"
+      }
+    },
+    {
+      "age_deces": 55,
+      "age_median": 70,
+      "expected": {
+        "text": "Parti trop tôt",
+        "couleur": "rouge"
+      }
+    },
+    {
+      "age_deces": 64,
+      "age_median": 70,
+      "expected": {
+        "text": "Parti tôt",
+        "couleur": "orange"
+      }
+    },
+    {
+      "age_deces": 65,
+      "age_median": 70,
+      "expected": {
+        "text": "Parti tôt",
+        "couleur": "orange"
+      }
+    },
+    {
+      "age_deces": 66,
+      "age_median": 70,
+      "expected": {
+        "text": "Dans la moyenne",
+        "couleur": "gris"
+      }
+    },
+    {
+      "age_deces": 70,
+      "age_median": 70,
+      "expected": {
+        "text": "Dans la moyenne",
+        "couleur": "gris"
+      }
+    },
+    {
+      "age_deces": 74,
+      "age_median": 70,
+      "expected": {
+        "text": "Dans la moyenne",
+        "couleur": "gris"
+      }
+    },
+    {
+      "age_deces": 75,
+      "age_median": 70,
+      "expected": {
+        "text": "Belle longévité",
+        "couleur": "bleu"
+      }
+    },
+    {
+      "age_deces": 84,
+      "age_median": 70,
+      "expected": {
+        "text": "Belle longévité",
+        "couleur": "bleu"
+      }
+    },
+    {
+      "age_deces": 85,
+      "age_median": 70,
+      "expected": {
+        "text": "Doyen",
+        "couleur": "vert"
+      }
+    },
+    {
+      "age_deces": 101,
+      "age_median": 70,
+      "expected": {
+        "text": "Doyen",
+        "couleur": "vert"
+      }
+    },
+    {
+      "age_deces": 80,
+      "age_median": null,
+      "expected": null
+    },
+    {
+      "age_deces": null,
+      "age_median": 70,
+      "expected": null
+    }
+  ],
+  "kpis": [
+    {
+      "prenom": "JEAN",
+      "extinction_lointaine": true,
+      "taux_survie": 40,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "MARIE",
+      "extinction_lointaine": true,
+      "taux_survie": 40,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "YVETTE",
+      "extinction_lointaine": false,
+      "taux_survie": 42,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "KEVIN",
+      "extinction_lointaine": true,
+      "taux_survie": 100,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": null
+    },
+    {
+      "prenom": "CLAUDE",
+      "extinction_lointaine": false,
+      "taux_survie": 53,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "JEAN-MARIE",
+      "extinction_lointaine": false,
+      "taux_survie": 74,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "MARINE",
+      "extinction_lointaine": true,
+      "taux_survie": 100,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": null
+    },
+    {
+      "prenom": "NAPOLEON",
+      "extinction_lointaine": false,
+      "taux_survie": 17,
+      "taux_survie_sous_titre": "Génération en déclin",
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "JESUS",
+      "extinction_lointaine": false,
+      "taux_survie": 79,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": null
+    },
+    {
+      "prenom": "JADE",
+      "extinction_lointaine": true,
+      "taux_survie": 100,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": "Prénom jeune"
+    },
+    {
+      "prenom": "GERARD",
+      "extinction_lointaine": false,
+      "taux_survie": 61,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "CAMILLE",
+      "extinction_lointaine": true,
+      "taux_survie": 77,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": null
+    },
+    {
+      "prenom": "JEAN-PIERRE",
+      "extinction_lointaine": false,
+      "taux_survie": 76,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "CLAUDIUS",
+      "extinction_lointaine": false,
+      "taux_survie": 5,
+      "taux_survie_sous_titre": "Génération en déclin",
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "ADOLPHE",
+      "extinction_lointaine": false,
+      "taux_survie": 9,
+      "taux_survie_sous_titre": "Génération en déclin",
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "ETHAN",
+      "extinction_lointaine": true,
+      "taux_survie": 100,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": "Prénom jeune"
+    },
+    {
+      "prenom": "GABRIEL",
+      "extinction_lointaine": false,
+      "taux_survie": 68,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": "Prénom jeune"
+    },
+    {
+      "prenom": "ALEXANE",
+      "extinction_lointaine": false,
+      "taux_survie": 100,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": "Prénom jeune"
+    },
+    {
+      "prenom": "LAURENCIE",
+      "extinction_lointaine": false,
+      "taux_survie": 0,
+      "taux_survie_sous_titre": "Génération en déclin",
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "TIMEO",
+      "extinction_lointaine": true,
+      "taux_survie": 100,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": "Prénom jeune"
+    }
+  ]
+}

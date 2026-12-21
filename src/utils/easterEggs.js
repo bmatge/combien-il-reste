@@ -1,72 +1,44 @@
-const easterEggs = {
-  CLAUDE: {
-    message: "Claude est un prénom épicène — et visiblement immortel. QP : incalculable.",
-    icon: "🤖",
-  },
-  JESUS: {
-    message: "Plus que vous ne le pensez. Vive l'état civil.",
-    icon: "✝️",
-  },
-  KEVIN: {
-    message: "Les Kevin ont encore 70 ans devant eux. Aucun sénateur pour l'instant. Patience.",
-    icon: "📱",
-  },
-  YVETTE: {
-    message: "Alerte espèce en danger critique.",
-    icon: "🚨",
-    blink: true,
-  },
-  NAPOLEON: {
-    message: "Il a quand même bien vécu. QP historique : immesurable.",
-    icon: "👑",
-  },
-  MARINE: {
-    message: null, // Laisser les données parler
-    icon: null,
-  },
-  "JEAN-MARIE": {
-    message: null, // Géré dynamiquement si QP > 3
-    icon: "🏛️",
-    dynamicMessage: (data) =>
-      data?.quotient_pouvoir > 3
-        ? "Le Sénat apprécie ce prénom."
-        : null,
-  },
+import content from './content.js'
+import { formatNumber } from './prenomUtils.js'
+
+const { prenoms, generiques } = content.easter_eggs
+
+const OPS = {
+  lt: (a, b) => a < b,
+  lte: (a, b) => a <= b,
+  gt: (a, b) => a > b,
+  gte: (a, b) => a >= b,
+  eq: (a, b) => a === b,
+}
+
+/** Toutes les conditions doivent être vraies. Un champ null ne valide rien. */
+function matches(when, data) {
+  return when.every(({ field, ...ops }) => {
+    const value = data[field]
+    if (value == null) return false
+    return Object.entries(ops).every(([op, ref]) => OPS[op](value, ref))
+  })
+}
+
+/** Remplace les `{champ}` par la valeur formatée (fr-FR) du champ. */
+function interpolate(message, data) {
+  return message.replace(/\{(\w+)\}/g, (_, field) => formatNumber(data[field]))
 }
 
 export function getEasterEgg(prenom, data) {
-  const egg = easterEggs[prenom]
+  const egg = prenoms[prenom]
   if (!egg) {
-    // Generic easter eggs based on data
+    // Règles génériques, fondées sur les données
     if (data) {
-      if (data.vivants < 1000 && data.vivants > 0) {
-        return {
-          message: "Prénom en voie d'extinction — signalez-le à l'INSEE.",
-          icon: "🆘",
-        }
-      }
-      if (data.vivants > 100000 && data.nb_elus_total === 0) {
-        return {
-          message: `${data.vivants.toLocaleString('fr-FR')}+ vivants, 0 élu. La République ne vous a pas encore trouvés.`,
-          icon: "😶",
-        }
-      }
-      if (data.pic_annee >= 2015) {
-        return {
-          message: "Il est trop tôt pour s'inquiéter. Revenez en 2090.",
-          icon: "👶",
-        }
-      }
+      const rule = generiques.find((r) => matches(r.when, data))
+      if (rule) return { message: interpolate(rule.message, data), icon: rule.icon }
     }
     return null
   }
 
-  const result = { ...egg }
-  if (egg.dynamicMessage && data) {
-    const msg = egg.dynamicMessage(data)
-    if (msg) result.message = msg
-    else if (!egg.message) return null
-  }
+  const result = { message: egg.message, icon: egg.icon }
+  if (egg.blink) result.blink = true
+  if (egg.si && data && matches(egg.si.when, data)) result.message = egg.si.message
 
   return result.message ? result : null
 }
