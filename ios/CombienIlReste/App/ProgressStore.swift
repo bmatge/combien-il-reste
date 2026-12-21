@@ -58,7 +58,7 @@ final class ProgressStore {
   }
 
   func defiPlayed(_ result: DefiResult) {
-    update { $0.recordDefi(result, on: .now) }
+    update { $0.recordDefi(result, on: Horloge.now) }
   }
 
   /// Renvoie vrai si c'est un nouveau record solo.
