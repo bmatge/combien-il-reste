@@ -1,0 +1,157 @@
+{
+  "prenom": "CLAUDIUS",
+  "vivants": 490,
+  "vivants_h": 490,
+  "vivants_f": 0,
+  "total_naissances": 9965,
+  "deces_par_an": 58,
+  "annee_extinction": 2034,
+  "statut": "🔴 En voie d'extinction",
+  "sexe_majoritaire": "M",
+  "mixte": false,
+  "pic_annee": 1909,
+  "pic_naissances": 385,
+  "age_median": 84,
+  "age_moyen_deces": 78,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 1
+    },
+    {
+      "tranche": "20-29",
+      "total": 3
+    },
+    {
+      "tranche": "30-39",
+      "total": 12
+    },
+    {
+      "tranche": "40-49",
+      "total": 110
+    },
+    {
+      "tranche": "50-59",
+      "total": 463
+    },
+    {
+      "tranche": "60-69",
+      "total": 1551
+    },
+    {
+      "tranche": "70-79",
+      "total": 3403
+    },
+    {
+      "tranche": "80-89",
+      "total": 3712
+    },
+    {
+      "tranche": "90-99",
+      "total": 1333
+    },
+    {
+      "tranche": "100+",
+      "total": 56
+    }
+  ],
+  "quotient_pouvoir": 0.47,
+  "qp_par_niveau": {
+    "municipal": 0.53
+  },
+  "nb_elus_total": 2,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 3425,
+      "naissances_h": 3420,
+      "naissances_f": 5,
+      "vivants": 1990
+    },
+    {
+      "decade": "1910s",
+      "naissances": 2715,
+      "naissances_h": 2715,
+      "naissances_f": 0,
+      "vivants": 5452
+    },
+    {
+      "decade": "1920s",
+      "naissances": 2440,
+      "naissances_h": 2440,
+      "naissances_f": 0,
+      "vivants": 7779
+    },
+    {
+      "decade": "1930s",
+      "naissances": 980,
+      "naissances_h": 980,
+      "naissances_f": 0,
+      "vivants": 9270
+    },
+    {
+      "decade": "1940s",
+      "naissances": 255,
+      "naissances_h": 255,
+      "naissances_f": 0,
+      "vivants": 9635
+    },
+    {
+      "decade": "1950s",
+      "naissances": 70,
+      "naissances_h": 70,
+      "naissances_f": 0,
+      "vivants": 9616
+    },
+    {
+      "decade": "1960s",
+      "naissances": 45,
+      "naissances_h": 45,
+      "naissances_f": 0,
+      "vivants": 9287
+    },
+    {
+      "decade": "1970s",
+      "naissances": 20,
+      "naissances_h": 20,
+      "naissances_f": 0,
+      "vivants": 8450
+    },
+    {
+      "decade": "1980s",
+      "naissances": 15,
+      "naissances_h": 15,
+      "naissances_f": 0,
+      "vivants": 6760
+    },
+    {
+      "decade": "1990s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 4408
+    },
+    {
+      "decade": "2000s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 2308
+    },
+    {
+      "decade": "2010s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 964
+    },
+    {
+      "decade": "2020s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 329
+    }
+  ],
+  "celebrites": []
+}

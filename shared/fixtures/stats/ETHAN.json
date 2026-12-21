@@ -1,0 +1,131 @@
+{
+  "prenom": "ETHAN",
+  "vivants": 74960,
+  "vivants_h": 74890,
+  "vivants_f": 70,
+  "total_naissances": 74960,
+  "deces_par_an": 18,
+  "annee_extinction": 6190,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "M",
+  "mixte": false,
+  "pic_annee": 2012,
+  "pic_naissances": 5010,
+  "age_median": 13,
+  "age_moyen_deces": 2,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 389
+    },
+    {
+      "tranche": "10-19",
+      "total": 31
+    },
+    {
+      "tranche": "20-29",
+      "total": 9
+    },
+    {
+      "tranche": "50-59",
+      "total": 1
+    }
+  ],
+  "quotient_pouvoir": null,
+  "qp_par_niveau": {},
+  "nb_elus_total": 0,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1910s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1920s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1930s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1940s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1950s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1960s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1970s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1980s",
+      "naissances": 15,
+      "naissances_h": 15,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1990s",
+      "naissances": 395,
+      "naissances_h": 385,
+      "naissances_f": 10,
+      "vivants": 95
+    },
+    {
+      "decade": "2000s",
+      "naissances": 22560,
+      "naissances_h": 22500,
+      "naissances_f": 60,
+      "vivants": 7884
+    },
+    {
+      "decade": "2010s",
+      "naissances": 41485,
+      "naissances_h": 41485,
+      "naissances_f": 0,
+      "vivants": 50508
+    },
+    {
+      "decade": "2020s",
+      "naissances": 10505,
+      "naissances_h": 10505,
+      "naissances_f": 0,
+      "vivants": 74876
+    }
+  ],
+  "celebrites": []
+}

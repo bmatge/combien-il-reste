@@ -1,0 +1,162 @@
+{
+  "prenom": "ADOLPHE",
+  "vivants": 1502,
+  "vivants_h": 1438,
+  "vivants_f": 64,
+  "total_naissances": 16515,
+  "deces_par_an": 105,
+  "annee_extinction": 2040,
+  "statut": "🟠 Menacé",
+  "sexe_majoritaire": "M",
+  "mixte": false,
+  "pic_annee": 1908,
+  "pic_naissances": 600,
+  "age_median": 77,
+  "age_moyen_deces": 77,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 6
+    },
+    {
+      "tranche": "10-19",
+      "total": 5
+    },
+    {
+      "tranche": "20-29",
+      "total": 20
+    },
+    {
+      "tranche": "30-39",
+      "total": 31
+    },
+    {
+      "tranche": "40-49",
+      "total": 228
+    },
+    {
+      "tranche": "50-59",
+      "total": 808
+    },
+    {
+      "tranche": "60-69",
+      "total": 2380
+    },
+    {
+      "tranche": "70-79",
+      "total": 5207
+    },
+    {
+      "tranche": "80-89",
+      "total": 5761
+    },
+    {
+      "tranche": "90-99",
+      "total": 1900
+    },
+    {
+      "tranche": "100+",
+      "total": 67
+    }
+  ],
+  "quotient_pouvoir": 0.76,
+  "qp_par_niveau": {
+    "municipal": 0.78,
+    "intercommunal": 0.7
+  },
+  "nb_elus_total": 10,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 5615,
+      "naissances_h": 5600,
+      "naissances_f": 15,
+      "vivants": 3285
+    },
+    {
+      "decade": "1910s",
+      "naissances": 4055,
+      "naissances_h": 4045,
+      "naissances_f": 10,
+      "vivants": 8595
+    },
+    {
+      "decade": "1920s",
+      "naissances": 3485,
+      "naissances_h": 3470,
+      "naissances_f": 15,
+      "vivants": 11917
+    },
+    {
+      "decade": "1930s",
+      "naissances": 1920,
+      "naissances_h": 1905,
+      "naissances_f": 15,
+      "vivants": 14490
+    },
+    {
+      "decade": "1940s",
+      "naissances": 640,
+      "naissances_h": 620,
+      "naissances_f": 20,
+      "vivants": 15383
+    },
+    {
+      "decade": "1950s",
+      "naissances": 335,
+      "naissances_h": 315,
+      "naissances_f": 20,
+      "vivants": 15543
+    },
+    {
+      "decade": "1960s",
+      "naissances": 260,
+      "naissances_h": 240,
+      "naissances_f": 20,
+      "vivants": 15218
+    },
+    {
+      "decade": "1970s",
+      "naissances": 105,
+      "naissances_h": 105,
+      "naissances_f": 0,
+      "vivants": 14002
+    },
+    {
+      "decade": "1980s",
+      "naissances": 60,
+      "naissances_h": 60,
+      "naissances_f": 0,
+      "vivants": 11382
+    },
+    {
+      "decade": "1990s",
+      "naissances": 30,
+      "naissances_h": 30,
+      "naissances_f": 0,
+      "vivants": 7736
+    },
+    {
+      "decade": "2000s",
+      "naissances": 10,
+      "naissances_h": 10,
+      "naissances_f": 0,
+      "vivants": 4503
+    },
+    {
+      "decade": "2010s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 2328
+    },
+    {
+      "decade": "2020s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 1115
+    }
+  ],
+  "celebrites": []
+}

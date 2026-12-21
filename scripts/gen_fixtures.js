@@ -1,0 +1,122 @@
+/**
+ * Génère les fixtures de référence partagées par les tests web et iOS.
+ *
+ *   data/stats.db + src/utils/*  →  shared/fixtures/
+ *
+ * Les résultats attendus sont produits par l'implémentation JS, qui fait foi :
+ * les tests Swift (ios/CombienKit) vérifient qu'ils retrouvent les mêmes.
+ * À relancer après un changement de données, de contenus ou de règles, puis
+ * relire le diff avant de le valider.
+ *
+ * Usage : node scripts/gen_fixtures.js
+ */
+import Database from 'better-sqlite3'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createStore } from '../shared/stats/index.js'
+import { formatNumber, titleCase } from '../src/utils/prenomUtils.js'
+import { getEasterEgg } from '../src/utils/easterEggs.js'
+import {
+  statusConfig, qpConfig, qpBarColor, longevityLabel, isExtinctionLointaine,
+  survivalRate, ageMedianSub, survivalSub, computeScore, scoreLabel,
+} from '../src/utils/rules.js'
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
+const OUT = path.join(ROOT, 'shared', 'fixtures')
+
+// Prénoms représentatifs : très communs, easter eggs, mixte, composé, rares,
+// menacé, en voie d'extinction, sans élu, pic récent, sans décès récent, 0 vivant.
+const PRENOMS = [
+  'JEAN', 'MARIE', 'YVETTE', 'KEVIN', 'CLAUDE', 'JEAN-MARIE', 'MARINE', 'NAPOLEON',
+  'JESUS', 'JADE', 'GERARD', 'CAMILLE', 'JEAN-PIERRE', 'CLAUDIUS', 'ADOLPHE',
+  'ETHAN', 'GABRIEL', 'ALEXANE', 'LAURENCIE', 'TIMEO',
+]
+
+const SEARCHES = [
+  'je', 'JEAN', 'jean-', 'Gér', 'élo', 'yvette', ' luc ', 'ma', 'mar', 'k', "d'", 'anne-m',
+  '%', '_', 'a%', 'zzzz', '',
+]
+
+const store = createStore(new Database(path.join(ROOT, 'data', 'stats.db'), { readonly: true }))
+
+function write(rel, data) {
+  const file = path.join(OUT, rel)
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n')
+}
+
+// 1. Stats : la réponse complète, telle que stockée dans stats.db
+fs.rmSync(path.join(OUT, 'stats'), { recursive: true, force: true })
+const stats = {}
+for (const prenom of PRENOMS) {
+  const s = store.getStats(prenom)
+  if (!s) throw new Error(`Prénom de fixture absent de stats.db : ${prenom}`)
+  stats[prenom] = s
+  write(`stats/${prenom}.json`, s)
+}
+
+// 2. Recherche
+write('search.json', SEARCHES.map((query) => ({ query, expected: store.searchPrenoms(query) })))
+
+// 3. Easter eggs : prénoms réels + données synthétiques pour les règles
+//    qu'aucun prénom réel ne déclenche aujourd'hui.
+const synthetic = [
+  { prenom: 'INCONNU', data: { vivants: 150000, nb_elus_total: 0, pic_annee: 1990, quotient_pouvoir: null } },
+  { prenom: 'INCONNU', data: { vivants: 1234567, nb_elus_total: 0, pic_annee: 2020, quotient_pouvoir: null } },
+  { prenom: 'INCONNU', data: { vivants: 150000, nb_elus_total: 3, pic_annee: 1990, quotient_pouvoir: 0.1 } },
+  { prenom: 'INCONNU', data: { vivants: 999, nb_elus_total: 0, pic_annee: 2020, quotient_pouvoir: null } },
+  { prenom: 'INCONNU', data: { vivants: 1000, nb_elus_total: 2, pic_annee: 2015, quotient_pouvoir: 0.2 } },
+  { prenom: 'INCONNU', data: { vivants: 0, nb_elus_total: 0, pic_annee: 1910, quotient_pouvoir: null } },
+  { prenom: 'INCONNU', data: { vivants: 5000, nb_elus_total: 1, pic_annee: 2014, quotient_pouvoir: 0.2 } },
+  { prenom: 'JEAN-MARIE', data: { vivants: 64045, nb_elus_total: 100, pic_annee: 1950, quotient_pouvoir: 3 } },
+  { prenom: 'JEAN-MARIE', data: { vivants: 64045, nb_elus_total: 100, pic_annee: 1950, quotient_pouvoir: 3.01 } },
+  { prenom: 'YVETTE', data: { vivants: 500, nb_elus_total: 0, pic_annee: 1930, quotient_pouvoir: null } },
+  { prenom: 'MARINE', data: { vivants: 500, nb_elus_total: 0, pic_annee: 2020, quotient_pouvoir: null } },
+]
+write('easter_eggs.json', [
+  ...PRENOMS.map((prenom) => ({ prenom, stats: prenom, expected: getEasterEgg(prenom, stats[prenom]) })),
+  ...synthetic.map(({ prenom, data }) => ({ prenom, data, expected: getEasterEgg(prenom, data) })),
+])
+
+// 4. Score du quiz
+const SCORES = [
+  [0, 100], [100, 0], [100, 100], [1000, 100], [10, 100], [10000, 100], [1, 100],
+  [90, 100], [110, 100], [50, 100], [200, 100], [50000, 86347], [85000, 86347],
+  [1, 906883], [200000, 231910], [1000000, 770868], [300, 83], [140, 100], [72, 100],
+]
+write('quiz_score.json', SCORES.map(([guess, actual]) => {
+  const score = computeScore(guess, actual)
+  return { guess, actual, score, label: scoreLabel(score) }
+}))
+
+// 5. Formatage
+write('format.json', {
+  formatNumber: [0, 7, 999, 1000, 86347, 1234567, 906883, 1234.5, 1234.4, null]
+    .map((input) => ({ input, expected: formatNumber(input) })),
+  titleCase: ['JEAN', 'JEAN-PIERRE', "ABD'ALLAH", 'MARIE ANGE', 'jean-marie', 'ÉLODIE', 'ANNE-ÉLISE', 'X']
+    .map((input) => ({ input, expected: titleCase(input) })),
+})
+
+// 6. Règles de présentation
+write('rules.json', {
+  statut: ["🔴 En voie d'extinction", '🟠 Menacé', '🟡 Rare', '🟢 Commun', 'Inconnu']
+    .map((input) => ({ input, expected: statusConfig(input) })),
+  qp: [null, 0, 0.1, 0.5, 0.51, 1.5, 1.51, 3, 3.01, 4.15, 5, 7.2]
+    .map((input) => ({ input, expected: qpConfig(input), barre: input == null ? null : qpBarColor(input) })),
+  longevite: [[50, 70], [55, 70], [64, 70], [65, 70], [66, 70], [70, 70], [74, 70], [75, 70], [84, 70], [85, 70], [101, 70], [80, null], [null, 70]]
+    .map(([age_deces, age_median]) => ({ age_deces, age_median, expected: longevityLabel(age_deces, age_median) })),
+  kpis: PRENOMS.map((prenom) => {
+    const s = stats[prenom]
+    const taux = survivalRate(s)
+    return {
+      prenom,
+      extinction_lointaine: isExtinctionLointaine(s.annee_extinction),
+      taux_survie: taux,
+      taux_survie_sous_titre: taux == null ? null : survivalSub(taux),
+      age_median_sous_titre: s.age_median == null ? null : ageMedianSub(s.age_median),
+    }
+  }),
+})
+
+console.log(`✓ shared/fixtures : ${PRENOMS.length} prénoms, ${SEARCHES.length} recherches`)

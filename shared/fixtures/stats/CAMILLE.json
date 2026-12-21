@@ -1,0 +1,165 @@
+{
+  "prenom": "CAMILLE",
+  "vivants": 225478,
+  "vivants_h": 36654,
+  "vivants_f": 188824,
+  "total_naissances": 291160,
+  "deces_par_an": 712,
+  "annee_extinction": 2343,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "F",
+  "mixte": true,
+  "pic_annee": 1998,
+  "pic_naissances": 7965,
+  "age_median": 27,
+  "age_moyen_deces": 78,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 877
+    },
+    {
+      "tranche": "10-19",
+      "total": 172
+    },
+    {
+      "tranche": "20-29",
+      "total": 308
+    },
+    {
+      "tranche": "30-39",
+      "total": 354
+    },
+    {
+      "tranche": "40-49",
+      "total": 988
+    },
+    {
+      "tranche": "50-59",
+      "total": 3115
+    },
+    {
+      "tranche": "60-69",
+      "total": 8454
+    },
+    {
+      "tranche": "70-79",
+      "total": 18590
+    },
+    {
+      "tranche": "80-89",
+      "total": 25603
+    },
+    {
+      "tranche": "90-99",
+      "total": 12448
+    },
+    {
+      "tranche": "100+",
+      "total": 866
+    }
+  ],
+  "quotient_pouvoir": 0.31,
+  "qp_par_niveau": {
+    "municipal": 0.32,
+    "intercommunal": 0.22,
+    "departemental": 0.37,
+    "regional": 0.35,
+    "national": 0.33
+  },
+  "nb_elus_total": 610,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 21320,
+      "naissances_h": 13860,
+      "naissances_f": 7460,
+      "vivants": 12364
+    },
+    {
+      "decade": "1910s",
+      "naissances": 17335,
+      "naissances_h": 11635,
+      "naissances_f": 5700,
+      "vivants": 33509
+    },
+    {
+      "decade": "1920s",
+      "naissances": 17610,
+      "naissances_h": 12215,
+      "naissances_f": 5395,
+      "vivants": 50156
+    },
+    {
+      "decade": "1930s",
+      "naissances": 9930,
+      "naissances_h": 7035,
+      "naissances_f": 2895,
+      "vivants": 62911
+    },
+    {
+      "decade": "1940s",
+      "naissances": 5390,
+      "naissances_h": 3820,
+      "naissances_f": 1570,
+      "vivants": 68805
+    },
+    {
+      "decade": "1950s",
+      "naissances": 3320,
+      "naissances_h": 2255,
+      "naissances_f": 1065,
+      "vivants": 72417
+    },
+    {
+      "decade": "1960s",
+      "naissances": 2160,
+      "naissances_h": 1175,
+      "naissances_f": 985,
+      "vivants": 72600
+    },
+    {
+      "decade": "1970s",
+      "naissances": 3925,
+      "naissances_h": 950,
+      "naissances_f": 2975,
+      "vivants": 69694
+    },
+    {
+      "decade": "1980s",
+      "naissances": 28385,
+      "naissances_h": 4300,
+      "naissances_f": 24085,
+      "vivants": 73329
+    },
+    {
+      "decade": "1990s",
+      "naissances": 72495,
+      "naissances_h": 5330,
+      "naissances_f": 67165,
+      "vivants": 116488
+    },
+    {
+      "decade": "2000s",
+      "naissances": 58240,
+      "naissances_h": 4340,
+      "naissances_f": 53900,
+      "vivants": 169543
+    },
+    {
+      "decade": "2010s",
+      "naissances": 40290,
+      "naissances_h": 9870,
+      "naissances_f": 30420,
+      "vivants": 205236
+    },
+    {
+      "decade": "2020s",
+      "naissances": 10760,
+      "naissances_h": 5125,
+      "naissances_f": 5635,
+      "vivants": 221116
+    }
+  ],
+  "celebrites": []
+}

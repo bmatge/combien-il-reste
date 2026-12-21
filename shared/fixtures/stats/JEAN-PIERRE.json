@@ -1,0 +1,262 @@
+{
+  "prenom": "JEAN-PIERRE",
+  "vivants": 163423,
+  "vivants_h": 163423,
+  "vivants_f": 0,
+  "total_naissances": 215440,
+  "deces_par_an": 6160,
+  "annee_extinction": 2053,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "M",
+  "mixte": false,
+  "pic_annee": 1947,
+  "pic_naissances": 10565,
+  "age_median": 71,
+  "age_moyen_deces": 66,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 429
+    },
+    {
+      "tranche": "10-19",
+      "total": 947
+    },
+    {
+      "tranche": "20-29",
+      "total": 3446
+    },
+    {
+      "tranche": "30-39",
+      "total": 5773
+    },
+    {
+      "tranche": "40-49",
+      "total": 12981
+    },
+    {
+      "tranche": "50-59",
+      "total": 24585
+    },
+    {
+      "tranche": "60-69",
+      "total": 37466
+    },
+    {
+      "tranche": "70-79",
+      "total": 42321
+    },
+    {
+      "tranche": "80-89",
+      "total": 26988
+    },
+    {
+      "tranche": "90-99",
+      "total": 6230
+    },
+    {
+      "tranche": "100+",
+      "total": 162
+    }
+  ],
+  "quotient_pouvoir": 3.36,
+  "qp_par_niveau": {
+    "municipal": 3.19,
+    "intercommunal": 4.77,
+    "departemental": 2.37,
+    "regional": 3.1,
+    "national": 2.25
+  },
+  "nb_elus_total": 4784,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 800,
+      "naissances_h": 800,
+      "naissances_f": 0,
+      "vivants": 465
+    },
+    {
+      "decade": "1910s",
+      "naissances": 755,
+      "naissances_h": 755,
+      "naissances_f": 0,
+      "vivants": 1309
+    },
+    {
+      "decade": "1920s",
+      "naissances": 1805,
+      "naissances_h": 1805,
+      "naissances_f": 0,
+      "vivants": 2372
+    },
+    {
+      "decade": "1930s",
+      "naissances": 9340,
+      "naissances_h": 9340,
+      "naissances_f": 0,
+      "vivants": 6421
+    },
+    {
+      "decade": "1940s",
+      "naissances": 63425,
+      "naissances_h": 63425,
+      "naissances_f": 0,
+      "vivants": 35637
+    },
+    {
+      "decade": "1950s",
+      "naissances": 82205,
+      "naissances_h": 82205,
+      "naissances_f": 0,
+      "vivants": 129299
+    },
+    {
+      "decade": "1960s",
+      "naissances": 42830,
+      "naissances_h": 42830,
+      "naissances_f": 0,
+      "vivants": 187800
+    },
+    {
+      "decade": "1970s",
+      "naissances": 10525,
+      "naissances_h": 10525,
+      "naissances_f": 0,
+      "vivants": 208558
+    },
+    {
+      "decade": "1980s",
+      "naissances": 2330,
+      "naissances_h": 2330,
+      "naissances_f": 0,
+      "vivants": 210247
+    },
+    {
+      "decade": "1990s",
+      "naissances": 905,
+      "naissances_h": 905,
+      "naissances_f": 0,
+      "vivants": 207233
+    },
+    {
+      "decade": "2000s",
+      "naissances": 360,
+      "naissances_h": 360,
+      "naissances_f": 0,
+      "vivants": 198153
+    },
+    {
+      "decade": "2010s",
+      "naissances": 120,
+      "naissances_h": 120,
+      "naissances_f": 0,
+      "vivants": 177822
+    },
+    {
+      "decade": "2020s",
+      "naissances": 40,
+      "naissances_h": 40,
+      "naissances_f": 0,
+      "vivants": 139473
+    }
+  ],
+  "celebrites": [
+    {
+      "nom_complet": "Jean-Pierre Descombes",
+      "categorie": "Animateur",
+      "annee_naissance": 1948,
+      "annee_deces": 2024,
+      "age_deces": 76,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean-Pierre Ferland",
+      "categorie": "Chanteur",
+      "annee_naissance": 1935,
+      "annee_deces": 2024,
+      "age_deces": 89,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean-Pierre Bourtayre",
+      "categorie": "Compositeur",
+      "annee_naissance": 1942,
+      "annee_deces": 2024,
+      "age_deces": 82,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean-Pierre Elkabbach",
+      "categorie": "Journaliste",
+      "annee_naissance": 1937,
+      "annee_deces": 2023,
+      "age_deces": 86,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean-Pierre Jabouille",
+      "categorie": "Sportif",
+      "annee_naissance": 1943,
+      "annee_deces": 2023,
+      "age_deces": 80,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean-Pierre Pernaut",
+      "categorie": "Journaliste",
+      "annee_naissance": 1951,
+      "annee_deces": 2022,
+      "age_deces": 71,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean-Pierre Bastiat",
+      "categorie": "Sportif",
+      "annee_naissance": 1950,
+      "annee_deces": 2021,
+      "age_deces": 71,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean-Pierre Bacri",
+      "categorie": "Acteur",
+      "annee_naissance": 1952,
+      "annee_deces": 2021,
+      "age_deces": 69,
+      "image": null
+    },
+    {
+      "nom_complet": "Jean-Pierre Mocky",
+      "categorie": "Réalisateur",
+      "annee_naissance": 1929,
+      "annee_deces": 2019,
+      "age_deces": 90,
+      "image": "jean-pierre-mocky.jpg"
+    },
+    {
+      "nom_complet": "Jean-Pierre Lazzerini",
+      "categorie": "Acteur",
+      "annee_naissance": 1957,
+      "annee_deces": 2012,
+      "age_deces": 55,
+      "image": "jean-pierre-lazzerini.jpg"
+    },
+    {
+      "nom_complet": "Jean-Pierre Cassel",
+      "categorie": "Acteur",
+      "annee_naissance": 1933,
+      "annee_deces": 2007,
+      "age_deces": 74,
+      "image": "jean-pierre-cassel.jpg"
+    },
+    {
+      "nom_complet": "Jean-Pierre Aumont",
+      "categorie": "Acteur",
+      "annee_naissance": 1911,
+      "annee_deces": 2001,
+      "age_deces": 90,
+      "image": "jean-pierre-aumont.jpg"
+    }
+  ]
+}

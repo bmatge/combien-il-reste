@@ -1,0 +1,183 @@
+{
+  "prenom": "MARIE",
+  "vivants": 906883,
+  "vivants_h": 3947,
+  "vivants_f": 902936,
+  "total_naissances": 2257630,
+  "deces_par_an": 2183,
+  "annee_extinction": 2441,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "F",
+  "mixte": false,
+  "pic_annee": 1901,
+  "pic_naissances": 53200,
+  "age_median": 72,
+  "age_moyen_deces": 83,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 729
+    },
+    {
+      "tranche": "10-19",
+      "total": 128
+    },
+    {
+      "tranche": "20-29",
+      "total": 246
+    },
+    {
+      "tranche": "30-39",
+      "total": 552
+    },
+    {
+      "tranche": "40-49",
+      "total": 1488
+    },
+    {
+      "tranche": "50-59",
+      "total": 4137
+    },
+    {
+      "tranche": "60-69",
+      "total": 14031
+    },
+    {
+      "tranche": "70-79",
+      "total": 53522
+    },
+    {
+      "tranche": "80-89",
+      "total": 112185
+    },
+    {
+      "tranche": "90-99",
+      "total": 68227
+    },
+    {
+      "tranche": "100+",
+      "total": 6139
+    }
+  ],
+  "quotient_pouvoir": 0.25,
+  "qp_par_niveau": {
+    "municipal": 0.25,
+    "intercommunal": 0.21,
+    "departemental": 0.39,
+    "regional": 0.34,
+    "national": 0.41,
+    "europeen": 1.85
+  },
+  "nb_elus_total": 1950,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 500255,
+      "naissances_h": 9645,
+      "naissances_f": 490610,
+      "vivants": 308382
+    },
+    {
+      "decade": "1910s",
+      "naissances": 335225,
+      "naissances_h": 5975,
+      "naissances_f": 329250,
+      "vivants": 747353
+    },
+    {
+      "decade": "1920s",
+      "naissances": 326505,
+      "naissances_h": 4050,
+      "naissances_f": 322455,
+      "vivants": 1043616
+    },
+    {
+      "decade": "1930s",
+      "naissances": 250200,
+      "naissances_h": 2650,
+      "naissances_f": 247550,
+      "vivants": 1314979
+    },
+    {
+      "decade": "1940s",
+      "naissances": 266790,
+      "naissances_h": 1965,
+      "naissances_f": 264825,
+      "vivants": 1542805
+    },
+    {
+      "decade": "1950s",
+      "naissances": 217680,
+      "naissances_h": 1710,
+      "naissances_f": 215970,
+      "vivants": 1797030
+    },
+    {
+      "decade": "1960s",
+      "naissances": 107980,
+      "naissances_h": 630,
+      "naissances_f": 107350,
+      "vivants": 1902355
+    },
+    {
+      "decade": "1970s",
+      "naissances": 54030,
+      "naissances_h": 125,
+      "naissances_f": 53905,
+      "vivants": 1867270
+    },
+    {
+      "decade": "1980s",
+      "naissances": 74435,
+      "naissances_h": 35,
+      "naissances_f": 74400,
+      "vivants": 1729958
+    },
+    {
+      "decade": "1990s",
+      "naissances": 69755,
+      "naissances_h": 20,
+      "naissances_f": 69735,
+      "vivants": 1483498
+    },
+    {
+      "decade": "2000s",
+      "naissances": 39835,
+      "naissances_h": 15,
+      "naissances_f": 39820,
+      "vivants": 1207631
+    },
+    {
+      "decade": "2010s",
+      "naissances": 11970,
+      "naissances_h": 0,
+      "naissances_f": 11970,
+      "vivants": 945105
+    },
+    {
+      "decade": "2020s",
+      "naissances": 2970,
+      "naissances_h": 0,
+      "naissances_f": 2970,
+      "vivants": 706161
+    }
+  ],
+  "celebrites": [
+    {
+      "nom_complet": "Marie Laforêt",
+      "categorie": "Chanteuse",
+      "annee_naissance": 1939,
+      "annee_deces": 2019,
+      "age_deces": 80,
+      "image": "marie-laforet.jpg"
+    },
+    {
+      "nom_complet": "Marie Trintignant",
+      "categorie": "Actrice",
+      "annee_naissance": 1962,
+      "annee_deces": 2003,
+      "age_deces": 41,
+      "image": "marie-trintignant.jpg"
+    }
+  ]
+}

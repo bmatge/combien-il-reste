@@ -1,0 +1,139 @@
+{
+  "prenom": "LAURENCIE",
+  "vivants": 0,
+  "vivants_h": 0,
+  "vivants_f": 0,
+  "total_naissances": 240,
+  "deces_par_an": 2,
+  "annee_extinction": 2026,
+  "statut": "🔴 En voie d'extinction",
+  "sexe_majoritaire": "F",
+  "mixte": false,
+  "pic_annee": 1903,
+  "pic_naissances": 20,
+  "age_median": 103,
+  "age_moyen_deces": 84,
+  "age_distrib_deces": [
+    {
+      "tranche": "50-59",
+      "total": 2
+    },
+    {
+      "tranche": "60-69",
+      "total": 15
+    },
+    {
+      "tranche": "70-79",
+      "total": 73
+    },
+    {
+      "tranche": "80-89",
+      "total": 121
+    },
+    {
+      "tranche": "90-99",
+      "total": 81
+    },
+    {
+      "tranche": "100+",
+      "total": 10
+    }
+  ],
+  "quotient_pouvoir": null,
+  "qp_par_niveau": {},
+  "nb_elus_total": 0,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 140,
+      "naissances_h": 0,
+      "naissances_f": 140,
+      "vivants": 90
+    },
+    {
+      "decade": "1910s",
+      "naissances": 70,
+      "naissances_h": 0,
+      "naissances_f": 70,
+      "vivants": 195
+    },
+    {
+      "decade": "1920s",
+      "naissances": 30,
+      "naissances_h": 0,
+      "naissances_f": 30,
+      "vivants": 240
+    },
+    {
+      "decade": "1930s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 239
+    },
+    {
+      "decade": "1940s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 237
+    },
+    {
+      "decade": "1950s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 233
+    },
+    {
+      "decade": "1960s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 223
+    },
+    {
+      "decade": "1970s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 199
+    },
+    {
+      "decade": "1980s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 151
+    },
+    {
+      "decade": "1990s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 82
+    },
+    {
+      "decade": "2000s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 27
+    },
+    {
+      "decade": "2010s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 5
+    },
+    {
+      "decade": "2020s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    }
+  ],
+  "celebrites": []
+}

@@ -1,0 +1,163 @@
+{
+  "prenom": "YVETTE",
+  "vivants": 86347,
+  "vivants_h": 0,
+  "vivants_f": 86347,
+  "total_naissances": 203410,
+  "deces_par_an": 5185,
+  "annee_extinction": 2043,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "F",
+  "mixte": false,
+  "pic_annee": 1930,
+  "pic_naissances": 8025,
+  "age_median": 82,
+  "age_moyen_deces": 80,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 36
+    },
+    {
+      "tranche": "10-19",
+      "total": 67
+    },
+    {
+      "tranche": "20-29",
+      "total": 202
+    },
+    {
+      "tranche": "30-39",
+      "total": 809
+    },
+    {
+      "tranche": "40-49",
+      "total": 3190
+    },
+    {
+      "tranche": "50-59",
+      "total": 7280
+    },
+    {
+      "tranche": "60-69",
+      "total": 12913
+    },
+    {
+      "tranche": "70-79",
+      "total": 24763
+    },
+    {
+      "tranche": "80-89",
+      "total": 45481
+    },
+    {
+      "tranche": "90-99",
+      "total": 31623
+    },
+    {
+      "tranche": "100+",
+      "total": 1604
+    }
+  ],
+  "quotient_pouvoir": 0.42,
+  "qp_par_niveau": {
+    "municipal": 0.42,
+    "intercommunal": 0.41,
+    "departemental": 0.19
+  },
+  "nb_elus_total": 315,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 2965,
+      "naissances_h": 5,
+      "naissances_f": 2960,
+      "vivants": 1070
+    },
+    {
+      "decade": "1910s",
+      "naissances": 11030,
+      "naissances_h": 0,
+      "naissances_f": 11030,
+      "vivants": 9178
+    },
+    {
+      "decade": "1920s",
+      "naissances": 57925,
+      "naissances_h": 0,
+      "naissances_f": 57925,
+      "vivants": 42967
+    },
+    {
+      "decade": "1930s",
+      "naissances": 67975,
+      "naissances_h": 0,
+      "naissances_f": 67975,
+      "vivants": 116332
+    },
+    {
+      "decade": "1940s",
+      "naissances": 37885,
+      "naissances_h": 0,
+      "naissances_f": 37885,
+      "vivants": 161487
+    },
+    {
+      "decade": "1950s",
+      "naissances": 19860,
+      "naissances_h": 0,
+      "naissances_f": 19860,
+      "vivants": 191738
+    },
+    {
+      "decade": "1960s",
+      "naissances": 4735,
+      "naissances_h": 0,
+      "naissances_f": 4735,
+      "vivants": 199513
+    },
+    {
+      "decade": "1970s",
+      "naissances": 725,
+      "naissances_h": 0,
+      "naissances_f": 725,
+      "vivants": 197973
+    },
+    {
+      "decade": "1980s",
+      "naissances": 170,
+      "naissances_h": 0,
+      "naissances_f": 170,
+      "vivants": 190933
+    },
+    {
+      "decade": "1990s",
+      "naissances": 70,
+      "naissances_h": 0,
+      "naissances_f": 70,
+      "vivants": 174878
+    },
+    {
+      "decade": "2000s",
+      "naissances": 40,
+      "naissances_h": 0,
+      "naissances_f": 40,
+      "vivants": 144444
+    },
+    {
+      "decade": "2010s",
+      "naissances": 20,
+      "naissances_h": 0,
+      "naissances_f": 20,
+      "vivants": 99409
+    },
+    {
+      "decade": "2020s",
+      "naissances": 10,
+      "naissances_h": 0,
+      "naissances_f": 10,
+      "vivants": 53510
+    }
+  ],
+  "celebrites": []
+}

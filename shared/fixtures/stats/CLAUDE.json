@@ -1,0 +1,262 @@
+{
+  "prenom": "CLAUDE",
+  "vivants": 248933,
+  "vivants_h": 209236,
+  "vivants_f": 39697,
+  "total_naissances": 468390,
+  "deces_par_an": 6935,
+  "annee_extinction": 2062,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "M",
+  "mixte": true,
+  "pic_annee": 1936,
+  "pic_naissances": 16520,
+  "age_median": 76,
+  "age_moyen_deces": 71,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 395
+    },
+    {
+      "tranche": "10-19",
+      "total": 535
+    },
+    {
+      "tranche": "20-29",
+      "total": 1924
+    },
+    {
+      "tranche": "30-39",
+      "total": 4106
+    },
+    {
+      "tranche": "40-49",
+      "total": 11907
+    },
+    {
+      "tranche": "50-59",
+      "total": 23463
+    },
+    {
+      "tranche": "60-69",
+      "total": 36574
+    },
+    {
+      "tranche": "70-79",
+      "total": 47191
+    },
+    {
+      "tranche": "80-89",
+      "total": 47910
+    },
+    {
+      "tranche": "90-99",
+      "total": 13973
+    },
+    {
+      "tranche": "100+",
+      "total": 252
+    }
+  ],
+  "quotient_pouvoir": 1.9,
+  "qp_par_niveau": {
+    "municipal": 1.83,
+    "intercommunal": 2.56,
+    "departemental": 1.35,
+    "regional": 0.78,
+    "national": 1.18
+  },
+  "nb_elus_total": 4121,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 7450,
+      "naissances_h": 7275,
+      "naissances_f": 175,
+      "vivants": 4404
+    },
+    {
+      "decade": "1910s",
+      "naissances": 7440,
+      "naissances_h": 6840,
+      "naissances_f": 600,
+      "vivants": 12339
+    },
+    {
+      "decade": "1920s",
+      "naissances": 39870,
+      "naissances_h": 34945,
+      "naissances_f": 4925,
+      "vivants": 29209
+    },
+    {
+      "decade": "1930s",
+      "naissances": 136480,
+      "naissances_h": 121710,
+      "naissances_f": 14770,
+      "vivants": 128656
+    },
+    {
+      "decade": "1940s",
+      "naissances": 125305,
+      "naissances_h": 109430,
+      "naissances_f": 15875,
+      "vivants": 259971
+    },
+    {
+      "decade": "1950s",
+      "naissances": 93660,
+      "naissances_h": 81040,
+      "naissances_f": 12620,
+      "vivants": 377706
+    },
+    {
+      "decade": "1960s",
+      "naissances": 41840,
+      "naissances_h": 36460,
+      "naissances_f": 5380,
+      "vivants": 436845
+    },
+    {
+      "decade": "1970s",
+      "naissances": 11260,
+      "naissances_h": 9605,
+      "naissances_f": 1655,
+      "vivants": 452238
+    },
+    {
+      "decade": "1980s",
+      "naissances": 3240,
+      "naissances_h": 2825,
+      "naissances_f": 415,
+      "vivants": 445490
+    },
+    {
+      "decade": "1990s",
+      "naissances": 1115,
+      "naissances_h": 995,
+      "naissances_f": 120,
+      "vivants": 422254
+    },
+    {
+      "decade": "2000s",
+      "naissances": 490,
+      "naissances_h": 430,
+      "naissances_f": 60,
+      "vivants": 375258
+    },
+    {
+      "decade": "2010s",
+      "naissances": 165,
+      "naissances_h": 145,
+      "naissances_f": 20,
+      "vivants": 294743
+    },
+    {
+      "decade": "2020s",
+      "naissances": 75,
+      "naissances_h": 65,
+      "naissances_f": 10,
+      "vivants": 191683
+    }
+  ],
+  "celebrites": [
+    {
+      "nom_complet": "Claude Berda",
+      "categorie": "Personnalités d’affaires",
+      "annee_naissance": 1947,
+      "annee_deces": 2025,
+      "age_deces": 78,
+      "image": "claude-berda.jpg"
+    },
+    {
+      "nom_complet": "Claude Allègre",
+      "categorie": "Homme politique",
+      "annee_naissance": 1938,
+      "annee_deces": 2025,
+      "age_deces": 87,
+      "image": "claude-allegre.jpg"
+    },
+    {
+      "nom_complet": "Claude Sarraute",
+      "categorie": "Journaliste",
+      "annee_naissance": 1928,
+      "annee_deces": 2023,
+      "age_deces": 95,
+      "image": null
+    },
+    {
+      "nom_complet": "Claude Véga",
+      "categorie": "Humoriste",
+      "annee_naissance": 1931,
+      "annee_deces": 2022,
+      "age_deces": 91,
+      "image": null
+    },
+    {
+      "nom_complet": "Claude Brasseur",
+      "categorie": "Acteur",
+      "annee_naissance": 1936,
+      "annee_deces": 2020,
+      "age_deces": 84,
+      "image": "claude-brasseur.jpg"
+    },
+    {
+      "nom_complet": "Claude Giraud",
+      "categorie": "Acteur",
+      "annee_naissance": 1936,
+      "annee_deces": 2020,
+      "age_deces": 84,
+      "image": "claude-giraud.jpg"
+    },
+    {
+      "nom_complet": "Claude Goasguen",
+      "categorie": "Homme politique",
+      "annee_naissance": 1945,
+      "annee_deces": 2020,
+      "age_deces": 75,
+      "image": "claude-goasguen.jpg"
+    },
+    {
+      "nom_complet": "Claude Lanzmann",
+      "categorie": "Réalisateur",
+      "annee_naissance": 1926,
+      "annee_deces": 2018,
+      "age_deces": 92,
+      "image": "claude-lanzmann.jpg"
+    },
+    {
+      "nom_complet": "Claude Rich",
+      "categorie": "Acteur",
+      "annee_naissance": 1929,
+      "annee_deces": 2017,
+      "age_deces": 88,
+      "image": "claude-rich.jpg"
+    },
+    {
+      "nom_complet": "Claude Chamboissier",
+      "categorie": "Musicien",
+      "annee_naissance": 1951,
+      "annee_deces": 2015,
+      "age_deces": 64,
+      "image": "claude-chamboissier.jpg"
+    },
+    {
+      "nom_complet": "Claude Miller",
+      "categorie": "Réalisateur",
+      "annee_naissance": 1942,
+      "annee_deces": 2012,
+      "age_deces": 70,
+      "image": "claude-miller.jpg"
+    },
+    {
+      "nom_complet": "Claude Chabrol",
+      "categorie": "Réalisateur",
+      "annee_naissance": 1930,
+      "annee_deces": 2010,
+      "age_deces": 80,
+      "image": "claude-chabrol.jpg"
+    }
+  ]
+}

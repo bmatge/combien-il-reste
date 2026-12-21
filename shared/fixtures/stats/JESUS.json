@@ -1,0 +1,162 @@
+{
+  "prenom": "JESUS",
+  "vivants": 1671,
+  "vivants_h": 1671,
+  "vivants_f": 0,
+  "total_naissances": 2110,
+  "deces_par_an": 59,
+  "annee_extinction": 2054,
+  "statut": "🟡 Rare",
+  "sexe_majoritaire": "M",
+  "mixte": false,
+  "pic_annee": 1963,
+  "pic_naissances": 100,
+  "age_median": 58,
+  "age_moyen_deces": 74,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 18
+    },
+    {
+      "tranche": "10-19",
+      "total": 9
+    },
+    {
+      "tranche": "20-29",
+      "total": 17
+    },
+    {
+      "tranche": "30-39",
+      "total": 35
+    },
+    {
+      "tranche": "40-49",
+      "total": 61
+    },
+    {
+      "tranche": "50-59",
+      "total": 174
+    },
+    {
+      "tranche": "60-69",
+      "total": 315
+    },
+    {
+      "tranche": "70-79",
+      "total": 448
+    },
+    {
+      "tranche": "80-89",
+      "total": 630
+    },
+    {
+      "tranche": "90-99",
+      "total": 296
+    },
+    {
+      "tranche": "100+",
+      "total": 4
+    }
+  ],
+  "quotient_pouvoir": 0.48,
+  "qp_par_niveau": {
+    "municipal": 0.47,
+    "intercommunal": 0.63
+  },
+  "nb_elus_total": 7,
+  "courbe": [
+    {
+      "decade": "1900s",
+      "naissances": 0,
+      "naissances_h": 0,
+      "naissances_f": 0,
+      "vivants": 0
+    },
+    {
+      "decade": "1910s",
+      "naissances": 50,
+      "naissances_h": 50,
+      "naissances_f": 0,
+      "vivants": 20
+    },
+    {
+      "decade": "1920s",
+      "naissances": 180,
+      "naissances_h": 180,
+      "naissances_f": 0,
+      "vivants": 150
+    },
+    {
+      "decade": "1930s",
+      "naissances": 140,
+      "naissances_h": 140,
+      "naissances_f": 0,
+      "vivants": 330
+    },
+    {
+      "decade": "1940s",
+      "naissances": 85,
+      "naissances_h": 85,
+      "naissances_f": 0,
+      "vivants": 419
+    },
+    {
+      "decade": "1950s",
+      "naissances": 150,
+      "naissances_h": 150,
+      "naissances_f": 0,
+      "vivants": 512
+    },
+    {
+      "decade": "1960s",
+      "naissances": 785,
+      "naissances_h": 785,
+      "naissances_f": 0,
+      "vivants": 1018
+    },
+    {
+      "decade": "1970s",
+      "naissances": 395,
+      "naissances_h": 395,
+      "naissances_f": 0,
+      "vivants": 1701
+    },
+    {
+      "decade": "1980s",
+      "naissances": 95,
+      "naissances_h": 95,
+      "naissances_f": 0,
+      "vivants": 1808
+    },
+    {
+      "decade": "1990s",
+      "naissances": 45,
+      "naissances_h": 45,
+      "naissances_f": 0,
+      "vivants": 1785
+    },
+    {
+      "decade": "2000s",
+      "naissances": 65,
+      "naissances_h": 65,
+      "naissances_f": 0,
+      "vivants": 1731
+    },
+    {
+      "decade": "2010s",
+      "naissances": 85,
+      "naissances_h": 85,
+      "naissances_f": 0,
+      "vivants": 1653
+    },
+    {
+      "decade": "2020s",
+      "naissances": 35,
+      "naissances_h": 35,
+      "naissances_f": 0,
+      "vivants": 1547
+    }
+  ],
+  "celebrites": []
+}
