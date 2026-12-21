@@ -1,0 +1,3 @@
+// Copier ce fichier en Local.xcconfig (ignoré par git) et renseigner :
+BUNDLE_ID = fr.exemple.combienilreste
+DEVELOPMENT_TEAM = XXXXXXXXXX

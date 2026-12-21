@@ -15,6 +15,8 @@ data/estim_pop*
 data/prenoms.zip
 data/prenoms.db-shm
 data/prenoms.db-wal
+data/stats.db.tmp
+api/_ancien.tmp.js
 
 # Keep these in git:
 # data/prenoms.db          → Git LFS (85 Mo)
@@ -47,3 +49,14 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# iOS : le projet Xcode est généré par XcodeGen (cd ios && xcodegen)
+ios/*.xcodeproj
+ios/Config/Local.xcconfig
+ios/build/
+ios/CombienKit/.build/
+ios/CombienKit/.swiftpm/
+DerivedData/
+xcuserdata/
+ios/CombienIlReste/Info.plist
+ios/CombienWidget/Info.plist

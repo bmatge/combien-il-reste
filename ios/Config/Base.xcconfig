@@ -1,0 +1,7 @@
+// Réglages communs. Les valeurs propres à un compte Apple Developer (identifiant
+// de bundle, équipe de signature) ne sont pas versionnées : les mettre dans
+// Config/Local.xcconfig (voir Local.example.xcconfig).
+BUNDLE_ID = com.example.combienilreste
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

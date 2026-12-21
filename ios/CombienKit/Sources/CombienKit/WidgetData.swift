@@ -1,0 +1,27 @@
+import Foundation
+
+/// Données du widget « Prénom du jour » : `data/widget.json`, généré au build.
+/// L'extension n'embarque pas `stats.db`.
+public struct WidgetData: Decodable, Sendable {
+  public let currentYear: Int
+  public let prenoms: [Entry]
+
+  public struct Entry: Decodable, Equatable, Sendable {
+    public let prenom: String
+    public let vivants: Int
+    public let statut: String
+    public let decesParAn: Int
+    public let anneeExtinction: Int?
+  }
+
+  public static func load(from url: URL) throws -> WidgetData {
+    try JSONDecoder.combien.decode(WidgetData.self, from: Data(contentsOf: url))
+  }
+
+  /// Choix déterministe : un prénom par jour de l'année.
+  public func prenomDuJour(_ date: Date, calendar: Calendar = .current) -> Entry? {
+    guard !prenoms.isEmpty else { return nil }
+    let day = calendar.ordinality(of: .day, in: .year, for: date) ?? 1
+    return prenoms[(day - 1) % prenoms.count]
+  }
+}

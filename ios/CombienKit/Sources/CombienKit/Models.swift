@@ -1,0 +1,81 @@
+import Foundation
+
+/// Statistiques d'un prénom : le JSON stocké dans `stats.db`, identique à la
+/// réponse de l'API web `/api/prenom?q=`. Aucun calcul statistique côté Swift.
+public struct PrenomStats: Codable, Equatable, Sendable, Identifiable {
+  public let prenom: String
+  public let vivants: Int
+  public let vivantsH: Int
+  public let vivantsF: Int
+  public let totalNaissances: Int
+  public let decesParAn: Int
+  public let anneeExtinction: Int?
+  public let statut: String
+  public let sexeMajoritaire: String
+  public let mixte: Bool
+  public let picAnnee: Int
+  public let picNaissances: Int
+  public let ageMedian: Int?
+  public let ageMoyenDeces: Int?
+  public let ageDistribDeces: [AgeTranche]
+  public let quotientPouvoir: Double?
+  public let qpParNiveau: [String: Double]
+  public let nbElusTotal: Int
+  public let courbe: [CourbePoint]
+  public let celebrites: [Celebrite]
+
+  public var id: String { prenom }
+
+  /// Valeur numérique d'un champ, par son nom JSON (règles déclaratives des easter eggs).
+  public func number(_ field: String) -> Double? {
+    switch field {
+    case "vivants": return Double(vivants)
+    case "vivants_h": return Double(vivantsH)
+    case "vivants_f": return Double(vivantsF)
+    case "total_naissances": return Double(totalNaissances)
+    case "deces_par_an": return Double(decesParAn)
+    case "annee_extinction": return anneeExtinction.map(Double.init)
+    case "pic_annee": return Double(picAnnee)
+    case "pic_naissances": return Double(picNaissances)
+    case "age_median": return ageMedian.map(Double.init)
+    case "age_moyen_deces": return ageMoyenDeces.map(Double.init)
+    case "quotient_pouvoir": return quotientPouvoir
+    case "nb_elus_total": return Double(nbElusTotal)
+    default: return nil
+    }
+  }
+}
+
+public struct AgeTranche: Codable, Equatable, Sendable {
+  public let tranche: String
+  public let total: Int
+}
+
+public struct CourbePoint: Codable, Equatable, Sendable, Identifiable {
+  public let decade: String
+  public let naissances: Int
+  public let naissancesH: Int
+  public let naissancesF: Int
+  public let vivants: Int
+
+  public var id: String { decade }
+}
+
+public struct Celebrite: Codable, Equatable, Sendable {
+  public let nomComplet: String
+  public let categorie: String?
+  public let anneeNaissance: Int?
+  public let anneeDeces: Int?
+  public let ageDeces: Int?
+  /// Nom du fichier dans `celebrites/`, ou nil si la photo n'existe pas.
+  public let image: String?
+}
+
+extension JSONDecoder {
+  /// Décodeur des JSON partagés (clés en snake_case).
+  public static var combien: JSONDecoder {
+    let d = JSONDecoder()
+    d.keyDecodingStrategy = .convertFromSnakeCase
+    return d
+  }
+}
