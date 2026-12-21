@@ -56,9 +56,12 @@ struct PrenomWidgetView: View {
   private func content(_ p: WidgetData.Entry) -> some View {
     let statut = Rules.statusLabel(p.statut)
     VStack(alignment: .leading, spacing: 4) {
-      Text("PRÉNOM DU JOUR")
-        .font(.system(size: 10, weight: .heavy))
-        .foregroundStyle(Theme.gris)
+      HStack(spacing: 4) {
+        SkullLogo(size: 14, color: Theme.gris)
+        Text("PRÉNOM DU JOUR")
+          .font(.system(size: 10, weight: .heavy))
+          .foregroundStyle(Theme.gris)
+      }
       Text(Format.titleCase(p.prenom))
         .font(.system(size: family == .systemSmall ? 24 : 30, weight: .black))
         .foregroundStyle(Theme.noir)

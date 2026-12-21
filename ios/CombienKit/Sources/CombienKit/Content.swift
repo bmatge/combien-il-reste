@@ -16,6 +16,10 @@ public struct Content: Decodable, Sendable {
   public let methode: Methode
   public let partage: Partage
   public let quiz: QuizContent
+  public let accueil: Accueil
+  public let defi: Defi
+  public let progres: Progres
+  public let badges: [Badge]
 
   public static func load(from url: URL) throws -> Content {
     try JSONDecoder.combien.decode(Content.self, from: Data(contentsOf: url))
@@ -175,6 +179,34 @@ public struct Content: Decodable, Sendable {
       public let quiJoue, consigne, joueur, ajouter, demarrer, preparation, round, auTourDe: String
       public let estimation, questionCombien, questionAnnee, explicationAnnee, enVie, aDit: String
       public let suivante, voirClassement, classement, bilan, rejouer: String
+      public let record, nouveauRecord: String
     }
+  }
+
+  // MARK: Accueil, défi du jour, trophées (app iOS)
+
+  public struct Accueil: Decodable, Sendable {
+    public let prenomDuJour, recents, essayer, hasard: String
+  }
+
+  public struct Defi: Decodable, Sendable {
+    public let titre, question, consigne, placeholder, valider, jouer: String
+    public let resultat, points, revenir, voirFiche, serieUn, serie: String
+  }
+
+  public struct Progres: Decodable, Sendable {
+    public let onglet, serie, recordSerie, consultes, defis, recordQuiz, badges, debloque, compteur: String
+  }
+
+  /// Un badge et sa règle de déblocage (évaluée par `Progress.isUnlocked`).
+  public struct Badge: Decodable, Equatable, Sendable, Identifiable {
+    public let id: String
+    /// Nom de symbole SF.
+    public let icone: String
+    public let titre, description: String
+    /// consultes | statut | statuts | eggs | defis | serie | defi_score | quiz_record
+    public let type: String
+    public let seuil: Int?
+    public let valeur: String?
   }
 }

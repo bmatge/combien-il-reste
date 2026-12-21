@@ -1,0 +1,104 @@
+import XCTest
+
+/// Captures d'écran de la fiche App Store. Ne s'exécute que si SCREENSHOT_DIR
+/// est défini : voir `scripts/store_screenshots.sh`.
+final class StoreScreenshots: XCTestCase {
+  private var directory: URL!
+
+  override func setUpWithError() throws {
+    guard let path = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"], !path.isEmpty else {
+      throw XCTSkip("SCREENSHOT_DIR non défini")
+    }
+    directory = URL(fileURLWithPath: path)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    continueAfterFailure = false
+  }
+
+  @MainActor
+  func testCaptures() throws {
+    // 1. Accueil, progression vierge
+    let app = XCUIApplication()
+    app.launchArguments = ["-reset", "YES"]
+    app.launch()
+    let champ = app.textFields["defi-estimation"]
+    XCTAssertTrue(champ.waitForExistence(timeout: 15))
+    try shoot("01-accueil")
+
+    // Défi du jour relevé, pour lancer la série et un premier trophée
+    champ.tap()
+    champ.typeText("50000")
+    app.buttons["Valider"].tap()
+    XCTAssertTrue(app.staticTexts["1 jour de suite"].waitForExistence(timeout: 5))
+
+    // Quelques fiches consultées, pour peupler les trophées
+    for prenom in ["KEVIN", "YVETTE", "ADOLPHE", "CLAUDE", "BERNARD"] {
+      app.terminate()
+      app.launchArguments = ["-prenom", prenom]
+      app.launch()
+      XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15), prenom)
+    }
+
+    // 2. Fiche de Bernard
+    sleep(4) // le bandeau de badge se retire
+    try shoot("02-fiche")
+
+    // 3. Quotient de pouvoir et personnalités : le titre de la carte est amené sous l'en-tête
+    let pouvoir = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "Quotient de Pouvoir")).firstMatch
+    for _ in 0..<10 where !pouvoir.exists || pouvoir.frame.minY > app.frame.height * 0.8 {
+      app.swipeUp(velocity: .slow)
+    }
+    XCTAssertTrue(pouvoir.exists)
+    let cible = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2))
+    pouvoir.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+      .press(forDuration: 0.1, thenDragTo: cible, withVelocity: .slow, thenHoldForDuration: 0.5)
+    sleep(1)
+    try shoot("03-pouvoir")
+
+    // 4. Trophées
+    onglet("Trophées", in: app).tap()
+    sleep(2)
+    try shoot("04-trophees")
+
+    // 5. Quiz : la première question à choix multiples
+    onglet("Quiz", in: app).tap()
+    let joueur1 = app.textFields["joueur-1"]
+    XCTAssertTrue(joueur1.waitForExistence(timeout: 10))
+    app.buttons["Retirer le joueur 2"].tap()
+    joueur1.tap()
+    joueur1.typeText("Ana")
+    app.buttons["C'est parti !"].tap()
+    let estimation = app.textFields["estimation"]
+    let annee = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "^(19|20)[0-9]{2}$")).firstMatch
+    for round in 1...6 {
+      XCTAssertTrue(app.staticTexts["Round \(round)/6"].waitForExistence(timeout: 10))
+      if annee.exists || round == 6 { break }
+      estimation.tap()
+      estimation.typeText("50000")
+      app.buttons["OK"].tap()
+      app.buttons["Question suivante →"].tap()
+    }
+    sleep(1)
+    try shoot("05-quiz")
+
+    // 6. Carte à partager
+    app.terminate()
+    app.launchArguments = ["-prenom", "BERNARD", "-partage", "YES"]
+    app.launch()
+    XCTAssertTrue(app.buttons["partager-image"].waitForExistence(timeout: 15))
+    sleep(1)
+    try shoot("06-partage")
+  }
+
+  /// Onglet de la barre : en bas sur iPhone, en haut sur iPad.
+  @MainActor
+  private func onglet(_ titre: String, in app: XCUIApplication) -> XCUIElement {
+    let bouton = app.tabBars.buttons[titre]
+    return bouton.exists ? bouton : app.buttons[titre].firstMatch
+  }
+
+  @MainActor
+  private func shoot(_ name: String) throws {
+    let png = XCUIScreen.main.screenshot().pngRepresentation
+    try png.write(to: directory.appendingPathComponent("\(name).png"))
+  }
+}

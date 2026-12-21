@@ -20,6 +20,15 @@ final class ConsulterModel {
   private var searchTask: Task<Void, Never>?
   private var loadTask: Task<Void, Never>?
 
+  /// Revient à l'accueil.
+  func clear() {
+    searchTask?.cancel()
+    loadTask?.cancel()
+    suggestions = []
+    query = ""
+    state = .idle
+  }
+
   var stats: PrenomStats? {
     if case .found(let s) = state { return s }
     return nil
@@ -43,7 +52,7 @@ final class ConsulterModel {
   }
 
   /// Charge un prénom : suggestion choisie, saisie libre validée ou lien profond.
-  func select(_ prenom: String, store: StatsStore?) {
+  func select(_ prenom: String, store: StatsStore?, onFound: ((PrenomStats) -> Void)? = nil) {
     let key = Format.normalize(prenom)
     guard !key.isEmpty, let store else { return }
     searchTask?.cancel()
@@ -55,6 +64,7 @@ final class ConsulterModel {
       let found = try? await store.stats(for: key)
       guard !Task.isCancelled else { return }
       state = found.map(State.found) ?? .notFound
+      if let found { onFound?(found) }
     }
   }
 }

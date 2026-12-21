@@ -70,7 +70,10 @@ struct ShareCardView: View {
   private var landscape: some View {
     HStack(spacing: 0) {
       VStack(alignment: .leading, spacing: 14) {
-        Text(content.partage.surtitre).font(.system(size: 22, weight: .heavy)).foregroundStyle(Theme.gris)
+        HStack(spacing: 10) {
+          SkullLogo(size: 30, color: Theme.gris)
+          Text(content.partage.surtitre).font(.system(size: 22, weight: .heavy)).foregroundStyle(Theme.gris)
+        }
         Text(F.titleCase(stats.prenom))
           .font(.system(size: 72, weight: .black))
           .foregroundStyle(Theme.noir)
@@ -107,7 +110,10 @@ struct ShareCardView: View {
 
   private var square: some View {
     VStack(spacing: 0) {
-      Text(content.partage.surtitre).font(.system(size: 28, weight: .black)).foregroundStyle(Theme.gris)
+      HStack(spacing: 12) {
+        SkullLogo(size: 38, color: Theme.gris)
+        Text(content.partage.surtitre).font(.system(size: 28, weight: .black)).foregroundStyle(Theme.gris)
+      }
       Spacer(minLength: 0)
       Text(F.titleCase(stats.prenom))
         .font(.system(size: 96, weight: .black))

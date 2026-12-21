@@ -24,4 +24,12 @@ public struct WidgetData: Decodable, Sendable {
     let day = calendar.ordinality(of: .day, in: .year, for: date) ?? 1
     return prenoms[(day - 1) % prenoms.count]
   }
+
+  /// Prénom du défi du jour : décalé d'une demi-année par rapport au widget,
+  /// qui affiche le nombre de vivants de son propre prénom.
+  public func defiDuJour(_ date: Date, calendar: Calendar = .current) -> Entry? {
+    guard !prenoms.isEmpty else { return nil }
+    let day = calendar.ordinality(of: .day, in: .year, for: date) ?? 1
+    return prenoms[(day - 1 + prenoms.count / 2) % prenoms.count]
+  }
 }

@@ -36,9 +36,6 @@ targets:
         buildPhase: resources
       - path: ../shared/content.fr.json
         buildPhase: resources
-      - path: ../public/celebrites
-        type: folder
-        buildPhase: resources
     dependencies:
       - package: CombienKit
       - target: CombienWidget
@@ -83,6 +80,7 @@ targets:
     sources:
       - path: CombienWidget
       - path: CombienIlReste/Theme.generated.swift
+      - path: CombienIlReste/Views/Logo.swift
       - path: ../data/widget.json
         buildPhase: resources
     dependencies:

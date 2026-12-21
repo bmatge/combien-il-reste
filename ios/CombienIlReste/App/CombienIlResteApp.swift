@@ -30,7 +30,11 @@ struct RootView: View {
         QuizView()
           .tabItem { Label(app.content.app.onglets.quiz, systemImage: "target") }
           .tag(AppModel.Tab.quiz)
+        ProgresView()
+          .tabItem { Label(app.content.progres.onglet, systemImage: "trophy") }
+          .tag(AppModel.Tab.progres)
       }
+      .overlay(alignment: .top) { BadgeBanner() }
     }
   }
 }

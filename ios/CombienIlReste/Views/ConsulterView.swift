@@ -16,19 +16,11 @@ struct ConsulterView: View {
     NavigationStack {
       ScrollView {
         VStack(spacing: 20) {
-          HeaderView()
+          if model.state != .idle { HeaderView() }
 
           switch model.state {
           case .idle:
-            VStack(spacing: 14) {
-              Text(texts.videTitre).font(.title3)
-              Text(texts.videLignes.joined(separator: "\n"))
-                .font(.footnote)
-                .opacity(0.7)
-            }
-            .multilineTextAlignment(.center)
-            .foregroundStyle(Theme.gris)
-            .padding(.top, 32)
+            HomeView { choose($0) }
           case .loading:
             ProgressView(texts.chargement).padding(.top, 32)
           case .notFound:
@@ -55,6 +47,16 @@ struct ConsulterView: View {
       .navigationTitle(texts.titre)
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
+        ToolbarItem(placement: .principal) { BrandTitle(title: texts.titre) }
+        if model.state != .idle {
+          ToolbarItem(placement: .topBarLeading) {
+            Button {
+              withAnimation { model.clear() }
+            } label: {
+              Label("Accueil", systemImage: "house")
+            }
+          }
+        }
         if let stats = model.stats {
           ToolbarItem(placement: .topBarTrailing) {
             Button {
@@ -111,7 +113,7 @@ struct ConsulterView: View {
   }
 
   private func choose(_ prenom: String) {
-    model.select(prenom, store: app.store)
+    model.select(prenom, store: app.store) { app.progress.consulted($0, rules: app.rules) }
     isSearching = false
   }
 

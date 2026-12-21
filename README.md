@@ -50,7 +50,7 @@ combien-il-reste/
 ├── api/prenom.js                # API : lit stats.db, aucun calcul
 ├── src/                         # front React (textes et couleurs lus dans shared/)
 ├── tests/                       # tests web (node:test) sur shared/fixtures
-├── public/celebrites/           # photos des personnalités (web et iOS)
+├── public/celebrites/           # photos des personnalités (web seulement)
 └── ios/                         # app SwiftUI (projet XcodeGen)
     ├── CombienKit/              # package Swift : modèles, base, contenus, règles, quiz + tests
     ├── CombienIlReste/          # vues SwiftUI
@@ -65,7 +65,7 @@ combien-il-reste/
 | Statistiques | `data/stats.db` via `shared/stats/store.js` | `data/stats.db` via `CombienKit/StatsStore.swift` |
 | Textes, seuils, easter eggs, quiz | `shared/content.fr.json` | `shared/content.fr.json` |
 | Couleurs | `src/tokens.generated.css` / `.js` | `ios/CombienIlReste/Theme.generated.swift` |
-| Photos | `public/celebrites/` | `public/celebrites/` (référence de dossier) |
+| Photos | `public/celebrites/` | non embarquées (initiales à la place) |
 | Tests | `npm test` | `swift test` (mêmes fixtures) |
 
 Seule l'interface est écrite deux fois (React et SwiftUI).
@@ -229,7 +229,7 @@ vercel deploy
 
 ## App iOS
 
-App native SwiftUI, utilisable hors ligne : la base `stats.db`, les contenus et les photos sont embarqués (≈ 40 Mo).
+App native SwiftUI, utilisable hors ligne : la base `stats.db` et les contenus sont embarqués. Les photos des personnalités ne le sont pas : leurs droits de diffusion ne sont pas établis, l'app affiche des initiales.
 
 ```bash
 brew install xcodegen
@@ -242,11 +242,13 @@ open CombienIlReste.xcodeproj
 - **Tests** : `cd ios/CombienKit && swift test` (mêmes fixtures que le web), et le scheme `CombienIlReste` pour les tests d'interface.
 - **Lien profond** : `combien://prenom/GERARD`.
 - **Widget** « Prénom du jour » (petit et moyen) : lit `data/widget.json`.
-- En debug, `-prenom GERARD`, `-onglet quiz` et `-partage YES` en arguments de lancement ouvrent directement un écran (captures d'écran).
+- **Jeu** : défi du jour (une estimation par jour, série de jours consécutifs), badges et record solo au quiz. Les règles sont dans `CombienKit/Progression.swift`, les badges et leurs seuils dans `shared/content.fr.json`. La progression reste sur l'appareil (UserDefaults).
+- **Icône** : `python3 scripts/gen_app_icon.py` (tête de mort du logo, même tracé que le site).
+- En debug, `-prenom GERARD`, `-onglet quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran).
 
 Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleurs), puis les deux interfaces dans la même PR.
 
-**Avant publication sur l'App Store** : vérifier les droits de diffusion des photos de personnalités (provenance et licence non documentées), fournir une icône 1024 px, puis les captures d'écran.
+**Publication sur l'App Store** : textes de la fiche et captures d'écran dans `ios/AppStore/`.
 
 ## Quiz
 

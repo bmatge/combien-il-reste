@@ -6,12 +6,15 @@ import Observation
 @MainActor
 @Observable
 final class AppModel {
-  enum Tab: Hashable { case consulter, quiz }
+  enum Tab: Hashable { case consulter, quiz, progres }
 
   let content: Content
   let rules: Rules
   let store: StatsStore?
   let loadError: String?
+  let progress: ProgressStore
+  /// Prénoms du widget : sert au prénom du jour, au défi et au tirage au hasard.
+  let widgetData: WidgetData?
 
   var tab: Tab = .consulter
   /// Prénom demandé par un lien profond (`combien://prenom/GERARD`), à consommer par l'écran Consulter.
@@ -26,6 +29,8 @@ final class AppModel {
     }
     self.content = content
     self.rules = Rules(content: content)
+    self.progress = ProgressStore(badges: content.badges)
+    self.widgetData = bundle.url(forResource: "widget", withExtension: "json").flatMap { try? WidgetData.load(from: $0) }
 
     do {
       guard let dbURL = bundle.url(forResource: "stats", withExtension: "db") else {
@@ -42,8 +47,18 @@ final class AppModel {
     // Captures d'écran et tests : `-prenom GERARD` ouvre directement une fiche,
     // `-onglet quiz` l'onglet Quiz.
     pendingPrenom = UserDefaults.standard.string(forKey: "prenom")
-    if UserDefaults.standard.string(forKey: "onglet") == "quiz" { tab = .quiz }
+    switch UserDefaults.standard.string(forKey: "onglet") {
+    case "quiz": tab = .quiz
+    case "progres": tab = .progres
+    default: break
+    }
     #endif
+  }
+
+  /// Ouvre la fiche d'un prénom depuis n'importe quel onglet.
+  func show(_ prenom: String) {
+    tab = .consulter
+    pendingPrenom = prenom
   }
 
   /// `combien://prenom/GERARD`
@@ -51,7 +66,6 @@ final class AppModel {
     guard url.scheme == "combien", url.host == "prenom" else { return }
     let prenom = url.lastPathComponent.removingPercentEncoding ?? url.lastPathComponent
     guard !prenom.isEmpty, prenom != "/" else { return }
-    tab = .consulter
-    pendingPrenom = prenom
+    show(prenom)
   }
 }
