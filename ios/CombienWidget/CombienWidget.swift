@@ -62,7 +62,7 @@ struct PrenomWidgetView: View {
           .font(.system(size: 10, weight: .heavy))
           .foregroundStyle(Theme.gris)
       }
-      Text(Format.titleCase(p.prenom))
+      Text(Format.prenom(p.prenom))
         .font(.system(size: family == .systemSmall ? 24 : 30, weight: .black))
         .foregroundStyle(Theme.noir)
         .minimumScaleFactor(0.5)

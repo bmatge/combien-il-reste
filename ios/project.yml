@@ -16,7 +16,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.1.0"
-    CURRENT_PROJECT_VERSION: "4"
+    CURRENT_PROJECT_VERSION: "5"
     TARGETED_DEVICE_FAMILY: "1,2"
 
 packages:
@@ -34,9 +34,13 @@ targets:
         buildPhase: resources
       - path: ../data/widget.json
         buildPhase: resources
+      - path: ../shared/graphies.json
+        buildPhase: resources
       - path: ../shared/content.fr.json
         buildPhase: resources
       - path: ../shared/fetes.json
+        buildPhase: resources
+      - path: ../shared/variantes.json
         buildPhase: resources
     dependencies:
       - package: CombienKit
@@ -88,6 +92,8 @@ targets:
       - path: CombienIlReste/Theme.generated.swift
       - path: CombienIlReste/Views/Logo.swift
       - path: ../data/widget.json
+        buildPhase: resources
+      - path: ../shared/graphies.json
         buildPhase: resources
     dependencies:
       - package: CombienKit

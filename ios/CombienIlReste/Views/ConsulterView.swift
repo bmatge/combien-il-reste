@@ -33,7 +33,7 @@ struct ConsulterView: View {
             .foregroundStyle(Theme.gris)
             .padding(.top, 24)
           case .found(let stats):
-            ResultView(stats: stats)
+            ResultView(stats: stats, proches: model.proches) { choose($0) }
           }
 
           footer
@@ -142,7 +142,7 @@ struct ConsulterView: View {
             Button {
               choose(prenom)
             } label: {
-              Text(Format.titleCase(prenom))
+              Text(Format.prenom(prenom))
                 .font(.body)
                 .foregroundStyle(Theme.noir)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -205,7 +205,7 @@ struct HeaderView: View {
 
     TimelineView(.periodic(from: .now, by: 2.5)) { context in
       let tick = Int(context.date.timeIntervalSinceReferenceDate / 2.5)
-      let prenom = prenoms.isEmpty ? "" : Format.titleCase(prenoms[(start + tick) % prenoms.count])
+      let prenom = prenoms.isEmpty ? "" : Format.prenom(prenoms[(start + tick) % prenoms.count])
       HStack(spacing: 4) {
         Text(texts.accrocheAvant)
         Text(prenom)

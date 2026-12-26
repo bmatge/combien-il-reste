@@ -39,6 +39,17 @@ public enum Format {
     return out
   }
 
+  /// Graphies accentuées, `shared/graphies.json`, générées par `scripts/build_graphies.py`.
+  private static let graphies: [String: String] = Bundle.main.url(forResource: "graphies", withExtension: "json")
+    .flatMap { try? JSONDecoder().decode([String: String].self, from: Data(contentsOf: $0)) } ?? [:]
+
+  /// Prénom de la base tel qu'on l'affiche : GERARD → Gérard, JEAN-PIERRE → Jean-Pierre.
+  public static func prenom(_ cle: String) -> String { prenom(cle, graphies: graphies) }
+
+  static func prenom(_ cle: String, graphies: [String: String]) -> String {
+    graphies[cle] ?? titleCase(cle)
+  }
+
   /// Sans accents, en majuscules, sans espaces autour.
   public static func normalize(_ str: String) -> String {
     let scalars = str.decomposedStringWithCanonicalMapping.unicodeScalars

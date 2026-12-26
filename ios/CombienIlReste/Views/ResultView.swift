@@ -6,6 +6,8 @@ struct ResultView: View {
   @Environment(AppModel.self) private var app
   @Environment(\.horizontalSizeClass) private var sizeClass
   let stats: PrenomStats
+  let proches: [ConsulterModel.Proche]
+  let onSelect: (String) -> Void
 
   var body: some View {
     let rules = app.rules
@@ -18,7 +20,7 @@ struct ResultView: View {
       // En-tête : prénom, statut, nombre de vivants
       Card {
         VStack(spacing: 10) {
-          Text(Format.titleCase(stats.prenom))
+          Text(Format.prenom(stats.prenom))
             .font(.system(size: 40, weight: .black))
             .foregroundStyle(Theme.noir)
             .minimumScaleFactor(0.5)
@@ -37,6 +39,7 @@ struct ResultView: View {
           .font(.title3)
           .foregroundStyle(Theme.gris)
           .accessibilityElement(children: .combine)
+          if !proches.isEmpty { orthographesProches(content.resultat.orthographesProches) }
         }
         .padding(.vertical, 22)
         .padding(.horizontal, 16)
@@ -75,6 +78,32 @@ struct ResultView: View {
         Card { CelebritesView(celebrites: stats.celebrites, ageMedian: stats.ageMedian).padding(16) }
       }
     }
+  }
+
+  /// Sans total : un rapprochement discutable se voit et ne fausse aucun chiffre.
+  private func orthographesProches(_ titre: String) -> some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text(titre).font(.caption).foregroundStyle(Theme.gris)
+      FlowLayout(spacing: 6) {
+        ForEach(proches) { p in
+          Button { onSelect(p.prenom) } label: {
+            HStack(spacing: 5) {
+              Text(Format.prenom(p.prenom)).fontWeight(.semibold).foregroundStyle(Theme.noir)
+              Text(Format.number(p.vivants)).monospacedDigit().foregroundStyle(Theme.gris)
+            }
+            .font(.footnote)
+            .padding(.horizontal, 11)
+            .padding(.vertical, 7)
+            .background(Theme.creme, in: Capsule())
+            .overlay(Capsule().stroke(Theme.bordure))
+          }
+          .buttonStyle(.plain)
+          .accessibilityIdentifier("proche-\(p.prenom)")
+        }
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(.top, 10)
   }
 
   private func kpis(lointaine: Bool) -> [Kpi] {

@@ -268,4 +268,13 @@ final class SharedFixturesTests: XCTestCase {
     XCTAssertEqual(rows.map(\.qp), rows.map(\.qp).sorted(by: >))
     XCTAssertTrue(rows.allSatisfy { $0.qp > 0 })
   }
+
+  func testPrenomAccentue() throws {
+    let url = Self.root.appendingPathComponent("shared/graphies.json")
+    let g = try JSONDecoder().decode([String: String].self, from: Data(contentsOf: url))
+    let attendus = ["GERARD": "Gérard", "ETIENNE": "Étienne", "JEAN-FRANCOIS": "Jean-François", "KEVIN": "Kevin", "JEAN-PIERRE": "Jean-Pierre"]
+    for (cle, nom) in attendus { XCTAssertEqual(Format.prenom(cle, graphies: g), nom) }
+    // Un prénom affiché puis cherché doit retrouver sa fiche.
+    for (cle, nom) in g { XCTAssertEqual(Format.normalize(nom), cle) }
+  }
 }

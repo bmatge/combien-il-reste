@@ -124,7 +124,7 @@ public enum QuizBuilder {
     let rares = await pick(q.prenomsRares, count: q.nbRares)
 
     var questions = (rares + communs).map { s -> QuizQuestion in
-      let prenom = Format.titleCase(s.prenom)
+      let prenom = Format.prenom(s.prenom)
       return QuizQuestion(
         question: Format.fill(t.questionCombien, ["prenom": prenom]),
         kind: .estimate(prenom: prenom, actual: s.vivants)

@@ -6,4 +6,7 @@ Nouveau : les fêtes de vos contacts. Le jour de la Saint-Philippe, l'app vous d
 
 Tout est désactivé par défaut : touchez la cloche sur l'accueil pour l'activer. Vos contacts ne quittent jamais votre téléphone.
 
-Les chiffres intègrent aussi les prénoms donnés en 2025.
+Aussi dans cette version :
+• Les orthographes proches sur chaque fiche : de Christelle à Christel, Christèle ou Chrystelle.
+• Les prénoms retrouvent leurs accents : Gérard, René, Françoise.
+• Les chiffres intègrent les prénoms donnés en 2025.

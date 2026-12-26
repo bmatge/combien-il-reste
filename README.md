@@ -227,6 +227,8 @@ npm run build        # Build production
 npm run build:db     # Alias pour python scripts/build_db.py
 npm run build:appdb  # prenoms.db → stats.db + widget.json
 npm run build:fetes  # shared/fetes/ → shared/fetes.json
+npm run build:variantes  # orthographes proches, après build:appdb → shared/variantes.json
+python scripts/build_graphies.py  # accents affichés par l'app iOS → shared/graphies.json
 npm run gen:tokens   # shared/tokens.json → CSS, JS et Swift
 npm run gen:fixtures # régénère shared/fixtures
 npm test             # tests web sur shared/fixtures

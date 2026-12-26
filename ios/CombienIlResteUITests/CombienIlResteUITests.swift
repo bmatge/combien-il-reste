@@ -138,4 +138,18 @@ final class CombienIlResteUITests: XCTestCase {
     image.lifetime = .keepAlways
     add(image)
   }
+
+  /// Christelle propose Christel, qui ouvre sa propre fiche.
+  @MainActor
+  func testOrthographesProches() {
+    let app = XCUIApplication()
+    app.launchArguments = ["-prenom", "CHRISTELLE"]
+    app.launch()
+    let christel = app.buttons["proche-CHRISTEL"]
+    XCTAssertTrue(christel.waitForExistence(timeout: 15))
+    capture(app, "orthographes-proches")
+    christel.tap()
+    XCTAssertTrue(app.staticTexts["Christel"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["proche-CHRISTELLE"].waitForExistence(timeout: 5))
+  }
 }
