@@ -4,59 +4,59 @@
   "vivants_h": 64045,
   "vivants_f": 0,
   "total_naissances": 86980,
-  "deces_par_an": 2653,
-  "annee_extinction": 2050,
+  "deces_par_an": 1098,
+  "annee_extinction": 2084,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "M",
   "mixte": false,
   "pic_annee": 1948,
   "pic_naissances": 3510,
   "age_median": 69,
-  "age_moyen_deces": 73,
+  "age_moyen_deces": 65,
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 267
+      "total": 209
     },
     {
       "tranche": "10-19",
-      "total": 397
+      "total": 289
     },
     {
       "tranche": "20-29",
-      "total": 1261
+      "total": 831
     },
     {
       "tranche": "30-39",
-      "total": 2211
+      "total": 1192
     },
     {
       "tranche": "40-49",
-      "total": 5460
+      "total": 2666
     },
     {
       "tranche": "50-59",
-      "total": 12190
+      "total": 5788
     },
     {
       "tranche": "60-69",
-      "total": 23297
+      "total": 8467
     },
     {
       "tranche": "70-79",
-      "total": 37021
+      "total": 8014
     },
     {
       "tranche": "80-89",
-      "total": 36598
+      "total": 5187
     },
     {
       "tranche": "90-99",
-      "total": 12118
+      "total": 1692
     },
     {
       "tranche": "100+",
-      "total": 412
+      "total": 48
     }
   ],
   "quotient_pouvoir": 3.89,

@@ -259,14 +259,14 @@
   "kpis": [
     {
       "prenom": "JEAN",
-      "extinction_lointaine": true,
+      "extinction_lointaine": false,
       "taux_survie": 40,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "MARIE",
-      "extinction_lointaine": true,
+      "extinction_lointaine": false,
       "taux_survie": 40,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
