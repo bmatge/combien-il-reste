@@ -146,6 +146,18 @@ python scripts/build_db.py                 # auto-détecte les tables manquantes
 python scripts/build_db.py --full          # full rebuild
 ```
 
+### Veille mensuelle
+
+`scripts/build_veille.py` calcule, pour un mois, les décès enregistrés et les naissances **estimées** de chaque prénom. L'Insee ne publie pas les naissances mensuelles par prénom : on applique la part du prénom dans la dernière année connue au total mensuel des naissances.
+
+```bash
+python scripts/build_veille.py veille --nb 12   # douze derniers mois complets → veille/AAAA-MM.json
+```
+
+- Même périmètre des deux côtés : les décès de personnes nées à l'étranger, dans une collectivité d'outre-mer ou une ancienne colonie sont écartés.
+- Le fichier nominatif n'est jamais écrit sur le disque, et les décès du [fichier des oppositions](https://www.data.gouv.fr/datasets/fichier-des-personnes-decedees) sont exclus.
+- En cas d'anomalie (plus de 40 % d'écart avec le mois précédent, format modifié), rien n'est publié et le script renvoie le code 2.
+
 ## API
 
 | Endpoint | Description |
@@ -218,7 +230,7 @@ npm run build:fetes  # shared/fetes/ → shared/fetes.json
 npm run gen:tokens   # shared/tokens.json → CSS, JS et Swift
 npm run gen:fixtures # régénère shared/fixtures
 npm test             # tests web sur shared/fixtures
-python3 -m pytest tests  # lecture du fichier des décès
+python3 -m pytest tests  # lecture du fichier des décès, veille mensuelle
 ```
 
 ## Déploiement (Vercel)
