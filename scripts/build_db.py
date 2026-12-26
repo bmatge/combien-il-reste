@@ -18,6 +18,7 @@ import os
 import sys
 import sqlite3
 import unicodedata
+from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
 import numpy as np
 from pathlib import Path
@@ -186,121 +187,89 @@ def load_survie(conn):
     print(f"   {len(rows)} cohortes")
 
 
-def load_deces(conn, known_prenoms):
+def extract_deces(line: str) -> tuple[str, int, int] | None:
+    """Extrait (prenom, annee_naissance, annee_deces) d'une ligne du fichier des décès.
+
+    Seul le premier prénom compte, tel qu'il est écrit : c'est la règle de l'Insee
+    pour les naissances. « JEAN PIERRE » est un Jean, « JEAN-PIERRE » un Jean-Pierre.
+    Recoller les deux premiers prénoms surcompte les décès des composés (#9).
+    """
+    if len(line) < 162:
+        return None
+
+    # NOM*PRENOMS/ (positions 1-80)
+    _, sep, prenoms = line[0:80].partition("*")
+    tokens = prenoms.split("/")[0].split()
+    if not sep or not tokens:
+        return None
+    prenom = normalize_prenom(tokens[0])
+    if not all(p.isalpha() for p in prenom.split("-")):
+        return None
+
+    # Années de naissance (positions 82-85) et de décès (positions 155-158)
+    nais, deces = line[81:85], line[154:158]
+    if not (nais.isdigit() and deces.isdigit()):
+        return None
+    annee_nais, annee_deces = int(nais), int(deces)
+    if 1800 < annee_nais < 2026 and 1970 <= annee_deces <= 2026:
+        return (prenom, annee_nais, annee_deces)
+    return None
+
+
+def compter_deces(path: str) -> tuple[dict, dict, int]:
+    """Agrège un fichier annuel : décès par (prénom, année), par (prénom, âge), total."""
+    par_an = {}   # (prenom, annee_deces) -> (nombre, somme_ages)
+    par_age = {}  # (prenom, age) -> nombre
+    total = 0
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
+        for line in f:
+            rec = extract_deces(line)
+            if rec is None:
+                continue
+            prenom, annee_nais, annee_deces = rec
+            age = annee_deces - annee_nais
+            if age < 0 or age > 130:
+                continue
+            total += 1
+            n, s = par_an.get((prenom, annee_deces), (0, 0))
+            par_an[(prenom, annee_deces)] = (n + 1, s + age)
+            par_age[(prenom, age)] = par_age.get((prenom, age), 0) + 1
+    return par_an, par_age, total
+
+
+def load_deces(conn):
     """Source B — Fichier des personnes décédées (1970-2025)."""
     print("📊 [B] Chargement des décès...")
-    files = sorted(glob.glob(str(DATA_DIR / "deces" / "deces-*.txt")))
+    # Fichiers annuels seulement (deces-AAAA.txt), pas les mensuels ni trimestriels
+    files = [
+        p for p in sorted(glob.glob(str(DATA_DIR / "deces" / "deces-*.txt")))
+        if Path(p).stem.removeprefix("deces-").isdigit()
+    ]
     if not files:
         print("   ⚠️  Aucun fichier trouvé")
         return
 
-    # Build compound prenom lookup
-    compound_lookup = {}
-    for p in known_prenoms:
-        if not isinstance(p, str):
-            continue
-        if "-" in p:
-            parts = tuple(p.split("-"))
-            if len(parts) == 2:
-                compound_lookup[parts] = p
-
-    def extract_record(line):
-        """Extract (prenom, annee_naissance, annee_deces) from a death record line."""
-        if len(line) < 162:
-            return None
-        try:
-            # Prenom
-            part = line[0:80].strip()
-            if "*" not in part:
-                return None
-            after_star = part.split("*", 1)[1].strip()
-            if "/" in after_star:
-                after_star = after_star.split("/")[0].strip()
-            tokens = after_star.split()
-            if not tokens:
-                return None
-
-            first = normalize_prenom(tokens[0])
-
-            if "-" in first:
-                if not all(p.isalpha() for p in first.split("-")):
-                    return None
-                prenom = first
-            else:
-                if not first.isalpha():
-                    return None
-                # Try compound
-                if len(tokens) >= 2:
-                    second = normalize_prenom(tokens[1])
-                    compound = compound_lookup.get((first, second))
-                    if compound:
-                        prenom = compound
-                    else:
-                        prenom = first
-                else:
-                    prenom = first
-
-            # Date de naissance (positions 82-89, format AAAAMMJJ)
-            date_nais = line[81:89].strip()
-            annee_nais = int(date_nais[0:4]) if len(date_nais) >= 4 and date_nais[0:4].isdigit() else None
-
-            # Date de décès (positions 155-162, format AAAAMMJJ)
-            date_deces = line[154:162].strip()
-            annee_deces = int(date_deces[0:4]) if len(date_deces) >= 4 and date_deces[0:4].isdigit() else None
-
-            if annee_nais and annee_deces and 1800 < annee_nais < 2026 and 1970 <= annee_deces <= 2026:
-                return (prenom, annee_nais, annee_deces)
-        except (IndexError, ValueError):
-            pass
-        return None
-
-    # Process all files, aggregate in memory
-    deces_par_an = {}   # (prenom, annee_deces) -> (count, sum_ages)
-    deces_par_age = {}  # (prenom, age) -> count
+    deces_par_an = {}
+    deces_par_age = {}
     total_records = 0
-
-    for path in files:
-        basename = os.path.basename(path)
-        # Skip monthly/quarterly files
-        parts = basename.replace(".txt", "").split("-")
-        if len(parts) > 2:
-            continue
-        try:
-            year = int(parts[1])
-        except (IndexError, ValueError):
-            continue
-
-        print(f"   {basename}...")
-        with open(path, "r", encoding="utf-8", errors="replace") as f:
-            for line in f:
-                rec = extract_record(line)
-                if rec is None:
-                    continue
-                prenom, annee_nais, annee_deces = rec
-                age = annee_deces - annee_nais
-                if age < 0 or age > 130:
-                    continue
-
-                total_records += 1
-
-                key_an = (prenom, annee_deces)
-                if key_an in deces_par_an:
-                    c, s = deces_par_an[key_an]
-                    deces_par_an[key_an] = (c + 1, s + age)
-                else:
-                    deces_par_an[key_an] = (1, age)
-
-                key_age = (prenom, age)
-                deces_par_age[key_age] = deces_par_age.get(key_age, 0) + 1
+    # Un fichier par processus, en laissant deux cœurs libres
+    workers = max(1, (os.cpu_count() or 1) - 2)
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for path, (par_an, par_age, total) in zip(files, pool.map(compter_deces, files)):
+            print(f"   {os.path.basename(path)} : {total:,}")
+            total_records += total
+            for k, (n, s) in par_an.items():
+                n0, s0 = deces_par_an.get(k, (0, 0))
+                deces_par_an[k] = (n0 + n, s0 + s)
+            for k, n in par_age.items():
+                deces_par_age[k] = deces_par_age.get(k, 0) + n
 
     print(f"   {total_records:,} décès traités")
 
-    # Insert deces_par_an
     rows_an = [(k[0], k[1], v[0], v[1]) for k, v in deces_par_an.items()]
     conn.executemany("INSERT INTO deces_par_an VALUES (?,?,?,?)", rows_an)
     print(f"   {len(rows_an):,} lignes dans deces_par_an")
 
-    # Insert deces_par_age
     rows_age = [(k[0], k[1], v) for k, v in deces_par_age.items()]
     conn.executemany("INSERT INTO deces_par_age VALUES (?,?,?)", rows_age)
     print(f"   {len(rows_age):,} lignes dans deces_par_age")
@@ -533,14 +502,6 @@ def rebuild_table(conn, table_name):
     conn.execute(creates["meta"])
 
 
-def get_known_prenoms(conn):
-    """Get known prenoms from existing naissances table."""
-    if not table_exists(conn, "naissances"):
-        return set()
-    rows = conn.execute("SELECT DISTINCT prenom FROM naissances").fetchall()
-    return {r[0] for r in rows}
-
-
 def main():
     import argparse
     parser = argparse.ArgumentParser(description="Build prenoms.db")
@@ -597,8 +558,7 @@ def main():
 
     if "deces" in steps:
         rebuild_table(conn, "deces")
-        known = get_known_prenoms(conn)
-        load_deces(conn, known)
+        load_deces(conn)
         conn.commit()
 
     if "elus" in steps:

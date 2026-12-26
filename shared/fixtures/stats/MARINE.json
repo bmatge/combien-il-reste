@@ -4,8 +4,8 @@
   "vivants_h": 0,
   "vivants_f": 118624,
   "total_naissances": 119025,
-  "deces_par_an": 40,
-  "annee_extinction": 4992,
+  "deces_par_an": 41,
+  "annee_extinction": 4919,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "F",
   "mixte": false,
@@ -16,19 +16,19 @@
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 633
+      "total": 645
     },
     {
       "tranche": "10-19",
-      "total": 142
+      "total": 144
     },
     {
       "tranche": "20-29",
-      "total": 175
+      "total": 178
     },
     {
       "tranche": "30-39",
-      "total": 125
+      "total": 126
     },
     {
       "tranche": "40-49",
@@ -52,7 +52,7 @@
     },
     {
       "tranche": "90-99",
-      "total": 122
+      "total": 124
     },
     {
       "tranche": "100+",

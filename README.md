@@ -214,6 +214,7 @@ npm run build:appdb  # prenoms.db → stats.db + widget.json
 npm run gen:tokens   # shared/tokens.json → CSS, JS et Swift
 npm run gen:fixtures # régénère shared/fixtures
 npm test             # tests web sur shared/fixtures
+python3 -m pytest tests  # lecture du fichier des décès
 ```
 
 ## Déploiement (Vercel)
@@ -270,11 +271,11 @@ Accessible via `/quiz`. Mode multijoueur avec 3 types de questions :
 
 ## Biais et limites
 
-- Les naissances < 20 occurrences/an sont regroupées par l'INSEE
+- L'INSEE ne diffuse un prénom que s'il a été donné au moins 3 fois dans l'année, et arrondit les effectifs au multiple de 5
 - L'état civil est partiellement exhaustif avant 1946
 - Les décès à l'étranger sont partiellement couverts
 - Le fichier des naissances ne recense que les naissances en France (pas l'immigration)
-- Les prénoms composés (JEAN-PIERRE) sont reconstitués à partir du fichier des décès
+- Seul le premier prénom compte, tel qu'il est écrit : un composé saisi sans tiret (JEAN PIERRE) dans le fichier des décès est compté au prénom simple
 
 ## Licence
 

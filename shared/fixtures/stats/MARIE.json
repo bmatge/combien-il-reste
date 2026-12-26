@@ -4,59 +4,59 @@
   "vivants_h": 3947,
   "vivants_f": 902936,
   "total_naissances": 2257630,
-  "deces_par_an": 2183,
-  "annee_extinction": 2441,
+  "deces_par_an": 23220,
+  "annee_extinction": 2065,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "F",
   "mixte": false,
   "pic_annee": 1901,
   "pic_naissances": 53200,
   "age_median": 72,
-  "age_moyen_deces": 83,
+  "age_moyen_deces": 82,
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 729
+      "total": 2020
     },
     {
       "tranche": "10-19",
-      "total": 128
+      "total": 1085
     },
     {
       "tranche": "20-29",
-      "total": 246
+      "total": 2823
     },
     {
       "tranche": "30-39",
-      "total": 552
+      "total": 6623
     },
     {
       "tranche": "40-49",
-      "total": 1488
+      "total": 16640
     },
     {
       "tranche": "50-59",
-      "total": 4137
+      "total": 40070
     },
     {
       "tranche": "60-69",
-      "total": 14031
+      "total": 109584
     },
     {
       "tranche": "70-79",
-      "total": 53522
+      "total": 344032
     },
     {
       "tranche": "80-89",
-      "total": 112185
+      "total": 672252
     },
     {
       "tranche": "90-99",
-      "total": 68227
+      "total": 414195
     },
     {
       "tranche": "100+",
-      "total": 6139
+      "total": 35311
     }
   ],
   "quotient_pouvoir": 0.25,

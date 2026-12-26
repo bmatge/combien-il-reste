@@ -60,3 +60,7 @@ DerivedData/
 xcuserdata/
 ios/CombienIlReste/Info.plist
 ios/CombienWidget/Info.plist
+
+# Python
+__pycache__/
+.pytest_cache/
