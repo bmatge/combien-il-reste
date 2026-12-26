@@ -307,6 +307,18 @@
     { "id": "quiz5000", "icone": "trophy", "titre": "Statisticien en chef", "description": "Marquer 5 000 points en solo au quiz.", "type": "quiz_record", "seuil": 5000 }
   ],
 
+  "bienvenue": {
+    "titre": "Bienvenue",
+    "intro": "Combien de Gérard reste-t-il en France ? L'État a les chiffres, l'app fait le calcul.",
+    "lignes": [
+      { "icone": "magnifyingglass", "titre": "Cherchez un prénom", "detail": "Combien le portent encore, et en quelle année le dernier pourrait s'éteindre." },
+      { "icone": "target", "titre": "Jouez", "detail": "Un défi par jour, un quiz à plusieurs et des trophées à débloquer." },
+      { "icone": "bell.fill", "titre": "Restez au courant", "detail": "La fête de vos contacts, et les personnalités qui nous quittent. Rien n'est activé sans votre accord." }
+    ],
+    "choisir": "Choisir mes notifications",
+    "plus_tard": "Commencer",
+    "rappel": "Estimations d'après les données publiques de l'INSEE et du ministère de l'Intérieur."
+  },
   "nouveautes": {
     "titre": "Du nouveau",
     "intro": "L'app peut maintenant vous faire signe. Tout est désactivé tant que vous ne l'avez pas choisi.",

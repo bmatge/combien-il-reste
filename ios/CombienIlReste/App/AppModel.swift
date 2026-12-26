@@ -23,9 +23,10 @@ final class AppModel {
   let annonces = AnnoncesModel()
   private let notificationTaps = NotificationTaps()
 
-  /// Écran « Du nouveau » de la 1.1, montré une fois après une mise à jour.
-  private(set) var nouveautesAVoir = false
-  private static let cleNouveautes = "nouveautes.1.1"
+  /// Écran de présentation de la 1.1, montré une seule fois.
+  enum Presentation { case bienvenue, nouveautes }
+  private(set) var presentation: Presentation?
+  private static let clePresentation = "nouveautes.1.1"
 
   var tab: Tab = .consulter
   /// Prénom demandé par un lien profond (`combien://prenom/GERARD`), à consommer par l'écran Consulter.
@@ -56,14 +57,14 @@ final class AppModel {
     self.fetes = bundle.url(forResource: "fetes", withExtension: "json")
       .flatMap { try? FeteCalendar.load(from: $0) }
       .map { [store] in FetesModel(calendrier: $0, textes: content.notifications, store: store) }
-    if !UserDefaults.standard.bool(forKey: Self.cleNouveautes) {
-      nouveautesAVoir = ProgressStore.existe()
-      // Première installation : rien n'est « nouveau ».
-      if !nouveautesAVoir { UserDefaults.standard.set(true, forKey: Self.cleNouveautes) }
-    }
     #if DEBUG
-    if UserDefaults.standard.bool(forKey: "nouveautes") { nouveautesAVoir = true }
+    // `-reset YES` simule une première installation ; `-nouveautes.1.1 YES` ou `NO` force « déjà vu » ou « à voir ».
+    if UserDefaults.standard.bool(forKey: "reset") { UserDefaults.standard.removeObject(forKey: Self.clePresentation) }
     #endif
+    if !UserDefaults.standard.bool(forKey: Self.clePresentation) {
+      // Sans progression, l'app n'a jamais servi : rien n'y est « nouveau ».
+      presentation = ProgressStore.existe() ? .nouveautes : .bienvenue
+    }
     // Avant la fin du lancement, pour recevoir l'appui qui a ouvert l'app.
     notificationTaps.onPrenom = { [weak self] in self?.show($0) }
     notificationTaps.onAnnonce = { [weak self] recue in
@@ -114,9 +115,9 @@ final class AppModel {
     pendingPrenom = prenom
   }
 
-  func nouveautesVues() {
-    nouveautesAVoir = false
-    UserDefaults.standard.set(true, forKey: Self.cleNouveautes)
+  func presentationVue() {
+    presentation = nil
+    UserDefaults.standard.set(true, forKey: Self.clePresentation)
   }
 
   /// `combien://prenom/GERARD`

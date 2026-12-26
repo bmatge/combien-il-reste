@@ -15,7 +15,7 @@ Résultat : vous tapez **YVETTE**, vous apprenez qu'il en reste 87 000, qu'elles
 ## Stack technique
 
 - **Web** : React + Vite + Tailwind CSS + Recharts, API serverless (Vercel) ou conteneur Node
-- **iOS** : app native SwiftUI (iOS 17+), hors ligne, sans serveur — voir [App iOS](#app-ios)
+- **iOS** : app native SwiftUI (iOS 17+), statistiques embarquées, annonces par CloudKit — voir [App iOS](#app-ios)
 - **Données** : 4 sources INSEE/Intérieur pré-traitées, puis **statistiques pré-calculées** dans une base SQLite compacte lue par le web **et** par iOS
 
 ## Architecture
@@ -248,7 +248,7 @@ vercel deploy
 
 ## App iOS
 
-App native SwiftUI, utilisable hors ligne : la base `stats.db` et les contenus sont embarqués. Les photos des personnalités ne le sont pas : leurs droits de diffusion ne sont pas établis, l'app affiche des initiales.
+App native SwiftUI. Les statistiques se consultent hors ligne : la base `stats.db` et les contenus sont embarqués. Les photos des personnalités ne le sont pas : leurs droits de diffusion ne sont pas établis, l'app affiche des initiales.
 
 ```bash
 brew install xcodegen
@@ -263,8 +263,10 @@ open CombienIlReste.xcodeproj
 - **Widget** « Prénom du jour » (petit et moyen) : lit `data/widget.json`.
 - **Jeu** : défi du jour (une estimation par jour, série de jours consécutifs), badges et record solo au quiz. Les règles sont dans `CombienKit/Progression.swift`, les badges et leurs seuils dans `shared/content.fr.json`. La progression reste sur l'appareil (UserDefaults).
 - **Fêtes des contacts** : une notification locale le jour J, désactivée par défaut. Prénoms et surnoms sont lus sur l'appareil et n'en sortent pas. Rapprochement et planification dans `CombienKit/Fetes.swift`. Une variante (Cathy) est annoncée comme fête « approchante » ; un prénom composé sans fête propre est à confirmer.
+- **Un de moins** : annonces de disparitions lues dans la base publique CloudKit de l'app, et notifiées par Apple aux abonnés (`App/AnnoncesModel.swift`). Désactivé par défaut ; l'abonnement demande un compte iCloud. Sans réseau, la dernière liste lue reste affichée.
+- **Présentation** : « Bienvenue » à la première installation, « Du nouveau » après une mise à jour depuis la 1.0, une seule fois (`Views/PresentationView.swift`).
 - **Icône** : `python3 scripts/gen_app_icon.py` (tête de mort du logo, même tracé que le site).
-- En debug, `-prenom GERARD`, `-onglet quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses.
+- En debug, `-prenom GERARD`, `-onglet quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses, `-annonces YES` la base CloudKit par une annonce fictive, et `-nouveautes.1.1 YES` écarte l'écran de présentation.
 
 Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleurs), puis les deux interfaces dans la même PR.
 

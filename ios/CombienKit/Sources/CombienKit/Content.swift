@@ -21,7 +21,7 @@ public struct Content: Decodable, Sendable {
   public let progres: Progres
   public let badges: [Badge]
   public let notifications: Notifications
-  public let nouveautes: Nouveautes
+  public let bienvenue, nouveautes: Nouveautes
 
   public static func load(from url: URL) throws -> Content {
     try JSONDecoder.combien.decode(Content.self, from: Data(contentsOf: url))

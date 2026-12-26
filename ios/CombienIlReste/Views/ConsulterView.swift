@@ -8,8 +8,8 @@ struct ConsulterView: View {
   @FocusState private var isSearching: Bool
   @State private var showMethode = false
   @State private var showNotifications = false
-  @State private var showNouveautes = false
-  /// « Choisir mes notifications » : à ouvrir une fois « Du nouveau » refermé.
+  @State private var presentation: AppModel.Presentation?
+  /// « Choisir mes notifications » : à ouvrir une fois la présentation refermée.
   @State private var versNotifications = false
   @State private var shareStats: PrenomStats?
 
@@ -86,7 +86,9 @@ struct ConsulterView: View {
       .toolbarBackground(.visible, for: .navigationBar)
       .onChange(of: model.query) { model.queryChanged(store: app.store) }
       // Pas par-dessus une fiche demandée par une notification ou un lien : ce sera au prochain lancement.
-      .onAppear { showNouveautes = app.nouveautesAVoir && app.pendingPrenom == nil && model.state == .idle }
+      .onAppear {
+        if app.pendingPrenom == nil, model.state == .idle { presentation = app.presentation }
+      }
       .onChange(of: app.pendingPrenom, initial: true) { openPending() }
       #if DEBUG
       // Captures d'écran : `-partage YES` ouvre la feuille de partage dès la fiche chargée.
@@ -95,12 +97,12 @@ struct ConsulterView: View {
       }
       #endif
       .sheet(isPresented: $showMethode) { MethodeView() }
-      .sheet(isPresented: $showNouveautes) {
+      .sheet(item: $presentation) {
         if versNotifications { showNotifications = true }
         versNotifications = false
       } content: {
-        NouveautesView { versNotifications = true }
-          .onAppear { app.nouveautesVues() }
+        PresentationView(genre: $0) { versNotifications = true }
+          .onAppear { app.presentationVue() }
       }
       .sheet(isPresented: $showNotifications) {
         if let fetes = app.fetes { NotificationsView(fetes: fetes) }
@@ -202,7 +204,7 @@ struct ConsulterView: View {
     guard let prenom = app.pendingPrenom else { return }
     app.pendingPrenom = nil
     showNotifications = false
-    showNouveautes = false
+    presentation = nil
     choose(prenom)
   }
 }

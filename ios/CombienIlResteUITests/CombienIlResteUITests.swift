@@ -2,6 +2,9 @@ import XCTest
 
 /// Parcours minimal : rechercher « Yvette », voir le nombre de vivants, ouvrir le partage.
 final class CombienIlResteUITests: XCTestCase {
+  /// L'écran de présentation, déjà vu, ne couvre pas le parcours testé.
+  private let dejaVu = ["-nouveautes.1.1", "YES"]
+
   override func setUp() {
     continueAfterFailure = false
   }
@@ -9,6 +12,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testRechercheYvettePuisPartage() {
     let app = XCUIApplication()
+    app.launchArguments = dejaVu
     app.launch()
 
     let search = app.searchFields.firstMatch
@@ -29,7 +33,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testPartieDeQuizComplete() {
     let app = XCUIApplication()
-    app.launchArguments = ["-onglet", "quiz", "-reset", "YES"]
+    app.launchArguments = dejaVu + ["-onglet", "quiz", "-reset", "YES"]
     app.launch()
 
     let joueur1 = app.textFields["joueur-1"]
@@ -73,7 +77,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testDefiDuJourEtBadge() {
     let app = XCUIApplication()
-    app.launchArguments = ["-reset", "YES"]
+    app.launchArguments = dejaVu + ["-reset", "YES"]
     app.launch()
 
     let champ = app.textFields["defi-estimation"]
@@ -97,7 +101,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testFetesDesContacts() {
     let app = XCUIApplication()
-    app.launchArguments = ["-reset", "YES", "-contacts", "Philippe,Philippe,Cathy,Jean-Pierre,Zzz", "-jour", "2027-04-01"]
+    app.launchArguments = dejaVu + ["-reset", "YES", "-contacts", "Philippe,Philippe,Cathy,Jean-Pierre,Zzz", "-jour", "2027-04-01"]
     app.launch()
 
     let bouton = app.buttons["notifications"]
@@ -138,7 +142,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testUnDeMoins() {
     let app = XCUIApplication()
-    app.launchArguments = ["-reset", "YES", "-annonces", "YES", "-prenom", "GERARD"]
+    app.launchArguments = dejaVu + ["-reset", "YES", "-annonces", "YES", "-prenom", "GERARD"]
     app.launch()
     XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15))
     let lien = app.descendants(matching: .any)["disparu-lien"].firstMatch
@@ -148,7 +152,7 @@ final class CombienIlResteUITests: XCTestCase {
     capture(app, "un-de-moins-fiche")
 
     app.terminate()
-    app.launchArguments = ["-reset", "YES", "-annonces", "YES"]
+    app.launchArguments = dejaVu + ["-reset", "YES", "-annonces", "YES"]
     app.launch()
     XCTAssertTrue(app.buttons["notifications"].waitForExistence(timeout: 10))
     app.buttons["notifications"].tap()
@@ -167,7 +171,7 @@ final class CombienIlResteUITests: XCTestCase {
     for (i, (genre, fermee)) in [("fete", false), ("annonce", false), ("fete", true)].enumerated() {
       let cas = "\(genre), app fermée : \(fermee)"
       let app = XCUIApplication()
-      app.launchArguments = ["-annonces", "YES", "-notification", genre]
+      app.launchArguments = dejaVu + ["-annonces", "YES", "-notification", genre]
       app.launch()
       let alerte = springboard.alerts.firstMatch
       if alerte.waitForExistence(timeout: i == 0 ? 15 : 1) { alerte.buttons.element(boundBy: alerte.buttons.count - 1).tap() }
@@ -189,14 +193,41 @@ final class CombienIlResteUITests: XCTestCase {
     }
   }
 
-  /// « Du nouveau » : mène aux notifications, et ne revient pas au lancement suivant.
+  /// Première installation : « Bienvenue », une seule fois, et l'app en premier.
+  @MainActor
+  func testBienvenue() {
+    let app = XCUIApplication()
+    app.launchArguments = ["-reset", "YES"]
+    app.launch()
+    let commencer = app.buttons["presentation-fermer"]
+    XCTAssertTrue(commencer.waitForExistence(timeout: 15))
+    XCTAssertTrue(app.staticTexts["Bienvenue"].exists)
+    capture(app, "bienvenue")
+    commencer.tap()
+    XCTAssertTrue(app.textFields["defi-estimation"].waitForExistence(timeout: 5))
+
+    app.terminate()
+    app.launchArguments = []
+    app.launch()
+    XCTAssertTrue(app.buttons["notifications"].waitForExistence(timeout: 10))
+    XCTAssertFalse(commencer.waitForExistence(timeout: 2), "montré une seule fois")
+  }
+
+  /// Mise à jour depuis la 1.0 : « Du nouveau » mène aux notifications, et ne revient pas.
   @MainActor
   func testNouveautes() {
     let app = XCUIApplication()
-    app.launchArguments = ["-nouveautes", "YES"]
+    // Une fiche consultée laisse la progression qu'aurait laissée la 1.0
+    app.launchArguments = dejaVu + ["-prenom", "YVETTE"]
     app.launch()
-    let choisir = app.buttons["nouveautes-choisir"]
+    XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15))
+
+    app.terminate()
+    app.launchArguments = ["-nouveautes.1.1", "NO"]
+    app.launch()
+    let choisir = app.buttons["presentation-choisir"]
     XCTAssertTrue(choisir.waitForExistence(timeout: 15))
+    XCTAssertTrue(app.staticTexts["Du nouveau"].exists)
     capture(app, "nouveautes")
     choisir.tap()
     XCTAssertTrue(app.switches["fetes-actives"].waitForExistence(timeout: 5), "l'écran des notifications s'ouvre")
@@ -220,7 +251,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testOrthographesProches() {
     let app = XCUIApplication()
-    app.launchArguments = ["-prenom", "CHRISTELLE"]
+    app.launchArguments = dejaVu + ["-prenom", "CHRISTELLE"]
     app.launch()
     let christel = app.buttons["proche-CHRISTEL"]
     XCTAssertTrue(christel.waitForExistence(timeout: 15))
