@@ -1,1 +1,1 @@
-Première version.
+Des chiffres plus justes : les décès des prénoms composés étaient surestimés, et ceux des prénoms simples sous-estimés. Les Jean, les Marie et les Jean-Pierre retrouvent leur vrai rythme de disparition et une année d'extinction corrigée.
