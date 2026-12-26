@@ -7,28 +7,32 @@ set -euo pipefail
 cd "$(dirname "$0")/../ios"
 OUT="$PWD/AppStore/screenshots"
 
-capture() { # <dossier> <type de simulateur>
-  local dir="$OUT/$1"
-  SIM=$(xcrun simctl create "combien-il-reste-captures-$1" "$2")
+capture() ( # <dossier> <type de simulateur>
+  dir="$OUT/$1"
+  SIM=$(xcrun simctl create "combien-il-reste-captures-$1" "$2" 2>/dev/null)
+  trap 'xcrun simctl shutdown "$SIM" >/dev/null 2>&1 || true; xcrun simctl delete "$SIM"' EXIT
   xcrun simctl boot "$SIM"
   xcrun simctl bootstatus "$SIM" >/dev/null
   xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 \
     --wifiBars 3 --cellularBars 4 --dataNetwork wifi
-  rm -rf "$dir"
+  rm -rf "$dir" "build/captures-$1.xcresult"
   TEST_RUNNER_SCREENSHOT_DIR="$dir" xcodebuild -project CombienIlReste.xcodeproj -scheme CombienIlReste \
-    -destination "id=$SIM" -derivedDataPath build \
-    -only-testing:CombienIlResteUITests/StoreScreenshots -quiet test
-  xcrun simctl shutdown "$SIM" >/dev/null 2>&1 || true
-  xcrun simctl delete "$SIM"
-  SIM=""
+    -destination "id=$SIM" -derivedDataPath build -resultBundlePath "build/captures-$1.xcresult" \
+    -only-testing:CombienIlResteUITests/StoreScreenshots -quiet test-without-building
   echo "✓ $1 : $(ls "$dir" | wc -l | tr -d ' ') captures"
-}
+)
 
-SIM=""
-trap '[ -z "$SIM" ] || { xcrun simctl shutdown "$SIM"; xcrun simctl delete "$SIM"; } >/dev/null 2>&1 || true' EXIT
 xcodegen >/dev/null
+xcodebuild -project CombienIlReste.xcodeproj -scheme CombienIlReste \
+  -destination "generic/platform=iOS Simulator" -derivedDataPath build -quiet build-for-testing
+
+# Une compilation, puis les formats en parallèle.
 ONLY="${1:-}"
-run() { [ -n "$ONLY" ] && [ "$ONLY" != "$1" ] || capture "$@"; }
+PIDS=()
+run() { [ -n "$ONLY" ] && [ "$ONLY" != "$1" ] || { capture "$@" & PIDS+=($!); }; }
 run iphone-6.9 "iPhone 17 Pro Max"
 run iphone-6.3 "iPhone 17 Pro"
 run ipad-13 "iPad Pro 13-inch (M5)"
+CODE=0
+for pid in "${PIDS[@]}"; do wait "$pid" || CODE=1; done
+exit $CODE

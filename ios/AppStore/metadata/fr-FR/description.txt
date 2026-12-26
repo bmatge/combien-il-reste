@@ -16,13 +16,14 @@ POUR JOUER
 • Un widget « Prénom du jour » pour l'écran d'accueil.
 
 POUR N'OUBLIER PERSONNE
-• Une notification le jour de la fête de vos contacts, avec le nombre de porteurs encore en vie. En option, désactivée par défaut.
-• Vous choisissez l'heure, les personnes à fêter et la date de chaque fête.
+• Fêtes de vos contacts : une notification le jour J, avec le nombre de porteurs encore en vie. Vous choisissez l'heure, les personnes à fêter et la date de chaque fête.
+• Un de moins : une annonce quand une personnalité disparaît, et sa place sur la fiche de son prénom.
+Ces deux notifications sont en option, désactivées par défaut.
 
 DES DONNÉES PUBLIQUES
 Les chiffres viennent de quatre jeux de données de l'État, diffusés sous Licence Ouverte 2.0 : le fichier des prénoms et les estimations de population de l'INSEE, le fichier des personnes décédées, et le Répertoire national des élus du ministère de l'Intérieur. Ce n'est pas un recensement : c'est une estimation statistique, expliquée dans l'app.
 
-SANS COMPTE NI CONNEXION
-L'app fonctionne hors ligne. Elle ne collecte aucune donnée, n'affiche aucune publicité et ne contient aucun achat intégré. Les prénoms que vous cherchez et ceux de vos contacts ne quittent pas votre appareil.
+VOS PRÉNOMS RESTENT CHEZ VOUS
+Pas de compte à créer, pas de publicité, pas d'achat intégré, pas de mesure d'audience. Les prénoms que vous cherchez et ceux de vos contacts ne quittent pas votre appareil. Les statistiques sont dans l'app et se consultent sans connexion ; seules les annonces « Un de moins » passent par iCloud.
 
 Cette app n'est pas un service de l'État. Toute ressemblance avec un Gérard de votre entourage est purement statistique.

@@ -31,8 +31,8 @@ y joue le parcours `CombienIlResteUITests/StoreScreenshots`, puis le supprime.
 | `iphone-6.3/` | iPhone 17 Pro | 1206 × 2622 |
 | `ipad-13/` | iPad Pro 13 pouces | 2064 × 2752 |
 
-Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trophées, quiz, carte à partager, fêtes des contacts (carnet fictif). Le parcours fige la date au
-19 février (`-jour 2027-02-19`) : le prénom du jour est Bertrand, le défi porte sur Manon.
+Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trophées, quiz, carte à partager, notifications, fêtes des contacts (carnet fictif). Le parcours fige la date au
+19 février (`-jour 2027-02-19`) : le prénom du jour est Berthe, le défi porte sur Magali.
 
 ## Bannières
 
@@ -54,24 +54,27 @@ Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trop
 
 ## Confidentialité de l'app
 
-Réponse au questionnaire : **aucune donnée collectée**. L'app n'ouvre aucune connexion réseau ; la
-progression reste dans `UserDefaults` (déclaré dans `PrivacyInfo.xcprivacy`, motif `CA92.1`).
+Ce que l'app fait depuis la 1.1.0 :
 
-Depuis la 1.1.0, l'app peut lire les prénoms et surnoms des contacts, si l'utilisateur l'active. La réponse
-ne change pas : Apple ne compte comme « collectées » que les données qui sortent de l'appareil.
+- **Contacts** : prénoms et surnoms lus sur l'appareil, si l'utilisateur l'active. Rien n'en sort : Apple ne les
+  compte donc pas comme « collectés ».
+- **Annonces « Un de moins »** : l'app lit une base publique CloudKit et, sur demande, y enregistre un abonnement.
+  Elle n'envoie aucune donnée de l'utilisateur. CloudKit crée toutefois, pour chaque compte iCloud, un identifiant
+  aléatoire propre à cette app, visible dans la console du développeur.
+- **Progression et réglages** : dans `UserDefaults`, motif `CA92.1`.
 
-La politique de confidentialité en ligne doit être mise à jour **avant** la soumission de la 1.1.0. Section à
-ajouter après « Ce qui reste sur votre appareil » :
+Apple demande de déclarer ce que l'éditeur collecte par CloudKit, sans trancher le cas de cet identifiant. Réponse
+retenue, par prudence, et reprise dans `PrivacyInfo.xcprivacy` :
 
-> **Fêtes de vos contacts**
->
-> Cette fonction est facultative et désactivée par défaut. Si vous l'activez, l'app demande l'accès à vos
-> contacts et lit seulement leurs prénoms et surnoms, pour vous rappeler leur fête. La lecture et le calcul se
-> font sur votre appareil ; rien n'est envoyé à l'éditeur de l'app ni à un tiers. L'app ne garde pas de copie de
-> votre carnet : elle conserve vos réglages (heure, dates choisies, prénoms et contacts à ne pas fêter) et iOS
-> garde les prochaines notifications, qui contiennent des prénoms.
->
-> Vous pouvez désactiver la fonction dans l'app, ou retirer l'accès aux contacts dans les Réglages d'iOS.
+| Question | Réponse |
+|---|---|
+| Collectez-vous des données ? | Oui |
+| Type de données | Identifiants → **ID utilisateur**, rien d'autre |
+| Utilisation | **Fonctionnalité de l'app** seulement |
+| Associées à l'identité de l'utilisateur ? | Non |
+| Utilisées pour le suivi ? | Non |
+
+La politique de confidentialité en ligne doit décrire les contacts et les annonces **avant** la soumission.
 
 ## Classification par âge
 
@@ -82,7 +85,8 @@ et d'années de décès de personnalités publiques. Résultat attendu : 4+.
 ## Notes pour la vérification
 
 ```
-L'app ne demande ni compte ni connexion : elle fonctionne entièrement hors ligne.
+L'app ne demande pas de compte. Les statistiques sont embarquées et se consultent hors ligne ; seules
+les annonces « Un de moins » utilisent le réseau, par CloudKit.
 
 Elle présente des statistiques par prénom, calculées à partir de données publiques françaises
 diffusées sous Licence Ouverte 2.0 (fichier des prénoms, estimations de population et fichier des
@@ -92,11 +96,17 @@ sources et la méthode sont rappelées en bas de chaque fiche.
 Les personnalités citées sont des personnalités publiques décédées, avec leurs années de naissance
 et de décès. L'app n'affiche aucune photo.
 
-Nouveau dans la version 1.1.0 : une notification locale le jour de la fête des contacts. Elle est
-désactivée par défaut. Pour l'essayer : toucher la cloche en haut de l'accueil, activer « Fêtes de
-vos contacts », puis accepter les notifications et l'accès aux contacts. L'app lit seulement les
-prénoms et surnoms, sur l'appareil ; rien n'est transmis. Un contact prénommé « Philippe » apparaît
-dans les prochaines fêtes, au 3 mai.
+Nouveau dans la version 1.1.0 : deux notifications facultatives, désactivées par défaut. Pour les
+essayer, toucher la cloche en haut de l'accueil.
+
+1. « Fêtes de vos contacts » : notification locale le jour de la fête. L'app lit seulement les prénoms
+et surnoms, sur l'appareil ; rien n'est transmis. Un contact prénommé « Philippe » apparaît dans
+« Prochaines fêtes », au 3 mai.
+
+2. « Un de moins » : quand une personnalité publique décède, l'éditeur publie une annonce dans la base
+publique CloudKit de l'app, et Apple l'envoie aux abonnés. L'abonnement demande que l'appareil soit
+connecté à iCloud. Les annonces sont rédigées par l'éditeur seul ; les utilisateurs ne peuvent rien
+publier. Elles sont occasionnelles : il est normal de n'en recevoir aucune pendant la vérification.
 
 Pour essayer le reste : saisir « Gérard » dans la recherche, relever le défi du jour sur l'accueil, puis
 lancer une partie de quiz à un joueur.
