@@ -14,6 +14,7 @@ struct ResultView: View {
     let content = app.content
     let egg = rules.easterEgg(prenom: stats.prenom, stats: stats)
     let lointaine = rules.isExtinctionLointaine(stats.anneeExtinction)
+    let disparus = app.annonces.liste.completer(stats)
     let hasPouvoir = stats.quotientPouvoir != nil || stats.nbElusTotal > 0
 
     VStack(spacing: 16) {
@@ -74,8 +75,8 @@ struct ResultView: View {
         Card { PouvoirView(stats: stats).padding(16) }
       }
 
-      if !stats.celebrites.isEmpty {
-        Card { CelebritesView(celebrites: stats.celebrites, ageMedian: stats.ageMedian).padding(16) }
+      if !disparus.isEmpty {
+        Card { CelebritesView(disparus: disparus, ageMedian: stats.ageMedian).padding(16) }
       }
     }
   }
@@ -242,13 +243,13 @@ struct PouvoirView: View {
 /// « Ils nous ont quittés » : personnalités décédées portant ce prénom.
 struct CelebritesView: View {
   @Environment(AppModel.self) private var app
-  let celebrites: [Celebrite]
+  let disparus: [Disparu]
   let ageMedian: Int?
   @State private var showAll = false
 
   var body: some View {
     let c = app.content.celebrites
-    let visible = showAll ? celebrites : Array(celebrites.prefix(c.visibles))
+    let visible = showAll ? disparus : Array(disparus.prefix(c.visibles))
 
     VStack(alignment: .leading, spacing: 10) {
       SectionTitle(text: c.titre)
@@ -258,34 +259,53 @@ struct CelebritesView: View {
           .foregroundStyle(Theme.gris)
       }
 
-      ForEach(Array(visible.enumerated()), id: \.offset) { _, celeb in
-        HStack(spacing: 12) {
-          CelebAvatar(name: celeb.nomComplet)
-          VStack(alignment: .leading, spacing: 2) {
-            Text(celeb.nomComplet)
-              .font(.subheadline.weight(.semibold))
-              .foregroundStyle(Theme.noir)
-              .lineLimit(1)
-            Text(detail(celeb)).font(.caption).foregroundStyle(Theme.gris).lineLimit(1)
-          }
-          Spacer(minLength: 4)
-          if let tag = app.rules.longevity(ageDeces: celeb.ageDeces, ageMedian: ageMedian) {
-            Text(tag.text)
-              .font(.caption.weight(.medium))
-              .foregroundStyle(Theme.color(tag.couleur))
-              .fixedSize()
-          }
+      ForEach(Array(visible.enumerated()), id: \.offset) { _, d in
+        if let lien = d.lien {
+          Link(destination: lien) { ligne(d.celebrite, lien: true) }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("disparu-lien")
+        } else {
+          ligne(d.celebrite, lien: false)
         }
-        .accessibilityElement(children: .combine)
       }
 
-      if celebrites.count > c.visibles, !showAll {
-        Button("+ \(celebrites.count - c.visibles) autres") {
+      if disparus.count > c.visibles, !showAll {
+        Button("+ \(disparus.count - c.visibles) autres") {
           withAnimation { showAll = true }
         }
         .font(.caption)
       }
     }
+  }
+
+  private func ligne(_ celeb: Celebrite, lien: Bool) -> some View {
+    HStack(spacing: 12) {
+      CelebAvatar(name: celeb.nomComplet)
+      VStack(alignment: .leading, spacing: 2) {
+        HStack(spacing: 4) {
+          Text(celeb.nomComplet)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Theme.noir)
+            .lineLimit(1)
+          if lien {
+            Image(systemName: "arrow.up.right")
+              .font(.caption2.weight(.semibold))
+              .foregroundStyle(Theme.bleu)
+              .accessibilityHidden(true)
+          }
+        }
+        Text(detail(celeb)).font(.caption).foregroundStyle(Theme.gris).lineLimit(1)
+      }
+      Spacer(minLength: 4)
+      if let tag = app.rules.longevity(ageDeces: celeb.ageDeces, ageMedian: ageMedian) {
+        Text(tag.text)
+          .font(.caption.weight(.medium))
+          .foregroundStyle(Theme.color(tag.couleur))
+          .fixedSize()
+      }
+    }
+    .contentShape(Rectangle())
+    .accessibilityElement(children: .combine)
   }
 
   private func detail(_ c: Celebrite) -> String {

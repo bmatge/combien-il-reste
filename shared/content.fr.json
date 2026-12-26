@@ -307,11 +307,47 @@
     { "id": "quiz5000", "icone": "trophy", "titre": "Statisticien en chef", "description": "Marquer 5 000 points en solo au quiz.", "type": "quiz_record", "seuil": 5000 }
   ],
 
+  "bienvenue": {
+    "titre": "Bienvenue",
+    "intro": "Combien de Gérard reste-t-il en France ? L'État a les chiffres, l'app fait le calcul.",
+    "lignes": [
+      { "icone": "magnifyingglass", "titre": "Cherchez un prénom", "detail": "Combien le portent encore, et en quelle année le dernier pourrait s'éteindre." },
+      { "icone": "target", "titre": "Jouez", "detail": "Un défi par jour, un quiz à plusieurs et des trophées à débloquer." },
+      { "icone": "bell.fill", "titre": "Restez au courant", "detail": "La fête de vos contacts, et les personnalités qui nous quittent. Rien n'est activé sans votre accord." }
+    ],
+    "choisir": "Choisir mes notifications",
+    "plus_tard": "Commencer",
+    "rappel": "Estimations d'après les données publiques de l'INSEE et du ministère de l'Intérieur."
+  },
+  "nouveautes": {
+    "titre": "Du nouveau",
+    "intro": "L'app peut maintenant vous faire signe. Tout est désactivé tant que vous ne l'avez pas choisi.",
+    "lignes": [
+      { "icone": "gift.fill", "titre": "Les fêtes de vos contacts", "detail": "Un rappel le jour J, avec le nombre de Philippe qu'il reste à fêter." },
+      { "icone": "leaf.fill", "titre": "Un de moins", "detail": "Une annonce quand une personnalité disparaît, et sa place sur la fiche de son prénom." },
+      { "icone": "textformat.abc", "titre": "Les orthographes proches", "detail": "Christelle, Christel, Kristel : passez de l'une à l'autre." }
+    ],
+    "choisir": "Choisir mes notifications",
+    "plus_tard": "Plus tard",
+    "rappel": "Vous les retrouverez à tout moment avec la cloche, en haut de l'accueil."
+  },
   "notifications": {
     "titre": "Notifications",
     "bouton": "Notifications",
     "fetes_titre": "Fêtes de vos contacts",
     "fetes_detail": "Le jour J, une seule notification pour toutes les personnes à fêter.",
+    "maintenant": "maintenant",
+    "voir_fetes": "Prochaines fêtes",
+    "a_confirmer_nombre": "{n} à confirmer",
+    "un_de_moins": {
+      "titre": "Un de moins",
+      "detail": "Quand une personnalité disparaît, son prénom perd un des siens. Quelques annonces par mois, jamais la nuit.",
+      "exemple_titre": "Un Gérard de moins",
+      "exemple_corps": "Il en reste {n}, prenez-en soin.",
+      "note": "Les annonces passent par iCloud. Vos recherches et vos contacts ne sont jamais envoyés.",
+      "sans_compte": "Pour recevoir les annonces, connectez cet appareil à iCloud dans les Réglages.",
+      "echec": "L'abonnement n'a pas abouti. Vérifiez votre connexion, puis réessayez."
+    },
     "exemple": "Exemple",
     "exemple_titre": "Bonne fête aux Philippe !",
     "exemple_corps": "Il en reste {n}, dont 2 dans votre téléphone.",
@@ -349,7 +385,7 @@
       "sans_compte": "Vous en avez {k} dans votre téléphone.",
       "approchant": "Fête approchante pour {noms} : pas de fête à ce nom, c'est la plus proche.",
       "reste_approchant": "Il reste {n} {a}.",
-      "appel": "Appelle tant qu'il en reste."
+      "appel": "Appelez tant qu'il en reste."
     }
   }
 }

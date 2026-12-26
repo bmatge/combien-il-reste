@@ -2,6 +2,9 @@ import XCTest
 
 /// Parcours minimal : rechercher « Yvette », voir le nombre de vivants, ouvrir le partage.
 final class CombienIlResteUITests: XCTestCase {
+  /// L'écran de présentation, déjà vu, ne couvre pas le parcours testé.
+  private let dejaVu = ["-nouveautes.1.1", "YES"]
+
   override func setUp() {
     continueAfterFailure = false
   }
@@ -9,6 +12,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testRechercheYvettePuisPartage() {
     let app = XCUIApplication()
+    app.launchArguments = dejaVu
     app.launch()
 
     let search = app.searchFields.firstMatch
@@ -29,7 +33,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testPartieDeQuizComplete() {
     let app = XCUIApplication()
-    app.launchArguments = ["-onglet", "quiz", "-reset", "YES"]
+    app.launchArguments = dejaVu + ["-onglet", "quiz", "-reset", "YES"]
     app.launch()
 
     let joueur1 = app.textFields["joueur-1"]
@@ -73,7 +77,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testDefiDuJourEtBadge() {
     let app = XCUIApplication()
-    app.launchArguments = ["-reset", "YES"]
+    app.launchArguments = dejaVu + ["-reset", "YES"]
     app.launch()
 
     let champ = app.textFields["defi-estimation"]
@@ -97,7 +101,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testFetesDesContacts() {
     let app = XCUIApplication()
-    app.launchArguments = ["-reset", "YES", "-contacts", "Philippe,Philippe,Cathy,Jean-Pierre,Zzz", "-jour", "2027-04-01"]
+    app.launchArguments = dejaVu + ["-reset", "YES", "-contacts", "Philippe,Philippe,Cathy,Jean-Pierre,Zzz", "-jour", "2027-04-01"]
     app.launch()
 
     let bouton = app.buttons["notifications"]
@@ -113,6 +117,9 @@ final class CombienIlResteUITests: XCTestCase {
     let alerte = springboard.alerts.firstMatch
     if alerte.waitForExistence(timeout: 5) { alerte.buttons.element(boundBy: alerte.buttons.count - 1).tap() }
 
+    XCTAssertTrue(app.buttons["voir-fetes"].waitForExistence(timeout: 5))
+    capture(app, "notifications")
+    app.buttons["voir-fetes"].tap()
     XCTAssertTrue(app.staticTexts["Philippe (2)"].waitForExistence(timeout: 5))
     XCTAssertTrue(app.staticTexts["3 mai"].exists)
     capture(app, "fetes-liste")
@@ -131,6 +138,107 @@ final class CombienIlResteUITests: XCTestCase {
     capture(app, "fetes-composes")
   }
 
+  /// « Un de moins » : la personne annoncée est en tête de la fiche, avec son lien.
+  @MainActor
+  func testUnDeMoins() {
+    let app = XCUIApplication()
+    app.launchArguments = dejaVu + ["-reset", "YES", "-annonces", "YES", "-prenom", "GERARD"]
+    app.launch()
+    XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15))
+    let lien = app.descendants(matching: .any)["disparu-lien"].firstMatch
+    for _ in 0..<8 where !lien.isHittable { app.swipeUp() }
+    XCTAssertTrue(lien.label.contains("Gérard Exemple"), lien.label)
+    XCTAssertTrue(lien.label.contains("85 ans"), lien.label)
+    capture(app, "un-de-moins-fiche")
+
+    app.terminate()
+    app.launchArguments = dejaVu + ["-reset", "YES", "-annonces", "YES"]
+    app.launch()
+    XCTAssertTrue(app.buttons["notifications"].waitForExistence(timeout: 10))
+    app.buttons["notifications"].tap()
+    let active = app.switches["annonces-actives"]
+    XCTAssertTrue(active.waitForExistence(timeout: 5))
+    XCTAssertEqual(active.value as? String, "0", "désactivé par défaut")
+    active.switches.firstMatch.tap()
+    XCTAssertEqual(active.value as? String, "1")
+    capture(app, "un-de-moins-reglage")
+  }
+
+  /// L'appui sur une notification ouvre la fiche : app en arrière-plan, puis app fermée.
+  @MainActor
+  func testAppuiSurNotification() {
+    let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    for (i, (genre, fermee)) in [("fete", false), ("annonce", false), ("fete", true)].enumerated() {
+      let cas = "\(genre), app fermée : \(fermee)"
+      let app = XCUIApplication()
+      app.launchArguments = dejaVu + ["-annonces", "YES", "-notification", genre]
+      app.launch()
+      let alerte = springboard.alerts.firstMatch
+      if alerte.waitForExistence(timeout: i == 0 ? 15 : 1) { alerte.buttons.element(boundBy: alerte.buttons.count - 1).tap() }
+      XCUIDevice.shared.press(.home)
+      if fermee {
+        sleep(1) // le temps de programmer la notification
+        app.terminate()
+      }
+
+      let banniere = springboard.descendants(matching: .any)
+        .matching(NSPredicate(format: "label CONTAINS %@", "Essai \(genre)")).firstMatch
+      XCTAssertTrue(banniere.waitForExistence(timeout: 20), cas)
+      banniere.tap()
+      XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), cas)
+      XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15), cas)
+      XCTAssertTrue(app.staticTexts["Gérard"].exists, cas)
+      sleep(2)
+      XCTAssertEqual(app.state, .runningForeground, "\(cas) : l'app ne s'arrête pas après l'appui")
+    }
+  }
+
+  /// Première installation : « Bienvenue », une seule fois, et l'app en premier.
+  @MainActor
+  func testBienvenue() {
+    let app = XCUIApplication()
+    app.launchArguments = ["-reset", "YES"]
+    app.launch()
+    let commencer = app.buttons["presentation-fermer"]
+    XCTAssertTrue(commencer.waitForExistence(timeout: 15))
+    XCTAssertTrue(app.staticTexts["Bienvenue"].exists)
+    capture(app, "bienvenue")
+    commencer.tap()
+    XCTAssertTrue(app.textFields["defi-estimation"].waitForExistence(timeout: 5))
+
+    app.terminate()
+    app.launchArguments = []
+    app.launch()
+    XCTAssertTrue(app.buttons["notifications"].waitForExistence(timeout: 10))
+    XCTAssertFalse(commencer.waitForExistence(timeout: 2), "montré une seule fois")
+  }
+
+  /// Mise à jour depuis la 1.0 : « Du nouveau » mène aux notifications, et ne revient pas.
+  @MainActor
+  func testNouveautes() {
+    let app = XCUIApplication()
+    // Une fiche consultée laisse la progression qu'aurait laissée la 1.0
+    app.launchArguments = dejaVu + ["-prenom", "YVETTE"]
+    app.launch()
+    XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15))
+
+    app.terminate()
+    app.launchArguments = ["-nouveautes.1.1", "NO"]
+    app.launch()
+    let choisir = app.buttons["presentation-choisir"]
+    XCTAssertTrue(choisir.waitForExistence(timeout: 15))
+    XCTAssertTrue(app.staticTexts["Du nouveau"].exists)
+    capture(app, "nouveautes")
+    choisir.tap()
+    XCTAssertTrue(app.switches["fetes-actives"].waitForExistence(timeout: 5), "l'écran des notifications s'ouvre")
+
+    app.terminate()
+    app.launchArguments = []
+    app.launch()
+    XCTAssertTrue(app.buttons["notifications"].waitForExistence(timeout: 10))
+    XCTAssertFalse(choisir.waitForExistence(timeout: 2), "montré une seule fois")
+  }
+
   @MainActor
   private func capture(_ app: XCUIApplication, _ nom: String) {
     let image = XCTAttachment(screenshot: app.screenshot())
@@ -143,7 +251,7 @@ final class CombienIlResteUITests: XCTestCase {
   @MainActor
   func testOrthographesProches() {
     let app = XCUIApplication()
-    app.launchArguments = ["-prenom", "CHRISTELLE"]
+    app.launchArguments = dejaVu + ["-prenom", "CHRISTELLE"]
     app.launch()
     let christel = app.buttons["proche-CHRISTEL"]
     XCTAssertTrue(christel.waitForExistence(timeout: 15))

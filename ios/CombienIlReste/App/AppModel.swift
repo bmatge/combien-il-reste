@@ -1,6 +1,7 @@
 import CombienKit
 import Foundation
 import Observation
+import UIKit
 import UserNotifications
 
 /// État global : contenus partagés, base embarquée, onglet courant, liens profonds.
@@ -18,7 +19,14 @@ final class AppModel {
   let widgetData: WidgetData?
   /// Fêtes des contacts : nil si le calendrier embarqué est illisible.
   let fetes: FetesModel?
+  /// Annonces « Un de moins ».
+  let annonces = AnnoncesModel()
   private let notificationTaps = NotificationTaps()
+
+  /// Écran de présentation de la 1.1, montré une seule fois.
+  enum Presentation { case bienvenue, nouveautes }
+  private(set) var presentation: Presentation?
+  private static let clePresentation = "nouveautes.1.1"
 
   var tab: Tab = .consulter
   /// Prénom demandé par un lien profond (`combien://prenom/GERARD`), à consommer par l'écran Consulter.
@@ -49,8 +57,22 @@ final class AppModel {
     self.fetes = bundle.url(forResource: "fetes", withExtension: "json")
       .flatMap { try? FeteCalendar.load(from: $0) }
       .map { [store] in FetesModel(calendrier: $0, textes: content.notifications, store: store) }
+    #if DEBUG
+    // `-reset YES` simule une première installation ; `-nouveautes.1.1 YES` ou `NO` force « déjà vu » ou « à voir ».
+    if UserDefaults.standard.bool(forKey: "reset") { UserDefaults.standard.removeObject(forKey: Self.clePresentation) }
+    #endif
+    if !UserDefaults.standard.bool(forKey: Self.clePresentation) {
+      // Sans progression, l'app n'a jamais servi : rien n'y est « nouveau ».
+      presentation = ProgressStore.existe() ? .nouveautes : .bienvenue
+    }
     // Avant la fin du lancement, pour recevoir l'appui qui a ouvert l'app.
     notificationTaps.onPrenom = { [weak self] in self?.show($0) }
+    notificationTaps.onAnnonce = { [weak self] recue in
+      Task {
+        if let prenom = await self?.annonces.prenom(de: recue) { self?.show(prenom) }
+        await self?.annonces.actualiser(force: true)
+      }
+    }
     UNUserNotificationCenter.current().delegate = notificationTaps
 
     #if DEBUG
@@ -62,13 +84,40 @@ final class AppModel {
     case "progres": tab = .progres
     default: break
     }
+    if let genre = UserDefaults.standard.string(forKey: "notification") { simulerNotification(genre) }
     #endif
   }
+
+  #if DEBUG
+  /// Tests : `-notification fete` ou `annonce` en fait arriver une après le passage en arrière-plan.
+  private func simulerNotification(_ genre: String) {
+    let contenu = UNMutableNotificationContent()
+    contenu.title = "Essai \(genre)"
+    contenu.body = "Gérard"
+    // « annonce » : forme d'une notification CloudKit, sans le prénom, à retrouver par l'identifiant.
+    contenu.userInfo = genre == "fete" ? [NotificationTaps.prenom: "GERARD"] : [
+      "ck": ["ce": 2, "cid": "essai", "nid": "essai",
+             "qry": ["dbs": 2, "fo": 1, "rid": "essai", "sid": "un-de-moins", "zid": "_defaultZone", "zoid": "_defaultOwner"]],
+    ]
+    Task {
+      let centre = UNUserNotificationCenter.current()
+      _ = try? await centre.requestAuthorization(options: [.alert, .sound])
+      for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification).map({ _ in }) { break }
+      try? await centre.add(UNNotificationRequest(
+        identifier: "essai", content: contenu, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 3, repeats: false)))
+    }
+  }
+  #endif
 
   /// Ouvre la fiche d'un prénom depuis n'importe quel onglet.
   func show(_ prenom: String) {
     tab = .consulter
     pendingPrenom = prenom
+  }
+
+  func presentationVue() {
+    presentation = nil
+    UserDefaults.standard.set(true, forKey: Self.clePresentation)
   }
 
   /// `combien://prenom/GERARD`

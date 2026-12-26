@@ -21,6 +21,7 @@ public struct Content: Decodable, Sendable {
   public let progres: Progres
   public let badges: [Badge]
   public let notifications: Notifications
+  public let bienvenue, nouveautes: Nouveautes
 
   public static func load(from url: URL) throws -> Content {
     try JSONDecoder.combien.decode(Content.self, from: Data(contentsOf: url))
@@ -213,13 +214,28 @@ public struct Content: Decodable, Sendable {
 
   // MARK: Notifications (app iOS)
 
+  public struct Nouveautes: Decodable, Sendable {
+    public let titre, intro, choisir, plusTard, rappel: String
+    public let lignes: [Ligne]
+
+    public struct Ligne: Decodable, Sendable {
+      public let icone, titre, detail: String
+    }
+  }
+
   public struct Notifications: Decodable, Sendable {
     public let titre, bouton, fetesTitre, fetesDetail, exemple, exempleTitre, exempleCorps: String
     public let confidentialite, heure, refusNotifications, refusContacts, reglages: String
     public let accesLimite, choisirContacts, prochaines, aucune: String
     public let aConfirmer, aConfirmerDetail, aConfirmerLigne, exclus, retablir, sansFete, sansFeteUn: String
     public let stricte, approchante, approchanteDetail, date, dateUsuelle, contacts, feterPrenom, sources: String
+    public let maintenant, voirFetes, aConfirmerNombre: String
+    public let unDeMoins: UnDeMoins
     public let message: Message
+
+    public struct UnDeMoins: Decodable, Sendable {
+      public let titre, detail, exempleTitre, exempleCorps, note, sansCompte, echec: String
+    }
 
     public struct Message: Decodable, Sendable {
       public let titreUn, titreDeux, titrePlus, titreApprochant: String

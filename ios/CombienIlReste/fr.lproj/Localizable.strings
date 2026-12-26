@@ -1,0 +1,3 @@
+/* Texte des annonces CloudKit : rempli par les champs « titre » et « texte » de l'enregistrement. */
+"ANNONCE_TITRE" = "%1$@";
+"ANNONCE_TEXTE" = "%1$@";

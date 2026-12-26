@@ -4,8 +4,9 @@ import XCTest
 /// est défini : voir `scripts/store_screenshots.sh`.
 final class StoreScreenshots: XCTestCase {
   private var directory: URL!
-  /// Date figée des captures : le 19 février, le prénom du jour est Bertrand.
-  private let jour = ["-jour", "2027-02-19"]
+  /// Date figée des captures : le 19 février, le prénom du jour est Berthe.
+  /// Écran de présentation déjà vu ; annonces fictives, pour ne pas dépendre de la base en ligne.
+  private let jour = ["-jour", "2027-02-19", "-nouveautes.1.1", "YES", "-annonces", "YES"]
 
   override func setUpWithError() throws {
     guard let path = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"], !path.isEmpty else {
@@ -90,7 +91,7 @@ final class StoreScreenshots: XCTestCase {
     sleep(1)
     try shoot("06-partage")
 
-    // 7. Fêtes des contacts, avec un carnet fictif
+    // 7. Notifications et 8. fêtes des contacts, avec un carnet fictif
     app.terminate()
     app.launchArguments = jour + ["-contacts", "Philippe,Philippe,Cathy,Sylvie,Gérard,Jean-Pierre"]
     app.launch()
@@ -101,9 +102,19 @@ final class StoreScreenshots: XCTestCase {
     fetes.switches.firstMatch.tap()
     let alerte = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
     if alerte.waitForExistence(timeout: 5) { alerte.buttons.element(boundBy: alerte.buttons.count - 1).tap() }
+    let voirFetes = app.buttons["voir-fetes"]
+    XCTAssertTrue(voirFetes.waitForExistence(timeout: 5))
+    let annonces = app.switches["annonces-actives"]
+    for _ in 0..<4 where !annonces.isHittable { app.swipeUp(velocity: .slow) }
+    annonces.switches.firstMatch.tap()
+    sleep(1)
+    try shoot("07-notifications")
+
+    for _ in 0..<4 where !voirFetes.isHittable { app.swipeDown(velocity: .slow) }
+    voirFetes.tap()
     XCTAssertTrue(app.staticTexts["Philippe (2)"].waitForExistence(timeout: 5))
     sleep(1)
-    try shoot("07-fetes")
+    try shoot("08-fetes")
   }
 
   /// Onglet de la barre : en bas sur iPhone, en haut sur iPad.

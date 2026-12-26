@@ -2,102 +2,99 @@ import CombienKit
 import ContactsUI
 import SwiftUI
 
-/// Écran « Notifications » : activation, heure, prochaines fêtes et prénoms à confirmer.
+/// Écran « Notifications » : un bloc par abonnement, avec un aperçu de ce qui sera reçu.
 struct NotificationsView: View {
+  private enum Ecran: Hashable { case fetes }
+
   let fetes: FetesModel
   @Environment(AppModel.self) private var app
   @Environment(\.dismiss) private var dismiss
-  @Environment(\.openURL) private var openURL
-  @State private var choisirContacts = false
 
   var body: some View {
     let t = app.content.notifications
-    let actifs = fetes.prenoms.filter { !fetes.estExclu($0) }
-    let aConfirmer = fetes.prenoms.filter { $0.lien == .composee && fetes.estExclu($0) }
-    let exclus = fetes.prenoms.filter { $0.lien != .composee && fetes.estExclu($0) }
-
+    let annonces = app.annonces
     NavigationStack {
       List {
-        Section {
-          Toggle(isOn: Binding(get: { fetes.reglages.active }, set: { v in Task { await fetes.activer(v) } })) {
-            VStack(alignment: .leading, spacing: 2) {
-              Text(t.fetesTitre).font(.body.weight(.semibold))
-              Text(t.fetesDetail).font(.footnote).foregroundStyle(Theme.gris)
-            }
-          }
-          .tint(Theme.bleu)
-          .accessibilityIdentifier("fetes-actives")
-          exemple(t)
-          if fetes.reglages.active {
-            DatePicker(t.heure, selection: heure, displayedComponents: .hourAndMinute)
-          }
-        } footer: {
-          Text(t.confidentialite)
+        if (fetes.reglages.active && fetes.notificationsRefusees) || annonces.probleme == .notificationsRefusees {
+          AlerteReglages(texte: t.refusNotifications, bouton: t.reglages)
         }
-
-        if fetes.reglages.active {
-          if fetes.notificationsRefusees { alerte(t.refusNotifications, t.reglages) }
-          switch fetes.accesContacts {
-          case .refuse: alerte(t.refusContacts, t.reglages)
-          case .limite: accesLimite(t)
-          case .complet, .inconnu: EmptyView()
-          }
-
-          if fetes.accesContacts == .complet || fetes.accesContacts == .limite {
-            Section {
-              if fetes.jours.isEmpty { Text(t.aucune).foregroundStyle(Theme.gris) }
-              ForEach(ordonnes(actifs)) { ligne($0) }
-            } header: {
-              Text(t.prochaines)
-            } footer: {
-              if fetes.sansFete > 0 {
-                Text(fetes.sansFete == 1 ? t.sansFeteUn : Format.fill(t.sansFete, ["n": Format.number(fetes.sansFete)]))
-              }
-            }
-          }
-
-          if !aConfirmer.isEmpty {
-            Section {
-              ForEach(aConfirmer) { p in
-                Toggle(isOn: Binding(get: { !fetes.estExclu(p) }, set: { fetes.feter(p, $0) })) {
-                  VStack(alignment: .leading, spacing: 2) {
-                    Text(p.nom)
-                    Text(Format.fill(t.aConfirmerLigne, ["fete": p.fete.nom, "date": DateFete.longue(p.jour)]))
-                      .font(.footnote).foregroundStyle(Theme.gris)
-                  }
-                }
-                .tint(Theme.bleu)
-              }
-            } header: {
-              Text(t.aConfirmer)
-            } footer: {
-              Text(t.aConfirmerDetail)
-            }
-          }
-
-          if !exclus.isEmpty {
-            Section(t.exclus) {
-              ForEach(exclus) { p in
-                HStack {
-                  Text(p.nom)
-                  Spacer()
-                  Button(t.retablir) { fetes.feter(p, true) }.buttonStyle(.borderless)
-                }
-              }
-            }
-          }
-        }
-
-        Section {} footer: { Text(t.sources) }
+        blocFetes(t)
+        blocAnnonces(t, annonces)
       }
       .navigationTitle(t.titre)
       .navigationBarTitleDisplayMode(.inline)
+      .navigationDestination(for: Ecran.self) { _ in FetesView(fetes: fetes) }
       .navigationDestination(for: String.self) { PrenomFeteView(fetes: fetes, cle: $0) }
       .toolbar {
         ToolbarItem(placement: .confirmationAction) { Button("Fermer") { dismiss() } }
       }
-      .choixDesContacts(isPresented: $choisirContacts) { Task { await fetes.actualiser() } }
     }
+  }
+
+  @ViewBuilder
+  private func blocFetes(_ t: Content.Notifications) -> some View {
+    Section {
+      Toggle(isOn: Binding(get: { fetes.reglages.active }, set: { v in Task { await fetes.activer(v) } })) {
+        EnTete(icone: "gift.fill", couleur: Theme.bleu, titre: t.fetesTitre, detail: t.fetesDetail)
+      }
+      .tint(Theme.bleu)
+      .accessibilityIdentifier("fetes-actives")
+      ApercuNotification(
+        titre: t.exempleTitre, corps: Format.fill(t.exempleCorps, ["n": Format.number(vivants("PHILIPPE"))]))
+      if fetes.reglages.active {
+        DatePicker(t.heure, selection: heure, displayedComponents: .hourAndMinute)
+        if fetes.accesContacts == .complet || fetes.accesContacts == .limite {
+          let aConfirmer = fetes.prenoms.filter { $0.lien == .composee && fetes.estExclu($0) }.count
+          NavigationLink(value: Ecran.fetes) {
+            HStack {
+              Text(t.voirFetes)
+              Spacer()
+              if aConfirmer > 0 {
+                Text(Format.fill(t.aConfirmerNombre, ["n": String(aConfirmer)]))
+                  .font(.subheadline).foregroundStyle(Theme.gris)
+              }
+            }
+          }
+          .accessibilityIdentifier("voir-fetes")
+        }
+      }
+    } footer: {
+      Text(t.confidentialite)
+    }
+    if fetes.reglages.active, fetes.accesContacts == .refuse {
+      AlerteReglages(texte: t.refusContacts, bouton: t.reglages)
+    }
+  }
+
+  private func blocAnnonces(_ t: Content.Notifications, _ annonces: AnnoncesModel) -> some View {
+    let u = t.unDeMoins
+    return Section {
+      Toggle(isOn: Binding(get: { annonces.abonne }, set: { v in Task { await annonces.abonner(v) } })) {
+        EnTete(icone: "leaf.fill", couleur: Theme.noir, titre: u.titre, detail: u.detail)
+      }
+      .tint(Theme.bleu)
+      .disabled(annonces.enCours)
+      .accessibilityIdentifier("annonces-actives")
+      ApercuNotification(
+        titre: u.exempleTitre, corps: Format.fill(u.exempleCorps, ["n": Format.number(vivants("GERARD"))]))
+      switch annonces.probleme {
+      case .sansCompte: probleme(u.sansCompte)
+      case .echec: probleme(u.echec)
+      case .notificationsRefusees, nil: EmptyView()
+      }
+    } footer: {
+      Text(u.note)
+    }
+  }
+
+  private func probleme(_ texte: String) -> some View {
+    Label(texte, systemImage: "exclamationmark.triangle")
+      .font(.subheadline)
+      .accessibilityIdentifier("annonces-probleme")
+  }
+
+  private func vivants(_ prenom: String) -> Int? {
+    app.widgetData?.prenoms.first { $0.prenom == prenom }?.vivants
   }
 
   private var heure: Binding<Date> {
@@ -111,31 +108,143 @@ struct NotificationsView: View {
       }
     }
   }
+}
 
-  /// Les fêtes à venir d'abord, puis celles déjà passées cette année.
-  private func ordonnes(_ prenoms: [PrenomFete]) -> [PrenomFete] {
-    let c = Calendar(identifier: .gregorian).dateComponents([.month, .day], from: Horloge.now)
-    let aujourdhui = String(format: "%02d-%02d", c.month!, c.day!)
-    return prenoms.filter { $0.jour >= aujourdhui } + prenoms.filter { $0.jour < aujourdhui }
-  }
+/// Icône, titre et explication d'un abonnement.
+private struct EnTete: View {
+  let icone: String
+  let couleur: Color
+  let titre, detail: String
 
-  private func exemple(_ t: Content.Notifications) -> some View {
-    let vivants = app.widgetData?.prenoms.first { $0.prenom == "PHILIPPE" }?.vivants
-    return VStack(alignment: .leading, spacing: 4) {
-      Text(t.exemple.uppercased()).font(.caption2.weight(.semibold)).foregroundStyle(Theme.gris)
-      Text(t.exempleTitre).font(.subheadline.weight(.semibold))
-      Text(Format.fill(t.exempleCorps, ["n": Format.number(vivants)])).font(.subheadline)
+  var body: some View {
+    HStack(alignment: .top, spacing: 12) {
+      Image(systemName: icone)
+        .font(.subheadline)
+        .foregroundStyle(.white)
+        .frame(width: 30, height: 30)
+        .background(couleur, in: RoundedRectangle(cornerRadius: 7))
+        .accessibilityHidden(true)
+      VStack(alignment: .leading, spacing: 3) {
+        Text(titre).font(.body.weight(.semibold))
+        Text(detail).font(.footnote).foregroundStyle(Theme.gris)
+      }
     }
-    .accessibilityElement(children: .combine)
+    .padding(.vertical, 4)
   }
+}
 
-  private func alerte(_ texte: String, _ bouton: String) -> some View {
+/// Exemple présenté comme une vraie notification de l'écran verrouillé.
+private struct ApercuNotification: View {
+  @Environment(AppModel.self) private var app
+  let titre, corps: String
+
+  var body: some View {
+    let t = app.content.notifications
+    HStack(alignment: .top, spacing: 10) {
+      SkullLogo(size: 22, color: .white)
+        .frame(width: 36, height: 36)
+        .background(Theme.noir, in: RoundedRectangle(cornerRadius: 8))
+        .accessibilityHidden(true)
+      VStack(alignment: .leading, spacing: 2) {
+        HStack(alignment: .firstTextBaseline) {
+          Text(titre).font(.subheadline.weight(.semibold))
+          Spacer(minLength: 6)
+          Text(t.maintenant).font(.caption).foregroundStyle(Theme.gris).accessibilityHidden(true)
+        }
+        Text(corps).font(.subheadline)
+      }
+    }
+    .padding(12)
+    .background(Theme.creme, in: RoundedRectangle(cornerRadius: 16))
+    .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.bordure))
+    .padding(.vertical, 4)
+    .listRowSeparator(.hidden)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(t.exemple) : \(titre) \(corps)")
+  }
+}
+
+private struct AlerteReglages: View {
+  let texte, bouton: String
+  @Environment(\.openURL) private var openURL
+
+  var body: some View {
     Section {
       Label(texte, systemImage: "exclamationmark.triangle").font(.subheadline)
       Button(bouton) {
         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
       }
     }
+  }
+}
+
+/// Prochaines fêtes, prénoms à confirmer et prénoms écartés.
+struct FetesView: View {
+  let fetes: FetesModel
+  @Environment(AppModel.self) private var app
+  @State private var choisirContacts = false
+
+  var body: some View {
+    let t = app.content.notifications
+    let actifs = fetes.prenoms.filter { !fetes.estExclu($0) }
+    let aConfirmer = fetes.prenoms.filter { $0.lien == .composee && fetes.estExclu($0) }
+    let exclus = fetes.prenoms.filter { $0.lien != .composee && fetes.estExclu($0) }
+
+    List {
+      if fetes.accesContacts == .limite { accesLimite(t) }
+
+      Section {
+        if fetes.jours.isEmpty { Text(t.aucune).foregroundStyle(Theme.gris) }
+        ForEach(ordonnes(actifs)) { ligne($0) }
+      } footer: {
+        if fetes.sansFete > 0 {
+          Text(fetes.sansFete == 1 ? t.sansFeteUn : Format.fill(t.sansFete, ["n": Format.number(fetes.sansFete)]))
+        }
+      }
+
+      if !aConfirmer.isEmpty {
+        Section {
+          ForEach(aConfirmer) { p in
+            Toggle(isOn: Binding(get: { !fetes.estExclu(p) }, set: { fetes.feter(p, $0) })) {
+              VStack(alignment: .leading, spacing: 2) {
+                Text(p.nom)
+                Text(Format.fill(t.aConfirmerLigne, ["fete": p.fete.nom, "date": DateFete.longue(p.jour)]))
+                  .font(.footnote).foregroundStyle(Theme.gris)
+              }
+            }
+            .tint(Theme.bleu)
+          }
+        } header: {
+          Text(t.aConfirmer)
+        } footer: {
+          Text(t.aConfirmerDetail)
+        }
+      }
+
+      if !exclus.isEmpty {
+        Section(t.exclus) {
+          ForEach(exclus) { p in
+            HStack {
+              Text(p.nom)
+              Spacer()
+              Button(t.retablir) { fetes.feter(p, true) }.buttonStyle(.borderless)
+            }
+          }
+        }
+      }
+
+      Section {} footer: { Text(t.sources) }
+    }
+    .navigationTitle(t.prochaines)
+    .navigationBarTitleDisplayMode(.inline)
+    .choixDesContacts(isPresented: $choisirContacts) { Task { await fetes.actualiser() } }
+  }
+
+  /// Les fêtes à venir d'abord, puis celles déjà passées cette année.
+  private func ordonnes(_ prenoms: [PrenomFete]) -> [PrenomFete] {
+    let c = Calendar(identifier: .gregorian).dateComponents([.month, .day], from: Horloge.now)
+    let aujourdhui = String(format: "%02d-%02d", c.month!, c.day!)
+    return prenoms.filter { $0.jour >= aujourdhui } + prenoms.filter { $0.jour < aujourdhui }
   }
 
   private func accesLimite(_ t: Content.Notifications) -> some View {

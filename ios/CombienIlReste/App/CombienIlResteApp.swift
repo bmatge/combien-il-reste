@@ -19,7 +19,9 @@ struct CombienIlResteApp: App {
     }
     .onChange(of: phase, initial: true) {
       switch phase {
-      case .active: Task { await app.fetes?.actualiser() }
+      case .active:
+        Task { await app.fetes?.actualiser() }
+        Task { await app.annonces.actualiser() }
       case .background: app.fetes?.demanderTacheDeFond()
       default: break
       }
