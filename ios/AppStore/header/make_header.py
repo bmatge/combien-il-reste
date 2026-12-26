@@ -1,23 +1,31 @@
 #!/usr/bin/env python3
-"""Bannières App Store (en-tête de page produit, résultats de recherche) : logo, nom et sous-titre sur le fond de l'icône.
+"""Bannières App Store (en-tête de page produit, résultats de recherche) : logo, nom, sous-titre et fiche d'un prénom.
 
 Usage : python3 make_header.py   (nécessite Pillow ; écrit les PNG à côté du script)
+L'écran vient de ../screenshots/iphone-6.9/02-fiche.png : relancer le script après de nouvelles captures.
 """
 from __future__ import annotations
 
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 NOIR = (0x1A, 0x1A, 0x2E)
 CREME = (0xFA, 0xF9, 0xF6)
 AMBRE = (0xF5, 0x9E, 0x0B)
 GRIS = (0xA6, 0xAB, 0xB8)
 FONT = "/System/Library/Fonts/SFNS.ttf"
-TITRE, POINT, SOUS_TITRE = "Combien il en reste", " ?", "Le destin des prénoms français"
-# En-tête de page produit (deux formats), puis visuel des résultats de recherche (deux définitions).
-SIZES = [(5244, 2950), (3840, 1646), (3840, 2560), (1920, 1280)]
+TITRE, POINT, SOUS_TITRE = ("Combien il", "en reste"), " ?", "Le destin des prénoms français"
+ECRAN = Path(__file__).resolve().parent.parent / "screenshots/iphone-6.9/02-fiche.png"
+# Taille de l'image : zone centrale où tout doit tenir. Apple ne garantit que celle-ci (3840 × 1646 et 3840 × 2560) ;
+# les deux autres formats en reprennent les proportions.
+SIZES = {
+    (5244, 2950): (2961, 1187),
+    (3840, 1646): (1646, 661),
+    (3840, 2560): (2168, 1030),
+    (1920, 1280): (1084, 515),
+}
 
 
 def font(size: int, weight: str) -> ImageFont.FreeTypeFont:
@@ -62,34 +70,71 @@ def skull(size: int) -> Image.Image:
     return img.resize((size, size), Image.LANCZOS)
 
 
-def render(width: int, height: int) -> Image.Image:
-    img = Image.new("RGB", (width, height), NOIR)
+def rounded(size: tuple[int, int], radius: int) -> Image.Image:
+    big = Image.new("L", (size[0] * 2, size[1] * 2), 0)
+    ImageDraw.Draw(big).rounded_rectangle((0, 0, size[0] * 2 - 1, size[1] * 2 - 1), radius * 2, fill=255)
+    return big.resize(size, Image.LANCZOS)
+
+
+def phone(width: int) -> Image.Image:
+    """La fiche d'un prénom dans un téléphone dessiné, sans marque ni détail."""
+    edge = round(width * 0.028)
+    inner = width - 2 * edge
+    screen = Image.open(ECRAN).convert("RGB")
+    screen = screen.resize((inner, round(inner * screen.height / screen.width)), Image.LANCZOS)
+    w, h, top = inner * 0.29, inner * 0.084, inner * 0.032
+    ImageDraw.Draw(screen).rounded_rectangle(((inner - w) / 2, top, (inner + w) / 2, top + h), h / 2, fill=(0, 0, 0))
+    body = Image.new("RGBA", (width, screen.height + 2 * edge), (22, 24, 28, 255))
+    ring = max(2, round(width * 0.006))
+    ImageDraw.Draw(body).rounded_rectangle(
+        (ring // 2, ring // 2, body.width - ring // 2 - 1, body.height - ring // 2 - 1),
+        round(width * 0.165), outline=(116, 122, 128, 255), width=ring)
+    body.paste(screen, (edge, edge), rounded(screen.size, round(width * 0.14)))
+    body.putalpha(rounded(body.size, round(width * 0.165)))
+    return body
+
+
+def render(size: tuple[int, int], safe: tuple[int, int]) -> Image.Image:
+    (width, height), (safe_w, safe_h) = size, safe
+    img = Image.new("RGB", size, NOIR)
+    left, top = (width - safe_w) // 2, (height - safe_h) // 2
+
+    # Le téléphone part du haut de la zone et dépasse vers le bas : le prénom et son chiffre restent dedans.
+    item = phone(round(safe_h * 0.93))
+    x = left + safe_w - item.width
+    halo = Image.new("L", size, 0)
+    halo.paste(item.getchannel("A").point(lambda v: v // 2), (x, top + round(safe_h * 0.03)))
+    img.paste((0, 0, 0), (0, 0), halo.filter(ImageFilter.GaussianBlur(safe_h * 0.04)))
+    img.paste(item, (x, top), item)
+
     d = ImageDraw.Draw(img)
-    title_size = round(height * 0.118)
+    room = safe_w - item.width - round(safe_w * 0.05)
+    title_size = round(safe_h * 0.3)
     while True:
-        ft, fs = font(title_size, "Black"), font(round(title_size * 0.42), "Medium")
-        logo = round(title_size * 2.5)
-        gap = round(title_size * 0.75)
-        text_w = max(d.textlength(TITRE + POINT, font=ft), d.textlength(SOUS_TITRE, font=fs))
-        if logo + gap + text_w <= width * 0.72:
+        ft, fs = font(title_size, "Black"), font(round(title_size * 0.4), "Medium")
+        widest = max(d.textlength(TITRE[0], font=ft), d.textlength(TITRE[1] + POINT, font=ft), d.textlength(SOUS_TITRE, font=fs))
+        logo = round(title_size * 1.4)
+        leading = round(title_size * 1.08)
+        block_h = logo + round(title_size * 0.35) + 2 * leading + round(title_size * 0.25) + fs.size
+        if widest <= room and block_h <= safe_h:
             break
-        title_size -= 4
-    x = round((width - (logo + gap + text_w)) / 2)
-    cy = height / 2
-    img.paste(Image.new("RGB", (logo, logo), CREME), (x, round(cy - logo / 2)), skull(logo))
-    tx = x + logo + gap
-    line_gap = round(title_size * 0.38)
-    block_h = title_size + line_gap + fs.size
-    ty = cy - block_h / 2
-    d.text((tx, ty), TITRE, font=ft, fill=CREME, anchor="lt")
-    d.text((tx + d.textlength(TITRE, font=ft), ty), POINT, font=ft, fill=AMBRE, anchor="lt")
-    d.text((tx, ty + title_size + line_gap), SOUS_TITRE, font=fs, fill=GRIS, anchor="lt")
+        title_size -= 2
+    y = round((height - block_h) / 2)
+    # Le tracé du crâne commence à 3/24 du bord : on l'aligne sur le texte.
+    img.paste(Image.new("RGB", (logo, logo), CREME), (left - round(logo * 2.1 / 24), y), skull(logo))
+    y += logo + round(title_size * 0.35)
+    d.text((left, y), TITRE[0], font=ft, fill=CREME, anchor="lt")
+    y += leading
+    d.text((left, y), TITRE[1], font=ft, fill=CREME, anchor="lt")
+    d.text((left + d.textlength(TITRE[1], font=ft), y), POINT, font=ft, fill=AMBRE, anchor="lt")
+    y += leading + round(title_size * 0.25)
+    d.text((left, y), SOUS_TITRE, font=fs, fill=GRIS, anchor="lt")
     return img
 
 
 if __name__ == "__main__":
     out = Path(__file__).resolve().parent
-    for w, h in SIZES:
+    for (w, h), zone in SIZES.items():
         path = out / f"header-{w}x{h}.png"
-        render(w, h).save(path, optimize=True)
+        render((w, h), zone).save(path, optimize=True)
         print(path.name)
