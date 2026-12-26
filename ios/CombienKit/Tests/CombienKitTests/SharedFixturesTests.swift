@@ -50,7 +50,7 @@ final class SharedFixturesTests: XCTestCase {
       XCTAssertEqual(s.courbe.count, 13, name)
     }
     let yvette = try statsFixture("YVETTE")
-    XCTAssertEqual(yvette.vivants, 86347)
+    XCTAssertEqual(yvette.vivants, 86352)
     XCTAssertEqual(yvette.anneeExtinction, 2043)
     XCTAssertEqual(yvette.sexeMajoritaire, "F")
     let jm = try statsFixture("JEAN-MARIE")

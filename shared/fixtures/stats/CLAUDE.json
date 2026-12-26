@@ -1,9 +1,9 @@
 {
   "prenom": "CLAUDE",
-  "vivants": 248933,
-  "vivants_h": 209236,
-  "vivants_f": 39697,
-  "total_naissances": 468390,
+  "vivants": 248931,
+  "vivants_h": 209228,
+  "vivants_f": 39702,
+  "total_naissances": 468330,
   "deces_par_an": 9236,
   "annee_extinction": 2053,
   "statut": "🟢 Commun",
@@ -92,73 +92,73 @@
     },
     {
       "decade": "1930s",
-      "naissances": 136480,
-      "naissances_h": 121710,
+      "naissances": 136475,
+      "naissances_h": 121705,
       "naissances_f": 14770,
       "vivants": 128656
     },
     {
       "decade": "1940s",
-      "naissances": 125305,
-      "naissances_h": 109430,
+      "naissances": 125295,
+      "naissances_h": 109420,
       "naissances_f": 15875,
-      "vivants": 259971
+      "vivants": 259956
     },
     {
       "decade": "1950s",
-      "naissances": 93660,
-      "naissances_h": 81040,
+      "naissances": 93650,
+      "naissances_h": 81030,
       "naissances_f": 12620,
-      "vivants": 377706
+      "vivants": 377682
     },
     {
       "decade": "1960s",
-      "naissances": 41840,
-      "naissances_h": 36460,
+      "naissances": 41835,
+      "naissances_h": 36455,
       "naissances_f": 5380,
-      "vivants": 436845
+      "vivants": 436820
     },
     {
       "decade": "1970s",
-      "naissances": 11260,
-      "naissances_h": 9605,
+      "naissances": 11240,
+      "naissances_h": 9585,
       "naissances_f": 1655,
-      "vivants": 452238
+      "vivants": 452193
     },
     {
       "decade": "1980s",
-      "naissances": 3240,
-      "naissances_h": 2825,
+      "naissances": 3225,
+      "naissances_h": 2810,
       "naissances_f": 415,
-      "vivants": 445490
+      "vivants": 445431
     },
     {
       "decade": "1990s",
-      "naissances": 1115,
-      "naissances_h": 995,
+      "naissances": 1100,
+      "naissances_h": 980,
       "naissances_f": 120,
-      "vivants": 422254
+      "vivants": 422180
     },
     {
       "decade": "2000s",
       "naissances": 490,
       "naissances_h": 430,
       "naissances_f": 60,
-      "vivants": 375258
+      "vivants": 375182
     },
     {
       "decade": "2010s",
       "naissances": 165,
       "naissances_h": 145,
       "naissances_f": 20,
-      "vivants": 294743
+      "vivants": 294670
     },
     {
       "decade": "2020s",
-      "naissances": 75,
-      "naissances_h": 65,
+      "naissances": 95,
+      "naissances_h": 85,
       "naissances_f": 10,
-      "vivants": 191683
+      "vivants": 191638
     }
   ],
   "celebrites": [

@@ -1,9 +1,9 @@
 {
   "prenom": "YVETTE",
-  "vivants": 86347,
+  "vivants": 86352,
   "vivants_h": 0,
-  "vivants_f": 86347,
-  "total_naissances": 203410,
+  "vivants_f": 86352,
+  "total_naissances": 203400,
   "deces_par_an": 5185,
   "annee_extinction": 2043,
   "statut": "🟢 Commun",
@@ -111,52 +111,52 @@
     },
     {
       "decade": "1960s",
-      "naissances": 4735,
+      "naissances": 4730,
       "naissances_h": 0,
-      "naissances_f": 4735,
-      "vivants": 199513
+      "naissances_f": 4730,
+      "vivants": 199508
     },
     {
       "decade": "1970s",
       "naissances": 725,
       "naissances_h": 0,
       "naissances_f": 725,
-      "vivants": 197973
+      "vivants": 197968
     },
     {
       "decade": "1980s",
       "naissances": 170,
       "naissances_h": 0,
       "naissances_f": 170,
-      "vivants": 190933
+      "vivants": 190928
     },
     {
       "decade": "1990s",
-      "naissances": 70,
+      "naissances": 65,
       "naissances_h": 0,
-      "naissances_f": 70,
-      "vivants": 174878
+      "naissances_f": 65,
+      "vivants": 174869
     },
     {
       "decade": "2000s",
       "naissances": 40,
       "naissances_h": 0,
       "naissances_f": 40,
-      "vivants": 144444
+      "vivants": 144435
     },
     {
       "decade": "2010s",
       "naissances": 20,
       "naissances_h": 0,
       "naissances_f": 20,
-      "vivants": 99409
+      "vivants": 99399
     },
     {
       "decade": "2020s",
       "naissances": 10,
       "naissances_h": 0,
       "naissances_f": 10,
-      "vivants": 53510
+      "vivants": 53500
     }
   ],
   "celebrites": []

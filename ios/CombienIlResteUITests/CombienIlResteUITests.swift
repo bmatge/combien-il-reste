@@ -17,7 +17,7 @@ final class CombienIlResteUITests: XCTestCase {
     search.typeText("Yvette\n")
 
     // Nombre de vivants de la fiche (fixture shared/fixtures/stats/YVETTE.json)
-    let vivants = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "86\u{202F}347")).firstMatch
+    let vivants = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "86\u{202F}352")).firstMatch
     XCTAssertTrue(vivants.waitForExistence(timeout: 10), "le nombre de vivants de Yvette est affiché")
     XCTAssertTrue(app.staticTexts["Yvette"].exists)
 

@@ -8,7 +8,7 @@ dist-ssr/
 # Data — raw source files (too large for git)
 data/deces/
 data/rne/
-data/prenoms-2024-nat.csv
+data/prenoms-*-nat.csv
 data/pop_age_2026.xlsx
 data/nat2024*
 data/estim_pop*

@@ -15,10 +15,14 @@ POUR JOUER
 • Seize trophées à débloquer, dont quelques-uns bien cachés.
 • Un widget « Prénom du jour » pour l'écran d'accueil.
 
+POUR N'OUBLIER PERSONNE
+• Une notification le jour de la fête de vos contacts, avec le nombre de porteurs encore en vie. En option, désactivée par défaut.
+• Vous choisissez l'heure, les personnes à fêter et la date de chaque fête.
+
 DES DONNÉES PUBLIQUES
 Les chiffres viennent de quatre jeux de données de l'État, diffusés sous Licence Ouverte 2.0 : le fichier des prénoms et les estimations de population de l'INSEE, le fichier des personnes décédées, et le Répertoire national des élus du ministère de l'Intérieur. Ce n'est pas un recensement : c'est une estimation statistique, expliquée dans l'app.
 
 SANS COMPTE NI CONNEXION
-L'app fonctionne hors ligne. Elle ne collecte aucune donnée, n'affiche aucune publicité et ne contient aucun achat intégré. Les prénoms que vous cherchez ne quittent pas votre appareil.
+L'app fonctionne hors ligne. Elle ne collecte aucune donnée, n'affiche aucune publicité et ne contient aucun achat intégré. Les prénoms que vous cherchez et ceux de vos contacts ne quittent pas votre appareil.
 
 Cette app n'est pas un service de l'État. Toute ressemblance avec un Gérard de votre entourage est purement statistique.

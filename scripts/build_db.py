@@ -104,9 +104,8 @@ def create_indexes(conn):
 def load_naissances(conn):
     """Source A — Prénoms depuis 1900."""
     print("📊 [A] Chargement des naissances...")
-    path = DATA_DIR / "prenoms-2024-nat.csv"
-    if not path.exists():
-        path = DATA_DIR / "nat2024.csv"
+    path = max(DATA_DIR.glob("prenoms-*-nat.csv"))  # dernière édition téléchargée
+    print(f"   {path.name}")
 
     df = pd.read_csv(path, sep=";", dtype=str)
     df.columns = [c.strip().lower() for c in df.columns]

@@ -1,9 +1,9 @@
 {
   "prenom": "JEAN-MARIE",
-  "vivants": 64045,
-  "vivants_h": 64045,
+  "vivants": 64039,
+  "vivants_h": 64039,
   "vivants_f": 0,
-  "total_naissances": 86980,
+  "total_naissances": 86960,
   "deces_par_an": 1098,
   "annee_extinction": 2084,
   "statut": "🟢 Commun",
@@ -106,59 +106,59 @@
     },
     {
       "decade": "1950s",
-      "naissances": 30350,
-      "naissances_h": 30350,
+      "naissances": 30345,
+      "naissances_h": 30345,
       "naissances_f": 0,
-      "vivants": 48706
+      "vivants": 48701
     },
     {
       "decade": "1960s",
-      "naissances": 16790,
-      "naissances_h": 16790,
+      "naissances": 16785,
+      "naissances_h": 16785,
       "naissances_f": 0,
-      "vivants": 70945
+      "vivants": 70935
     },
     {
       "decade": "1970s",
-      "naissances": 6255,
-      "naissances_h": 6255,
+      "naissances": 6250,
+      "naissances_h": 6250,
       "naissances_f": 0,
-      "vivants": 80022
+      "vivants": 80007
     },
     {
       "decade": "1980s",
-      "naissances": 2985,
-      "naissances_h": 2985,
+      "naissances": 2975,
+      "naissances_h": 2975,
       "naissances_f": 0,
-      "vivants": 82369
+      "vivants": 82344
     },
     {
       "decade": "1990s",
       "naissances": 895,
       "naissances_h": 895,
       "naissances_f": 0,
-      "vivants": 81272
+      "vivants": 81247
     },
     {
       "decade": "2000s",
       "naissances": 230,
       "naissances_h": 230,
       "naissances_f": 0,
-      "vivants": 77181
+      "vivants": 77156
     },
     {
       "decade": "2010s",
       "naissances": 65,
       "naissances_h": 65,
       "naissances_f": 0,
-      "vivants": 69279
+      "vivants": 69255
     },
     {
       "decade": "2020s",
-      "naissances": 20,
-      "naissances_h": 20,
+      "naissances": 25,
+      "naissances_h": 25,
       "naissances_f": 0,
-      "vivants": 55672
+      "vivants": 55654
     }
   ],
   "celebrites": [

@@ -1,11 +1,11 @@
 {
   "prenom": "MARINE",
-  "vivants": 118624,
+  "vivants": 118650,
   "vivants_h": 0,
-  "vivants_f": 118624,
-  "total_naissances": 119025,
+  "vivants_f": 118650,
+  "total_naissances": 119050,
   "deces_par_an": 41,
-  "annee_extinction": 4919,
+  "annee_extinction": 4920,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "F",
   "mixte": false,
@@ -127,38 +127,38 @@
     },
     {
       "decade": "1980s",
-      "naissances": 25580,
+      "naissances": 25575,
       "naissances_h": 0,
-      "naissances_f": 25580,
+      "naissances_f": 25575,
       "vivants": 10272
     },
     {
       "decade": "1990s",
-      "naissances": 64135,
+      "naissances": 64130,
       "naissances_h": 0,
-      "naissances_f": 64135,
-      "vivants": 72276
+      "naissances_f": 64130,
+      "vivants": 72266
     },
     {
       "decade": "2000s",
       "naissances": 22265,
       "naissances_h": 0,
       "naissances_f": 22265,
-      "vivants": 111713
+      "vivants": 111703
     },
     {
       "decade": "2010s",
       "naissances": 2425,
       "naissances_h": 0,
       "naissances_f": 2425,
-      "vivants": 117734
+      "vivants": 117724
     },
     {
       "decade": "2020s",
-      "naissances": 215,
+      "naissances": 250,
       "naissances_h": 0,
-      "naissances_f": 215,
-      "vivants": 117636
+      "naissances_f": 250,
+      "vivants": 117661
     }
   ],
   "celebrites": []

@@ -173,7 +173,7 @@
     "sections": [
       {
         "titre": "Survie estimée",
-        "texte": "Croisement du fichier des prénoms (INSEE, naissances 1900–2024) et des estimations de population officielle INSEE 2026 par cohorte de naissance et sexe. Ce calcul intègre le solde migratoire estimé par l'INSEE."
+        "texte": "Croisement du fichier des prénoms (INSEE, naissances 1900–2025) et des estimations de population officielle INSEE 2026 par cohorte de naissance et sexe. Ce calcul intègre le solde migratoire estimé par l'INSEE."
       },
       {
         "titre": "Vitesse d'extinction",

@@ -89,6 +89,21 @@ final class StoreScreenshots: XCTestCase {
     XCTAssertTrue(app.buttons["partager-image"].waitForExistence(timeout: 15))
     sleep(1)
     try shoot("06-partage")
+
+    // 7. Fêtes des contacts, avec un carnet fictif
+    app.terminate()
+    app.launchArguments = jour + ["-contacts", "Philippe,Philippe,Cathy,Sylvie,Gérard,Jean-Pierre"]
+    app.launch()
+    XCTAssertTrue(app.buttons["notifications"].waitForExistence(timeout: 15))
+    app.buttons["notifications"].tap()
+    let fetes = app.switches["fetes-actives"]
+    XCTAssertTrue(fetes.waitForExistence(timeout: 5))
+    fetes.switches.firstMatch.tap()
+    let alerte = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+    if alerte.waitForExistence(timeout: 5) { alerte.buttons.element(boundBy: alerte.buttons.count - 1).tap() }
+    XCTAssertTrue(app.staticTexts["Philippe (2)"].waitForExistence(timeout: 5))
+    sleep(1)
+    try shoot("07-fetes")
   }
 
   /// Onglet de la barre : en bas sur iPhone, en haut sur iPad.

@@ -1,16 +1,16 @@
 {
   "prenom": "JEAN",
-  "vivants": 770868,
-  "vivants_h": 770571,
+  "vivants": 771138,
+  "vivants_h": 770842,
   "vivants_f": 297,
-  "total_naissances": 1910930,
+  "total_naissances": 1910805,
   "deces_par_an": 27080,
   "annee_extinction": 2054,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "M",
   "mixte": false,
   "pic_annee": 1946,
-  "pic_naissances": 53400,
+  "pic_naissances": 53395,
   "age_median": 75,
   "age_moyen_deces": 74,
   "age_distrib_deces": [
@@ -71,94 +71,94 @@
   "courbe": [
     {
       "decade": "1900s",
-      "naissances": 174725,
-      "naissances_h": 174655,
+      "naissances": 174655,
+      "naissances_h": 174585,
       "naissances_f": 70,
-      "vivants": 97604
+      "vivants": 97559
     },
     {
       "decade": "1910s",
-      "naissances": 175390,
-      "naissances_h": 175345,
+      "naissances": 175335,
+      "naissances_h": 175290,
       "naissances_f": 45,
-      "vivants": 295360
+      "vivants": 295255
     },
     {
       "decade": "1920s",
-      "naissances": 303910,
-      "naissances_h": 303845,
+      "naissances": 303870,
+      "naissances_h": 303805,
       "naissances_f": 65,
-      "vivants": 526245
+      "vivants": 526101
     },
     {
       "decade": "1930s",
-      "naissances": 339840,
-      "naissances_h": 339775,
+      "naissances": 339780,
+      "naissances_h": 339715,
       "naissances_f": 65,
-      "vivants": 852279
+      "vivants": 852074
     },
     {
       "decade": "1940s",
-      "naissances": 420220,
-      "naissances_h": 420125,
+      "naissances": 420165,
+      "naissances_h": 420070,
       "naissances_f": 95,
-      "vivants": 1215043
+      "vivants": 1214785
     },
     {
       "decade": "1950s",
-      "naissances": 276210,
-      "naissances_h": 276065,
+      "naissances": 276160,
+      "naissances_h": 276015,
       "naissances_f": 145,
-      "vivants": 1587998
+      "vivants": 1587693
     },
     {
       "decade": "1960s",
-      "naissances": 121410,
-      "naissances_h": 121385,
+      "naissances": 121350,
+      "naissances_h": 121325,
       "naissances_f": 25,
-      "vivants": 1735538
+      "vivants": 1735181
     },
     {
       "decade": "1970s",
-      "naissances": 37460,
-      "naissances_h": 37450,
+      "naissances": 37375,
+      "naissances_h": 37365,
       "naissances_f": 10,
-      "vivants": 1738794
+      "vivants": 1738385
     },
     {
       "decade": "1980s",
-      "naissances": 28400,
-      "naissances_h": 28395,
+      "naissances": 28305,
+      "naissances_h": 28300,
       "naissances_f": 5,
-      "vivants": 1650924
+      "vivants": 1650476
     },
     {
       "decade": "1990s",
-      "naissances": 13300,
-      "naissances_h": 13300,
+      "naissances": 13190,
+      "naissances_h": 13190,
       "naissances_f": 0,
-      "vivants": 1471213
+      "vivants": 1470676
     },
     {
       "decade": "2000s",
-      "naissances": 9115,
-      "naissances_h": 9110,
+      "naissances": 9090,
+      "naissances_h": 9085,
       "naissances_f": 5,
-      "vivants": 1224197
+      "vivants": 1223663
     },
     {
       "decade": "2010s",
       "naissances": 7990,
       "naissances_h": 7990,
       "naissances_f": 0,
-      "vivants": 928496
+      "vivants": 928015
     },
     {
       "decade": "2020s",
-      "naissances": 2960,
-      "naissances_h": 2960,
+      "naissances": 3540,
+      "naissances_h": 3540,
       "naissances_f": 0,
-      "vivants": 616689
+      "vivants": 616845
     }
   ],
   "celebrites": [
