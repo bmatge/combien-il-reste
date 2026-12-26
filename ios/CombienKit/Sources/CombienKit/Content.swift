@@ -67,7 +67,7 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct Resultat: Decodable, Sendable {
-    public let encore, enFrance, partager, noteExtinctionLointaine: String
+    public let encore, enFrance, partager, orthographesProches, noteExtinctionLointaine: String
   }
 
   // MARK: Indicateurs

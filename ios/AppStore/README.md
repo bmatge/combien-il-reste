@@ -1,6 +1,6 @@
 # Fiche App Store
 
-Tout ce qu'il faut saisir dans App Store Connect pour la version 1.0.0.
+Tout ce qu'il faut saisir dans App Store Connect pour la version 1.1.0.
 
 ## Textes
 
@@ -31,7 +31,7 @@ y joue le parcours `CombienIlResteUITests/StoreScreenshots`, puis le supprime.
 | `iphone-6.3/` | iPhone 17 Pro | 1206 × 2622 |
 | `ipad-13/` | iPad Pro 13 pouces | 2064 × 2752 |
 
-Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trophées, quiz, carte à partager. Le parcours fige la date au
+Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trophées, quiz, carte à partager, fêtes des contacts (carnet fictif). Le parcours fige la date au
 19 février (`-jour 2027-02-19`) : le prénom du jour est Bertrand, le défi porte sur Manon.
 
 ## Bannières
@@ -57,6 +57,22 @@ Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trop
 Réponse au questionnaire : **aucune donnée collectée**. L'app n'ouvre aucune connexion réseau ; la
 progression reste dans `UserDefaults` (déclaré dans `PrivacyInfo.xcprivacy`, motif `CA92.1`).
 
+Depuis la 1.1.0, l'app peut lire les prénoms et surnoms des contacts, si l'utilisateur l'active. La réponse
+ne change pas : Apple ne compte comme « collectées » que les données qui sortent de l'appareil.
+
+La politique de confidentialité en ligne doit être mise à jour **avant** la soumission de la 1.1.0. Section à
+ajouter après « Ce qui reste sur votre appareil » :
+
+> **Fêtes de vos contacts**
+>
+> Cette fonction est facultative et désactivée par défaut. Si vous l'activez, l'app demande l'accès à vos
+> contacts et lit seulement leurs prénoms et surnoms, pour vous rappeler leur fête. La lecture et le calcul se
+> font sur votre appareil ; rien n'est envoyé à l'éditeur de l'app ni à un tiers. L'app ne garde pas de copie de
+> votre carnet : elle conserve vos réglages (heure, dates choisies, prénoms et contacts à ne pas fêter) et iOS
+> garde les prochaines notifications, qui contiennent des prénoms.
+>
+> Vous pouvez désactiver la fonction dans l'app, ou retirer l'accès aux contacts dans les Réglages d'iOS.
+
 ## Classification par âge
 
 Toutes les rubriques à « Aucun » : pas de violence, de contenu sexuel, de jeux d'argent, de contenu
@@ -76,6 +92,12 @@ sources et la méthode sont rappelées en bas de chaque fiche.
 Les personnalités citées sont des personnalités publiques décédées, avec leurs années de naissance
 et de décès. L'app n'affiche aucune photo.
 
-Pour essayer : saisir « Gérard » dans la recherche, relever le défi du jour sur l'accueil, puis
+Nouveau dans la version 1.1.0 : une notification locale le jour de la fête des contacts. Elle est
+désactivée par défaut. Pour l'essayer : toucher la cloche en haut de l'accueil, activer « Fêtes de
+vos contacts », puis accepter les notifications et l'accès aux contacts. L'app lit seulement les
+prénoms et surnoms, sur l'appareil ; rien n'est transmis. Un contact prénommé « Philippe » apparaît
+dans les prochaines fêtes, au 3 mai.
+
+Pour essayer le reste : saisir « Gérard » dans la recherche, relever le défi du jour sur l'accueil, puis
 lancer une partie de quiz à un joueur.
 ```

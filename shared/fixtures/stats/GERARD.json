@@ -1,9 +1,9 @@
 {
   "prenom": "GERARD",
-  "vivants": 231910,
-  "vivants_h": 231790,
+  "vivants": 231936,
+  "vivants_h": 231817,
   "vivants_f": 119,
-  "total_naissances": 379670,
+  "total_naissances": 379640,
   "deces_par_an": 6743,
   "annee_extinction": 2060,
   "statut": "🟢 Commun",
@@ -85,80 +85,80 @@
     },
     {
       "decade": "1920s",
-      "naissances": 19765,
-      "naissances_h": 19715,
+      "naissances": 19760,
+      "naissances_h": 19710,
       "naissances_f": 50,
       "vivants": 15250
     },
     {
       "decade": "1930s",
-      "naissances": 56655,
-      "naissances_h": 56595,
+      "naissances": 56650,
+      "naissances_h": 56590,
       "naissances_f": 60,
-      "vivants": 55676
+      "vivants": 55672
     },
     {
       "decade": "1940s",
       "naissances": 137760,
       "naissances_h": 137715,
       "naissances_f": 45,
-      "vivants": 142169
+      "vivants": 142159
     },
     {
       "decade": "1950s",
-      "naissances": 120115,
-      "naissances_h": 120070,
+      "naissances": 120110,
+      "naissances_h": 120065,
       "naissances_f": 45,
-      "vivants": 309499
+      "vivants": 309484
     },
     {
       "decade": "1960s",
-      "naissances": 30930,
-      "naissances_h": 30920,
+      "naissances": 30920,
+      "naissances_h": 30910,
       "naissances_f": 10,
-      "vivants": 363604
+      "vivants": 363579
     },
     {
       "decade": "1970s",
-      "naissances": 5365,
-      "naissances_h": 5365,
+      "naissances": 5360,
+      "naissances_h": 5360,
       "naissances_f": 0,
-      "vivants": 372020
+      "vivants": 371991
     },
     {
       "decade": "1980s",
-      "naissances": 1455,
-      "naissances_h": 1455,
+      "naissances": 1450,
+      "naissances_h": 1450,
       "naissances_f": 0,
-      "vivants": 367622
+      "vivants": 367588
     },
     {
       "decade": "1990s",
       "naissances": 430,
       "naissances_h": 430,
       "naissances_f": 0,
-      "vivants": 353603
+      "vivants": 353570
     },
     {
       "decade": "2000s",
       "naissances": 135,
       "naissances_h": 135,
       "naissances_f": 0,
-      "vivants": 323835
+      "vivants": 323804
     },
     {
       "decade": "2010s",
       "naissances": 50,
       "naissances_h": 50,
       "naissances_f": 0,
-      "vivants": 269111
+      "vivants": 269084
     },
     {
       "decade": "2020s",
-      "naissances": 20,
-      "naissances_h": 20,
+      "naissances": 25,
+      "naissances_h": 25,
       "naissances_f": 0,
-      "vivants": 186397
+      "vivants": 186380
     }
   ],
   "celebrites": [

@@ -337,7 +337,7 @@
     {
       "prenom": "CAMILLE",
       "extinction_lointaine": true,
-      "taux_survie": 77,
+      "taux_survie": 78,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": null
     },
@@ -372,7 +372,7 @@
     {
       "prenom": "GABRIEL",
       "extinction_lointaine": false,
-      "taux_survie": 68,
+      "taux_survie": 69,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom jeune"
     },

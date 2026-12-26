@@ -130,7 +130,7 @@ final class FetesTests: XCTestCase {
   func testMessageStrict() {
     let m = message(contacts("Philippe", "philippe"), ["PHILIPPE": 361000])
     XCTAssertEqual(m.titre, "Bonne fête aux Philippe !")
-    XCTAssertEqual(m.corps, "Il en reste 361\u{202F}000, dont 2 dans ton téléphone.")
+    XCTAssertEqual(m.corps, "Il en reste 361\u{202F}000, dont 2 dans votre téléphone.")
     XCTAssertTrue(message(contacts("Gerard"), ["GERARD": 1000]).titre.contains("Gérard"), "les accents viennent du calendrier")
   }
 
@@ -144,7 +144,7 @@ final class FetesTests: XCTestCase {
   func testMessageMixteEtPlusieursPrenoms() {
     let mixte = message(contacts("Catherine", "Cathy"), ["CATHERINE": 300000])
     XCTAssertEqual(mixte.titre, "Bonne fête aux Catherine !")
-    XCTAssertTrue(mixte.corps.contains("dont 1 dans ton téléphone. Fête approchante pour Cathy"))
+    XCTAssertTrue(mixte.corps.contains("dont 1 dans votre téléphone. Fête approchante pour Cathy"))
     let trois = message(contacts("Michel", "Gabriel", "Raphaël"), [:])
     XCTAssertEqual(trois.titre, "Bonne fête aux Gabriel, aux Michel et à d'autres !")
   }

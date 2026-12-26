@@ -17,7 +17,7 @@ final class CombienIlResteUITests: XCTestCase {
     search.typeText("Yvette\n")
 
     // Nombre de vivants de la fiche (fixture shared/fixtures/stats/YVETTE.json)
-    let vivants = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "86\u{202F}347")).firstMatch
+    let vivants = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "86\u{202F}352")).firstMatch
     XCTAssertTrue(vivants.waitForExistence(timeout: 10), "le nombre de vivants de Yvette est affiché")
     XCTAssertTrue(app.staticTexts["Yvette"].exists)
 
@@ -137,5 +137,19 @@ final class CombienIlResteUITests: XCTestCase {
     image.name = nom
     image.lifetime = .keepAlways
     add(image)
+  }
+
+  /// Christelle propose Christel, qui ouvre sa propre fiche.
+  @MainActor
+  func testOrthographesProches() {
+    let app = XCUIApplication()
+    app.launchArguments = ["-prenom", "CHRISTELLE"]
+    app.launch()
+    let christel = app.buttons["proche-CHRISTEL"]
+    XCTAssertTrue(christel.waitForExistence(timeout: 15))
+    capture(app, "orthographes-proches")
+    christel.tap()
+    XCTAssertTrue(app.staticTexts["Christel"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["proche-CHRISTELLE"].waitForExistence(timeout: 5))
   }
 }

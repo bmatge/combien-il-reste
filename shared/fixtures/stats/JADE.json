@@ -1,11 +1,11 @@
 {
   "prenom": "JADE",
-  "vivants": 107695,
+  "vivants": 110610,
   "vivants_h": 295,
-  "vivants_f": 107400,
-  "total_naissances": 107695,
+  "vivants_f": 110315,
+  "total_naissances": 110610,
   "deces_par_an": 20,
-  "annee_extinction": 7411,
+  "annee_extinction": 7557,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "F",
   "mixte": false,
@@ -118,24 +118,24 @@
     },
     {
       "decade": "2000s",
-      "naissances": 39025,
+      "naissances": 39010,
       "naissances_h": 95,
-      "naissances_f": 38930,
-      "vivants": 27788
+      "naissances_f": 38915,
+      "vivants": 27783
     },
     {
       "decade": "2010s",
       "naissances": 42875,
       "naissances_h": 45,
       "naissances_f": 42830,
-      "vivants": 74634
+      "vivants": 74619
     },
     {
       "decade": "2020s",
-      "naissances": 17025,
+      "naissances": 19955,
       "naissances_h": 40,
-      "naissances_f": 16985,
-      "vivants": 107546
+      "naissances_f": 19915,
+      "vivants": 110461
     }
   ],
   "celebrites": []

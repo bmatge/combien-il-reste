@@ -1,9 +1,9 @@
 {
   "prenom": "JEAN-PIERRE",
-  "vivants": 163423,
-  "vivants_h": 163423,
+  "vivants": 163436,
+  "vivants_h": 163436,
   "vivants_f": 0,
-  "total_naissances": 215440,
+  "total_naissances": 215420,
   "deces_par_an": 3093,
   "annee_extinction": 2079,
   "statut": "🟢 Commun",
@@ -113,8 +113,8 @@
     },
     {
       "decade": "1960s",
-      "naissances": 42830,
-      "naissances_h": 42830,
+      "naissances": 42825,
+      "naissances_h": 42825,
       "naissances_f": 0,
       "vivants": 187800
     },
@@ -123,42 +123,42 @@
       "naissances": 10525,
       "naissances_h": 10525,
       "naissances_f": 0,
-      "vivants": 208558
+      "vivants": 208553
     },
     {
       "decade": "1980s",
       "naissances": 2330,
       "naissances_h": 2330,
       "naissances_f": 0,
-      "vivants": 210247
+      "vivants": 210242
     },
     {
       "decade": "1990s",
-      "naissances": 905,
-      "naissances_h": 905,
+      "naissances": 895,
+      "naissances_h": 895,
       "naissances_f": 0,
-      "vivants": 207233
+      "vivants": 207218
     },
     {
       "decade": "2000s",
-      "naissances": 360,
-      "naissances_h": 360,
+      "naissances": 350,
+      "naissances_h": 350,
       "naissances_f": 0,
-      "vivants": 198153
+      "vivants": 198133
     },
     {
       "decade": "2010s",
       "naissances": 120,
       "naissances_h": 120,
       "naissances_f": 0,
-      "vivants": 177822
+      "vivants": 177797
     },
     {
       "decade": "2020s",
-      "naissances": 40,
-      "naissances_h": 40,
+      "naissances": 45,
+      "naissances_h": 45,
       "naissances_f": 0,
-      "vivants": 139473
+      "vivants": 139454
     }
   ],
   "celebrites": [

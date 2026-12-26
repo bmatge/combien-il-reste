@@ -1,11 +1,11 @@
 {
   "prenom": "ETHAN",
-  "vivants": 74960,
-  "vivants_h": 74890,
+  "vivants": 76405,
+  "vivants_h": 76335,
   "vivants_f": 70,
-  "total_naissances": 74960,
+  "total_naissances": 76405,
   "deces_par_an": 18,
-  "annee_extinction": 6190,
+  "annee_extinction": 6271,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "M",
   "mixte": false,
@@ -107,24 +107,24 @@
     },
     {
       "decade": "2000s",
-      "naissances": 22560,
-      "naissances_h": 22500,
+      "naissances": 22545,
+      "naissances_h": 22485,
       "naissances_f": 60,
-      "vivants": 7884
+      "vivants": 7879
     },
     {
       "decade": "2010s",
       "naissances": 41485,
       "naissances_h": 41485,
       "naissances_f": 0,
-      "vivants": 50508
+      "vivants": 50493
     },
     {
       "decade": "2020s",
-      "naissances": 10505,
-      "naissances_h": 10505,
+      "naissances": 11965,
+      "naissances_h": 11965,
       "naissances_f": 0,
-      "vivants": 74876
+      "vivants": 76321
     }
   ],
   "celebrites": []

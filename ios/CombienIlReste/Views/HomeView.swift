@@ -34,7 +34,7 @@ struct HomeView: View {
                 Text(a.prenomDuJour.uppercased())
                   .font(.caption.weight(.heavy))
                   .foregroundStyle(Theme.gris)
-                Text(Format.titleCase(jour.prenom))
+                Text(Format.prenom(jour.prenom))
                   .font(.title.weight(.black))
                   .foregroundStyle(Theme.noir)
               }
@@ -78,7 +78,7 @@ struct HomeView: View {
       SectionTitle(text: title)
       FlowLayout(spacing: 8) {
         ForEach(prenoms, id: \.self) { prenom in
-          Button(Format.titleCase(prenom)) { onSelect(prenom) }
+          Button(Format.prenom(prenom)) { onSelect(prenom) }
             .font(.subheadline.weight(.medium))
             .foregroundStyle(Theme.noir)
             .padding(.horizontal, 14)

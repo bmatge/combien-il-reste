@@ -76,7 +76,7 @@ Seule l'interface est écrite deux fois (React et SwiftUI).
 
 | Source | Description | Taille | Fréquence |
 |--------|------------|--------|-----------|
-| **A** — [Prénoms depuis 1900](https://www.data.gouv.fr/datasets/fichier-des-prenoms-depuis-1900) | Naissances par prénom, sexe, année (1900-2024) | ~13 Mo | Annuelle |
+| **A** — [Prénoms depuis 1900](https://www.data.gouv.fr/datasets/fichier-des-prenoms-depuis-1900) | Naissances par prénom, sexe, année (1900-2025) | ~16 Mo | Annuelle |
 | **B** — [Fichier des personnes décédées](https://www.data.gouv.fr/datasets/fichier-des-personnes-decedees) | Décès individuels avec prénom, dates, lieu (1970-2025) | ~5 Go | Mensuelle |
 | **C** — [Estimations de population](https://www.insee.fr/fr/statistiques/8721185) | Pyramide des âges par année de naissance et sexe (2026) | ~800 Ko | Annuelle |
 | **D** — [Répertoire National des Élus](https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1) | ~590 000 élus avec prénom et niveau de mandat | ~75 Mo | Trimestrielle |
@@ -227,6 +227,8 @@ npm run build        # Build production
 npm run build:db     # Alias pour python scripts/build_db.py
 npm run build:appdb  # prenoms.db → stats.db + widget.json
 npm run build:fetes  # shared/fetes/ → shared/fetes.json
+npm run build:variantes  # orthographes proches, après build:appdb → shared/variantes.json
+python scripts/build_graphies.py  # accents affichés par l'app iOS → shared/graphies.json
 npm run gen:tokens   # shared/tokens.json → CSS, JS et Swift
 npm run gen:fixtures # régénère shared/fixtures
 npm test             # tests web sur shared/fixtures

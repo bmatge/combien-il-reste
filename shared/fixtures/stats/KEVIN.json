@@ -1,16 +1,16 @@
 {
   "prenom": "KEVIN",
-  "vivants": 167203,
-  "vivants_h": 167193,
+  "vivants": 167213,
+  "vivants_h": 167203,
   "vivants_f": 10,
-  "total_naissances": 167225,
+  "total_naissances": 167235,
   "deces_par_an": 143,
   "annee_extinction": 3195,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "M",
   "mixte": false,
   "pic_annee": 1991,
-  "pic_naissances": 14095,
+  "pic_naissances": 14090,
   "age_median": 34,
   "age_moyen_deces": 17,
   "age_distrib_deces": [
@@ -122,38 +122,38 @@
     },
     {
       "decade": "1980s",
-      "naissances": 47905,
-      "naissances_h": 47895,
+      "naissances": 47880,
+      "naissances_h": 47870,
       "naissances_f": 10,
-      "vivants": 16447
+      "vivants": 16442
     },
     {
       "decade": "1990s",
-      "naissances": 92075,
-      "naissances_h": 92075,
+      "naissances": 92035,
+      "naissances_h": 92035,
       "naissances_f": 0,
-      "vivants": 120878
+      "vivants": 120823
     },
     {
       "decade": "2000s",
-      "naissances": 20135,
-      "naissances_h": 20135,
+      "naissances": 20120,
+      "naissances_h": 20120,
       "naissances_f": 0,
-      "vivants": 158195
+      "vivants": 158121
     },
     {
       "decade": "2010s",
       "naissances": 3840,
       "naissances_h": 3840,
       "naissances_f": 0,
-      "vivants": 164759
+      "vivants": 164680
     },
     {
       "decade": "2020s",
-      "naissances": 750,
-      "naissances_h": 750,
+      "naissances": 840,
+      "naissances_h": 840,
       "naissances_f": 0,
-      "vivants": 165522
+      "vivants": 165532
     }
   ],
   "celebrites": []

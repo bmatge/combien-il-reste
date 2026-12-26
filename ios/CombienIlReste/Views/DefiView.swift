@@ -15,7 +15,7 @@ struct DefiCard: View {
     let streak = progress.streak(today: Horloge.now)
 
     if let entry = app.widgetData?.defiDuJour(Horloge.now) {
-      let prenom = Format.titleCase(entry.prenom)
+      let prenom = Format.prenom(entry.prenom)
       Card {
         VStack(alignment: .leading, spacing: 12) {
           HStack {

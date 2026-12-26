@@ -74,7 +74,7 @@ struct ShareCardView: View {
           SkullLogo(size: 30, color: Theme.gris)
           Text(content.partage.surtitre).font(.system(size: 22, weight: .heavy)).foregroundStyle(Theme.gris)
         }
-        Text(F.titleCase(stats.prenom))
+        Text(F.prenom(stats.prenom))
           .font(.system(size: 72, weight: .black))
           .foregroundStyle(Theme.noir)
           .minimumScaleFactor(0.4)
@@ -115,7 +115,7 @@ struct ShareCardView: View {
         Text(content.partage.surtitre).font(.system(size: 28, weight: .black)).foregroundStyle(Theme.gris)
       }
       Spacer(minLength: 0)
-      Text(F.titleCase(stats.prenom))
+      Text(F.prenom(stats.prenom))
         .font(.system(size: 96, weight: .black))
         .foregroundStyle(Theme.noir)
         .minimumScaleFactor(0.4)
@@ -171,7 +171,7 @@ struct ShareSheetView: View {
   }
 
   var body: some View {
-    let prenom = Format.titleCase(stats.prenom)
+    let prenom = Format.prenom(stats.prenom)
     let texte = Format.fill(app.content.partage.texte, ["vivants": Format.number(stats.vivants), "prenom": prenom])
 
     NavigationStack {

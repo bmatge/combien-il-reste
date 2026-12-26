@@ -94,6 +94,7 @@
     "encore": "Encore",
     "en_france": "en France",
     "partager": "Partager",
+    "orthographes_proches": "Orthographes proches",
     "note_extinction_lointaine": "* Projection basée sur le rythme actuel de décès ({deces_par_an}/an). Ce prénom est encore jeune — le vrai pic de mortalité est à venir."
   },
 
@@ -173,7 +174,7 @@
     "sections": [
       {
         "titre": "Survie estimée",
-        "texte": "Croisement du fichier des prénoms (INSEE, naissances 1900–2024) et des estimations de population officielle INSEE 2026 par cohorte de naissance et sexe. Ce calcul intègre le solde migratoire estimé par l'INSEE."
+        "texte": "Croisement du fichier des prénoms (INSEE, naissances 1900–2025) et des estimations de population officielle INSEE 2026 par cohorte de naissance et sexe. Ce calcul intègre le solde migratoire estimé par l'INSEE."
       },
       {
         "titre": "Vitesse d'extinction",
@@ -313,7 +314,7 @@
     "fetes_detail": "Le jour J, une seule notification pour toutes les personnes à fêter.",
     "exemple": "Exemple",
     "exemple_titre": "Bonne fête aux Philippe !",
-    "exemple_corps": "Il en reste {n}, dont 2 dans ton téléphone.",
+    "exemple_corps": "Il en reste {n}, dont 2 dans votre téléphone.",
     "confidentialite": "Vos contacts ne quittent jamais votre téléphone. L'app lit seulement leurs prénoms et surnoms.",
     "heure": "Heure",
     "refus_notifications": "Les notifications sont refusées pour cette app. Vous pouvez les autoriser dans les Réglages.",
@@ -343,9 +344,9 @@
       "titre_deux": "Bonne fête aux {a} et aux {b} !",
       "titre_plus": "Bonne fête aux {a}, aux {b} et à d'autres !",
       "titre_approchant": "C'est la fête des {a}",
-      "reste": "Il en reste {n}, dont {k} dans ton téléphone.",
-      "reste_nomme": "{a} : il en reste {n}, dont {k} dans ton téléphone.",
-      "sans_compte": "Tu en as {k} dans ton téléphone.",
+      "reste": "Il en reste {n}, dont {k} dans votre téléphone.",
+      "reste_nomme": "{a} : il en reste {n}, dont {k} dans votre téléphone.",
+      "sans_compte": "Vous en avez {k} dans votre téléphone.",
       "approchant": "Fête approchante pour {noms} : pas de fête à ce nom, c'est la plus proche.",
       "reste_approchant": "Il reste {n} {a}.",
       "appel": "Appelle tant qu'il en reste."

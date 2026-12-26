@@ -1,11 +1,11 @@
 {
   "prenom": "GABRIEL",
-  "vivants": 141616,
-  "vivants_h": 141475,
+  "vivants": 146235,
+  "vivants_h": 146094,
   "vivants_f": 141,
-  "total_naissances": 207675,
+  "total_naissances": 212285,
   "deces_par_an": 991,
-  "annee_extinction": 2169,
+  "annee_extinction": 2174,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "M",
   "mixte": false,
@@ -59,13 +59,13 @@
       "total": 335
     }
   ],
-  "quotient_pouvoir": 0.33,
+  "quotient_pouvoir": 0.32,
   "qp_par_niveau": {
-    "municipal": 0.33,
-    "intercommunal": 0.35,
+    "municipal": 0.32,
+    "intercommunal": 0.34,
     "departemental": 0.12,
     "regional": 0.27,
-    "national": 1.04
+    "national": 1.01
   },
   "nb_elus_total": 406,
   "courbe": [
@@ -85,80 +85,80 @@
     },
     {
       "decade": "1920s",
-      "naissances": 18760,
-      "naissances_h": 18760,
+      "naissances": 18755,
+      "naissances_h": 18755,
       "naissances_f": 0,
-      "vivants": 43675
+      "vivants": 43670
     },
     {
       "decade": "1930s",
       "naissances": 13475,
       "naissances_h": 13470,
       "naissances_f": 5,
-      "vivants": 59124
+      "vivants": 59119
     },
     {
       "decade": "1940s",
       "naissances": 9245,
       "naissances_h": 9240,
       "naissances_f": 5,
-      "vivants": 68582
+      "vivants": 68577
     },
     {
       "decade": "1950s",
       "naissances": 6485,
       "naissances_h": 6485,
       "naissances_f": 0,
-      "vivants": 76208
+      "vivants": 76203
     },
     {
       "decade": "1960s",
       "naissances": 3725,
       "naissances_h": 3720,
       "naissances_f": 5,
-      "vivants": 78688
+      "vivants": 78683
     },
     {
       "decade": "1970s",
-      "naissances": 4145,
-      "naissances_h": 4145,
+      "naissances": 4140,
+      "naissances_h": 4140,
       "naissances_f": 0,
-      "vivants": 77331
+      "vivants": 77326
     },
     {
       "decade": "1980s",
-      "naissances": 6425,
-      "naissances_h": 6425,
+      "naissances": 6420,
+      "naissances_h": 6420,
       "naissances_f": 0,
-      "vivants": 73781
+      "vivants": 73771
     },
     {
       "decade": "1990s",
-      "naissances": 9845,
-      "naissances_h": 9800,
+      "naissances": 9825,
+      "naissances_h": 9780,
       "naissances_f": 45,
-      "vivants": 67461
+      "vivants": 67433
     },
     {
       "decade": "2000s",
-      "naissances": 27940,
-      "naissances_h": 27865,
+      "naissances": 27925,
+      "naissances_h": 27850,
       "naissances_f": 75,
-      "vivants": 69013
+      "vivants": 68976
     },
     {
       "decade": "2010s",
       "naissances": 52465,
       "naissances_h": 52460,
       "naissances_f": 5,
-      "vivants": 102218
+      "vivants": 102173
     },
     {
       "decade": "2020s",
-      "naissances": 23490,
-      "naissances_h": 23485,
+      "naissances": 28150,
+      "naissances_h": 28145,
       "naissances_f": 5,
-      "vivants": 137065
+      "vivants": 141680
     }
   ],
   "celebrites": [

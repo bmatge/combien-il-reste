@@ -14,8 +14,8 @@ echo "================================================"
 # Source A — Prénoms depuis 1900 (INSEE)
 # ─────────────────────────────────────────────────────
 echo ""
-echo "[A] Prenoms INSEE (prenoms-2024-nat.csv)..."
-curl -L "https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-2024-nat_csv.zip" \
+echo "[A] Prenoms INSEE (prenoms-2025-nat.csv)..."
+curl -L "https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-2025-nat_csv.zip" \
   -o data/prenoms.zip
 unzip -o data/prenoms.zip -d data/
 rm -f data/prenoms.zip
