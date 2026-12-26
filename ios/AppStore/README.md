@@ -37,7 +37,8 @@ Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trop
 ## Bannières
 
 `header/make_header.py` (Pillow) dessine les bannières dans `header/` : en-tête de page produit
-(5244 × 2950 et 3840 × 1646) et visuel des résultats de recherche (3840 × 2560 et 1920 × 1280).
+(5244 × 2950 et 3840 × 1646) et visuel des résultats de recherche (3840 × 2560 et 1920 × 1280). Elles montrent
+la fiche d'un prénom, reprise de `screenshots/iphone-6.9/02-fiche.png` : relancer le script après de nouvelles captures.
 
 ## Informations sur l'app
 
