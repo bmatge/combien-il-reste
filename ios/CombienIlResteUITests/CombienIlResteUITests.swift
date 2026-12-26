@@ -160,6 +160,32 @@ final class CombienIlResteUITests: XCTestCase {
     capture(app, "un-de-moins-reglage")
   }
 
+  /// L'appui sur une notification ouvre la fiche : app en arrière-plan, puis app fermée.
+  @MainActor
+  func testAppuiSurNotification() {
+    let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    for (i, (genre, fermee)) in [("fete", false), ("annonce", false), ("fete", true)].enumerated() {
+      let cas = "\(genre), app fermée : \(fermee)"
+      let app = XCUIApplication()
+      app.launchArguments = ["-annonces", "YES", "-notification", genre]
+      app.launch()
+      let alerte = springboard.alerts.firstMatch
+      if alerte.waitForExistence(timeout: i == 0 ? 15 : 1) { alerte.buttons.element(boundBy: alerte.buttons.count - 1).tap() }
+      XCUIDevice.shared.press(.home)
+      if fermee { app.terminate() }
+
+      let banniere = springboard.descendants(matching: .any)
+        .matching(NSPredicate(format: "label CONTAINS %@", "Essai \(genre)")).firstMatch
+      XCTAssertTrue(banniere.waitForExistence(timeout: 20), cas)
+      banniere.tap()
+      XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), cas)
+      XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15), cas)
+      XCTAssertTrue(app.staticTexts["Gérard"].exists, cas)
+      sleep(2)
+      XCTAssertEqual(app.state, .runningForeground, "\(cas) : l'app ne s'arrête pas après l'appui")
+    }
+  }
+
   @MainActor
   private func capture(_ app: XCUIApplication, _ nom: String) {
     let image = XCTAttachment(screenshot: app.screenshot())

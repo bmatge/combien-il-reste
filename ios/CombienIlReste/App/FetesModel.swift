@@ -191,19 +191,31 @@ final class FetesModel {
 }
 
 /// Appui sur une notification : ouvre la fiche du prénom fêté ou annoncé.
+///
+/// Variantes à `completionHandler` : avec les variantes `async`, la réponse part d'un fil
+/// secondaire et UIKit arrête l'app.
 final class NotificationTaps: NSObject, UNUserNotificationCenterDelegate {
   static let prenom = "prenom"
   @MainActor var onPrenom: ((String) -> Void)?
+  @MainActor var onAnnonce: ((AnnoncesModel.Recue) -> Void)?
 
-  func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+  func userNotificationCenter(
+    _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+    withCompletionHandler completionHandler: @escaping () -> Void
+  ) {
     let infos = response.notification.request.content.userInfo
-    guard let prenom = infos[Self.prenom] as? String ?? AnnoncesModel.prenom(dans: infos) else { return }
-    await MainActor.run { onPrenom?(prenom) }
+    let prenom = infos[Self.prenom] as? String
+    let annonce = AnnoncesModel.Recue(infos)
+    DispatchQueue.main.async {
+      if let prenom { self.onPrenom?(prenom) } else if let annonce { self.onAnnonce?(annonce) }
+      completionHandler()
+    }
   }
 
   func userNotificationCenter(
-    _ center: UNUserNotificationCenter, willPresent notification: UNNotification
-  ) async -> UNNotificationPresentationOptions {
-    [.banner, .list, .sound]
+    _ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+    withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+  ) {
+    completionHandler([.banner, .list, .sound])
   }
 }

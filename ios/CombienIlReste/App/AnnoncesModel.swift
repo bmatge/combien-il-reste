@@ -126,10 +126,24 @@ final class AnnoncesModel {
       url: champ("url"))
   }
 
-  /// Prénom porté par une notification d'annonce.
-  nonisolated static func prenom(dans infos: [AnyHashable: Any]) -> String? {
-    (CKNotification(fromRemoteNotificationDictionary: infos) as? CKQueryNotification)?
-      .recordFields?["prenom"].flatMap { $0 as? String }.map(Format.normalize)
+  /// Annonce désignée par une notification.
+  struct Recue: Sendable {
+    let id: String
+    let prenom: String?
+
+    init?(_ infos: [AnyHashable: Any]) {
+      guard let n = CKNotification(fromRemoteNotificationDictionary: infos) as? CKQueryNotification,
+            let id = n.recordID?.recordName else { return nil }
+      self.id = id
+      prenom = (n.recordFields?["prenom"] as? String).map(Format.normalize).flatMap { $0.isEmpty ? nil : $0 }
+    }
+  }
+
+  /// Prénom d'une annonce reçue : celui de la notification, sinon celui de l'enregistrement.
+  func prenom(de recue: Recue) async -> String? {
+    if let prenom = recue.prenom { return prenom }
+    if !liste.contains(where: { $0.id == recue.id }) { await actualiser(force: true) }
+    return liste.first { $0.id == recue.id }?.prenom
   }
 
   /// En Debug, `-annonces YES` remplace CloudKit par une annonce fictive (tests et captures).

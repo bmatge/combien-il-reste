@@ -52,9 +52,12 @@ final class AppModel {
       .flatMap { try? FeteCalendar.load(from: $0) }
       .map { [store] in FetesModel(calendrier: $0, textes: content.notifications, store: store) }
     // Avant la fin du lancement, pour recevoir l'appui qui a ouvert l'app.
-    notificationTaps.onPrenom = { [weak self] prenom in
-      self?.show(prenom)
-      Task { await self?.annonces.actualiser(force: true) }
+    notificationTaps.onPrenom = { [weak self] in self?.show($0) }
+    notificationTaps.onAnnonce = { [weak self] recue in
+      Task {
+        if let prenom = await self?.annonces.prenom(de: recue) { self?.show(prenom) }
+        await self?.annonces.actualiser(force: true)
+      }
     }
     UNUserNotificationCenter.current().delegate = notificationTaps
 
@@ -67,8 +70,29 @@ final class AppModel {
     case "progres": tab = .progres
     default: break
     }
+    if let genre = UserDefaults.standard.string(forKey: "notification") { simulerNotification(genre) }
     #endif
   }
+
+  #if DEBUG
+  /// Tests : `-notification fete` ou `annonce` en fait arriver une au bout de 8 secondes.
+  private func simulerNotification(_ genre: String) {
+    let contenu = UNMutableNotificationContent()
+    contenu.title = "Essai \(genre)"
+    contenu.body = "Gérard"
+    // « annonce » : forme d'une notification CloudKit, sans le prénom, à retrouver par l'identifiant.
+    contenu.userInfo = genre == "fete" ? [NotificationTaps.prenom: "GERARD"] : [
+      "ck": ["ce": 2, "cid": "essai", "nid": "essai",
+             "qry": ["dbs": 2, "fo": 1, "rid": "essai", "sid": "un-de-moins", "zid": "_defaultZone", "zoid": "_defaultOwner"]],
+    ]
+    Task {
+      let centre = UNUserNotificationCenter.current()
+      _ = try? await centre.requestAuthorization(options: [.alert, .sound])
+      try? await centre.add(UNNotificationRequest(
+        identifier: "essai", content: contenu, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 8, repeats: false)))
+    }
+  }
+  #endif
 
   /// Ouvre la fiche d'un prénom depuis n'importe quel onglet.
   func show(_ prenom: String) {
