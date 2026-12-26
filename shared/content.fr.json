@@ -11,7 +11,7 @@
       "Toute ressemblance avec un Gérard de votre entourage est purement statistique."
     ],
     "introuvable_titre": "Prénom introuvable.",
-    "introuvable_detail": "Les prénoms très rares (< 20 naissances/an) sont regroupés par l'INSEE.",
+    "introuvable_detail": "Les prénoms très rares (moins de 3 naissances par an) sont regroupés par l'INSEE.",
     "pied_methode": "Estimation statistique — voir la méthode",
     "pied_sources": "Sources : INSEE · Ministère de l'Intérieur · Licence Ouverte v2",
     "onglets": { "consulter": "Consulter", "quiz": "Quiz" }
@@ -186,7 +186,7 @@
       {
         "titre": "Biais connus",
         "liste": [
-          "Prénoms rares regroupés par l'INSEE (< 20 occurrences/an)",
+          "Prénoms rares regroupés par l'INSEE (moins de 3 naissances par an)",
           "Exhaustivité partielle de l'état civil avant 1946",
           "Décès à l'étranger partiellement couverts"
         ]
@@ -304,5 +304,51 @@
     { "id": "mille", "icone": "scope", "titre": "Dans le mille", "description": "Marquer 900 points ou plus à un défi du jour.", "type": "defi_score", "seuil": 900 },
     { "id": "quiz4000", "icone": "target", "titre": "Fin limier", "description": "Marquer 4 000 points en solo au quiz.", "type": "quiz_record", "seuil": 4000 },
     { "id": "quiz5000", "icone": "trophy", "titre": "Statisticien en chef", "description": "Marquer 5 000 points en solo au quiz.", "type": "quiz_record", "seuil": 5000 }
-  ]
+  ],
+
+  "notifications": {
+    "titre": "Notifications",
+    "bouton": "Notifications",
+    "fetes_titre": "Fêtes de vos contacts",
+    "fetes_detail": "Le jour J, une seule notification pour toutes les personnes à fêter.",
+    "exemple": "Exemple",
+    "exemple_titre": "Bonne fête aux Philippe !",
+    "exemple_corps": "Il en reste {n}, dont 2 dans ton téléphone.",
+    "confidentialite": "Vos contacts ne quittent jamais votre téléphone. L'app lit seulement leurs prénoms et surnoms.",
+    "heure": "Heure",
+    "refus_notifications": "Les notifications sont refusées pour cette app. Vous pouvez les autoriser dans les Réglages.",
+    "refus_contacts": "L'accès aux contacts est refusé. Sans lui, l'app ne sait pas qui fêter. Vous pouvez l'autoriser dans les Réglages.",
+    "reglages": "Ouvrir les Réglages",
+    "acces_limite": "L'app ne voit que les contacts que vous avez choisis.",
+    "choisir_contacts": "Choisir d'autres contacts",
+    "prochaines": "Prochaines fêtes",
+    "aucune": "Aucun contact à fêter pour l'instant.",
+    "a_confirmer": "À confirmer",
+    "a_confirmer_detail": "Ces prénoms composés n'ont pas leur propre fête. Activez ceux à fêter avec leur première partie.",
+    "a_confirmer_ligne": "Avec les {fete}, le {date}",
+    "exclus": "Ne pas fêter",
+    "retablir": "Rétablir",
+    "sans_fete": "{n} contacts sans fête connue",
+    "sans_fete_un": "1 contact sans fête connue",
+    "stricte": "Fête du prénom",
+    "approchante": "Fête approchante",
+    "approchante_detail": "{prenom} n'a pas sa propre fête dans le calendrier usuel. L'app propose la plus proche : celle des {fete}.",
+    "date": "Date de la fête",
+    "date_usuelle": "date usuelle",
+    "contacts": "Contacts",
+    "feter_prenom": "Fêter ce prénom",
+    "sources": "Calendrier usuel français. Autres dates : « Les saints et fêtes du calendrier », data.gouv.fr, Licence Ouverte.",
+    "message": {
+      "titre_un": "Bonne fête aux {a} !",
+      "titre_deux": "Bonne fête aux {a} et aux {b} !",
+      "titre_plus": "Bonne fête aux {a}, aux {b} et à d'autres !",
+      "titre_approchant": "C'est la fête des {a}",
+      "reste": "Il en reste {n}, dont {k} dans ton téléphone.",
+      "reste_nomme": "{a} : il en reste {n}, dont {k} dans ton téléphone.",
+      "sans_compte": "Tu en as {k} dans ton téléphone.",
+      "approchant": "Fête approchante pour {noms} : pas de fête à ce nom, c'est la plus proche.",
+      "reste_approchant": "Il reste {n} {a}.",
+      "appel": "Appelle tant qu'il en reste."
+    }
+  }
 }

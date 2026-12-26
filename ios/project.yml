@@ -36,6 +36,8 @@ targets:
         buildPhase: resources
       - path: ../shared/content.fr.json
         buildPhase: resources
+      - path: ../shared/fetes.json
+        buildPhase: resources
     dependencies:
       - package: CombienKit
       - target: CombienWidget
@@ -59,6 +61,10 @@ targets:
         # Mode clair imposé pour l'instant : la palette n'a pas de déclinaison sombre.
         UIUserInterfaceStyle: Light
         ITSAppUsesNonExemptEncryption: false
+        NSContactsUsageDescription: "Pour vous rappeler la fête de vos proches. L'app lit seulement les prénoms et surnoms ; ils ne quittent jamais votre téléphone."
+        # Replanification des fêtes en tâche de fond, quand iOS l'accorde.
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).fetes]
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UISupportedInterfaceOrientations~ipad:
