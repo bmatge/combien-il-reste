@@ -190,13 +190,14 @@ final class FetesModel {
   }
 }
 
-/// Appui sur une notification : ouvre la fiche du prénom fêté.
+/// Appui sur une notification : ouvre la fiche du prénom fêté ou annoncé.
 final class NotificationTaps: NSObject, UNUserNotificationCenterDelegate {
   static let prenom = "prenom"
   @MainActor var onPrenom: ((String) -> Void)?
 
   func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-    guard let prenom = response.notification.request.content.userInfo[Self.prenom] as? String else { return }
+    let infos = response.notification.request.content.userInfo
+    guard let prenom = infos[Self.prenom] as? String ?? AnnoncesModel.prenom(dans: infos) else { return }
     await MainActor.run { onPrenom?(prenom) }
   }
 

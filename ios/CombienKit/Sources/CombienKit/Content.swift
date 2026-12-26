@@ -219,7 +219,13 @@ public struct Content: Decodable, Sendable {
     public let accesLimite, choisirContacts, prochaines, aucune: String
     public let aConfirmer, aConfirmerDetail, aConfirmerLigne, exclus, retablir, sansFete, sansFeteUn: String
     public let stricte, approchante, approchanteDetail, date, dateUsuelle, contacts, feterPrenom, sources: String
+    public let maintenant, voirFetes, aConfirmerNombre: String
+    public let unDeMoins: UnDeMoins
     public let message: Message
+
+    public struct UnDeMoins: Decodable, Sendable {
+      public let titre, detail, exempleTitre, exempleCorps, note, sansCompte, echec: String
+    }
 
     public struct Message: Decodable, Sendable {
       public let titreUn, titreDeux, titrePlus, titreApprochant: String

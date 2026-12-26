@@ -18,6 +18,8 @@ final class AppModel {
   let widgetData: WidgetData?
   /// Fêtes des contacts : nil si le calendrier embarqué est illisible.
   let fetes: FetesModel?
+  /// Annonces « Un de moins ».
+  let annonces = AnnoncesModel()
   private let notificationTaps = NotificationTaps()
 
   var tab: Tab = .consulter
@@ -50,7 +52,10 @@ final class AppModel {
       .flatMap { try? FeteCalendar.load(from: $0) }
       .map { [store] in FetesModel(calendrier: $0, textes: content.notifications, store: store) }
     // Avant la fin du lancement, pour recevoir l'appui qui a ouvert l'app.
-    notificationTaps.onPrenom = { [weak self] in self?.show($0) }
+    notificationTaps.onPrenom = { [weak self] prenom in
+      self?.show(prenom)
+      Task { await self?.annonces.actualiser(force: true) }
+    }
     UNUserNotificationCenter.current().delegate = notificationTaps
 
     #if DEBUG

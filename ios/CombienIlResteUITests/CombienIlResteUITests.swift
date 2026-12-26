@@ -113,6 +113,9 @@ final class CombienIlResteUITests: XCTestCase {
     let alerte = springboard.alerts.firstMatch
     if alerte.waitForExistence(timeout: 5) { alerte.buttons.element(boundBy: alerte.buttons.count - 1).tap() }
 
+    XCTAssertTrue(app.buttons["voir-fetes"].waitForExistence(timeout: 5))
+    capture(app, "notifications")
+    app.buttons["voir-fetes"].tap()
     XCTAssertTrue(app.staticTexts["Philippe (2)"].waitForExistence(timeout: 5))
     XCTAssertTrue(app.staticTexts["3 mai"].exists)
     capture(app, "fetes-liste")
@@ -129,6 +132,32 @@ final class CombienIlResteUITests: XCTestCase {
     XCTAssertTrue(compose.waitForExistence(timeout: 5))
     XCTAssertEqual(compose.value as? String, "0", "un composé est à confirmer")
     capture(app, "fetes-composes")
+  }
+
+  /// « Un de moins » : la personne annoncée est en tête de la fiche, avec son lien.
+  @MainActor
+  func testUnDeMoins() {
+    let app = XCUIApplication()
+    app.launchArguments = ["-reset", "YES", "-annonces", "YES", "-prenom", "GERARD"]
+    app.launch()
+    XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15))
+    let lien = app.descendants(matching: .any)["disparu-lien"].firstMatch
+    for _ in 0..<8 where !lien.isHittable { app.swipeUp() }
+    XCTAssertTrue(lien.label.contains("Gérard Exemple"), lien.label)
+    XCTAssertTrue(lien.label.contains("85 ans"), lien.label)
+    capture(app, "un-de-moins-fiche")
+
+    app.terminate()
+    app.launchArguments = ["-reset", "YES", "-annonces", "YES"]
+    app.launch()
+    XCTAssertTrue(app.buttons["notifications"].waitForExistence(timeout: 10))
+    app.buttons["notifications"].tap()
+    let active = app.switches["annonces-actives"]
+    XCTAssertTrue(active.waitForExistence(timeout: 5))
+    XCTAssertEqual(active.value as? String, "0", "désactivé par défaut")
+    active.switches.firstMatch.tap()
+    XCTAssertEqual(active.value as? String, "1")
+    capture(app, "un-de-moins-reglage")
   }
 
   @MainActor
