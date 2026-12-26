@@ -17,23 +17,16 @@ import glob
 import os
 import sys
 import sqlite3
-import unicodedata
 from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
 import numpy as np
 from pathlib import Path
 
+from deces import extract_deces, normalize_prenom
+
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "prenoms.db"
 CURRENT_YEAR = 2026
-
-
-def normalize_prenom(s):
-    """Remove accents and normalize: GÉRARD -> GERARD, preserving hyphens."""
-    if not isinstance(s, str):
-        return s
-    nfkd = unicodedata.normalize("NFD", s)
-    return "".join(c for c in nfkd if unicodedata.category(c) != "Mn").upper().strip()
 
 
 def create_tables(conn):
@@ -185,35 +178,6 @@ def load_survie(conn):
 
     conn.executemany("INSERT INTO survie VALUES (?,?,?)", rows)
     print(f"   {len(rows)} cohortes")
-
-
-def extract_deces(line: str) -> tuple[str, int, int] | None:
-    """Extrait (prenom, annee_naissance, annee_deces) d'une ligne du fichier des décès.
-
-    Seul le premier prénom compte, tel qu'il est écrit : c'est la règle de l'Insee
-    pour les naissances. « JEAN PIERRE » est un Jean, « JEAN-PIERRE » un Jean-Pierre.
-    Recoller les deux premiers prénoms surcompte les décès des composés (#9).
-    """
-    if len(line) < 162:
-        return None
-
-    # NOM*PRENOMS/ (positions 1-80)
-    _, sep, prenoms = line[0:80].partition("*")
-    tokens = prenoms.split("/")[0].split()
-    if not sep or not tokens:
-        return None
-    prenom = normalize_prenom(tokens[0])
-    if not all(p.isalpha() for p in prenom.split("-")):
-        return None
-
-    # Années de naissance (positions 82-85) et de décès (positions 155-158)
-    nais, deces = line[81:85], line[154:158]
-    if not (nais.isdigit() and deces.isdigit()):
-        return None
-    annee_nais, annee_deces = int(nais), int(deces)
-    if 1800 < annee_nais < 2026 and 1970 <= annee_deces <= 2026:
-        return (prenom, annee_nais, annee_deces)
-    return None
 
 
 def compter_deces(path: str) -> tuple[dict, dict, int]:
