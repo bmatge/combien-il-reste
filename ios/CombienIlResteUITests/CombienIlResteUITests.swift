@@ -172,7 +172,10 @@ final class CombienIlResteUITests: XCTestCase {
       let alerte = springboard.alerts.firstMatch
       if alerte.waitForExistence(timeout: i == 0 ? 15 : 1) { alerte.buttons.element(boundBy: alerte.buttons.count - 1).tap() }
       XCUIDevice.shared.press(.home)
-      if fermee { app.terminate() }
+      if fermee {
+        sleep(1) // le temps de programmer la notification
+        app.terminate()
+      }
 
       let banniere = springboard.descendants(matching: .any)
         .matching(NSPredicate(format: "label CONTAINS %@", "Essai \(genre)")).firstMatch
@@ -184,6 +187,25 @@ final class CombienIlResteUITests: XCTestCase {
       sleep(2)
       XCTAssertEqual(app.state, .runningForeground, "\(cas) : l'app ne s'arrête pas après l'appui")
     }
+  }
+
+  /// « Du nouveau » : mène aux notifications, et ne revient pas au lancement suivant.
+  @MainActor
+  func testNouveautes() {
+    let app = XCUIApplication()
+    app.launchArguments = ["-nouveautes", "YES"]
+    app.launch()
+    let choisir = app.buttons["nouveautes-choisir"]
+    XCTAssertTrue(choisir.waitForExistence(timeout: 15))
+    capture(app, "nouveautes")
+    choisir.tap()
+    XCTAssertTrue(app.switches["fetes-actives"].waitForExistence(timeout: 5), "l'écran des notifications s'ouvre")
+
+    app.terminate()
+    app.launchArguments = []
+    app.launch()
+    XCTAssertTrue(app.buttons["notifications"].waitForExistence(timeout: 10))
+    XCTAssertFalse(choisir.waitForExistence(timeout: 2), "montré une seule fois")
   }
 
   @MainActor

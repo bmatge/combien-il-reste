@@ -1,6 +1,7 @@
 import CombienKit
 import Foundation
 import Observation
+import UIKit
 import UserNotifications
 
 /// État global : contenus partagés, base embarquée, onglet courant, liens profonds.
@@ -21,6 +22,10 @@ final class AppModel {
   /// Annonces « Un de moins ».
   let annonces = AnnoncesModel()
   private let notificationTaps = NotificationTaps()
+
+  /// Écran « Du nouveau » de la 1.1, montré une fois après une mise à jour.
+  private(set) var nouveautesAVoir = false
+  private static let cleNouveautes = "nouveautes.1.1"
 
   var tab: Tab = .consulter
   /// Prénom demandé par un lien profond (`combien://prenom/GERARD`), à consommer par l'écran Consulter.
@@ -51,6 +56,14 @@ final class AppModel {
     self.fetes = bundle.url(forResource: "fetes", withExtension: "json")
       .flatMap { try? FeteCalendar.load(from: $0) }
       .map { [store] in FetesModel(calendrier: $0, textes: content.notifications, store: store) }
+    if !UserDefaults.standard.bool(forKey: Self.cleNouveautes) {
+      nouveautesAVoir = ProgressStore.existe()
+      // Première installation : rien n'est « nouveau ».
+      if !nouveautesAVoir { UserDefaults.standard.set(true, forKey: Self.cleNouveautes) }
+    }
+    #if DEBUG
+    if UserDefaults.standard.bool(forKey: "nouveautes") { nouveautesAVoir = true }
+    #endif
     // Avant la fin du lancement, pour recevoir l'appui qui a ouvert l'app.
     notificationTaps.onPrenom = { [weak self] in self?.show($0) }
     notificationTaps.onAnnonce = { [weak self] recue in
@@ -75,7 +88,7 @@ final class AppModel {
   }
 
   #if DEBUG
-  /// Tests : `-notification fete` ou `annonce` en fait arriver une au bout de 8 secondes.
+  /// Tests : `-notification fete` ou `annonce` en fait arriver une après le passage en arrière-plan.
   private func simulerNotification(_ genre: String) {
     let contenu = UNMutableNotificationContent()
     contenu.title = "Essai \(genre)"
@@ -88,8 +101,9 @@ final class AppModel {
     Task {
       let centre = UNUserNotificationCenter.current()
       _ = try? await centre.requestAuthorization(options: [.alert, .sound])
+      for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification).map({ _ in }) { break }
       try? await centre.add(UNNotificationRequest(
-        identifier: "essai", content: contenu, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 8, repeats: false)))
+        identifier: "essai", content: contenu, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 3, repeats: false)))
     }
   }
   #endif
@@ -98,6 +112,11 @@ final class AppModel {
   func show(_ prenom: String) {
     tab = .consulter
     pendingPrenom = prenom
+  }
+
+  func nouveautesVues() {
+    nouveautesAVoir = false
+    UserDefaults.standard.set(true, forKey: Self.cleNouveautes)
   }
 
   /// `combien://prenom/GERARD`

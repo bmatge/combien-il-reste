@@ -16,6 +16,9 @@ final class ProgressStore {
   private static let key = "progress.v1"
   private var queue: [Content.Badge] = []
 
+  /// Vrai si l'app a déjà servi, dès la 1.0.
+  static func existe(dans defaults: UserDefaults = .standard) -> Bool { defaults.data(forKey: key) != nil }
+
   init(badges: [Content.Badge], defaults: UserDefaults = .standard) {
     self.badges = badges
     self.defaults = defaults

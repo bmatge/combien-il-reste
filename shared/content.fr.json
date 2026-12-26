@@ -307,6 +307,18 @@
     { "id": "quiz5000", "icone": "trophy", "titre": "Statisticien en chef", "description": "Marquer 5 000 points en solo au quiz.", "type": "quiz_record", "seuil": 5000 }
   ],
 
+  "nouveautes": {
+    "titre": "Du nouveau",
+    "intro": "L'app peut maintenant vous faire signe. Tout est désactivé tant que vous ne l'avez pas choisi.",
+    "lignes": [
+      { "icone": "gift.fill", "titre": "Les fêtes de vos contacts", "detail": "Un rappel le jour J, avec le nombre de Philippe qu'il reste à fêter." },
+      { "icone": "leaf.fill", "titre": "Un de moins", "detail": "Une annonce quand une personnalité disparaît, et sa place sur la fiche de son prénom." },
+      { "icone": "textformat.abc", "titre": "Les orthographes proches", "detail": "Christelle, Christel, Kristel : passez de l'une à l'autre." }
+    ],
+    "choisir": "Choisir mes notifications",
+    "plus_tard": "Plus tard",
+    "rappel": "Vous les retrouverez à tout moment avec la cloche, en haut de l'accueil."
+  },
   "notifications": {
     "titre": "Notifications",
     "bouton": "Notifications",
