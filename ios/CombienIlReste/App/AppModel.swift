@@ -1,6 +1,7 @@
 import CombienKit
 import Foundation
 import Observation
+import UserNotifications
 
 /// État global : contenus partagés, base embarquée, onglet courant, liens profonds.
 @MainActor
@@ -15,6 +16,9 @@ final class AppModel {
   let progress: ProgressStore
   /// Prénoms du widget : sert au prénom du jour, au défi et au tirage au hasard.
   let widgetData: WidgetData?
+  /// Fêtes des contacts : nil si le calendrier embarqué est illisible.
+  let fetes: FetesModel?
+  private let notificationTaps = NotificationTaps()
 
   var tab: Tab = .consulter
   /// Prénom demandé par un lien profond (`combien://prenom/GERARD`), à consommer par l'écran Consulter.
@@ -42,6 +46,12 @@ final class AppModel {
       store = nil
       loadError = String(describing: error)
     }
+    self.fetes = bundle.url(forResource: "fetes", withExtension: "json")
+      .flatMap { try? FeteCalendar.load(from: $0) }
+      .map { [store] in FetesModel(calendrier: $0, textes: content.notifications, store: store) }
+    // Avant la fin du lancement, pour recevoir l'appui qui a ouvert l'app.
+    notificationTaps.onPrenom = { [weak self] in self?.show($0) }
+    UNUserNotificationCenter.current().delegate = notificationTaps
 
     #if DEBUG
     // Captures d'écran et tests : `-prenom GERARD` ouvre directement une fiche,

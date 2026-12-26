@@ -1,0 +1,150 @@
+# Fêtes « approchantes » : variantes et diminutifs → prénom fêté. À relire à la main.
+# Utilisé seulement si le prénom n'a pas sa propre fête dans calendrier.txt.
+Adrien: Adrienne, Adriana, Adrian, Hadrien
+Agathe: Agatha
+Alexandre: Alexandra, Alexandrine, Alex, Alexander, Alessandro, Alejandro, Sacha, Sasha, Sandro
+Alexis: Alexia
+Alice: Alicia, Alison, Alisson, Alyssa
+Albert: Alberto, Alberte, Albertine
+Alphonse: Alfonso, Alphonsine
+André: Andrée, Andrea, Andrew, Andy, Andreas
+Angèle: Angela, Angélique, Angéline, Angelina
+Anne: Anna, Annie, Annick, Anaïs, Annette, Anita, Ana, Hannah, Anouk, Annabelle, Nancy
+Antoine: Anthony, Antony, Antoinette, Antonio, Antonin, Antonia, Tony, Toni, Toine
+Armand: Armande
+Arnaud: Arnault, Arnold
+Auguste: Augusta
+Augustin: Augustine
+Barbara: Barbe, Babette
+Barthélemy: Bart, Bartolomé
+Baudouin: Baudoin
+Benjamin: Ben, Benji
+Benoît: Benoîte, Benito
+Bernard: Bernardo, Nanard
+Bertrand: Bertrande
+Brigitte: Brigit, Bridget, Birgit
+Camille: Camila, Camilla
+Carine: Karine, Karin, Karen
+Catherine: Cathy, Cathie, Kathy, Katia, Katie, Kate, Katy, Katherine, Kathleen, Ekaterina, Cathrine, Catarina, Caterina, Cat, Katell, Ketty
+Cécile: Cécilia, Célia, Sheila
+Céline: Célina, Marceline
+Charles: Charlie, Charly, Carlos, Carlo, Carl, Karl, Charlélie
+Charlotte: Carlotta, Charlène, Lotte
+Christian: Christiane, Chris, Cristian
+Christine: Christelle, Christel, Cristina, Christina, Kristina, Chrystelle, Krystel, Cristelle
+Christophe: Christopher, Cristophe, Christobal, Kristof, Tof
+Claire: Clara, Chiara, Klara
+Claude: Claudine, Claudette, Claudie, Claudia, Claudio, Claudius
+Clément: Clémentine, Clem
+Constant: Constance, Constantine
+Cyrille: Cyril, Cyrielle, Kyril
+Daniel: Danielle, Danièle, Daniela, Dany, Dani, Danny, Daniella
+David: Dave, Davide, Davina
+Denis: Denys, Dennis
+Désiré: Désirée
+Dominique: Dominic, Domi, Domingo
+Édouard: Edward, Eddy, Eddie, Édouardo, Eduardo
+Élisabeth: Élisa, Élise, Elsa, Lise, Lisa, Éliza, Elizabeth, Babeth, Lisbeth, Liliane, Lili, Lily, Bettina, Betty, Isabel
+Émile: Émilien
+Émilie: Émilienne, Emily, Émy
+Emmanuel: Emmanuelle, Manuel, Manuela, Manu, Emanuel, Manon
+Éric: Érik, Erica, Erika, Érick, Éricka
+Estelle: Stella
+Étienne: Stéphane, Stéphanie, Stephen, Steven, Steve, Stefan, Estéban, Fanny, Stefano, Stéph, Tiphaine
+Eugénie: Eugène, Génie
+Fabien: Fabienne, Fabiola, Fab
+Fabrice: Fabrizio, Fabricio
+Félix: Félicien, Félicie
+Fernand: Fernande, Fernando
+Florence: Flo, Florentine
+Florent: Florian, Floriane
+Flora: Florine, Flore
+François: Francis, Franck, Frank, Francesco, Francisco, Franz, Paco, Fran
+Françoise: Francine, France, Francette, Francesca, Fanchon
+Frédéric: Frédérique, Fred, Freddy, Federico, Frédérick, Frederik
+Gabriel: Gabrielle, Gaby, Gabriela, Gabriella
+Gaël: Gaëlle, Gaëtane
+Geneviève: Ginette, Ginou
+Georges: Georgette, Georgina, George, Jordi, Georgia, Yuri, Jorge, Joris
+Gérard: Gérardine, Gégé, Gerhard
+Gilbert: Gilberte
+Ghislain: Ghislaine, Guislain, Guylaine
+Grégoire: Grégory, Greg, Gregor
+Guillaume: William, Guillemette, Willy, Will, Guilhem, Wilhelm, Guillermo, Liam, Wilhelmine
+Hélène: Éléna, Ellen, Helena, Léna, Ileana, Éliane, Élena
+Henri: Henriette, Harry, Henry, Enrique, Enzo, Enrico
+Hugues: Hugo, Huguette, Ugo
+Inès: Agnese
+Isabelle: Isabella, Isa, Isabeau, Isaline
+Jacques: Jacky, James, Jacquie, Jack, Jackie, Jacquot, Jaime, Jim, Jimmy
+Jean: Johan, Yann, Yannick, John, Johnny, Ivan, Juan, Giovanni, Yoann, Yohann, Yohan, Johann, Yanis, Evan, Ewan, Yoan, Jan, Hans, Jeannot, Sean, Yannis, Jonny, Joao
+Jean-Baptiste: Baptiste, Batiste, Baptistin
+Jeanne: Jeannine, Janine, Jeannette, Johanna, Joanna, Jane, Jennifer, Jeanine, Joanne, Janet, Jenny, Yohanna, Joana, Vanina
+Jérémie: Jérémy, Jeremiah
+Joël: Joëlle
+Joseph: José, Josette, Josiane, Joséphine, Josée, Jo, Joe, Giuseppe, Josépha, Pepe, Josephe, Youssef
+Jules: Julio, Juliane
+Julie: Julia, Juliana
+Juliette: Juliet, Giulietta
+Laurent: Laurence, Laura, Laure, Laurie, Lauriane, Laurène, Lauren, Lorenzo, Laurine, Lorraine, Lola
+Léon: Léo, Léonie, Lionel, Lyonel, Léopold, Leone
+Louis: Ludovic, Luis, Loïc, Ludo, Luigi, Lewis, Clovis
+Louise: Louisa, Louisette, Luisa, Lou
+Luc: Lucas, Luca, Lukas
+Lucie: Lucy, Lucia, Lucille, Lucile
+Lucien: Lucienne, Luciano
+Madeleine: Magali, Magalie, Madeline, Magdalena, Maud, Madelon, Mado, Madelaine
+Marc: Marco, Marcus, Mark, Marcos, Markus
+Marcel: Marcello, Marcelo
+Marguerite: Margot, Margaux, Margaret, Magguy, Margarita, Marjorie, Maggy, Peggy, Greta, Rita
+Marie: Maria, Marion, Maryse, Myriam, Miriam, Mireille, Mia, Marielle, Maryline, Marilyne, Marilyn, Mary, Marylène, Maryvonne, Muriel, Mariam, Marie-Ange
+Marina: Marine
+Martin: Martina
+Mathilde: Mathilda, Matilde, Tilda
+Matthieu: Mathieu, Matthew, Mathis, Mathys, Matteo, Mattéo, Mathéo, Matt, Matis
+Maurice: Mauricette, Mauricio, Maurizio
+Maxime: Maxence, Max, Maximilien, Maxim, Maximilian
+Michel: Michèle, Michelle, Mickaël, Michaël, Micheline, Mike, Miguel, Mick, Mikaël, Mikael, Michou, Michelangelo
+Monique: Monica, Monika, Mona
+Nathalie: Natalie, Nathaly, Nat, Natalia
+Nicolas: Nicole, Nico, Nicola, Colin, Nikolas, Nicoletta, Klaus, Nils, Nick, Nicolette
+Nina: Nine, Ninette
+Noël: Noëlle, Noéline
+Olivier: Olivia, Oliver, Liv
+Pascal: Pascale, Pascaline
+Patrick: Pat, Patricia, Patricio
+Paul: Pablo, Paolo, Pol, Pavel
+Paule: Paulette, Pauline, Paola, Paula
+Philippe: Philip, Phil, Felipe, Philippine, Filippo, Phillip
+Pierre: Pierrette, Pierrick, Peter, Pedro, Pierrot, Piotr, Pietro, Perrine, Péter
+Raphaël: Raphaëlle, Rafael, Raph
+Raymond: Raymonde, Ramon
+René: Renée, Renata
+Rémi: Rémy, Remigio
+Richard: Ricardo, Rick, Ricky, Dick
+Robert: Roberte, Roberto, Bob, Bobby, Robin, Robbie
+Roland: Orlando, Rolland
+Romain: Romane, Romaine, Roman
+Rose: Rosa, Rosie, Rosita, Rosette, Roselyne
+Sandrine: Sandra, Sandie, Sandy
+Sébastien: Bastien, Sébastienne, Seb, Sebastian, Bastian
+Serge: Sergio, Sergueï, Sergei
+Séverin: Séverine
+Simon: Simone, Simonne, Siméon
+Sophie: Sofia, Sonia, Sophia, Sofie, Sonya
+Stanislas: Stan, Stanislaw
+Sylvain: Sylvaine, Silvain
+Sylvie: Silvia, Sylvia, Sylviane, Sylvette
+Théodore: Théo, Théodora, Dora, Teddy, Fédor
+Thérèse: Térésa, Theresa, Marie-Thérèse, Teresa, Tess
+Thibault: Thibaut, Thibaud, Tibo
+Thomas: Tom, Tommy, Tomas, Thom
+Timothée: Tim, Timéo, Timothy
+Valentin: Valentine, Valentina, Valentino
+Valérie: Valéry, Valeria, Val
+Véronique: Véro, Bérénice, Véronica
+Victor: Victoria, Victoire, Vittorio, Victorine
+Vincent: Vincente, Vince, Vicente, Vincenzo
+Xavier: Xavière, Javier
+Yves: Yvon, Erwan, Yvonne, Ivo, Yvan, Ervan
+Yvette: Yvetta

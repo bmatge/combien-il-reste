@@ -7,6 +7,7 @@ struct ConsulterView: View {
   @State private var model = ConsulterModel()
   @FocusState private var isSearching: Bool
   @State private var showMethode = false
+  @State private var showNotifications = false
   @State private var shareStats: PrenomStats?
 
   var body: some View {
@@ -57,6 +58,16 @@ struct ConsulterView: View {
             }
           }
         }
+        if model.state == .idle, app.fetes != nil {
+          ToolbarItem(placement: .topBarTrailing) {
+            Button {
+              showNotifications = true
+            } label: {
+              Label(app.content.notifications.bouton, systemImage: app.fetes?.reglages.active == true ? "bell.fill" : "bell")
+            }
+            .accessibilityIdentifier("notifications")
+          }
+        }
         if let stats = model.stats {
           ToolbarItem(placement: .topBarTrailing) {
             Button {
@@ -79,6 +90,9 @@ struct ConsulterView: View {
       }
       #endif
       .sheet(isPresented: $showMethode) { MethodeView() }
+      .sheet(isPresented: $showNotifications) {
+        if let fetes = app.fetes { NotificationsView(fetes: fetes) }
+      }
       .sheet(item: $shareStats) { ShareSheetView(stats: $0) }
     }
   }
@@ -175,6 +189,7 @@ struct ConsulterView: View {
   private func openPending() {
     guard let prenom = app.pendingPrenom else { return }
     app.pendingPrenom = nil
+    showNotifications = false
     choose(prenom)
   }
 }

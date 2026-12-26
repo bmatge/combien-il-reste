@@ -20,6 +20,7 @@ public struct Content: Decodable, Sendable {
   public let defi: Defi
   public let progres: Progres
   public let badges: [Badge]
+  public let notifications: Notifications
 
   public static func load(from url: URL) throws -> Content {
     try JSONDecoder.combien.decode(Content.self, from: Data(contentsOf: url))
@@ -208,5 +209,21 @@ public struct Content: Decodable, Sendable {
     public let type: String
     public let seuil: Int?
     public let valeur: String?
+  }
+
+  // MARK: Notifications (app iOS)
+
+  public struct Notifications: Decodable, Sendable {
+    public let titre, bouton, fetesTitre, fetesDetail, exemple, exempleTitre, exempleCorps: String
+    public let confidentialite, heure, refusNotifications, refusContacts, reglages: String
+    public let accesLimite, choisirContacts, prochaines, aucune: String
+    public let aConfirmer, aConfirmerDetail, aConfirmerLigne, exclus, retablir, sansFete, sansFeteUn: String
+    public let stricte, approchante, approchanteDetail, date, dateUsuelle, contacts, feterPrenom, sources: String
+    public let message: Message
+
+    public struct Message: Decodable, Sendable {
+      public let titreUn, titreDeux, titrePlus, titreApprochant: String
+      public let reste, resteNomme, sansCompte, approchant, resteApprochant, appel: String
+    }
   }
 }

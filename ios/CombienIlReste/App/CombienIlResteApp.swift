@@ -1,9 +1,11 @@
 import CombienKit
+import Contacts
 import SwiftUI
 
 @main
 struct CombienIlResteApp: App {
   @State private var app = AppModel()
+  @Environment(\.scenePhase) private var phase
 
   var body: some Scene {
     WindowGroup {
@@ -11,6 +13,20 @@ struct CombienIlResteApp: App {
         .environment(app)
         .tint(Theme.bleu)
         .onOpenURL { app.open($0) }
+        .onReceive(NotificationCenter.default.publisher(for: .CNContactStoreDidChange).receive(on: RunLoop.main)) { _ in
+          Task { await app.fetes?.actualiser() }
+        }
+    }
+    .onChange(of: phase, initial: true) {
+      switch phase {
+      case .active: Task { await app.fetes?.actualiser() }
+      case .background: app.fetes?.demanderTacheDeFond()
+      default: break
+      }
+    }
+    .backgroundTask(.appRefresh(FetesModel.tacheDeFond)) {
+      await app.fetes?.actualiser()
+      await app.fetes?.demanderTacheDeFond()
     }
   }
 }

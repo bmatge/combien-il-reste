@@ -92,4 +92,50 @@ final class CombienIlResteUITests: XCTestCase {
     let badge = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Ponctuel, débloqué")).firstMatch
     XCTAssertTrue(badge.waitForExistence(timeout: 5))
   }
+
+  /// Fêtes des contacts : activation, fête stricte, approchante expliquée, composé à confirmer.
+  @MainActor
+  func testFetesDesContacts() {
+    let app = XCUIApplication()
+    app.launchArguments = ["-reset", "YES", "-contacts", "Philippe,Philippe,Cathy,Jean-Pierre,Zzz", "-jour", "2027-04-01"]
+    app.launch()
+
+    let bouton = app.buttons["notifications"]
+    XCTAssertTrue(bouton.waitForExistence(timeout: 10))
+    bouton.tap()
+    let active = app.switches["fetes-actives"]
+    XCTAssertTrue(active.waitForExistence(timeout: 5))
+    XCTAssertEqual(active.value as? String, "0", "désactivé par défaut")
+    active.switches.firstMatch.tap()
+
+    // L'autorisation n'est demandée qu'à l'activation, et une seule fois par installation
+    let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    let alerte = springboard.alerts.firstMatch
+    if alerte.waitForExistence(timeout: 5) { alerte.buttons.element(boundBy: alerte.buttons.count - 1).tap() }
+
+    XCTAssertTrue(app.staticTexts["Philippe (2)"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.staticTexts["3 mai"].exists)
+    capture(app, "fetes-liste")
+
+    app.staticTexts["Cathy"].tap()
+    let explication = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Cathy n'a pas sa propre fête")).firstMatch
+    XCTAssertTrue(explication.waitForExistence(timeout: 5), "la fête approchante est expliquée")
+    XCTAssertTrue(app.staticTexts["25 novembre"].exists)
+    capture(app, "fetes-cathy")
+    app.navigationBars.buttons.firstMatch.tap()
+
+    app.swipeUp()
+    let compose = app.switches.containing(NSPredicate(format: "label CONTAINS %@", "Jean-Pierre")).firstMatch
+    XCTAssertTrue(compose.waitForExistence(timeout: 5))
+    XCTAssertEqual(compose.value as? String, "0", "un composé est à confirmer")
+    capture(app, "fetes-composes")
+  }
+
+  @MainActor
+  private func capture(_ app: XCUIApplication, _ nom: String) {
+    let image = XCTAttachment(screenshot: app.screenshot())
+    image.name = nom
+    image.lifetime = .keepAlways
+    add(image)
+  }
 }

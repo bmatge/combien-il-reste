@@ -32,6 +32,8 @@ combien-il-reste/
 ├── shared/                      # partagé entre le web et iOS
 │   ├── stats/                   # calcul (compute.js), lecture de stats.db (store.js), normalize
 │   ├── content.fr.json          # textes, seuils, easter eggs, listes du quiz, « Méthode »
+│   ├── fetes/                   # calendrier usuel, alias et autres dates (sources de fetes.json)
+│   ├── fetes.json               # fêtes embarquées dans l'app iOS (généré)
 │   ├── tokens.json              # couleurs (une seule palette)
 │   └── fixtures/                # résultats attendus, vérifiés par les tests web ET iOS
 ├── scripts/
@@ -78,6 +80,7 @@ Seule l'interface est écrite deux fois (React et SwiftUI).
 | **B** — [Fichier des personnes décédées](https://www.data.gouv.fr/datasets/fichier-des-personnes-decedees) | Décès individuels avec prénom, dates, lieu (1970-2025) | ~5 Go | Mensuelle |
 | **C** — [Estimations de population](https://www.insee.fr/fr/statistiques/8721185) | Pyramide des âges par année de naissance et sexe (2026) | ~800 Ko | Annuelle |
 | **D** — [Répertoire National des Élus](https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1) | ~590 000 élus avec prénom et niveau de mandat | ~75 Mo | Trimestrielle |
+| **F** — [Saints et fêtes du calendrier](https://www.data.gouv.fr/datasets/les-saints-et-fetes-du-calendrier) | Autres dates de fête (iOS) ; la date usuelle est saisie à la main dans `shared/fetes/calendrier.txt` | 40 Ko | Fixe |
 | **E** — Personnalités décédées | 1 120 personnalités françaises avec photos (2000-2026) | ~14 Mo | Manuelle |
 
 ## Logique de calcul
@@ -211,6 +214,7 @@ npm run dev:front    # Vite seul (port 5173)
 npm run build        # Build production
 npm run build:db     # Alias pour python scripts/build_db.py
 npm run build:appdb  # prenoms.db → stats.db + widget.json
+npm run build:fetes  # shared/fetes/ → shared/fetes.json
 npm run gen:tokens   # shared/tokens.json → CSS, JS et Swift
 npm run gen:fixtures # régénère shared/fixtures
 npm test             # tests web sur shared/fixtures
@@ -244,8 +248,9 @@ open CombienIlReste.xcodeproj
 - **Lien profond** : `combien://prenom/GERARD`.
 - **Widget** « Prénom du jour » (petit et moyen) : lit `data/widget.json`.
 - **Jeu** : défi du jour (une estimation par jour, série de jours consécutifs), badges et record solo au quiz. Les règles sont dans `CombienKit/Progression.swift`, les badges et leurs seuils dans `shared/content.fr.json`. La progression reste sur l'appareil (UserDefaults).
+- **Fêtes des contacts** : une notification locale le jour J, désactivée par défaut. Prénoms et surnoms sont lus sur l'appareil et n'en sortent pas. Rapprochement et planification dans `CombienKit/Fetes.swift`. Une variante (Cathy) est annoncée comme fête « approchante » ; un prénom composé sans fête propre est à confirmer.
 - **Icône** : `python3 scripts/gen_app_icon.py` (tête de mort du logo, même tracé que le site).
-- En debug, `-prenom GERARD`, `-onglet quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran).
+- En debug, `-prenom GERARD`, `-onglet quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses.
 
 Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleurs), puis les deux interfaces dans la même PR.
 
