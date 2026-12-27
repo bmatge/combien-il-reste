@@ -1,4 +1,27 @@
 {
+  "site": {
+    "accueil": {
+      "titre": "Combien il en reste ? Le destin des prénoms français",
+      "description": "Combien de Gérard, d'Yvette ou de Kevin sont encore en vie en France ? Tapez un prénom : estimation à partir des données de l'Insee."
+    },
+    "prenom": {
+      "titre": "{prenom} : combien en reste-t-il en France ?",
+      "description": "{prenom} : environ {vivants} personnes encore en vie en France, pour {naissances} naissances depuis 1900. Âge, pic, disparition : estimation d'après l'Insee."
+    },
+    "quiz": {
+      "titre": "Le quiz des prénoms | Combien il en reste ?",
+      "description": "Devinez combien de Jean, de Monique ou de Kevin sont encore en vie en France."
+    },
+    "introuvable": {
+      "titre": "Prénom introuvable | Combien il en reste ?",
+      "description": "Ce prénom ne figure pas dans le fichier des prénoms de l'Insee."
+    },
+    "app_store": {
+      "url": "https://apps.apple.com/fr/app/combien-il-en-reste/id6850277836",
+      "titre": "L'app iPhone, gratuite",
+      "detail": "Défi du jour, widget et fêtes de vos contacts"
+    }
+  },
   "app": {
     "titre": "Combien il en reste ?",
     "accroche_avant": "Combien de",

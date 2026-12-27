@@ -47,11 +47,17 @@ export function createStore(db) {
     return searchStmt.all(escapeLike(norm), norm, limit).map((r) => r.prenom)
   }
 
+  /** Les prénoms les plus donnés depuis 1900. */
+  function topPrenoms(limit) {
+    return db.prepare('SELECT prenom FROM stats ORDER BY total_naissances DESC, prenom LIMIT ?')
+      .all(limit).map((r) => r.prenom)
+  }
+
   function getMeta() {
     const meta = {}
     for (const r of db.prepare('SELECT key, value FROM meta').all()) meta[r.key] = r.value
     return meta
   }
 
-  return { getStats, searchPrenoms, getMeta }
+  return { getStats, searchPrenoms, topPrenoms, getMeta }
 }

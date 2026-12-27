@@ -13,7 +13,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'stats.db')
 
 let store
-function getStore() {
+export function getStore() {
   if (!store) {
     console.log(`Opening database: ${DB_PATH}`)
     const db = new Database(DB_PATH, { readonly: true, fileMustExist: true })
