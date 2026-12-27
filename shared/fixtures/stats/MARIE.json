@@ -1,72 +1,73 @@
 {
   "prenom": "MARIE",
-  "vivants": 906988,
-  "vivants_h": 3929,
-  "vivants_f": 903059,
+  "vivants": 801374,
+  "vivants_h": 3263,
+  "vivants_f": 798111,
   "total_naissances": 2256975,
-  "deces_par_an": 23220,
-  "annee_extinction": 2065,
+  "deces_par_an": 21674,
+  "annee_extinction": 2133,
+  "annee_moitie": 2046,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "F",
   "mixte": false,
   "pic_annee": 1901,
   "pic_naissances": 53170,
-  "age_median": 72,
+  "age_median": 70,
   "age_moyen_deces": 82,
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 2020
+      "total": 1969
     },
     {
       "tranche": "10-19",
-      "total": 1085
+      "total": 1057
     },
     {
       "tranche": "20-29",
-      "total": 2823
+      "total": 2691
     },
     {
       "tranche": "30-39",
-      "total": 6623
+      "total": 6239
     },
     {
       "tranche": "40-49",
-      "total": 16640
+      "total": 15613
     },
     {
       "tranche": "50-59",
-      "total": 40070
+      "total": 38048
     },
     {
       "tranche": "60-69",
-      "total": 109584
+      "total": 105353
     },
     {
       "tranche": "70-79",
-      "total": 344032
+      "total": 335010
     },
     {
       "tranche": "80-89",
-      "total": 672252
+      "total": 651437
     },
     {
       "tranche": "90-99",
-      "total": 414195
+      "total": 396628
     },
     {
       "tranche": "100+",
-      "total": 35311
+      "total": 33647
     }
   ],
   "quotient_pouvoir": 0.25,
   "qp_par_niveau": {
     "municipal": 0.25,
     "intercommunal": 0.21,
-    "departemental": 0.39,
-    "regional": 0.34,
+    "departemental": 0.4,
+    "regional": 0.35,
     "national": 0.41,
-    "europeen": 1.85
+    "europeen": 1.88
   },
   "nb_elus_total": 1950,
   "courbe": [
@@ -75,91 +76,91 @@
       "naissances": 500005,
       "naissances_h": 9625,
       "naissances_f": 490380,
-      "vivants": 308222
+      "vivants": 260940
     },
     {
       "decade": "1910s",
       "naissances": 335040,
       "naissances_h": 5970,
       "naissances_f": 329070,
-      "vivants": 746999
+      "vivants": 619582
     },
     {
       "decade": "1920s",
       "naissances": 326380,
       "naissances_h": 4040,
       "naissances_f": 322340,
-      "vivants": 1043127
+      "vivants": 857010
     },
     {
       "decade": "1930s",
       "naissances": 250045,
       "naissances_h": 2640,
       "naissances_f": 247405,
-      "vivants": 1314321
+      "vivants": 1071361
     },
     {
       "decade": "1940s",
       "naissances": 266685,
       "naissances_h": 1960,
       "naissances_f": 264725,
-      "vivants": 1542035
+      "vivants": 1252714
     },
     {
       "decade": "1950s",
       "naissances": 217575,
       "naissances_h": 1700,
       "naissances_f": 215875,
-      "vivants": 1796164
+      "vivants": 1478638
     },
     {
       "decade": "1960s",
       "naissances": 107920,
       "naissances_h": 630,
       "naissances_f": 107290,
-      "vivants": 1901439
+      "vivants": 1579916
     },
     {
       "decade": "1970s",
       "naissances": 53980,
       "naissances_h": 125,
       "naissances_f": 53855,
-      "vivants": 1866339
+      "vivants": 1565594
     },
     {
       "decade": "1980s",
       "naissances": 74380,
       "naissances_h": 35,
       "naissances_f": 74345,
-      "vivants": 1729088
+      "vivants": 1494186
     },
     {
       "decade": "1990s",
       "naissances": 69700,
       "naissances_h": 15,
       "naissances_f": 69685,
-      "vivants": 1482709
+      "vivants": 1359578
     },
     {
       "decade": "2000s",
       "naissances": 39815,
       "naissances_h": 15,
       "naissances_f": 39800,
-      "vivants": 1206971
+      "vivants": 1187514
     },
     {
       "decade": "2010s",
       "naissances": 11970,
       "naissances_h": 0,
       "naissances_f": 11970,
-      "vivants": 944585
+      "vivants": 1001264
     },
     {
       "decade": "2020s",
       "naissances": 3480,
       "naissances_h": 0,
       "naissances_f": 3480,
-      "vivants": 706273
+      "vivants": 801374
     }
   ],
   "celebrites": [

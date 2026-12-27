@@ -13,7 +13,6 @@ struct ResultView: View {
     let rules = app.rules
     let content = app.content
     let egg = rules.easterEgg(prenom: stats.prenom, stats: stats)
-    let lointaine = rules.isExtinctionLointaine(stats.anneeExtinction)
     let disparus = app.annonces.liste.completer(stats)
     let hasPouvoir = stats.quotientPouvoir != nil || stats.nbElusTotal > 0
 
@@ -54,13 +53,13 @@ struct ResultView: View {
             alignment: .leading,
             spacing: 14
           ) {
-            ForEach(kpis(lointaine: lointaine)) { KpiCell(kpi: $0) }
+            ForEach(kpis()) { KpiCell(kpi: $0) }
           }
 
           if let egg { EasterEggView(egg: egg) }
 
-          if lointaine {
-            Text(Format.fill(content.resultat.noteExtinctionLointaine, ["deces_par_an": Format.number(stats.decesParAn)]))
+          if stats.anneeExtinction != nil {
+            Text(content.resultat.noteExtinction)
               .font(.caption.italic())
               .foregroundStyle(Theme.gris)
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -107,7 +106,7 @@ struct ResultView: View {
     .padding(.top, 10)
   }
 
-  private func kpis(lointaine: Bool) -> [Kpi] {
+  private func kpis() -> [Kpi] {
     let k = app.content.kpis
     let rules = app.rules
     var out: [Kpi] = []
@@ -130,14 +129,9 @@ struct ResultView: View {
       out.append(Kpi(icon: "chart.line.downtrend.xyaxis", label: k.deces.label,
                      value: "~\(Format.number(stats.decesParAn))/an", sub: nil))
     }
-    if let annee = stats.anneeExtinction, annee != 0, !lointaine {
-      let yearsLeft = annee - Calendar.current.component(.year, from: .now)
+    if let annee = stats.anneeExtinction, let moitie = stats.anneeMoitie {
       out.append(Kpi(icon: "clock", label: k.extinction.label, value: "~\(annee)",
-                     sub: yearsLeft > 0 ? "dans ~\(yearsLeft) ans" : nil))
-    }
-    if lointaine {
-      out.append(Kpi(icon: "clock", label: k.extinctionLointaine.label, value: k.extinctionLointaine.valeur,
-                     sub: k.extinctionLointaine.sousTitre))
+                     sub: Format.fill(k.extinction.sousTitre, ["annee_moitie": "\(moitie)"])))
     }
     if stats.mixte, stats.vivantsH > 0, stats.vivantsF > 0 {
       out.append(Kpi(icon: "person.2", label: k.repartition.label,

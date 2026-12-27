@@ -50,14 +50,15 @@ final class SharedFixturesTests: XCTestCase {
       XCTAssertEqual(s.courbe.count, 13, name)
     }
     let yvette = try statsFixture("YVETTE")
-    XCTAssertEqual(yvette.vivants, 86352)
-    XCTAssertEqual(yvette.anneeExtinction, 2043)
+    XCTAssertEqual(yvette.vivants, 71768)
+    XCTAssertEqual(yvette.anneeExtinction, 2122)
+    XCTAssertEqual(yvette.anneeMoitie, 2035)
     XCTAssertEqual(yvette.sexeMajoritaire, "F")
     let jm = try statsFixture("JEAN-MARIE")
-    XCTAssertEqual(jm.quotientPouvoir, 3.89)
+    XCTAssertEqual(jm.quotientPouvoir, 4.03)
     XCTAssertNotNil(jm.qpParNiveau["municipal"], "les clés de qp_par_niveau ne sont pas transformées")
     XCTAssertNil(try statsFixture("ETHAN").quotientPouvoir)
-    XCTAssertNil(try statsFixture("ALEXANE").anneeExtinction)
+    XCTAssertEqual(try statsFixture("ALEXANE").anneeExtinction, 2127, "prénom sans décès récent")
   }
 
   func testStoreMatchesFixtures() async throws {
@@ -222,7 +223,6 @@ final class SharedFixturesTests: XCTestCase {
     }
     struct Kpi: Decodable {
       let prenom: String
-      let extinctionLointaine: Bool
       let tauxSurvie: Int?
       let tauxSurvieSousTitre: String?
       let ageMedianSousTitre: String?
@@ -251,15 +251,12 @@ final class SharedFixturesTests: XCTestCase {
     }
     for k in r.kpis {
       let s = try statsFixture(k.prenom)
-      XCTAssertEqual(rules.isExtinctionLointaine(s.anneeExtinction), k.extinctionLointaine, k.prenom)
       XCTAssertEqual(Rules.survivalRate(s), k.tauxSurvie, k.prenom)
       XCTAssertEqual(Rules.survivalRate(s).flatMap(rules.survivalSub), k.tauxSurvieSousTitre, k.prenom)
       XCTAssertEqual(s.ageMedian.flatMap(rules.ageMedianSub), k.ageMedianSousTitre, k.prenom)
     }
     XCTAssertEqual(Rules.statusLabel("🟡 Rare"), "Rare")
     XCTAssertEqual(Rules.statusLabel("🔴 En voie d'extinction"), "En voie d'extinction")
-    XCTAssertFalse(rules.isExtinctionLointaine(2226))
-    XCTAssertTrue(rules.isExtinctionLointaine(2227))
   }
 
   func testQPBreakdown() throws {

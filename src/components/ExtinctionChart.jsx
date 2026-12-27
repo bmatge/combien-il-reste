@@ -3,7 +3,6 @@ import {
   ResponsiveContainer, Area, ComposedChart, Legend,
 } from 'recharts'
 import { formatNumber } from '../utils/prenomUtils'
-import { isExtinctionLointaine } from '../utils/rules'
 import { COLORS } from '../tokens.generated'
 import content from '../utils/content'
 
@@ -97,8 +96,7 @@ export default function ExtinctionChart({ courbe, picAnnee, anneeExtinction, mix
       </div>
       <p className="text-xs text-gris text-center mt-2">
         {G.pic} : {picAnnee}
-        {anneeExtinction && !isExtinctionLointaine(anneeExtinction) && ` · ${G.extinction_estimee} : ~${anneeExtinction}`}
-        {isExtinctionLointaine(anneeExtinction) && ` · ${G.extinction_lointaine}`}
+        {anneeExtinction && ` · ${G.extinction_estimee} : ~${anneeExtinction}`}
       </p>
     </div>
   )

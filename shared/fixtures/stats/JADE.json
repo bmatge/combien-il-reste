@@ -1,42 +1,43 @@
 {
   "prenom": "JADE",
-  "vivants": 110610,
-  "vivants_h": 295,
-  "vivants_f": 110315,
+  "vivants": 110013,
+  "vivants_h": 291,
+  "vivants_f": 109722,
   "total_naissances": 110610,
   "deces_par_an": 20,
-  "annee_extinction": 7557,
+  "annee_extinction": 2136,
+  "annee_moitie": 2099,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "F",
   "mixte": false,
   "pic_annee": 2009,
   "pic_naissances": 5505,
   "age_median": 15,
-  "age_moyen_deces": 5,
+  "age_moyen_deces": 4,
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 414
+      "total": 404
     },
     {
       "tranche": "10-19",
-      "total": 45
+      "total": 43
     },
     {
       "tranche": "20-29",
-      "total": 40
+      "total": 35
     },
     {
       "tranche": "30-39",
-      "total": 5
+      "total": 4
     },
     {
       "tranche": "40-49",
-      "total": 3
+      "total": 2
     },
     {
       "tranche": "70-79",
-      "total": 3
+      "total": 2
     }
   ],
   "quotient_pouvoir": 0.03,
@@ -100,42 +101,42 @@
       "naissances": 95,
       "naissances_h": 5,
       "naissances_f": 90,
-      "vivants": 60
+      "vivants": 59
     },
     {
       "decade": "1980s",
       "naissances": 1005,
       "naissances_h": 20,
       "naissances_f": 985,
-      "vivants": 305
+      "vivants": 302
     },
     {
       "decade": "1990s",
       "naissances": 7655,
       "naissances_h": 90,
       "naissances_f": 7565,
-      "vivants": 3904
+      "vivants": 3878
     },
     {
       "decade": "2000s",
       "naissances": 39010,
       "naissances_h": 95,
       "naissances_f": 38915,
-      "vivants": 27783
+      "vivants": 27654
     },
     {
       "decade": "2010s",
       "naissances": 42875,
       "naissances_h": 45,
       "naissances_f": 42830,
-      "vivants": 74619
+      "vivants": 74307
     },
     {
       "decade": "2020s",
       "naissances": 19955,
       "naissances_h": 40,
       "naissances_f": 19915,
-      "vivants": 110461
+      "vivants": 110013
     }
   ],
   "celebrites": []

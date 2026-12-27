@@ -7,19 +7,14 @@ import WidgetKit
 struct PrenomEntry: TimelineEntry {
   let date: Date
   let prenom: WidgetData.Entry?
-  let extinctionMax: Int
 }
 
 struct PrenomProvider: TimelineProvider {
-  // Même seuil que `extinction_unreliable_after` de content.fr.json : le widget
-  // n'embarque pas les contenus, seulement ses propres données.
-  static let extinctionMax = 2226
-
   static let data: WidgetData? = Bundle.main.url(forResource: "widget", withExtension: "json")
     .flatMap { try? WidgetData.load(from: $0) }
 
   private func entry(for date: Date) -> PrenomEntry {
-    PrenomEntry(date: date, prenom: Self.data?.prenomDuJour(date), extinctionMax: Self.extinctionMax)
+    PrenomEntry(date: date, prenom: Self.data?.prenomDuJour(date))
   }
 
   func placeholder(in context: Context) -> PrenomEntry { entry(for: .now) }
@@ -85,8 +80,8 @@ struct PrenomWidgetView: View {
             if p.decesParAn > 0 {
               Text("~\(Format.number(p.decesParAn)) décès/an").font(.caption2).foregroundStyle(Theme.gris)
             }
-            if let annee = p.anneeExtinction, annee != 0 {
-              Text(annee > entry.extinctionMax ? "Extinction lointaine" : "Extinction ~\(annee)")
+            if let annee = p.anneeExtinction {
+              Text("Extinction ~\(annee)")
                 .font(.caption2)
                 .foregroundStyle(Theme.gris)
             }

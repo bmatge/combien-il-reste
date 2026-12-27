@@ -77,11 +77,6 @@ public struct Rules: Sendable {
 
   // MARK: Indicateurs
 
-  public func isExtinctionLointaine(_ annee: Int?) -> Bool {
-    guard let annee, annee != 0 else { return false }
-    return annee > content.extinctionUnreliableAfter
-  }
-
   /// Taux de survie en %, arrondi, ou nil.
   public static func survivalRate(_ s: PrenomStats) -> Int? {
     guard s.totalNaissances > 0 else { return nil }

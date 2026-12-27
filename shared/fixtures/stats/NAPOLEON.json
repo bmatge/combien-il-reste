@@ -1,60 +1,53 @@
 {
   "prenom": "NAPOLEON",
-  "vivants": 83,
-  "vivants_h": 83,
+  "vivants": 73,
+  "vivants_h": 73,
   "vivants_f": 0,
   "total_naissances": 485,
-  "deces_par_an": 4,
-  "annee_extinction": 2047,
+  "deces_par_an": 3,
+  "annee_extinction": 2116,
+  "annee_moitie": 2049,
   "statut": "🟡 Rare",
   "sexe_majoritaire": "M",
   "mixte": false,
   "pic_annee": 1902,
   "pic_naissances": 25,
-  "age_median": 66,
-  "age_moyen_deces": 77,
+  "age_median": 57,
+  "age_moyen_deces": 76,
   "age_distrib_deces": [
     {
       "tranche": "20-29",
       "total": 1
     },
     {
-      "tranche": "30-39",
-      "total": 1
-    },
-    {
       "tranche": "40-49",
-      "total": 10
+      "total": 8
     },
     {
       "tranche": "50-59",
-      "total": 28
+      "total": 24
     },
     {
       "tranche": "60-69",
-      "total": 57
+      "total": 55
     },
     {
       "tranche": "70-79",
-      "total": 143
+      "total": 129
     },
     {
       "tranche": "80-89",
-      "total": 136
+      "total": 111
     },
     {
       "tranche": "90-99",
-      "total": 53
-    },
-    {
-      "tranche": "100+",
-      "total": 1
+      "total": 43
     }
   ],
-  "quotient_pouvoir": 4.15,
+  "quotient_pouvoir": 4.24,
   "qp_par_niveau": {
-    "municipal": 3.15,
-    "intercommunal": 12.6
+    "municipal": 3.21,
+    "intercommunal": 12.87
   },
   "nb_elus_total": 3,
   "courbe": [
@@ -63,91 +56,91 @@
       "naissances": 135,
       "naissances_h": 135,
       "naissances_f": 0,
-      "vivants": 75
+      "vivants": 62
     },
     {
       "decade": "1910s",
       "naissances": 115,
       "naissances_h": 115,
       "naissances_f": 0,
-      "vivants": 225
+      "vivants": 183
     },
     {
       "decade": "1920s",
       "naissances": 95,
       "naissances_h": 95,
       "naissances_f": 0,
-      "vivants": 315
+      "vivants": 253
     },
     {
       "decade": "1930s",
       "naissances": 55,
       "naissances_h": 55,
       "naissances_f": 0,
-      "vivants": 384
+      "vivants": 305
     },
     {
       "decade": "1940s",
       "naissances": 25,
       "naissances_h": 25,
       "naissances_f": 0,
-      "vivants": 411
+      "vivants": 318
     },
     {
       "decade": "1950s",
       "naissances": 15,
       "naissances_h": 15,
       "naissances_f": 0,
-      "vivants": 420
+      "vivants": 320
     },
     {
       "decade": "1960s",
       "naissances": 10,
       "naissances_h": 10,
       "naissances_f": 0,
-      "vivants": 420
+      "vivants": 313
     },
     {
       "decade": "1970s",
       "naissances": 15,
       "naissances_h": 15,
       "naissances_f": 0,
-      "vivants": 404
+      "vivants": 294
     },
     {
       "decade": "1980s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 335
+      "vivants": 239
     },
     {
       "decade": "1990s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 238
+      "vivants": 178
     },
     {
       "decade": "2000s",
       "naissances": 5,
       "naissances_h": 5,
       "naissances_f": 0,
-      "vivants": 148
+      "vivants": 124
     },
     {
       "decade": "2010s",
       "naissances": 10,
       "naissances_h": 10,
       "naissances_f": 0,
-      "vivants": 91
+      "vivants": 88
     },
     {
       "decade": "2020s",
       "naissances": 5,
       "naissances_h": 5,
       "naissances_f": 0,
-      "vivants": 70
+      "vivants": 73
     }
   ],
   "celebrites": []

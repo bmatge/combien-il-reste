@@ -9,7 +9,9 @@ public struct PrenomStats: Codable, Equatable, Sendable, Identifiable {
   public let vivantsF: Int
   public let totalNaissances: Int
   public let decesParAn: Int
+  /// Années où le dernier porteur, puis la moitié, auront disparu sans nouvelles naissances.
   public let anneeExtinction: Int?
+  public let anneeMoitie: Int?
   public let statut: String
   public let sexeMajoritaire: String
   public let mixte: Bool
@@ -35,6 +37,7 @@ public struct PrenomStats: Codable, Equatable, Sendable, Identifiable {
     case "total_naissances": return Double(totalNaissances)
     case "deces_par_an": return Double(decesParAn)
     case "annee_extinction": return anneeExtinction.map(Double.init)
+    case "annee_moitie": return anneeMoitie.map(Double.init)
     case "pic_annee": return Double(picAnnee)
     case "pic_naissances": return Double(picNaissances)
     case "age_median": return ageMedian.map(Double.init)

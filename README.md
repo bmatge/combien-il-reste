@@ -4,9 +4,9 @@
 
 App web qui répond à la question que personne ne se posait : *combien de porteurs d'un prénom sont encore en vie en France aujourd'hui ?*
 
-Croisement du fichier des naissances INSEE depuis 1900, des estimations de population officielles, du fichier des personnes décédées et du Répertoire National des Élus.
+Croisement du fichier des naissances INSEE depuis 1900, des tables de mortalité, du fichier des personnes décédées et du Répertoire National des Élus.
 
-Résultat : vous tapez **YVETTE**, vous apprenez qu'il en reste 87 000, qu'elles disparaissent à raison de 4 400 par an, et que la dernière Yvette est attendue vers 2045.
+Résultat : vous tapez **YVETTE**, vous apprenez qu'il en reste 72 000, qu'elles disparaissent à raison de 5 000 par an, et que la dernière Yvette est attendue vers 2122.
 
 100% données officielles de la République française. Licence Ouverte v2.
 
@@ -78,36 +78,43 @@ Seule l'interface est écrite deux fois (React et SwiftUI).
 |--------|------------|--------|-----------|
 | **A** — [Prénoms depuis 1900](https://www.data.gouv.fr/datasets/fichier-des-prenoms-depuis-1900) | Naissances par prénom, sexe, année (1900-2025) | ~16 Mo | Annuelle |
 | **B** — [Fichier des personnes décédées](https://www.data.gouv.fr/datasets/fichier-des-personnes-decedees) | Décès individuels avec prénom, dates, lieu (1970-2025) | ~5 Go | Mensuelle |
-| **C** — [Estimations de population](https://www.insee.fr/fr/statistiques/8721185) | Pyramide des âges par année de naissance et sexe (2026) | ~800 Ko | Annuelle |
+| **C** — [Quotients de mortalité](https://www.insee.fr/fr/statistiques/8999019) | Risque de décès par sexe et âge (1901-2025) | ~200 Ko | Annuelle |
 | **D** — [Répertoire National des Élus](https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1) | ~590 000 élus avec prénom et niveau de mandat | ~75 Mo | Trimestrielle |
 | **F** — [Saints et fêtes du calendrier](https://www.data.gouv.fr/datasets/les-saints-et-fetes-du-calendrier) | Autres dates de fête (iOS) ; la date usuelle est saisie à la main dans `shared/fetes/calendrier.txt` | 40 Ko | Fixe |
 | **E** — Personnalités décédées | 1 120 personnalités françaises avec photos (2000-2026) | ~14 Mo | Manuelle |
 
 ## Logique de calcul
 
+Champ unique, pour les naissances comme pour les décès : les **personnes nées en France** (métropole et cinq départements d'outre-mer, hors Algérie d'avant 1962).
+
 ### Vivants estimés
 ```
-taux_survie(année, sexe) = population_INSEE_2026(année, sexe) / naissances_totales(année, sexe)
-vivants(PRENOM) = Σ naissances(PRENOM, année, sexe) × taux_survie(année, sexe)
+survie(génération, sexe) = Π (1 − quotient_mortalité(année, sexe, âge atteint dans l'année)), jusqu'à fin 2025
+vivants(PRENOM) = Σ naissances(PRENOM, génération, sexe) × survie(génération, sexe)
 ```
+- Années non publiées par l'Insee (1914-1919, 1938, 1943-1945) : interpolées âge par âge, la surmortalité de guerre n'est donc pas prise en compte.
+- Après 100 ans : +2 points par an, plafonné à 60 %.
+- Départs à l'étranger ignorés.
 
-### Vitesse d'extinction
-Moyenne annuelle des décès sur 2020-2025 (fichier des personnes décédées).
+La population résidente par génération ne convient pas : elle inclut les personnes nées à l'étranger et surestimait les vivants (Gérard : 231 936 au lieu de 194 150).
 
-### Année d'extinction
-```
-année_extinction = 2026 + vivants / décès_par_an
-```
-Pour les prénoms jeunes (extinction > 2226), affichage "Extinction lointaine" avec disclaimer.
+### Décès par an
+Moyenne sur 2020-2025 (fichier des personnes décédées).
+
+### Extinction
+Les porteurs actuels vieillissent avec la mortalité moyenne de 2023-2025, sans nouvelles naissances. `annee_moitie` : la moitié a disparu. `annee_extinction` : il en reste moins d'un.
+
+### Contrôle
+`npm test` compare les décès prévus en 2025 aux décès réels de huit prénoms (écart maximal de 10 %). Par génération, le rapport réel/prévu vaut 1,00 pour les naissances des années 1950, et environ 1,05 à 1,15 avant 1946, où les naissances du fichier sont incomplètes : les plus âgés sont un peu sous-estimés.
 
 ### Quotient de Pouvoir
 ```
-QP = (nb_élus_prénom / total_élus) / (vivants_prénom / population_France)
+QP = (nb_élus_prénom / total_élus) / (vivants_prénom / vivants_tous_prénoms)
 ```
 Un QP de 2 = ce prénom est 2× plus représenté chez les élus que dans la population.
 
 ### Courbe population
-Pour chaque décennie (1900s-2020s), estimation du stock total de porteurs vivants à cette époque via un modèle de survie Gompertz.
+Pour chaque décennie (1900s-2020s), estimation du stock total de porteurs vivants à cette époque avec la même table de survie.
 
 ## Bases SQLite
 
@@ -171,10 +178,11 @@ Réponse `?q=` :
 ```json
 {
   "prenom": "BERNARD",
-  "vivants": 268089,
+  "vivants": 194150,
   "total_naissances": 379670,
-  "deces_par_an": 6940,
-  "annee_extinction": 2064,
+  "deces_par_an": 6441,
+  "annee_extinction": 2121,
+  "annee_moitie": 2038,
   "statut": "🟢 Commun",
   "age_median": 72,
   "age_moyen_deces": 81,

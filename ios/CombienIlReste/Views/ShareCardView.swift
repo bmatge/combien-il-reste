@@ -26,7 +26,7 @@ struct ShareCardView: View {
     if stats.totalNaissances > 0 { out.append((k.naissances.label, F.number(stats.totalNaissances))) }
     if let rate = Rules.survivalRate(stats) { out.append((k.survie.label, "\(rate) %")) }
     if stats.decesParAn > 0 { out.append((k.deces.label, "~\(F.number(stats.decesParAn))/an")) }
-    if let annee = stats.anneeExtinction, annee != 0, !rules.isExtinctionLointaine(annee) {
+    if let annee = stats.anneeExtinction {
       out.append((k.extinction.label, "~\(annee)"))
     }
     return out

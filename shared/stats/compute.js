@@ -8,13 +8,57 @@
 
 const DEFAULT_CURRENT_YEAR = 2026
 
-/** Modèle de survie de Gompertz. */
-export function gompertzSurvival(age, sexe) {
-  if (age < 0) return 1
-  if (age > 120) return 0
-  const modal = sexe === '2' ? 85 : 82
-  const B = 0.095
-  return Math.max(0, Math.min(1, Math.exp(-Math.exp(B * (age - modal)) + Math.exp(-B * modal))))
+/** Décès par an : moyenne des dernières années complètes. */
+const NB_ANNEES_DECES = 6
+const AGE_MAX = 120
+
+/**
+ * Table de survie, à partir des quotients de mortalité de l'Insee.
+ * L'âge est celui atteint dans l'année : la génération née en B a l'âge A en B + A.
+ *
+ * @param rows [{ annee, sexe, age, quotient }], âges 0 à 100
+ */
+export function createSurvie(rows) {
+  const table = { 1: {}, 2: {} }
+  let premiere = Infinity
+  let derniere = -Infinity
+  for (const { annee, sexe, age, quotient } of rows) {
+    ;(table[sexe][annee] ??= [])[age] = quotient
+    premiere = Math.min(premiere, annee)
+    derniere = Math.max(derniere, annee)
+  }
+  // Au-delà de la dernière année, mortalité supposée stable : moyenne des 3 dernières.
+  const futur = { 1: [], 2: [] }
+  for (const sexe of ['1', '2']) {
+    for (let age = 0; age <= 100; age++) {
+      futur[sexe][age] = [0, 1, 2].reduce((s, i) => s + table[sexe][derniere - i][age], 0) / 3
+    }
+  }
+
+  /** Part des vivants de cet âge qui meurent dans l'année. */
+  function quotient(annee, sexe, age) {
+    if (age >= AGE_MAX) return 1
+    const ligne = annee > derniere ? futur[sexe] : table[sexe][Math.max(annee, premiere)]
+    if (age <= 100) return ligne[age]
+    // Au-delà de 100 ans, l'Insee ne publie pas : hausse régulière, plafonnée.
+    return Math.max(futur[sexe][100], Math.min(0.6, futur[sexe][100] + (age - 100) * 0.02))
+  }
+
+  const memo = new Map()
+  /** Part de la génération encore en vie au 31 décembre de l'année. */
+  function survie(naissance, sexe, annee) {
+    if (annee < naissance) return 0
+    const cle = `${sexe}_${naissance}_${annee}`
+    let v = memo.get(cle)
+    if (v === undefined) {
+      const avant = annee === naissance ? 1 : survie(naissance, sexe, annee - 1)
+      v = avant * (1 - quotient(annee, sexe, annee - naissance))
+      memo.set(cle, v)
+    }
+    return v
+  }
+
+  return { quotient, survie }
 }
 
 /**
@@ -29,12 +73,20 @@ export function createCalculator(db) {
   }
   const CURRENT_YEAR = parseInt(meta.current_year, 10) || DEFAULT_CURRENT_YEAR
   const totalElus = parseInt(meta.total_elus || '0')
-  const popFrance = parseInt(meta.population_france || '68000000')
+  const DERNIERE_ANNEE = CURRENT_YEAR - 1
 
-  const survieMap = {}
-  for (const r of db.prepare('SELECT annee_naissance, sexe, taux_survie FROM survie').all()) {
-    survieMap[`${r.annee_naissance}_${r.sexe}`] = r.taux_survie
+  const { survie } = createSurvie(db.prepare('SELECT annee, sexe, age, quotient FROM mortalite').all())
+
+  /** Porteurs en vie au 31 décembre de l'année, sans naissances après la dernière connue. */
+  function enVie(naissances, annee) {
+    return naissances.reduce((s, r) => s + r.nombre * survie(r.annee, r.sexe, annee), 0)
   }
+
+  // Population de référence du Quotient de Pouvoir : même champ que les vivants d'un prénom.
+  const population = enVie(
+    db.prepare('SELECT sexe, annee, SUM(nombre) AS nombre FROM naissances GROUP BY sexe, annee').all(),
+    DERNIERE_ANNEE
+  )
 
   const niveauTotals = {}
   for (const r of db.prepare('SELECT niveau, SUM(nombre) as total FROM elus GROUP BY niveau').all()) {
@@ -44,10 +96,7 @@ export function createCalculator(db) {
   const stmt = {
     naissances: db.prepare('SELECT sexe, annee, nombre FROM naissances WHERE prenom = ?'),
     decesRecent: db.prepare(
-      'SELECT SUM(nombre) as total FROM deces_par_an WHERE prenom = ? AND annee_deces >= 2020'
-    ),
-    nbAnneesRecentes: db.prepare(
-      'SELECT COUNT(DISTINCT annee_deces) as n FROM deces_par_an WHERE prenom = ? AND annee_deces >= 2020'
+      'SELECT SUM(nombre) as total FROM deces_par_an WHERE prenom = ? AND annee_deces BETWEEN ? AND ?'
     ),
     ageMoyen: db.prepare(
       'SELECT SUM(somme_ages) as sa, SUM(nombre) as n FROM deces_par_an WHERE prenom = ?'
@@ -88,6 +137,27 @@ export function createCalculator(db) {
     return stmt.celebrites.all(prenom)
   }
 
+  /**
+   * Années où la moitié des porteurs actuels, puis le dernier, auront disparu,
+   * si le prénom n'est plus donné. Le dernier : quand il en reste moins d'un.
+   */
+  function projeter(naissances) {
+    const depart = enVie(naissances, DERNIERE_ANNEE)
+    if (depart < 1) return { moitie: null, dernier: null }
+    let moitie = null
+    for (let annee = CURRENT_YEAR; ; annee++) {
+      const reste = enVie(naissances, annee)
+      if (moitie === null && reste <= depart / 2) moitie = annee
+      if (reste < 1) return { moitie, dernier: annee }
+    }
+  }
+
+  /** Décès prévus par la table de survie : sert à la contrôler contre les décès réels. */
+  function decesPrevus(prenom, annee) {
+    const naissances = stmt.naissances.all(prenom).filter((r) => r.annee < annee)
+    return enVie(naissances, annee - 1) - enVie(naissances, annee)
+  }
+
   function computeStats(prenom) {
     // 1. Naissances
     const naissances = stmt.naissances.all(prenom)
@@ -108,10 +178,7 @@ export function createCalculator(db) {
       else naissF += row.nombre
       yearSums[row.annee] = (yearSums[row.annee] || 0) + row.nombre
 
-      const taux = survieMap[`${row.annee}_${row.sexe}`]
-      const v = taux != null
-        ? row.nombre * taux
-        : row.nombre * gompertzSurvival(CURRENT_YEAR - row.annee, row.sexe)
+      const v = row.nombre * survie(row.annee, row.sexe, DERNIERE_ANNEE)
       vivants += v
       if (row.sexe === '1') vivants_h += v
       else vivants_f += v
@@ -135,13 +202,10 @@ export function createCalculator(db) {
     const mixte = totalNaissances > 0 && Math.min(naissH, naissF) / totalNaissances > 0.1
 
     // 4. Décès
-    const decesRecent = stmt.decesRecent.get(prenom)
-    const nbAnneesRecentes = stmt.nbAnneesRecentes.get(prenom)
-    const decesParAn = nbAnneesRecentes?.n > 0
-      ? Math.round((decesRecent?.total || 0) / nbAnneesRecentes.n)
-      : 0
+    const decesRecent = stmt.decesRecent.get(prenom, CURRENT_YEAR - NB_ANNEES_DECES, DERNIERE_ANNEE)
+    const decesParAn = Math.round((decesRecent.total || 0) / NB_ANNEES_DECES)
 
-    const anneeExtinction = decesParAn > 0 ? CURRENT_YEAR + Math.round(vivants / decesParAn) : null
+    const { moitie, dernier } = projeter(naissances)
 
     // Âge moyen au décès (toutes années)
     const ageMoyen = stmt.ageMoyen.get(prenom)
@@ -156,14 +220,14 @@ export function createCalculator(db) {
 
     let qp = null
     if (vivants > 0 && nbElusTotal > 0 && totalElus > 0) {
-      qp = Math.round(((nbElusTotal / totalElus) / (vivants / popFrance)) * 100) / 100
+      qp = Math.round(((nbElusTotal / totalElus) / (vivants / population)) * 100) / 100
     }
 
     const qpParNiveau = {}
     for (const r of elusRows) {
       const nt = niveauTotals[r.niveau] || 1
       if (vivants > 0) {
-        qpParNiveau[r.niveau] = Math.round(((r.nombre / nt) / (vivants / popFrance)) * 100) / 100
+        qpParNiveau[r.niveau] = Math.round(((r.nombre / nt) / (vivants / population)) * 100) / 100
       }
     }
 
@@ -174,7 +238,6 @@ export function createCalculator(db) {
       let naissDecennie = 0
       let naissDecennieH = 0
       let naissDecennieF = 0
-      let popVivante = 0
 
       for (const row of naissances) {
         if (row.annee >= d && row.annee < d + 10) {
@@ -182,12 +245,9 @@ export function createCalculator(db) {
           if (row.sexe === '1') naissDecennieH += row.nombre
           else naissDecennieF += row.nombre
         }
-        // Population vivante au milieu de la décennie
-        if (row.annee <= refYear) {
-          const age = refYear - row.annee
-          popVivante += row.nombre * gompertzSurvival(age, row.sexe)
-        }
       }
+      // Population vivante au milieu de la décennie
+      const popVivante = enVie(naissances, refYear)
 
       courbe.push({
         decade: `${d}s`,
@@ -224,9 +284,7 @@ export function createCalculator(db) {
     const vivantsParAge = []
     for (const row of naissances) {
       const age = CURRENT_YEAR - row.annee
-      const taux = survieMap[`${row.annee}_${row.sexe}`]
-        ?? gompertzSurvival(age, row.sexe)
-      vivantsParAge.push({ age, vivants: row.nombre * taux })
+      vivantsParAge.push({ age, vivants: row.nombre * survie(row.annee, row.sexe, DERNIERE_ANNEE) })
     }
     vivantsParAge.sort((a, b) => a.age - b.age)
     const totalVivEst = vivantsParAge.reduce((s, r) => s + r.vivants, 0)
@@ -246,7 +304,8 @@ export function createCalculator(db) {
       vivants_f,
       total_naissances: totalNaissances,
       deces_par_an: decesParAn,
-      annee_extinction: anneeExtinction,
+      annee_extinction: dernier,
+      annee_moitie: moitie,
       statut,
       sexe_majoritaire: sexeMaj,
       mixte,
@@ -267,5 +326,5 @@ export function createCalculator(db) {
     return stmt.prenoms.all().map((r) => r.prenom)
   }
 
-  return { computeStats, listPrenoms, currentYear: CURRENT_YEAR }
+  return { computeStats, decesPrevus, listPrenoms, currentYear: CURRENT_YEAR }
 }

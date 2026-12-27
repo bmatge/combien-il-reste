@@ -1,11 +1,12 @@
 {
   "prenom": "ALEXANE",
-  "vivants": 3715,
+  "vivants": 3687,
   "vivants_h": 0,
-  "vivants_f": 3715,
+  "vivants_f": 3687,
   "total_naissances": 3715,
   "deces_par_an": 0,
-  "annee_extinction": null,
+  "annee_extinction": 2127,
+  "annee_moitie": 2090,
   "statut": "🟡 Rare",
   "sexe_majoritaire": "F",
   "mixte": false,
@@ -25,7 +26,7 @@
   ],
   "quotient_pouvoir": 0.03,
   "qp_par_niveau": {
-    "municipal": 0.04
+    "municipal": 0.03
   },
   "nb_elus_total": 1,
   "courbe": [
@@ -90,35 +91,35 @@
       "naissances": 150,
       "naissances_h": 0,
       "naissances_f": 150,
-      "vivants": 60
+      "vivants": 59
     },
     {
       "decade": "1990s",
       "naissances": 1290,
       "naissances_h": 0,
       "naissances_f": 1290,
-      "vivants": 745
+      "vivants": 740
     },
     {
       "decade": "2000s",
       "naissances": 1520,
       "naissances_h": 0,
       "naissances_f": 1520,
-      "vivants": 2419
+      "vivants": 2406
     },
     {
       "decade": "2010s",
       "naissances": 630,
       "naissances_h": 0,
       "naissances_f": 630,
-      "vivants": 3441
+      "vivants": 3424
     },
     {
       "decade": "2020s",
       "naissances": 105,
       "naissances_h": 0,
       "naissances_f": 105,
-      "vivants": 3703
+      "vivants": 3687
     }
   ],
   "celebrites": []

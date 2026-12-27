@@ -123,10 +123,8 @@ struct ExtinctionChartView: View {
 
   private func caption(_ g: Content.Graphique) -> String {
     var text = "\(g.pic) : \(stats.picAnnee)"
-    if let annee = stats.anneeExtinction, annee != 0 {
-      text += app.rules.isExtinctionLointaine(annee)
-        ? " · \(g.extinctionLointaine)"
-        : " · \(g.extinctionEstimee) : ~\(annee)"
+    if let annee = stats.anneeExtinction {
+      text += " · \(g.extinctionEstimee) : ~\(annee)"
     }
     return text
   }

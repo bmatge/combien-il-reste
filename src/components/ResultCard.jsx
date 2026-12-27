@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { titleCase, formatNumber } from '../utils/prenomUtils'
 import { getEasterEgg } from '../utils/easterEggs'
-import { isExtinctionLointaine, survivalRate as computeSurvivalRate, ageMedianSub, survivalSub } from '../utils/rules'
+import { survivalRate as computeSurvivalRate, ageMedianSub, survivalSub } from '../utils/rules'
 import content, { fill } from '../utils/content'
 import StatusBadge from './StatusBadge'
 import ExtinctionChart from './ExtinctionChart'
@@ -31,7 +31,7 @@ function KpiCard({ icon, label, value, sub }) {
   )
 }
 
-function buildKpis(data, extinctionLointaine, survivalRate, yearsLeft) {
+function buildKpis(data, survivalRate) {
   const kpis = []
 
   if (data.age_median != null) {
@@ -77,21 +77,12 @@ function buildKpis(data, extinctionLointaine, survivalRate, yearsLeft) {
     })
   }
 
-  if (data.annee_extinction && !extinctionLointaine) {
+  if (data.annee_extinction) {
     kpis.push({
       icon: <IconClock className="w-4 h-4" />,
       label: K.extinction.label,
       value: `~${data.annee_extinction}`,
-      sub: yearsLeft > 0 ? `dans ~${yearsLeft} ans` : null,
-    })
-  }
-
-  if (extinctionLointaine) {
-    kpis.push({
-      icon: <IconClock className="w-4 h-4" />,
-      label: K.extinction_lointaine.label,
-      value: K.extinction_lointaine.valeur,
-      sub: K.extinction_lointaine.sous_titre,
+      sub: fill(K.extinction.sous_titre, { annee_moitie: data.annee_moitie }),
     })
   }
 
@@ -115,11 +106,8 @@ function buildKpis(data, extinctionLointaine, survivalRate, yearsLeft) {
 export default function ResultCard({ prenom, data }) {
   const [showShare, setShowShare] = useState(false)
   const egg = getEasterEgg(prenom, data)
-  const extinctionLointaine = isExtinctionLointaine(data.annee_extinction)
   const survivalRate = computeSurvivalRate(data)
-  const currentYear = new Date().getFullYear()
-  const yearsLeft = data.annee_extinction ? data.annee_extinction - currentYear : null
-  const kpis = buildKpis(data, extinctionLointaine, survivalRate, yearsLeft)
+  const kpis = buildKpis(data, survivalRate)
   const hasPouvoir = data.quotient_pouvoir != null || data.nb_elus_total > 0
   const hasCelebs = data.celebrites?.length > 0
 
@@ -171,9 +159,9 @@ export default function ResultCard({ prenom, data }) {
             </div>
           )}
 
-          {extinctionLointaine && (
+          {data.annee_extinction && (
             <p className="mx-5 mt-3 text-xs text-gris italic">
-              {fill(content.resultat.note_extinction_lointaine, { deces_par_an: formatNumber(data.deces_par_an) })}
+              {content.resultat.note_extinction}
             </p>
           )}
 

@@ -1,11 +1,12 @@
 {
   "prenom": "ETHAN",
-  "vivants": 76405,
-  "vivants_h": 76335,
+  "vivants": 75946,
+  "vivants_h": 75877,
   "vivants_f": 70,
   "total_naissances": 76405,
-  "deces_par_an": 18,
-  "annee_extinction": 6271,
+  "deces_par_an": 17,
+  "annee_extinction": 2132,
+  "annee_moitie": 2096,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "M",
   "mixte": false,
@@ -16,19 +17,15 @@
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 389
+      "total": 378
     },
     {
       "tranche": "10-19",
-      "total": 31
+      "total": 28
     },
     {
       "tranche": "20-29",
-      "total": 9
-    },
-    {
-      "tranche": "50-59",
-      "total": 1
+      "total": 8
     }
   ],
   "quotient_pouvoir": null,
@@ -103,28 +100,28 @@
       "naissances": 395,
       "naissances_h": 385,
       "naissances_f": 10,
-      "vivants": 95
+      "vivants": 94
     },
     {
       "decade": "2000s",
       "naissances": 22545,
       "naissances_h": 22485,
       "naissances_f": 60,
-      "vivants": 7879
+      "vivants": 7842
     },
     {
       "decade": "2010s",
       "naissances": 41485,
       "naissances_h": 41485,
       "naissances_f": 0,
-      "vivants": 50493
+      "vivants": 50260
     },
     {
       "decade": "2020s",
       "naissances": 11965,
       "naissances_h": 11965,
       "naissances_f": 0,
-      "vivants": 76321
+      "vivants": 75946
     }
   ],
   "celebrites": []

@@ -8,6 +8,11 @@ from datetime import date
 from typing import NamedTuple
 
 ANNEE_MAX = date.today().year
+# Le fichier des prénoms couvre la métropole et ces cinq départements d'outre-mer.
+OUTRE_MER = ("971", "972", "973", "974", "976")
+# Alger, Oran, Constantine et Sud : départements français jusqu'en 1962, dont le code
+# commence comme ceux de l'Essonne ou des Hauts-de-Seine.
+ALGERIE = ("91352", "92352", "93352", "94352")
 
 
 class Deces(NamedTuple):
@@ -57,6 +62,20 @@ def lire_deces(line: str) -> Deces | None:
         return None
     acte = (line[154:162], line[162:167].strip(), line[167:176].strip())
     return Deces(prenom, line[80], annee_nais, annee_deces, line[89:94].strip(), acte)
+
+
+def ne_en_france(code: str) -> bool:
+    """Vrai si le lieu de naissance est dans le champ du fichier des prénoms.
+
+    99 = étranger. 975, 977, 978 et 98x = collectivités d'outre-mer et anciennes
+    colonies (« EX-TONKIN », « ANCIEN SENEGAL »), absentes du fichier des prénoms.
+    L'Algérie d'avant 1962 est codée à part, comme des départements.
+    """
+    if not code or code.startswith("99") or code in ALGERIE:
+        return False
+    if code.startswith(("97", "98")):
+        return code.startswith(OUTRE_MER)
+    return True
 
 
 def extract_deces(line: str) -> tuple[str, int, int] | None:

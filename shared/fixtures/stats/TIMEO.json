@@ -1,11 +1,12 @@
 {
   "prenom": "TIMEO",
-  "vivants": 49550,
-  "vivants_h": 49550,
+  "vivants": 49272,
+  "vivants_h": 49272,
   "vivants_f": 0,
   "total_naissances": 49550,
   "deces_par_an": 12,
-  "annee_extinction": 6155,
+  "annee_extinction": 2131,
+  "annee_moitie": 2097,
   "statut": "🟡 Rare",
   "sexe_majoritaire": "M",
   "mixte": false,
@@ -16,7 +17,7 @@
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 217
+      "total": 216
     },
     {
       "tranche": "10-19",
@@ -106,21 +107,21 @@
       "naissances": 9605,
       "naissances_h": 9605,
       "naissances_f": 0,
-      "vivants": 1205
+      "vivants": 1200
     },
     {
       "decade": "2010s",
       "naissances": 32055,
       "naissances_h": 32055,
       "naissances_f": 0,
-      "vivants": 32183
+      "vivants": 32040
     },
     {
       "decade": "2020s",
       "naissances": 7875,
       "naissances_h": 7875,
       "naissances_f": 0,
-      "vivants": 49505
+      "vivants": 49272
     }
   ],
   "celebrites": []

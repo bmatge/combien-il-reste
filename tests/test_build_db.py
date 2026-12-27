@@ -1,4 +1,4 @@
-"""Lecture d'une ligne du fichier des personnes décédées (scripts/build_db.py)."""
+"""Lecture d'une ligne du fichier des personnes décédées (scripts/deces.py)."""
 
 import sys
 from pathlib import Path
@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from build_db import extract_deces  # noqa: E402
+from deces import extract_deces  # noqa: E402
 
 
 def ligne(prenoms: str, naissance: str = "19400512", deces: str = "20241103") -> str:

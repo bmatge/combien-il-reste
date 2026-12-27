@@ -4,7 +4,6 @@ import Foundation
 public struct Content: Decodable, Sendable {
   public let app: AppTexts
   public let samplePrenoms: [String]
-  public let extinctionUnreliableAfter: Int
   public let statuts: [StatutStyle]
   public let statutDefaut: String
   public let easterEggs: EasterEggs
@@ -68,16 +67,16 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct Resultat: Decodable, Sendable {
-    public let encore, enFrance, partager, orthographesProches, noteExtinctionLointaine: String
+    public let encore, enFrance, partager, orthographesProches, noteExtinction: String
   }
 
   // MARK: Indicateurs
 
   public struct Kpis: Decodable, Sendable {
     public let ageMedian: AgeMedian
-    public let pic, naissances, deces, extinction, repartition: Label
+    public let pic, naissances, deces, repartition: Label
     public let survie: Survie
-    public let extinctionLointaine: ExtinctionLointaine
+    public let extinction: Extinction
 
     public struct Label: Decodable, Sendable { public let label: String }
     public struct AgeMedian: Decodable, Sendable {
@@ -94,14 +93,14 @@ public struct Content: Decodable, Sendable {
       public let basLt: Int
       public let bas: String
     }
-    public struct ExtinctionLointaine: Decodable, Sendable {
-      public let label, valeur, sousTitre: String
+    public struct Extinction: Decodable, Sendable {
+      public let label, sousTitre: String
     }
   }
 
   public struct Graphique: Decodable, Sendable {
     public let titre, naissances, naissancesH, naissancesF, vivants, pic: String
-    public let extinctionEstimee, extinctionLointaine: String
+    public let extinctionEstimee: String
   }
 
   // MARK: Quotient de Pouvoir
