@@ -6,6 +6,7 @@
 import { createServer } from 'node:http'
 import { URL } from 'node:url'
 import handler from '../api/prenom.js'
+import { serveEntete, servePlan } from '../api/page.js'
 
 const PORT = process.env.PORT || 3001
 
@@ -45,6 +46,16 @@ const server = createServer((req, res) => {
       if (!res.headersSent) {
         res.status(500).json({ error: 'Internal error', message: err.message })
       }
+    }
+  } else if (url.pathname === '/api/entete' || url.pathname === '/api/plan') {
+    try {
+      // Le chemin arrive tel quel, sans ré-encodage : on prend tout ce qui suit « chemin= »
+      if (url.pathname === '/api/plan') servePlan(res)
+      else serveEntete(req.url.split('chemin=')[1], res)
+    } catch (err) {
+      console.error('Page error:', err)
+      if (!res.headersSent) res.writeHead(500)
+      res.end() // réponse vide : nginx garde les balises par défaut
     }
   } else if (url.pathname === '/health') {
     res.writeHead(200)

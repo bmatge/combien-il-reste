@@ -14,3 +14,12 @@ export function normalize(str) {
 export function escapeLike(str) {
   return str.replace(/[\\%_]/g, (c) => `\\${c}`)
 }
+
+/**
+ * Display prenom in title case: JEAN-PIERRE → Jean-Pierre
+ */
+export function titleCase(str) {
+  return str
+    .toLowerCase()
+    .replace(/(^|[-' ])(\w)/g, (_, sep, c) => sep + c.toUpperCase())
+}

@@ -5,8 +5,9 @@ import ResultCard from './components/ResultCard'
 import Methode from './components/Methode'
 import Header from './components/Header'
 import Quiz from './pages/Quiz'
-import { normalize } from './utils/prenomUtils'
-import content from './utils/content'
+import AppStoreLink from './components/AppStoreLink'
+import { normalize, titleCase } from './utils/prenomUtils'
+import content, { fill } from './utils/content'
 
 const A = content.app
 
@@ -61,6 +62,12 @@ function Home() {
       fetchPrenom(urlPrenom)
     }
   }, [urlPrenom, fetchPrenom])
+
+  // Titre de l'onglet pendant la navigation ; au chargement, il vient du serveur
+  useEffect(() => {
+    if (prenomData) document.title = fill(content.site.prenom.titre, { prenom: titleCase(prenomData.prenom) })
+    else if (!urlPrenom) document.title = content.site.accueil.titre
+  }, [prenomData, urlPrenom])
 
   const handleSelect = useCallback(
     (prenom) => {
@@ -125,6 +132,8 @@ function Home() {
             </p>
           </div>
         )}
+
+        {!loading && !notFound && <AppStoreLink />}
       </main>
 
       <footer className="text-center py-8 border-t border-gris-clair">

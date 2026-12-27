@@ -72,6 +72,10 @@ combien-il-reste/
 
 Seule l'interface est écrite deux fois (React et SwiftUI).
 
+### Titres, aperçus de liens et plan de site
+
+`index.html` contient une inclusion SSI : nginx y insère les balises renvoyées par `/api/entete` (titre, description, aperçu, bandeau App Store), propres à chaque prénom. Si l'API ne répond pas en 1 à 2 secondes, la page garde ses balises par défaut. En développement, l'inclusion n'est qu'un commentaire. Logique : `shared/stats/seo.js` ; textes : bloc `site` de `content.fr.json` ; plan de site : 2 000 prénoms les plus donnés ; image `public/apercu.png` : `ios/AppStore/header/make_header.py`.
+
 ## Sources de données
 
 | Source | Description | Taille | Fréquence |

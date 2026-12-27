@@ -132,8 +132,23 @@ def render(size: tuple[int, int], safe: tuple[int, int]) -> Image.Image:
     return img
 
 
+def apercu() -> Image.Image:
+    """Aperçu des liens partagés (1200 × 630) : logo, nom et sous-titre, centrés."""
+    img = Image.new("RGB", (1200, 630), NOIR)
+    d = ImageDraw.Draw(img)
+    ft, fs = font(96, "Black"), font(42, "Medium")
+    titre = " ".join(TITRE)
+    x = (1200 - d.textlength(titre + POINT, font=ft)) / 2
+    img.paste(Image.new("RGB", (190, 190), CREME), (505, 75), skull(190))
+    d.text((x, 310), titre, font=ft, fill=CREME, anchor="lt")
+    d.text((x + d.textlength(titre, font=ft), 310), POINT, font=ft, fill=AMBRE, anchor="lt")
+    d.text((600, 475), SOUS_TITRE, font=fs, fill=GRIS, anchor="mt")
+    return img
+
+
 if __name__ == "__main__":
     out = Path(__file__).resolve().parent
+    apercu().save(out.parents[2] / "public" / "apercu.png", optimize=True)
     for (w, h), zone in SIZES.items():
         path = out / f"header-{w}x{h}.png"
         render((w, h), zone).save(path, optimize=True)
