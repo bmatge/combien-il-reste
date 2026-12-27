@@ -6,7 +6,7 @@ Usage: python scripts/build_db.py
 
 Tables créées:
   - naissances (prenom, sexe, annee, nombre)
-  - survie (annee_naissance, sexe, taux_survie)
+  - mortalite (annee, sexe, age, quotient)
   - deces_par_an (prenom, annee_deces, nombre, somme_ages)
   - deces_par_age (prenom, age_deces, nombre)
   - elus (prenom, niveau, nombre)
@@ -22,7 +22,7 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-from deces import extract_deces, normalize_prenom
+from deces import lire_deces, ne_en_france, normalize_prenom
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "prenoms.db"
@@ -33,7 +33,7 @@ def create_tables(conn):
     """Create all tables with indexes."""
     conn.executescript("""
         DROP TABLE IF EXISTS naissances;
-        DROP TABLE IF EXISTS survie;
+        DROP TABLE IF EXISTS mortalite;
         DROP TABLE IF EXISTS deces_par_an;
         DROP TABLE IF EXISTS deces_par_age;
         DROP TABLE IF EXISTS elus;
@@ -46,10 +46,11 @@ def create_tables(conn):
             nombre INTEGER NOT NULL
         );
 
-        CREATE TABLE survie (
-            annee_naissance INTEGER NOT NULL,
+        CREATE TABLE mortalite (
+            annee INTEGER NOT NULL,
             sexe TEXT NOT NULL,
-            taux_survie REAL NOT NULL
+            age INTEGER NOT NULL,
+            quotient REAL NOT NULL
         );
 
         CREATE TABLE deces_par_an (
@@ -97,7 +98,6 @@ def create_indexes(conn):
         CREATE INDEX idx_deces_par_age_prenom ON deces_par_age(prenom);
         CREATE INDEX idx_elus_prenom ON elus(prenom);
         CREATE INDEX idx_celebrites_prenom ON celebrites(prenom);
-        CREATE INDEX idx_survie_annee ON survie(annee_naissance, sexe);
     """)
 
 
@@ -135,48 +135,43 @@ def load_naissances(conn):
     return set(df["prenom"].unique())
 
 
-def load_survie(conn):
-    """Source C — Taux de survie par cohorte (pyramide des âges INSEE 2026)."""
-    print("📊 [C] Chargement de la pyramide des âges...")
-    path = DATA_DIR / "pop_age_2026.xlsx"
-    df_pop = pd.read_excel(path, sheet_name="2026", header=None)
+def lire_quotients(path: Path) -> dict[str, pd.DataFrame]:
+    """Quotients de mortalité par sexe : une ligne par année, une colonne par âge (0 à 100).
 
-    # Use France entière columns if available (cols 5-7), otherwise métropole (cols 2-4)
-    use_france = df_pop.shape[1] >= 8
-    col_hommes = 6 if use_france else 3
-    col_femmes = 7 if use_france else 4
+    L'âge est celui atteint dans l'année : la génération née en B a l'âge A en B + A.
+    France entière depuis 1994, métropole avant. Les années non publiées (guerres,
+    1938) et les âges 99 et 100 des années 1930 sont interpolés entre années voisines.
+    """
+    out = {}
+    for sexe, nom in (("1", "Hommes"), ("2", "Femmes")):
+        annees = {}
+        # La plus précise en dernier : elle remplace la précédente
+        for feuille in (f"FM-{nom}-Histo", f"FM-{nom}", f"FR-{nom}"):
+            df = pd.read_excel(path, sheet_name=feuille, header=None)
+            for ligne in df.itertuples(index=False):
+                annee = str(ligne[0])[:4]  # « 2025 (p) » : provisoire
+                if annee.isdigit():
+                    annees[int(annee)] = pd.to_numeric(pd.Series(ligne[1:102]), errors="coerce") / 100_000
+        table = pd.DataFrame(annees).T.sort_index()
+        table = table.reindex(range(table.index.min(), table.index.max() + 1))
+        table = table.interpolate(limit_direction="both")
+        if table.shape[1] != 101 or table.isna().any().any() or table.index.max() != CURRENT_YEAR - 1:
+            raise ValueError(f"Quotients de mortalité inattendus ({nom}) : {table.shape}, {table.index.max()}")
+        out[sexe] = table
+    return out
 
-    # Get total births per cohort from naissances table
-    births_df = pd.read_sql(
-        "SELECT annee as annee_naissance, sexe, SUM(nombre) as total_births FROM naissances GROUP BY annee, sexe",
-        conn
-    )
 
-    rows = []
-    for i in range(6, df_pop.shape[0]):
-        try:
-            year = int(float(str(df_pop.iloc[i, 0]).strip()))
-        except (ValueError, TypeError):
-            continue
-        if year < 1900 or year > 2025:
-            continue
-
-        for sexe, col in [("1", col_hommes), ("2", col_femmes)]:
-            try:
-                pop = float(df_pop.iloc[i, col])
-                if pd.isna(pop) or pop <= 0:
-                    continue
-                match = births_df[
-                    (births_df["annee_naissance"] == year) & (births_df["sexe"] == sexe)
-                ]
-                if len(match) > 0 and match["total_births"].values[0] > 0:
-                    taux = min(pop / match["total_births"].values[0], 1.0)
-                    rows.append((year, sexe, taux))
-            except (ValueError, TypeError):
-                continue
-
-    conn.executemany("INSERT INTO survie VALUES (?,?,?)", rows)
-    print(f"   {len(rows)} cohortes")
+def load_mortalite(conn):
+    """Source C — Quotients de mortalité par sexe et âge, 1901-2025 (Insee)."""
+    print("📊 [C] Chargement des quotients de mortalité...")
+    rows = [
+        (int(annee), sexe, int(age), float(q))
+        for sexe, table in lire_quotients(DATA_DIR / "quotients_mortalite.xlsx").items()
+        for annee, ligne in table.iterrows()
+        for age, q in ligne.items()
+    ]
+    conn.executemany("INSERT INTO mortalite VALUES (?,?,?,?)", rows)
+    print(f"   {len(rows)} quotients")
 
 
 def compter_deces(path: str) -> tuple[dict, dict, int]:
@@ -186,10 +181,11 @@ def compter_deces(path: str) -> tuple[dict, dict, int]:
     total = 0
     with open(path, "r", encoding="utf-8", errors="replace") as f:
         for line in f:
-            rec = extract_deces(line)
-            if rec is None:
+            rec = lire_deces(line)
+            # Même champ que les naissances : les personnes nées en France
+            if rec is None or not ne_en_france(rec.lieu_naissance):
                 continue
-            prenom, annee_nais, annee_deces = rec
+            prenom, annee_nais, annee_deces = rec.prenom, rec.annee_naissance, rec.annee_deces
             age = annee_deces - annee_nais
             if age < 0 or age > 130:
                 continue
@@ -201,7 +197,7 @@ def compter_deces(path: str) -> tuple[dict, dict, int]:
 
 
 def load_deces(conn):
-    """Source B — Fichier des personnes décédées (1970-2025)."""
+    """Source B — Fichier des personnes décédées (1970-2025), nées en France."""
     print("📊 [B] Chargement des décès...")
     # Fichiers annuels seulement (deces-AAAA.txt), pas les mensuels ni trimestriels
     files = [
@@ -414,12 +410,11 @@ def load_celebrites(conn):
 
 def store_meta(conn):
     """Store metadata."""
-    conn.execute("INSERT OR REPLACE INTO meta VALUES ('population_france', '68000000')")
     conn.execute("INSERT OR REPLACE INTO meta VALUES ('current_year', ?)", (str(CURRENT_YEAR),))
     conn.execute("INSERT OR REPLACE INTO meta VALUES ('build_date', datetime('now'))")
 
 
-ALL_STEPS = ["naissances", "survie", "deces", "elus", "celebrites"]
+ALL_STEPS = ["naissances", "mortalite", "deces", "elus", "celebrites"]
 
 
 def table_exists(conn, name):
@@ -433,8 +428,8 @@ def rebuild_table(conn, table_name):
     creates = {
         "naissances": """CREATE TABLE IF NOT EXISTS naissances (
             prenom TEXT NOT NULL, sexe TEXT NOT NULL, annee INTEGER NOT NULL, nombre INTEGER NOT NULL)""",
-        "survie": """CREATE TABLE IF NOT EXISTS survie (
-            annee_naissance INTEGER NOT NULL, sexe TEXT NOT NULL, taux_survie REAL NOT NULL)""",
+        "mortalite": """CREATE TABLE IF NOT EXISTS mortalite (
+            annee INTEGER NOT NULL, sexe TEXT NOT NULL, age INTEGER NOT NULL, quotient REAL NOT NULL)""",
         "deces_par_an": """CREATE TABLE IF NOT EXISTS deces_par_an (
             prenom TEXT NOT NULL, annee_deces INTEGER NOT NULL, nombre INTEGER NOT NULL, somme_ages REAL NOT NULL)""",
         "deces_par_age": """CREATE TABLE IF NOT EXISTS deces_par_age (
@@ -450,7 +445,7 @@ def rebuild_table(conn, table_name):
     # Which tables to drop per step
     step_tables = {
         "naissances": ["naissances"],
-        "survie": ["survie"],
+        "mortalite": ["mortalite"],
         "deces": ["deces_par_an", "deces_par_age"],
         "elus": ["elus"],
         "celebrites": ["celebrites"],
@@ -496,7 +491,7 @@ def main():
         # Only build missing tables
         check = {
             "naissances": "naissances",
-            "survie": "survie",
+            "mortalite": "mortalite",
             "deces": "deces_par_an",
             "elus": "elus",
             "celebrites": "celebrites",
@@ -514,9 +509,9 @@ def main():
         load_naissances(conn)
         conn.commit()
 
-    if "survie" in steps:
-        rebuild_table(conn, "survie")
-        load_survie(conn)
+    if "mortalite" in steps:
+        rebuild_table(conn, "mortalite")
+        load_mortalite(conn)
         conn.commit()
 
     if "deces" in steps:
@@ -541,7 +536,6 @@ def main():
         "naissances": "CREATE INDEX IF NOT EXISTS idx_naissances_prenom ON naissances(prenom)",
         "deces": "CREATE INDEX IF NOT EXISTS idx_deces_par_an_prenom ON deces_par_an(prenom); CREATE INDEX IF NOT EXISTS idx_deces_par_age_prenom ON deces_par_age(prenom)",
         "elus": "CREATE INDEX IF NOT EXISTS idx_elus_prenom ON elus(prenom)",
-        "survie": "CREATE INDEX IF NOT EXISTS idx_survie_annee ON survie(annee_naissance, sexe)",
         "celebrites": "CREATE INDEX IF NOT EXISTS idx_celebrites_prenom ON celebrites(prenom)",
     }
     for step in steps:

@@ -1,71 +1,72 @@
 {
   "prenom": "JEAN-PIERRE",
-  "vivants": 163436,
-  "vivants_h": 163436,
+  "vivants": 140175,
+  "vivants_h": 140175,
   "vivants_f": 0,
   "total_naissances": 215420,
-  "deces_par_an": 3093,
-  "annee_extinction": 2079,
+  "deces_par_an": 2877,
+  "annee_extinction": 2122,
+  "annee_moitie": 2042,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "M",
   "mixte": false,
   "pic_annee": 1947,
   "pic_naissances": 10565,
-  "age_median": 71,
-  "age_moyen_deces": 62,
+  "age_median": 70,
+  "age_moyen_deces": 61,
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 355
+      "total": 352
     },
     {
       "tranche": "10-19",
-      "total": 712
+      "total": 709
     },
     {
       "tranche": "20-29",
-      "total": 2236
+      "total": 2227
     },
     {
       "tranche": "30-39",
-      "total": 3202
+      "total": 3151
     },
     {
       "tranche": "40-49",
-      "total": 7409
+      "total": 7186
     },
     {
       "tranche": "50-59",
-      "total": 16257
+      "total": 15661
     },
     {
       "tranche": "60-69",
-      "total": 22311
+      "total": 21179
     },
     {
       "tranche": "70-79",
-      "total": 17685
+      "total": 16411
     },
     {
       "tranche": "80-89",
-      "total": 6628
+      "total": 5799
     },
     {
       "tranche": "90-99",
-      "total": 1092
+      "total": 899
     },
     {
       "tranche": "100+",
-      "total": 17
+      "total": 14
     }
   ],
-  "quotient_pouvoir": 3.36,
+  "quotient_pouvoir": 3.52,
   "qp_par_niveau": {
-    "municipal": 3.19,
-    "intercommunal": 4.77,
-    "departemental": 2.37,
-    "regional": 3.1,
-    "national": 2.25
+    "municipal": 3.35,
+    "intercommunal": 5,
+    "departemental": 2.48,
+    "regional": 3.24,
+    "national": 2.36
   },
   "nb_elus_total": 4784,
   "courbe": [
@@ -74,91 +75,91 @@
       "naissances": 800,
       "naissances_h": 800,
       "naissances_f": 0,
-      "vivants": 465
+      "vivants": 384
     },
     {
       "decade": "1910s",
       "naissances": 755,
       "naissances_h": 755,
       "naissances_f": 0,
-      "vivants": 1309
+      "vivants": 1063
     },
     {
       "decade": "1920s",
       "naissances": 1805,
       "naissances_h": 1805,
       "naissances_f": 0,
-      "vivants": 2372
+      "vivants": 1949
     },
     {
       "decade": "1930s",
       "naissances": 9340,
       "naissances_h": 9340,
       "naissances_f": 0,
-      "vivants": 6421
+      "vivants": 5527
     },
     {
       "decade": "1940s",
       "naissances": 63425,
       "naissances_h": 63425,
       "naissances_f": 0,
-      "vivants": 35637
+      "vivants": 31903
     },
     {
       "decade": "1950s",
       "naissances": 82205,
       "naissances_h": 82205,
       "naissances_f": 0,
-      "vivants": 129299
+      "vivants": 118919
     },
     {
       "decade": "1960s",
       "naissances": 42825,
       "naissances_h": 42825,
       "naissances_f": 0,
-      "vivants": 187800
+      "vivants": 174497
     },
     {
       "decade": "1970s",
       "naissances": 10525,
       "naissances_h": 10525,
       "naissances_f": 0,
-      "vivants": 208553
+      "vivants": 193171
     },
     {
       "decade": "1980s",
       "naissances": 2330,
       "naissances_h": 2330,
       "naissances_f": 0,
-      "vivants": 210242
+      "vivants": 193086
     },
     {
       "decade": "1990s",
       "naissances": 895,
       "naissances_h": 895,
       "naissances_f": 0,
-      "vivants": 207218
+      "vivants": 188413
     },
     {
       "decade": "2000s",
       "naissances": 350,
       "naissances_h": 350,
       "naissances_f": 0,
-      "vivants": 198133
+      "vivants": 179316
     },
     {
       "decade": "2010s",
       "naissances": 120,
       "naissances_h": 120,
       "naissances_f": 0,
-      "vivants": 177797
+      "vivants": 164521
     },
     {
       "decade": "2020s",
       "naissances": 45,
       "naissances_h": 45,
       "naissances_f": 0,
-      "vivants": 139454
+      "vivants": 140175
     }
   ],
   "celebrites": [

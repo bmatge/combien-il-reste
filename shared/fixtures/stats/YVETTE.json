@@ -1,11 +1,12 @@
 {
   "prenom": "YVETTE",
-  "vivants": 86352,
+  "vivants": 71768,
   "vivants_h": 0,
-  "vivants_f": 86352,
+  "vivants_f": 71768,
   "total_naissances": 203400,
-  "deces_par_an": 5185,
-  "annee_extinction": 2043,
+  "deces_par_an": 4963,
+  "annee_extinction": 2122,
+  "annee_moitie": 2035,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "F",
   "mixte": false,
@@ -16,54 +17,54 @@
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 36
+      "total": 35
     },
     {
       "tranche": "10-19",
-      "total": 67
+      "total": 66
     },
     {
       "tranche": "20-29",
-      "total": 202
+      "total": 199
     },
     {
       "tranche": "30-39",
-      "total": 809
+      "total": 788
     },
     {
       "tranche": "40-49",
-      "total": 3190
+      "total": 3142
     },
     {
       "tranche": "50-59",
-      "total": 7280
+      "total": 7121
     },
     {
       "tranche": "60-69",
-      "total": 12913
+      "total": 12493
     },
     {
       "tranche": "70-79",
-      "total": 24763
+      "total": 23809
     },
     {
       "tranche": "80-89",
-      "total": 45481
+      "total": 43682
     },
     {
       "tranche": "90-99",
-      "total": 31623
+      "total": 30291
     },
     {
       "tranche": "100+",
-      "total": 1604
+      "total": 1545
     }
   ],
-  "quotient_pouvoir": 0.42,
+  "quotient_pouvoir": 0.45,
   "qp_par_niveau": {
-    "municipal": 0.42,
-    "intercommunal": 0.41,
-    "departemental": 0.19
+    "municipal": 0.46,
+    "intercommunal": 0.45,
+    "departemental": 0.21
   },
   "nb_elus_total": 315,
   "courbe": [
@@ -72,91 +73,91 @@
       "naissances": 2965,
       "naissances_h": 5,
       "naissances_f": 2960,
-      "vivants": 1070
+      "vivants": 922
     },
     {
       "decade": "1910s",
       "naissances": 11030,
       "naissances_h": 0,
       "naissances_f": 11030,
-      "vivants": 9178
+      "vivants": 7849
     },
     {
       "decade": "1920s",
       "naissances": 57925,
       "naissances_h": 0,
       "naissances_f": 57925,
-      "vivants": 42967
+      "vivants": 37786
     },
     {
       "decade": "1930s",
       "naissances": 67975,
       "naissances_h": 0,
       "naissances_f": 67975,
-      "vivants": 116332
+      "vivants": 103173
     },
     {
       "decade": "1940s",
       "naissances": 37885,
       "naissances_h": 0,
       "naissances_f": 37885,
-      "vivants": 161487
+      "vivants": 142626
     },
     {
       "decade": "1950s",
       "naissances": 19860,
       "naissances_h": 0,
       "naissances_f": 19860,
-      "vivants": 191738
+      "vivants": 169839
     },
     {
       "decade": "1960s",
       "naissances": 4730,
       "naissances_h": 0,
       "naissances_f": 4730,
-      "vivants": 199508
+      "vivants": 176719
     },
     {
       "decade": "1970s",
       "naissances": 725,
       "naissances_h": 0,
       "naissances_f": 725,
-      "vivants": 197968
+      "vivants": 174977
     },
     {
       "decade": "1980s",
       "naissances": 170,
       "naissances_h": 0,
       "naissances_f": 170,
-      "vivants": 190928
+      "vivants": 169746
     },
     {
       "decade": "1990s",
       "naissances": 65,
       "naissances_h": 0,
       "naissances_f": 65,
-      "vivants": 174869
+      "vivants": 160376
     },
     {
       "decade": "2000s",
       "naissances": 40,
       "naissances_h": 0,
       "naissances_f": 40,
-      "vivants": 144435
+      "vivants": 143159
     },
     {
       "decade": "2010s",
       "naissances": 20,
       "naissances_h": 0,
       "naissances_f": 20,
-      "vivants": 99399
+      "vivants": 113798
     },
     {
       "decade": "2020s",
       "naissances": 10,
       "naissances_h": 0,
       "naissances_f": 10,
-      "vivants": 53500
+      "vivants": 71768
     }
   ],
   "celebrites": []

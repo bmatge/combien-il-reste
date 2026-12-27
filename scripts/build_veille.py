@@ -29,7 +29,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from deces import lire_deces, normalize_prenom
+from deces import lire_deces, ne_en_france, normalize_prenom
 
 DATASET_DECES = "https://www.data.gouv.fr/api/1/datasets/fichier-des-personnes-decedees/"
 NAISSANCES_MENSUELLES = "https://api.insee.fr/melodi/file/DS_EC_NAIS/DS_EC_NAIS_CSV_FR"
@@ -37,8 +37,6 @@ PAGE_PRENOMS = "https://www.insee.fr/fr/statistiques/8595130"
 
 VERSION = 1
 ECART_MAX = 0.40  # variation des décès d'un mois à l'autre au-delà de laquelle on ne publie pas
-# Le fichier des prénoms couvre la métropole et ces cinq départements d'outre-mer.
-OUTRE_MER = ("971", "972", "973", "974", "976")
 
 Effectifs = dict[tuple[str, str], int]  # (prénom, sexe) -> effectif
 
@@ -73,19 +71,6 @@ class Prenoms:
     @property
     def derniere(self) -> int:
         return max(self.par_annee)
-
-
-def ne_en_france(code: str) -> bool:
-    """Vrai si le lieu de naissance est dans le champ du fichier des prénoms.
-
-    99 = étranger. 975, 977, 978 et 98x = collectivités d'outre-mer et anciennes
-    colonies (« EX-TONKIN », « ANCIEN SENEGAL »), absentes du fichier des prénoms.
-    """
-    if not code or code.startswith("99"):
-        return False
-    if code.startswith(("97", "98")):
-        return code.startswith(OUTRE_MER)
-    return True
 
 
 def compter(lignes: Iterable[str], connus: set[str], oppositions: set[tuple[str, str, str]]) -> Bilan:

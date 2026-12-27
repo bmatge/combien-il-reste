@@ -41,10 +41,6 @@ export function longevityLabel(ageDeces, ageMedian) {
   return palier ? { text: palier.text, couleur: palier.couleur } : defaut
 }
 
-export function isExtinctionLointaine(anneeExtinction) {
-  return Boolean(anneeExtinction && anneeExtinction > content.extinction_unreliable_after)
-}
-
 /** Taux de survie en %, arrondi, ou null. */
 export function survivalRate(data) {
   return data.total_naissances > 0

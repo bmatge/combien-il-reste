@@ -11,11 +11,11 @@ import Database from 'better-sqlite3'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createCalculator, createStore, normalize } from '../shared/stats/index.js'
+import { createCalculator, createStore, createSurvie, normalize } from '../shared/stats/index.js'
 import { formatNumber, titleCase } from '../src/utils/prenomUtils.js'
 import { getEasterEgg } from '../src/utils/easterEggs.js'
 import {
-  statusConfig, qpConfig, qpBarColor, longevityLabel, isExtinctionLointaine,
+  statusConfig, qpConfig, qpBarColor, longevityLabel,
   survivalRate, ageMedianSub, survivalSub, computeScore, scoreLabel,
 } from '../src/utils/rules.js'
 
@@ -48,6 +48,43 @@ test('stats.db est à jour par rapport à prenoms.db et au calcul', { skip: skip
     const computed = { prenom: expected.prenom, ...calc.computeStats(expected.prenom) }
     for (const c of computed.celebrites) if (c.image && !images.has(c.image)) c.image = null
     assert.deepEqual(computed, expected, `${expected.prenom} : relancer npm run build:appdb && npm run gen:fixtures`)
+  }
+})
+
+test('table de survie', () => {
+  const rows = []
+  for (const annee of [2023, 2024, 2025]) {
+    for (const sexe of ['1', '2']) {
+      for (let age = 0; age <= 100; age++) rows.push({ annee, sexe, age, quotient: age === 1 ? 0.5 : 0.1 })
+    }
+  }
+  const { survie, quotient } = createSurvie(rows)
+  const proche = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≠ ${b}`)
+  proche(survie(2024, '1', 2024), 0.9) // l'année de naissance compte
+  proche(survie(2024, '1', 2025), 0.45)
+  proche(survie(2024, '1', 2026), 0.405) // au-delà des données : mortalité stable
+  assert.equal(survie(2025, '1', 2024), 0, 'pas encore né')
+  assert.equal(quotient(2025, '1', 120), 1, 'personne après 120 ans')
+})
+
+test('les décès prévus sont proches des décès réels', { skip: skipDb('prenoms.db') }, () => {
+  const db = new Database(dbPath('prenoms.db'), { readonly: true })
+  const calc = createCalculator(db)
+  const annee = calc.currentYear - 1
+  const reels = db.prepare('SELECT nombre FROM deces_par_an WHERE prenom = ? AND annee_deces = ?')
+  // Générations dont les naissances sont complètes (après 1946) ou presque. MOHAMED échoue
+  // si l'on compte les personnes nées à l'étranger ou en Algérie avant 1962.
+  for (const prenom of ['GERARD', 'JEAN', 'MARIE', 'MICHEL', 'JEAN-PIERRE', 'ANNE-MARIE', 'KEVIN', 'MOHAMED']) {
+    const rapport = reels.get(prenom, annee).nombre / calc.decesPrevus(prenom, annee)
+    assert.ok(rapport > 0.9 && rapport < 1.1, `${prenom} : ${rapport.toFixed(2)}`)
+  }
+})
+
+test('dates d\'extinction', { skip: skipDb('stats.db') }, () => {
+  for (const f of statsFiles) {
+    const s = json(`stats/${f}`)
+    if (s.annee_extinction === null) continue
+    assert.ok(s.annee_moitie >= 2026 && s.annee_moitie <= s.annee_extinction && s.annee_extinction <= 2146, s.prenom)
   }
 })
 
@@ -131,7 +168,6 @@ test('règles de présentation', () => {
   }
   for (const k of r.kpis) {
     const s = statsOf(k.prenom)
-    assert.equal(isExtinctionLointaine(s.annee_extinction), k.extinction_lointaine)
     assert.equal(survivalRate(s), k.taux_survie)
     if (k.taux_survie != null) assert.equal(survivalSub(k.taux_survie), k.taux_survie_sous_titre)
     if (s.age_median != null) assert.equal(ageMedianSub(s.age_median), k.age_median_sous_titre)
@@ -146,9 +182,6 @@ test('règles de présentation', () => {
   assert.equal(longevityLabel(50, 70).text, 'Parti trop tôt')
   assert.equal(longevityLabel(85, 70).text, 'Doyen')
   assert.equal(longevityLabel(70, 70).text, 'Dans la moyenne')
-  assert.equal(isExtinctionLointaine(2226), false)
-  assert.equal(isExtinctionLointaine(2227), true)
-  assert.equal(isExtinctionLointaine(null), false)
 })
 
 test('les fichiers de couleurs générés sont à jour', () => {

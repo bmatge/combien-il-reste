@@ -93,12 +93,12 @@ dl_deces "deces-2025.txt" "https://static.data.gouv.fr/resources/fichier-des-per
 echo "   Source B OK"
 
 # ─────────────────────────────────────────────────────
-# Source C — Pyramide des âges détaillée (INSEE)
+# Source C — Quotients de mortalité par sexe et âge (INSEE)
 # ─────────────────────────────────────────────────────
 echo ""
-echo "[C] Pyramide des ages detaillee 2026 (INSEE)..."
-curl -L "https://www.insee.fr/fr/statistiques/fichier/8721185/3_Pop1janv_age.xlsx" \
-  -o data/pop_age_2026.xlsx
+echo "[C] Quotients de mortalite 1901-2025 (INSEE)..."
+curl -L "https://www.insee.fr/fr/statistiques/fichier/8999019/3_Quotients_mortalite.xlsx" \
+  -o data/quotients_mortalite.xlsx
 echo "   Source C OK"
 
 # ─────────────────────────────────────────────────────

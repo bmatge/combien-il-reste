@@ -259,141 +259,121 @@
   "kpis": [
     {
       "prenom": "JEAN",
-      "extinction_lointaine": false,
-      "taux_survie": 40,
+      "taux_survie": 34,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "MARIE",
-      "extinction_lointaine": false,
-      "taux_survie": 40,
+      "taux_survie": 36,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "YVETTE",
-      "extinction_lointaine": false,
-      "taux_survie": 42,
+      "taux_survie": 35,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "KEVIN",
-      "extinction_lointaine": true,
-      "taux_survie": 100,
+      "taux_survie": 98,
       "taux_survie_sous_titre": "Quasi tous en vie",
       "age_median_sous_titre": null
     },
     {
       "prenom": "CLAUDE",
-      "extinction_lointaine": false,
-      "taux_survie": 53,
+      "taux_survie": 44,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "JEAN-MARIE",
-      "extinction_lointaine": false,
-      "taux_survie": 74,
+      "taux_survie": 64,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "MARINE",
-      "extinction_lointaine": true,
-      "taux_survie": 100,
+      "taux_survie": 98,
       "taux_survie_sous_titre": "Quasi tous en vie",
       "age_median_sous_titre": null
     },
     {
       "prenom": "NAPOLEON",
-      "extinction_lointaine": false,
-      "taux_survie": 17,
+      "taux_survie": 15,
       "taux_survie_sous_titre": "Génération en déclin",
-      "age_median_sous_titre": "Prénom vieillissant"
+      "age_median_sous_titre": null
     },
     {
       "prenom": "JESUS",
-      "extinction_lointaine": false,
-      "taux_survie": 79,
+      "taux_survie": 72,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": null
     },
     {
       "prenom": "JADE",
-      "extinction_lointaine": true,
-      "taux_survie": 100,
+      "taux_survie": 99,
       "taux_survie_sous_titre": "Quasi tous en vie",
       "age_median_sous_titre": "Prénom jeune"
     },
     {
       "prenom": "GERARD",
-      "extinction_lointaine": false,
-      "taux_survie": 61,
+      "taux_survie": 51,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "CAMILLE",
-      "extinction_lointaine": true,
-      "taux_survie": 78,
+      "taux_survie": 76,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": null
     },
     {
       "prenom": "JEAN-PIERRE",
-      "extinction_lointaine": false,
-      "taux_survie": 76,
+      "taux_survie": 65,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "CLAUDIUS",
-      "extinction_lointaine": false,
-      "taux_survie": 5,
+      "taux_survie": 4,
       "taux_survie_sous_titre": "Génération en déclin",
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "ADOLPHE",
-      "extinction_lointaine": false,
-      "taux_survie": 9,
+      "taux_survie": 8,
       "taux_survie_sous_titre": "Génération en déclin",
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "ETHAN",
-      "extinction_lointaine": true,
-      "taux_survie": 100,
+      "taux_survie": 99,
       "taux_survie_sous_titre": "Quasi tous en vie",
       "age_median_sous_titre": "Prénom jeune"
     },
     {
       "prenom": "GABRIEL",
-      "extinction_lointaine": false,
-      "taux_survie": 69,
+      "taux_survie": 67,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom jeune"
     },
     {
       "prenom": "ALEXANE",
-      "extinction_lointaine": false,
-      "taux_survie": 100,
+      "taux_survie": 99,
       "taux_survie_sous_titre": "Quasi tous en vie",
       "age_median_sous_titre": "Prénom jeune"
     },
     {
       "prenom": "LAURENCIE",
-      "extinction_lointaine": false,
       "taux_survie": 0,
       "taux_survie_sous_titre": "Génération en déclin",
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
       "prenom": "TIMEO",
-      "extinction_lointaine": true,
-      "taux_survie": 100,
+      "taux_survie": 99,
       "taux_survie_sous_titre": "Quasi tous en vie",
       "age_median_sous_titre": "Prénom jeune"
     }

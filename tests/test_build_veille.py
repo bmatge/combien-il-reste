@@ -21,7 +21,7 @@ def ligne(prenoms: str, sexe: str = "1", lieu: str = "75056", acte: str = "12", 
     ("code", "attendu"),
     [
         ("75056", True), ("2A004", True), ("97411", True), ("97608", True),
-        ("99352", False), ("98514", False), ("98735", False), ("97502", False), ("97801", False), ("", False),
+        ("99352", False), ("91352", False), ("91345", True), ("98514", False), ("98735", False), ("97502", False), ("97801", False), ("", False),
     ],
 )
 def test_champ_du_fichier_des_prenoms(code: str, attendu: bool) -> None:

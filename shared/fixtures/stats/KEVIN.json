@@ -1,66 +1,59 @@
 {
   "prenom": "KEVIN",
-  "vivants": 167213,
-  "vivants_h": 167203,
+  "vivants": 163457,
+  "vivants_h": 163447,
   "vivants_f": 10,
   "total_naissances": 167235,
-  "deces_par_an": 143,
-  "annee_extinction": 3195,
+  "deces_par_an": 129,
+  "annee_extinction": 2128,
+  "annee_moitie": 2076,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "M",
   "mixte": false,
   "pic_annee": 1991,
   "pic_naissances": 14090,
   "age_median": 34,
-  "age_moyen_deces": 17,
+  "age_moyen_deces": 15,
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 1706
+      "total": 1692
     },
     {
       "tranche": "10-19",
-      "total": 472
+      "total": 462
     },
     {
       "tranche": "20-29",
-      "total": 996
+      "total": 962
     },
     {
       "tranche": "30-39",
-      "total": 661
+      "total": 626
     },
     {
       "tranche": "40-49",
-      "total": 121
+      "total": 98
     },
     {
       "tranche": "50-59",
-      "total": 37
+      "total": 1
     },
     {
       "tranche": "60-69",
-      "total": 48
+      "total": 2
     },
     {
       "tranche": "70-79",
-      "total": 30
-    },
-    {
-      "tranche": "80-89",
-      "total": 8
-    },
-    {
-      "tranche": "90-99",
-      "total": 1
+      "total": 3
     }
   ],
-  "quotient_pouvoir": 0.42,
+  "quotient_pouvoir": 0.39,
   "qp_par_niveau": {
-    "municipal": 0.45,
-    "intercommunal": 0.15,
-    "departemental": 0.3,
-    "national": 0.88
+    "municipal": 0.42,
+    "intercommunal": 0.14,
+    "departemental": 0.28,
+    "national": 0.81
   },
   "nb_elus_total": 611,
   "courbe": [
@@ -104,56 +97,56 @@
       "naissances": 90,
       "naissances_h": 90,
       "naissances_f": 0,
-      "vivants": 20
+      "vivants": 19
     },
     {
       "decade": "1960s",
       "naissances": 130,
       "naissances_h": 130,
       "naissances_f": 0,
-      "vivants": 200
+      "vivants": 193
     },
     {
       "decade": "1970s",
       "naissances": 2300,
       "naissances_h": 2300,
       "naissances_f": 0,
-      "vivants": 620
+      "vivants": 604
     },
     {
       "decade": "1980s",
       "naissances": 47880,
       "naissances_h": 47870,
       "naissances_f": 10,
-      "vivants": 16442
+      "vivants": 16246
     },
     {
       "decade": "1990s",
       "naissances": 92035,
       "naissances_h": 92035,
       "naissances_f": 0,
-      "vivants": 120823
+      "vivants": 119647
     },
     {
       "decade": "2000s",
       "naissances": 20120,
       "naissances_h": 20120,
       "naissances_f": 0,
-      "vivants": 158121
+      "vivants": 156553
     },
     {
       "decade": "2010s",
       "naissances": 3840,
       "naissances_h": 3840,
       "naissances_f": 0,
-      "vivants": 164680
+      "vivants": 162751
     },
     {
       "decade": "2020s",
       "naissances": 840,
       "naissances_h": 840,
       "naissances_f": 0,
-      "vivants": 165532
+      "vivants": 163457
     }
   ],
   "celebrites": []

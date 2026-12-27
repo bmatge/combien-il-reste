@@ -25,7 +25,6 @@
     "ELODIE", "PIERRE", "FRANCOISE", "ALBERT", "VIRGINIE"
   ],
 
-  "extinction_unreliable_after": 2226,
 
   "statuts": [
     { "label": "En voie d'extinction", "fond": "rouge-clair", "texte": "rouge", "point": "rouge" },
@@ -95,7 +94,7 @@
     "en_france": "en France",
     "partager": "Partager",
     "orthographes_proches": "Orthographes proches",
-    "note_extinction_lointaine": "* Projection basée sur le rythme actuel de décès ({deces_par_an}/an). Ce prénom est encore jeune — le vrai pic de mortalité est à venir."
+    "note_extinction": "* Si le prénom n'était plus donné, avec la mortalité par âge d'aujourd'hui."
   },
 
   "kpis": {
@@ -116,8 +115,7 @@
       "bas": "Génération en déclin"
     },
     "deces": { "label": "Rythme de décès" },
-    "extinction": { "label": "Extinction estimée" },
-    "extinction_lointaine": { "label": "Extinction", "valeur": "Lointaine", "sous_titre": "Prénom encore jeune" },
+    "extinction": { "label": "Extinction estimée", "sous_titre": "La moitié vers {annee_moitie}" },
     "repartition": { "label": "Répartition H/F" }
   },
 
@@ -128,8 +126,7 @@
     "naissances_f": "Naissances (F)",
     "vivants": "Population vivante",
     "pic": "Pic",
-    "extinction_estimee": "Extinction estimée",
-    "extinction_lointaine": "Extinction lointaine"
+    "extinction_estimee": "Extinction estimée"
   },
 
   "pouvoir": {
@@ -174,22 +171,22 @@
     "sections": [
       {
         "titre": "Survie estimée",
-        "texte": "Croisement du fichier des prénoms (INSEE, naissances 1900–2025) et des estimations de population officielle INSEE 2026 par cohorte de naissance et sexe. Ce calcul intègre le solde migratoire estimé par l'INSEE."
+        "texte": "Naissances du fichier des prénoms (INSEE, 1900–2025), auxquelles on applique, année après année, la mortalité par âge et par sexe publiée par l'INSEE. Seules les personnes nées en France sont comptées. Jusqu'en décembre 2026, nous partions de la population résidente, immigrés compris : les vivants étaient surestimés, d'environ 20 % pour Gérard."
       },
       {
         "titre": "Vitesse d'extinction",
-        "texte": "Calculée à partir du fichier des personnes décédées (INSEE, décès 2020–2025), moyennée sur 5 ans."
+        "texte": "Décès par an : moyenne 2020–2025 du fichier des personnes décédées (INSEE), pour les personnes nées en France. Extinction : on fait vieillir les porteurs actuels avec la mortalité d'aujourd'hui, sans nouvelles naissances, jusqu'à ce qu'il en reste moins d'un."
       },
       {
         "titre": "Quotient de Pouvoir",
-        "texte": "Rapport entre la part d'un prénom parmi les ~500 000 élus du Répertoire National des Élus (Ministère de l'Intérieur, 12/2025) et sa part dans la population française estimée. Un QP de 2 signifie que ce prénom est deux fois plus représenté parmi les élus que dans la population."
+        "texte": "Rapport entre la part d'un prénom parmi les ~500 000 élus du Répertoire National des Élus (Ministère de l'Intérieur, 12/2025) et sa part parmi les vivants estimés. Un QP de 2 signifie que ce prénom est deux fois plus représenté parmi les élus que dans la population."
       },
       {
         "titre": "Biais connus",
         "liste": [
           "Prénoms rares regroupés par l'INSEE (moins de 3 naissances par an)",
-          "Exhaustivité partielle de l'état civil avant 1946",
-          "Décès à l'étranger partiellement couverts"
+          "Naissances incomplètes avant 1946 : les plus de 80 ans sont sans doute un peu plus nombreux",
+          "Départs à l'étranger non pris en compte"
         ]
       }
     ],

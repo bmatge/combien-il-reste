@@ -4,8 +4,9 @@
   "vivants_h": 0,
   "vivants_f": 0,
   "total_naissances": 240,
-  "deces_par_an": 2,
-  "annee_extinction": 2026,
+  "deces_par_an": 1,
+  "annee_extinction": null,
+  "annee_moitie": null,
   "statut": "🔴 En voie d'extinction",
   "sexe_majoritaire": "F",
   "mixte": false,
@@ -48,84 +49,84 @@
       "naissances": 140,
       "naissances_h": 0,
       "naissances_f": 140,
-      "vivants": 90
+      "vivants": 76
     },
     {
       "decade": "1910s",
       "naissances": 70,
       "naissances_h": 0,
       "naissances_f": 70,
-      "vivants": 195
+      "vivants": 161
     },
     {
       "decade": "1920s",
       "naissances": 30,
       "naissances_h": 0,
       "naissances_f": 30,
-      "vivants": 240
+      "vivants": 194
     },
     {
       "decade": "1930s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 239
+      "vivants": 186
     },
     {
       "decade": "1940s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 237
+      "vivants": 179
     },
     {
       "decade": "1950s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 233
+      "vivants": 173
     },
     {
       "decade": "1960s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 223
+      "vivants": 164
     },
     {
       "decade": "1970s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 199
+      "vivants": 146
     },
     {
       "decade": "1980s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 151
+      "vivants": 115
     },
     {
       "decade": "1990s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 82
+      "vivants": 69
     },
     {
       "decade": "2000s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 27
+      "vivants": 28
     },
     {
       "decade": "2010s",
       "naissances": 0,
       "naissances_h": 0,
       "naissances_f": 0,
-      "vivants": 5
+      "vivants": 7
     },
     {
       "decade": "2020s",

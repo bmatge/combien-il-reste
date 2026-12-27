@@ -1,11 +1,12 @@
 {
   "prenom": "GERARD",
-  "vivants": 231936,
-  "vivants_h": 231817,
-  "vivants_f": 119,
+  "vivants": 194150,
+  "vivants_h": 194050,
+  "vivants_f": 100,
   "total_naissances": 379640,
-  "deces_par_an": 6743,
-  "annee_extinction": 2060,
+  "deces_par_an": 6441,
+  "annee_extinction": 2121,
+  "annee_moitie": 2038,
   "statut": "🟢 Commun",
   "sexe_majoritaire": "M",
   "mixte": false,
@@ -16,56 +17,56 @@
   "age_distrib_deces": [
     {
       "tranche": "0-9",
-      "total": 235
+      "total": 234
     },
     {
       "tranche": "10-19",
-      "total": 753
+      "total": 751
     },
     {
       "tranche": "20-29",
-      "total": 3060
+      "total": 3043
     },
     {
       "tranche": "30-39",
-      "total": 5666
+      "total": 5585
     },
     {
       "tranche": "40-49",
-      "total": 13391
+      "total": 13047
     },
     {
       "tranche": "50-59",
-      "total": 25883
+      "total": 25033
     },
     {
       "tranche": "60-69",
-      "total": 39370
+      "total": 37856
     },
     {
       "tranche": "70-79",
-      "total": 44368
+      "total": 42524
     },
     {
       "tranche": "80-89",
-      "total": 29005
+      "total": 27649
     },
     {
       "tranche": "90-99",
-      "total": 7394
+      "total": 7057
     },
     {
       "tranche": "100+",
-      "total": 124
+      "total": 115
     }
   ],
-  "quotient_pouvoir": 2.38,
+  "quotient_pouvoir": 2.55,
   "qp_par_niveau": {
-    "municipal": 2.26,
-    "intercommunal": 3.35,
-    "departemental": 1.96,
-    "regional": 0.84,
-    "national": 0.95
+    "municipal": 2.43,
+    "intercommunal": 3.6,
+    "departemental": 2.1,
+    "regional": 0.9,
+    "national": 1.02
   },
   "nb_elus_total": 4800,
   "courbe": [
@@ -74,91 +75,91 @@
       "naissances": 2375,
       "naissances_h": 2360,
       "naissances_f": 15,
-      "vivants": 1135
+      "vivants": 941
     },
     {
       "decade": "1910s",
       "naissances": 4615,
       "naissances_h": 4590,
       "naissances_f": 25,
-      "vivants": 5318
+      "vivants": 4378
     },
     {
       "decade": "1920s",
       "naissances": 19760,
       "naissances_h": 19710,
       "naissances_f": 50,
-      "vivants": 15250
+      "vivants": 12906
     },
     {
       "decade": "1930s",
       "naissances": 56650,
       "naissances_h": 56590,
       "naissances_f": 60,
-      "vivants": 55672
+      "vivants": 48697
     },
     {
       "decade": "1940s",
       "naissances": 137760,
       "naissances_h": 137715,
       "naissances_f": 45,
-      "vivants": 142159
+      "vivants": 125827
     },
     {
       "decade": "1950s",
       "naissances": 120110,
       "naissances_h": 120065,
       "naissances_f": 45,
-      "vivants": 309484
+      "vivants": 280072
     },
     {
       "decade": "1960s",
       "naissances": 30920,
       "naissances_h": 30910,
       "naissances_f": 10,
-      "vivants": 363579
+      "vivants": 330000
     },
     {
       "decade": "1970s",
       "naissances": 5360,
       "naissances_h": 5360,
       "naissances_f": 0,
-      "vivants": 371991
+      "vivants": 334679
     },
     {
       "decade": "1980s",
       "naissances": 1450,
       "naissances_h": 1450,
       "naissances_f": 0,
-      "vivants": 367588
+      "vivants": 326876
     },
     {
       "decade": "1990s",
       "naissances": 430,
       "naissances_h": 430,
       "naissances_f": 0,
-      "vivants": 353570
+      "vivants": 311145
     },
     {
       "decade": "2000s",
       "naissances": 135,
       "naissances_h": 135,
       "naissances_f": 0,
-      "vivants": 323804
+      "vivants": 285738
     },
     {
       "decade": "2010s",
       "naissances": 50,
       "naissances_h": 50,
       "naissances_f": 0,
-      "vivants": 269084
+      "vivants": 248827
     },
     {
       "decade": "2020s",
       "naissances": 25,
       "naissances_h": 25,
       "naissances_f": 0,
-      "vivants": 186380
+      "vivants": 194150
     }
   ],
   "celebrites": [

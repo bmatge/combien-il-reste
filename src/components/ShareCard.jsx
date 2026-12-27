@@ -1,6 +1,6 @@
 import { useRef, useCallback, useState } from 'react'
 import { titleCase, formatNumber } from '../utils/prenomUtils'
-import { statusConfig, isExtinctionLointaine, survivalRate as computeSurvivalRate } from '../utils/rules'
+import { statusConfig, survivalRate as computeSurvivalRate } from '../utils/rules'
 import { COLORS, color } from '../tokens.generated'
 import content, { fill } from '../utils/content'
 
@@ -201,7 +201,7 @@ function drawCard(canvas, data, prenom, format) {
     const survivalRate = computeSurvivalRate(data)
     if (survivalRate != null) stats.push({ label: K.survie.label, value: `${survivalRate} %` })
     if (data.deces_par_an > 0) stats.push({ label: 'Décès par an', value: `~${formatNumber(data.deces_par_an)}` })
-    if (data.annee_extinction && !isExtinctionLointaine(data.annee_extinction))
+    if (data.annee_extinction)
       stats.push({ label: K.extinction.label, value: `~${data.annee_extinction}` })
 
     const visibleStats = stats.slice(0, 6)

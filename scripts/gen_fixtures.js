@@ -18,7 +18,7 @@ import { createStore } from '../shared/stats/index.js'
 import { formatNumber, titleCase } from '../src/utils/prenomUtils.js'
 import { getEasterEgg } from '../src/utils/easterEggs.js'
 import {
-  statusConfig, qpConfig, qpBarColor, longevityLabel, isExtinctionLointaine,
+  statusConfig, qpConfig, qpBarColor, longevityLabel,
   survivalRate, ageMedianSub, survivalSub, computeScore, scoreLabel,
 } from '../src/utils/rules.js'
 
@@ -111,7 +111,6 @@ write('rules.json', {
     const taux = survivalRate(s)
     return {
       prenom,
-      extinction_lointaine: isExtinctionLointaine(s.annee_extinction),
       taux_survie: taux,
       taux_survie_sous_titre: taux == null ? null : survivalSub(taux),
       age_median_sous_titre: s.age_median == null ? null : ageMedianSub(s.age_median),
