@@ -66,9 +66,9 @@ public enum Format {
     return out
   }
 
-  /// Quotient de Pouvoir tel qu'affiché sur le web : 2.38 → « 2.38x », 4 → « 4x ».
-  public static func qp(_ qp: Double) -> String {
-    let s = qp == qp.rounded() && abs(qp) < 1e15 ? String(Int(qp)) : String(qp)
-    return s + "x"
+  /// 2.55 → « 2,55 », 4 → « 4 »
+  public static func decimal(_ x: Double) -> String {
+    let s = x == x.rounded() && abs(x) < 1e15 ? String(Int(x)) : String(x)
+    return s.replacingOccurrences(of: ".", with: ",")
   }
 }

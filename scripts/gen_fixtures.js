@@ -15,6 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createStore } from '../shared/stats/index.js'
+import { ficheTextes, formatRang, formatSolde, rythme } from '../src/utils/fiche.js'
 import { formatNumber, titleCase } from '../src/utils/prenomUtils.js'
 import { getEasterEgg } from '../src/utils/easterEggs.js'
 import {
@@ -30,7 +31,7 @@ const OUT = path.join(ROOT, 'shared', 'fixtures')
 const PRENOMS = [
   'JEAN', 'MARIE', 'YVETTE', 'KEVIN', 'CLAUDE', 'JEAN-MARIE', 'MARINE', 'NAPOLEON',
   'JESUS', 'JADE', 'GERARD', 'CAMILLE', 'JEAN-PIERRE', 'CLAUDIUS', 'ADOLPHE',
-  'ETHAN', 'GABRIEL', 'ALEXANE', 'LAURENCIE', 'TIMEO',
+  'ETHAN', 'GABRIEL', 'LEONTINE', 'NATHALIE', 'ALEXANE', 'LAURENCIE', 'TIMEO',
 ]
 
 const SEARCHES = [
@@ -116,6 +117,15 @@ write('rules.json', {
       age_median_sous_titre: s.age_median == null ? null : ageMedianSub(s.age_median),
     }
   }),
+})
+
+// 7. Textes de la fiche
+write('fiche.json', {
+  solde: [0, 5, -67, 3931, -23450].map((input) => ({ input, expected: formatSolde(input) })),
+  rang: [1, 2, 12, 6002].map((input) => ({ input, expected: formatRang(input) })),
+  rythme: [0, 3, 4, 11, 12, 88, 157, 182, 183, 1003, 6629, 8760, 8834, 8835, 24030]
+    .map((input) => ({ input, expected: rythme(input) })),
+  prenoms: PRENOMS.map((prenom) => ({ prenom, expected: ficheTextes(stats[prenom]) })),
 })
 
 console.log(`✓ shared/fixtures : ${PRENOMS.length} prénoms, ${SEARCHES.length} recherches`)

@@ -110,6 +110,16 @@
     }
   },
   {
+    "prenom": "LEONTINE",
+    "stats": "LEONTINE",
+    "expected": null
+  },
+  {
+    "prenom": "NATHALIE",
+    "stats": "NATHALIE",
+    "expected": null
+  },
+  {
     "prenom": "ALEXANE",
     "stats": "ALEXANE",
     "expected": null

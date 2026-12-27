@@ -59,5 +59,10 @@ export function createStore(db) {
     return meta
   }
 
-  return { getStats, searchPrenoms, topPrenoms, getMeta }
+  /** Plus fortes hausses et pertes de la dernière année (calculées au build). */
+  function getPalmares() {
+    return JSON.parse(getMeta().palmares)
+  }
+
+  return { getStats, searchPrenoms, topPrenoms, getMeta, getPalmares }
 }

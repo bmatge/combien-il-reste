@@ -9,7 +9,9 @@ public struct Content: Decodable, Sendable {
   public let easterEggs: EasterEggs
   public let resultat: Resultat
   public let kpis: Kpis
+  public let fiche: FicheTextes
   public let graphique: Graphique
+  public let palmares: PalmaresTextes
   public let pouvoir: Pouvoir
   public let celebrites: CelebritesContent
   public let methode: Methode
@@ -67,46 +69,71 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct Resultat: Decodable, Sendable {
-    public let encore, enFrance, partager, orthographesProches, noteExtinction: String
+    public let encore, enFrance, partager, orthographesProches: String
   }
 
   // MARK: Indicateurs
 
   public struct Kpis: Decodable, Sendable {
     public let ageMedian: AgeMedian
-    public let pic, naissances, deces, repartition: Label
+    public let naissances, repartition: Label
+    public let pic: LabelDetail
     public let survie: Survie
-    public let extinction: Extinction
 
     public struct Label: Decodable, Sendable { public let label: String }
+    public struct LabelDetail: Decodable, Sendable { public let label, detail: String }
     public struct AgeMedian: Decodable, Sendable {
-      public let label: String
+      public let label, ans: String
       public let jeuneLt: Int
       public let jeune: String
       public let vieillissantGt: Int
       public let vieillissant: String
     }
     public struct Survie: Decodable, Sendable {
-      public let label: String
+      public let label, detail: String
       public let hautGt: Int
       public let haut: String
       public let basLt: Int
       public let bas: String
     }
-    public struct Extinction: Decodable, Sendable {
-      public let label, sousTitre: String
-    }
   }
 
+  /// « 0 naissance », « 1 naissance », « {n} naissances »
+  public struct Compte: Decodable, Sendable { public let zero, un, plusieurs: String }
+
+  public struct FicheTextes: Decodable, Sendable {
+    public let solde: Solde
+    public let naissances, deces: Compte
+    public let dernier: Dernier
+    public let rangAfficheMax: Int
+    public let annee: Annee
+    public let rythme: Rythme
+    public let reperes: String
+
+    public struct Solde: Decodable, Sendable { public let label, detail, detailNonPublie: String }
+    public struct Dernier: Decodable, Sendable {
+      public let labelM, labelF, valeur, moitie, aucun, aucunF, aucunDetail, aucunDetailF: String
+      public let enHausseLabel, enHausse, enHausseDetail, enHausseRang: String
+    }
+    public struct Annee: Decodable, Sendable {
+      public let titre, rangDeces, rangNaissances, nonClasse, nonPublie, perte, gain: String
+      public let rythmeM, rythmeF, tension, baisse, baisseF, hausse, hausseF: String
+      public let tensionNaissancesMin: Int
+    }
+    public struct Rythme: Decodable, Sendable { public let minutes, heures, jours, mois: String }
+  }
+
+  public struct PalmaresTextes: Decodable, Sendable { public let titre, note, pertes, hausses: String }
+
   public struct Graphique: Decodable, Sendable {
-    public let titre, naissances, naissancesH, naissancesF, vivants, pic: String
-    public let extinctionEstimee: String
+    public let titre, titreEnHausse, aujourdhui, moitie, note, resume, point, pointProjete: String
   }
 
   // MARK: Quotient de Pouvoir
 
   public struct Pouvoir: Decodable, Sendable {
-    public let titre, description: String
+    public let titre, plus, moins, detail: String
+    public let elus: Compte
     public let barreMax: Double
     public let largeurMin: Double
     public let aucun: Style
@@ -160,7 +187,7 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct Partage: Decodable, Sendable {
-    public let surtitre, enVie, pied, texte: String
+    public let pied, texte: String
   }
 
   // MARK: Quiz

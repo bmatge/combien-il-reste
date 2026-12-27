@@ -29,98 +29,73 @@
     "municipal": 0.03
   },
   "nb_elus_total": 1,
-  "courbe": [
-    {
-      "decade": "1900s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1910s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1920s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1930s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1940s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1950s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1960s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1970s",
-      "naissances": 20,
-      "naissances_h": 0,
-      "naissances_f": 20,
-      "vivants": 5
-    },
-    {
-      "decade": "1980s",
-      "naissances": 150,
-      "naissances_h": 0,
-      "naissances_f": 150,
-      "vivants": 59
-    },
-    {
-      "decade": "1990s",
-      "naissances": 1290,
-      "naissances_h": 0,
-      "naissances_f": 1290,
-      "vivants": 740
-    },
-    {
-      "decade": "2000s",
-      "naissances": 1520,
-      "naissances_h": 0,
-      "naissances_f": 1520,
-      "vivants": 2406
-    },
-    {
-      "decade": "2010s",
-      "naissances": 630,
-      "naissances_h": 0,
-      "naissances_f": 630,
-      "vivants": 3424
-    },
-    {
-      "decade": "2020s",
-      "naissances": 105,
-      "naissances_h": 0,
-      "naissances_f": 105,
-      "vivants": 3687
-    }
-  ],
+  "annee": {
+    "annee": 2025,
+    "naissances": 10,
+    "deces": 0,
+    "solde": 10,
+    "rang_naissances": 4251,
+    "rang_deces": null
+  },
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      25,
+      59,
+      213,
+      740,
+      1601,
+      2406,
+      3072,
+      3424,
+      3616,
+      3687
+    ],
+    "sans_naissances": [
+      3681,
+      3674,
+      3663,
+      3646,
+      3620,
+      3580,
+      3519,
+      3429,
+      3296,
+      3099,
+      2803
+    ],
+    "stable": [
+      3731,
+      3774,
+      3812,
+      3845,
+      3869,
+      3878,
+      3867,
+      3826,
+      3742,
+      3594,
+      3347
+    ]
+  },
   "celebrites": []
 }

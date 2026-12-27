@@ -69,99 +69,77 @@
     "national": 2.36
   },
   "nb_elus_total": 4784,
-  "courbe": [
-    {
-      "decade": "1900s",
-      "naissances": 800,
-      "naissances_h": 800,
-      "naissances_f": 0,
-      "vivants": 384
-    },
-    {
-      "decade": "1910s",
-      "naissances": 755,
-      "naissances_h": 755,
-      "naissances_f": 0,
-      "vivants": 1063
-    },
-    {
-      "decade": "1920s",
-      "naissances": 1805,
-      "naissances_h": 1805,
-      "naissances_f": 0,
-      "vivants": 1949
-    },
-    {
-      "decade": "1930s",
-      "naissances": 9340,
-      "naissances_h": 9340,
-      "naissances_f": 0,
-      "vivants": 5527
-    },
-    {
-      "decade": "1940s",
-      "naissances": 63425,
-      "naissances_h": 63425,
-      "naissances_f": 0,
-      "vivants": 31903
-    },
-    {
-      "decade": "1950s",
-      "naissances": 82205,
-      "naissances_h": 82205,
-      "naissances_f": 0,
-      "vivants": 118919
-    },
-    {
-      "decade": "1960s",
-      "naissances": 42825,
-      "naissances_h": 42825,
-      "naissances_f": 0,
-      "vivants": 174497
-    },
-    {
-      "decade": "1970s",
-      "naissances": 10525,
-      "naissances_h": 10525,
-      "naissances_f": 0,
-      "vivants": 193171
-    },
-    {
-      "decade": "1980s",
-      "naissances": 2330,
-      "naissances_h": 2330,
-      "naissances_f": 0,
-      "vivants": 193086
-    },
-    {
-      "decade": "1990s",
-      "naissances": 895,
-      "naissances_h": 895,
-      "naissances_f": 0,
-      "vivants": 188413
-    },
-    {
-      "decade": "2000s",
-      "naissances": 350,
-      "naissances_h": 350,
-      "naissances_f": 0,
-      "vivants": 179316
-    },
-    {
-      "decade": "2010s",
-      "naissances": 120,
-      "naissances_h": 120,
-      "naissances_f": 0,
-      "vivants": 164521
-    },
-    {
-      "decade": "2020s",
-      "naissances": 45,
-      "naissances_h": 45,
-      "naissances_f": 0,
-      "vivants": 140175
-    }
-  ],
+  "annee": {
+    "annee": 2025,
+    "naissances": 5,
+    "deces": 3021,
+    "solde": -3016,
+    "rang_naissances": 6002,
+    "rang_deces": 47
+  },
+  "en_hausse": false,
+  "bascule": {
+    "annee": 1980,
+    "sens": "baisse"
+  },
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      49,
+      384,
+      718,
+      1063,
+      1352,
+      1949,
+      3045,
+      5527,
+      13163,
+      31903,
+      78342,
+      118919,
+      151993,
+      174497,
+      188241,
+      193171,
+      193779,
+      193086,
+      191309,
+      188413,
+      184489,
+      179316,
+      172750,
+      164521,
+      153876,
+      140175
+    ],
+    "sans_naissances": [
+      122748,
+      100927,
+      76216,
+      52292,
+      32730,
+      18743,
+      9887,
+      5002,
+      2639,
+      1518,
+      914
+    ],
+    "stable": [
+      122773,
+      100976,
+      76291,
+      52391,
+      32854,
+      18892,
+      10061,
+      5200,
+      2862,
+      1764,
+      1183
+    ]
+  },
   "celebrites": [
     {
       "nom_complet": "Jean-Pierre Descombes",

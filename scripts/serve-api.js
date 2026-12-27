@@ -5,7 +5,7 @@
  */
 import { createServer } from 'node:http'
 import { URL } from 'node:url'
-import handler from '../api/prenom.js'
+import handler, { servePalmares } from '../api/prenom.js'
 import { serveEntete, servePlan } from '../api/page.js'
 
 const PORT = process.env.PORT || 3001
@@ -33,14 +33,20 @@ function shimResponse(res) {
   return res
 }
 
+const ROUTES = {
+  '/api/prenom': handler,
+  '/api/palmares': servePalmares,
+}
+
 const server = createServer((req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`)
 
-  if (url.pathname === '/api/prenom') {
+  const route = ROUTES[url.pathname]
+  if (route) {
     req.query = Object.fromEntries(url.searchParams)
     shimResponse(res)
     try {
-      handler(req, res)
+      route(req, res)
     } catch (err) {
       console.error('Handler error:', err)
       if (!res.headersSent) {

@@ -69,99 +69,77 @@
     "national": 2.38
   },
   "nb_elus_total": 2171,
-  "courbe": [
-    {
-      "decade": "1900s",
-      "naissances": 1655,
-      "naissances_h": 1655,
-      "naissances_f": 0,
-      "vivants": 761
-    },
-    {
-      "decade": "1910s",
-      "naissances": 1445,
-      "naissances_h": 1445,
-      "naissances_f": 0,
-      "vivants": 2198
-    },
-    {
-      "decade": "1920s",
-      "naissances": 2440,
-      "naissances_h": 2440,
-      "naissances_f": 0,
-      "vivants": 3621
-    },
-    {
-      "decade": "1930s",
-      "naissances": 4790,
-      "naissances_h": 4790,
-      "naissances_f": 0,
-      "vivants": 6568
-    },
-    {
-      "decade": "1940s",
-      "naissances": 19060,
-      "naissances_h": 19060,
-      "naissances_f": 0,
-      "vivants": 13831
-    },
-    {
-      "decade": "1950s",
-      "naissances": 30345,
-      "naissances_h": 30345,
-      "naissances_f": 0,
-      "vivants": 44079
-    },
-    {
-      "decade": "1960s",
-      "naissances": 16785,
-      "naissances_h": 16785,
-      "naissances_f": 0,
-      "vivants": 65162
-    },
-    {
-      "decade": "1970s",
-      "naissances": 6250,
-      "naissances_h": 6250,
-      "naissances_f": 0,
-      "vivants": 73417
-    },
-    {
-      "decade": "1980s",
-      "naissances": 2975,
-      "naissances_h": 2975,
-      "naissances_f": 0,
-      "vivants": 75197
-    },
-    {
-      "decade": "1990s",
-      "naissances": 895,
-      "naissances_h": 895,
-      "naissances_f": 0,
-      "vivants": 73888
-    },
-    {
-      "decade": "2000s",
-      "naissances": 230,
-      "naissances_h": 230,
-      "naissances_f": 0,
-      "vivants": 70221
-    },
-    {
-      "decade": "2010s",
-      "naissances": 65,
-      "naissances_h": 65,
-      "naissances_f": 0,
-      "vivants": 64477
-    },
-    {
-      "decade": "2020s",
-      "naissances": 25,
-      "naissances_h": 25,
-      "naissances_f": 0,
-      "vivants": 55592
-    }
-  ],
+  "annee": {
+    "annee": 2025,
+    "naissances": 5,
+    "deces": 1072,
+    "solde": -1067,
+    "rang_naissances": 6002,
+    "rang_deces": 127
+  },
+  "en_hausse": false,
+  "bascule": {
+    "annee": 1984,
+    "sens": "baisse"
+  },
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      106,
+      761,
+      1518,
+      2198,
+      2677,
+      3621,
+      4814,
+      6568,
+      9283,
+      13831,
+      29123,
+      44079,
+      56521,
+      65162,
+      70654,
+      73417,
+      74584,
+      75197,
+      74961,
+      73888,
+      72307,
+      70221,
+      67632,
+      64477,
+      60519,
+      55592
+    ],
+    "sans_naissances": [
+      49479,
+      41881,
+      33089,
+      24202,
+      16555,
+      10761,
+      6756,
+      4162,
+      2529,
+      1482,
+      817
+    ],
+    "stable": [
+      49504,
+      41930,
+      33164,
+      24302,
+      16679,
+      10910,
+      6930,
+      4360,
+      2751,
+      1728,
+      1087
+    ]
+  },
   "celebrites": [
     {
       "nom_complet": "Jean-Marie Pelt",

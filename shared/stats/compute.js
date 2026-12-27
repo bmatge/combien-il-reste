@@ -12,6 +12,45 @@ const DEFAULT_CURRENT_YEAR = 2026
 const NB_ANNEES_DECES = 6
 const AGE_MAX = 120
 
+/** Trajectoire des vivants : un point tous les 5 ans, de 1900 à 2080. */
+const TRAJECTOIRE = { debut: 1900, fin: 2080, pas: 5 }
+
+/** Bascule : solde minimal, et durée du signe opposé juste avant, pour ignorer le bruit. */
+const BASCULE = { solde_min: 20, annees_avant: 5, annees_apres: 3 }
+
+/** « Pas de sitôt » : au moins ce nombre de naissances, et de naissances par décès. */
+const EN_HAUSSE = { naissances_min: 100, ratio: 2 }
+const NB_PALMARES = 10
+
+/** Rang de chaque clé, la plus grande valeur d'abord ; les ex æquo partagent leur rang. */
+export function rangs(valeurs) {
+  const out = new Map()
+  let rang = 0
+  let precedent
+  ;[...valeurs].sort((a, b) => b[1] - a[1]).forEach(([cle, v], i) => {
+    if (v !== precedent) rang = i + 1
+    precedent = v
+    out.set(cle, rang)
+  })
+  return out
+}
+
+/**
+ * Début de la période actuelle de baisse ou de hausse, si elle suit une vraie période
+ * inverse. `soldes` va jusqu'à la dernière année : [[annee, solde], …].
+ */
+export function trouverBascule(soldes) {
+  const dernier = soldes.at(-1)
+  if (!dernier || Math.abs(dernier[1]) < BASCULE.solde_min) return null
+  const signe = Math.sign(dernier[1])
+  let i = soldes.length - 1
+  while (i > 0 && Math.sign(soldes[i - 1][1]) === signe) i--
+  if (soldes.length - i < BASCULE.annees_apres || i < BASCULE.annees_avant) return null
+  const avant = soldes.slice(i - BASCULE.annees_avant, i).reduce((t, [, v]) => t + v, 0)
+  if (Math.sign(avant) !== -signe) return null
+  return { annee: soldes[i][0], sens: signe < 0 ? 'baisse' : 'hausse' }
+}
+
 /**
  * Table de survie, à partir des quotients de mortalité de l'Insee.
  * L'âge est celui atteint dans l'année : la génération née en B a l'âge A en B + A.
@@ -48,7 +87,7 @@ export function createSurvie(rows) {
   /** Part de la génération encore en vie au 31 décembre de l'année. */
   function survie(naissance, sexe, annee) {
     if (annee < naissance) return 0
-    const cle = `${sexe}_${naissance}_${annee}`
+    const cle = ((annee - 1800) * 1000 + naissance - 1800) * 2 + (sexe === '1' ? 0 : 1)
     let v = memo.get(cle)
     if (v === undefined) {
       const avant = annee === naissance ? 1 : survie(naissance, sexe, annee - 1)
@@ -93,7 +132,76 @@ export function createCalculator(db) {
     niveauTotals[r.niveau] = r.total
   }
 
+  // Solde de la dernière année complète : naissances et décès de tous les prénoms, pour les rangs.
+  // L'Insee ne publie pas un prénom donné moins de 3 fois dans l'année.
+  const parPrenom = (sql) => new Map(db.prepare(sql).all(DERNIERE_ANNEE).map((r) => [r.prenom, r.nombre]))
+  const naissancesAnnee = parPrenom('SELECT prenom, SUM(nombre) AS nombre FROM naissances WHERE annee = ? GROUP BY prenom')
+  const decesAnnee = parPrenom(`SELECT prenom, SUM(nombre) AS nombre FROM deces_par_an
+    WHERE annee_deces = ? AND prenom IN (SELECT prenom FROM naissances) GROUP BY prenom`)
+  const rangNaissances = rangs(naissancesAnnee)
+  const rangDeces = rangs(decesAnnee)
+  const premiereAnneeDeces = db.prepare('SELECT MIN(annee_deces) AS a FROM deces_par_an').get().a
+
+  function solde(prenom) {
+    return (naissancesAnnee.get(prenom) ?? 0) - (decesAnnee.get(prenom) ?? 0)
+  }
+
+  /** Part encore en vie, à chaque année, d'une naissance par an depuis la dernière année connue. */
+  const cumulFutur = { 1: new Map(), 2: new Map() }
+  for (const sexe of ['1', '2']) {
+    for (let annee = CURRENT_YEAR; annee <= TRAJECTOIRE.fin; annee++) {
+      let t = 0
+      for (let n = CURRENT_YEAR; n <= annee; n++) t += survie(n, sexe, annee)
+      cumulFutur[sexe].set(annee, t)
+    }
+  }
+
+  /**
+   * Vivants tous les 5 ans : `passe` jusqu'à la dernière année connue, puis deux suites,
+   * si le prénom n'est plus donné et s'il l'est autant que la dernière année.
+   */
+  function trajectoire(naissances) {
+    const { debut, fin, pas } = TRAJECTOIRE
+    const derniere = { 1: 0, 2: 0 }
+    for (const r of naissances) if (r.annee === DERNIERE_ANNEE) derniere[r.sexe] += r.nombre
+    const passe = []
+    const sans_naissances = []
+    const stable = []
+    for (let annee = debut; annee <= fin; annee += pas) {
+      const v = enVie(naissances, annee)
+      if (annee <= DERNIERE_ANNEE) {
+        passe.push(Math.round(v))
+      } else {
+        sans_naissances.push(Math.round(v))
+        stable.push(Math.round(v + derniere[1] * cumulFutur[1].get(annee) + derniere[2] * cumulFutur[2].get(annee)))
+      }
+    }
+    return { debut, pas, passe, sans_naissances, stable }
+  }
+
+  /** Solde de chaque année depuis le début du fichier des décès. */
+  function bascule(prenom, naissances) {
+    const parAn = new Map()
+    for (let a = premiereAnneeDeces; a <= DERNIERE_ANNEE; a++) parAn.set(a, 0)
+    for (const r of naissances) if (parAn.has(r.annee)) parAn.set(r.annee, parAn.get(r.annee) + r.nombre)
+    for (const r of stmt.decesParAn.all(prenom)) parAn.set(r.annee, parAn.get(r.annee) - r.nombre)
+    return trouverBascule([...parAn])
+  }
+
+  /** Les plus fortes hausses et les plus fortes pertes de la dernière année. */
+  function palmares() {
+    const soldes = [...new Set([...naissancesAnnee.keys(), ...decesAnnee.keys()])]
+      .map((prenom) => ({ prenom, solde: solde(prenom) }))
+      .sort((a, b) => b.solde - a.solde || a.prenom.localeCompare(b.prenom))
+    return {
+      annee: DERNIERE_ANNEE,
+      hausses: soldes.slice(0, NB_PALMARES),
+      pertes: soldes.slice(-NB_PALMARES).reverse(),
+    }
+  }
+
   const stmt = {
+    decesParAn: db.prepare('SELECT annee_deces AS annee, nombre FROM deces_par_an WHERE prenom = ?'),
     naissances: db.prepare('SELECT sexe, annee, nombre FROM naissances WHERE prenom = ?'),
     decesRecent: db.prepare(
       'SELECT SUM(nombre) as total FROM deces_par_an WHERE prenom = ? AND annee_deces BETWEEN ? AND ?'
@@ -231,32 +339,18 @@ export function createCalculator(db) {
       }
     }
 
-    // 6. Courbe : naissances par décennie + population vivante à cette époque
-    const courbe = []
-    for (let d = 1900; d < 2030; d += 10) {
-      const refYear = d + 5
-      let naissDecennie = 0
-      let naissDecennieH = 0
-      let naissDecennieF = 0
-
-      for (const row of naissances) {
-        if (row.annee >= d && row.annee < d + 10) {
-          naissDecennie += row.nombre
-          if (row.sexe === '1') naissDecennieH += row.nombre
-          else naissDecennieF += row.nombre
-        }
-      }
-      // Population vivante au milieu de la décennie
-      const popVivante = enVie(naissances, refYear)
-
-      courbe.push({
-        decade: `${d}s`,
-        naissances: naissDecennie,
-        naissances_h: naissDecennieH,
-        naissances_f: naissDecennieF,
-        vivants: Math.round(popVivante),
-      })
+    // 6. Dernière année complète, sens de l'évolution et trajectoire
+    const nes = naissancesAnnee.get(prenom) ?? null
+    const morts = decesAnnee.get(prenom) ?? 0
+    const annee = {
+      annee: DERNIERE_ANNEE,
+      naissances: nes, // null : moins de 3, non publié
+      deces: morts,
+      solde: solde(prenom),
+      rang_naissances: rangNaissances.get(prenom) ?? null,
+      rang_deces: rangDeces.get(prenom) ?? null,
     }
+    const enHausse = nes >= EN_HAUSSE.naissances_min && nes >= EN_HAUSSE.ratio * morts
 
     // 7. Statut : tient compte de la tendance et de la survie, pas seulement de l'effectif
     const recentYears = Object.entries(yearSums)
@@ -317,7 +411,10 @@ export function createCalculator(db) {
       quotient_pouvoir: qp,
       qp_par_niveau: qpParNiveau,
       nb_elus_total: nbElusTotal,
-      courbe,
+      annee,
+      en_hausse: enHausse,
+      bascule: bascule(prenom, naissances),
+      trajectoire: trajectoire(naissances),
       celebrites: getCelebrites(prenom),
     }
   }
@@ -326,5 +423,5 @@ export function createCalculator(db) {
     return stmt.prenoms.all().map((r) => r.prenom)
   }
 
-  return { computeStats, decesPrevus, listPrenoms, currentYear: CURRENT_YEAR }
+  return { computeStats, palmares, decesPrevus, listPrenoms, currentYear: CURRENT_YEAR }
 }

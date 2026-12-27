@@ -23,7 +23,10 @@ public struct PrenomStats: Codable, Equatable, Sendable, Identifiable {
   public let quotientPouvoir: Double?
   public let qpParNiveau: [String: Double]
   public let nbElusTotal: Int
-  public let courbe: [CourbePoint]
+  public let annee: AnneeStats
+  public let enHausse: Bool
+  public let bascule: Bascule?
+  public let trajectoire: Trajectoire
   public let celebrites: [Celebrite]
 
   public var id: String { prenom }
@@ -54,14 +57,30 @@ public struct AgeTranche: Codable, Equatable, Sendable {
   public let total: Int
 }
 
-public struct CourbePoint: Codable, Equatable, Sendable, Identifiable {
-  public let decade: String
-  public let naissances: Int
-  public let naissancesH: Int
-  public let naissancesF: Int
-  public let vivants: Int
+/// Dernière année complète.
+public struct AnneeStats: Codable, Equatable, Sendable {
+  public let annee: Int
+  /// nil : moins de 3, non publié par l'Insee.
+  public let naissances: Int?
+  public let deces, solde: Int
+  public let rangNaissances, rangDeces: Int?
+}
 
-  public var id: String { decade }
+/// Début de la période actuelle : « baisse » ou « hausse ».
+public struct Bascule: Codable, Equatable, Sendable {
+  public let annee: Int
+  public let sens: String
+}
+
+/// Plus fortes hausses et pertes de l'année (table `meta` de stats.db).
+public struct Palmares: Codable, Equatable, Sendable {
+  public struct Ligne: Codable, Equatable, Sendable, Identifiable {
+    public let prenom: String
+    public let solde: Int
+    public var id: String { prenom }
+  }
+  public let annee: Int
+  public let hausses, pertes: [Ligne]
 }
 
 public struct Celebrite: Codable, Equatable, Sendable {

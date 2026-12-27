@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
+import { useLocation } from 'react-router-dom'
 import NavTabs from './NavTabs'
 import { IconSkull } from './Icons'
-import { titleCase } from '../utils/prenomUtils'
+import { nomAffiche } from '../utils/prenomUtils'
 import content from '../utils/content'
 
 const SAMPLE_PRENOMS = content.sample_prenoms
@@ -29,12 +30,13 @@ function RotatingPrenom() {
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1'
       }`}
     >
-      {titleCase(SAMPLE_PRENOMS[index])}
+      {nomAffiche(SAMPLE_PRENOMS[index])}
     </span>
   )
 }
 
 export default function Header() {
+  const accueil = useLocation().pathname === '/'
   return (
     <header className="pt-5 pb-4 px-4 flex flex-col items-center gap-3">
       <div className="flex items-center gap-4 flex-wrap justify-center">
@@ -44,9 +46,11 @@ export default function Header() {
         </h1>
         <NavTabs />
       </div>
-      <p className="text-gris text-sm italic">
-        {content.app.accroche_avant} <RotatingPrenom /> {content.app.accroche_apres}
-      </p>
+      {accueil && (
+        <p className="text-gris text-sm italic">
+          {content.app.accroche_avant} <RotatingPrenom /> {content.app.accroche_apres}
+        </p>
+      )}
     </header>
   )
 }

@@ -1,0 +1,1265 @@
+{
+  "solde": [
+    {
+      "input": 0,
+      "expected": "0"
+    },
+    {
+      "input": 5,
+      "expected": "+5"
+    },
+    {
+      "input": -67,
+      "expected": "−67"
+    },
+    {
+      "input": 3931,
+      "expected": "+3 931"
+    },
+    {
+      "input": -23450,
+      "expected": "−23 450"
+    }
+  ],
+  "rang": [
+    {
+      "input": 1,
+      "expected": "1er"
+    },
+    {
+      "input": 2,
+      "expected": "2e"
+    },
+    {
+      "input": 12,
+      "expected": "12e"
+    },
+    {
+      "input": 6002,
+      "expected": "6 002e"
+    }
+  ],
+  "rythme": [
+    {
+      "input": 0,
+      "expected": null
+    },
+    {
+      "input": 3,
+      "expected": null
+    },
+    {
+      "input": 4,
+      "expected": "tous les 3 mois"
+    },
+    {
+      "input": 11,
+      "expected": "tous les 33 jours"
+    },
+    {
+      "input": 12,
+      "expected": "tous les 30 jours"
+    },
+    {
+      "input": 88,
+      "expected": "tous les 4 jours"
+    },
+    {
+      "input": 157,
+      "expected": "tous les 2 jours"
+    },
+    {
+      "input": 182,
+      "expected": "tous les 2 jours"
+    },
+    {
+      "input": 183,
+      "expected": "toutes les 47 h 52"
+    },
+    {
+      "input": 1003,
+      "expected": "toutes les 8 h 44"
+    },
+    {
+      "input": 6629,
+      "expected": "toutes les 1 h 19"
+    },
+    {
+      "input": 8760,
+      "expected": "toutes les 1 h 00"
+    },
+    {
+      "input": 8834,
+      "expected": "toutes les 59 minutes"
+    },
+    {
+      "input": 8835,
+      "expected": "toutes les 59 minutes"
+    },
+    {
+      "input": 24030,
+      "expected": "toutes les 22 minutes"
+    }
+  ],
+  "prenoms": [
+    {
+      "prenom": "JEAN",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−23 450",
+          "detail": "580 naissances, 24 030 décès"
+        },
+        "dernier": {
+          "label": "Dernier Jean",
+          "valeur": "~2131",
+          "detail": "La moitié vers 2039"
+        },
+        "annee": {
+          "titre": "Jean en 2025",
+          "rang_deces": {
+            "valeur": "1er",
+            "detail": "24 030 décès"
+          },
+          "rang_naissances": {
+            "valeur": "199e",
+            "detail": "580 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 23 450 Jean.",
+            "Un Jean disparaît toutes les 22 minutes.",
+            "Pour une naissance, environ 41 décès."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "74 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1946",
+            "detail": "53 395 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "1 910 805",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "34 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "MARIE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−19 845",
+          "detail": "510 naissances, 20 355 décès"
+        },
+        "dernier": {
+          "label": "Dernière Marie",
+          "valeur": "~2133",
+          "detail": "La moitié vers 2046"
+        },
+        "annee": {
+          "titre": "Marie en 2025",
+          "rang_deces": {
+            "valeur": "2e",
+            "detail": "20 355 décès"
+          },
+          "rang_naissances": {
+            "valeur": "229e",
+            "detail": "510 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 19 845 Marie.",
+            "Une Marie disparaît toutes les 26 minutes.",
+            "Pour une naissance, environ 40 décès."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "70 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1901",
+            "detail": "53 170 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "2 256 975",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "36 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "YVETTE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−4 572",
+          "detail": "Environ : moins de 3 naissances, 4 572 décès"
+        },
+        "dernier": {
+          "label": "Dernière Yvette",
+          "valeur": "~2122",
+          "detail": "La moitié vers 2035"
+        },
+        "annee": {
+          "titre": "Yvette en 2025",
+          "rang_deces": {
+            "valeur": "25e",
+            "detail": "4 572 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Non classé",
+            "detail": "Moins de 3 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 4 572 Yvette.",
+            "Une Yvette disparaît toutes les 1 h 55."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "82 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1930",
+            "detail": "8 025 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "203 400",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "35 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "KEVIN",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−67",
+          "detail": "90 naissances, 157 décès"
+        },
+        "dernier": {
+          "label": "Dernier Kevin",
+          "valeur": "~2128",
+          "detail": "La moitié vers 2076"
+        },
+        "annee": {
+          "titre": "Kevin en 2025",
+          "rang_deces": {
+            "valeur": "330e",
+            "detail": "157 décès"
+          },
+          "rang_naissances": {
+            "valeur": "987e",
+            "detail": "90 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 67 Kevin.",
+            "Un Kevin disparaît tous les 2 jours.",
+            "Ils reculent depuis 2022."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "34 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1991",
+            "detail": "14 090 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "167 235",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "98 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "CLAUDE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−8 645",
+          "detail": "20 naissances, 8 665 décès"
+        },
+        "dernier": {
+          "label": "Dernier Claude",
+          "valeur": "~2125",
+          "detail": "La moitié vers 2038"
+        },
+        "annee": {
+          "titre": "Claude en 2025",
+          "rang_deces": {
+            "valeur": "4e",
+            "detail": "8 665 décès"
+          },
+          "rang_naissances": {
+            "valeur": "2 794e",
+            "detail": "20 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 8 645 Claude.",
+            "Un Claude disparaît toutes les 1 h 01.",
+            "Pour une naissance, environ 433 décès."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "75 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1936",
+            "detail": "16 520 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "468 330",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "44 %",
+            "detail": null
+          },
+          {
+            "label": "Hommes / femmes",
+            "valeur": "174 436 / 33 766",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "JEAN-MARIE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−1 067",
+          "detail": "5 naissances, 1 072 décès"
+        },
+        "dernier": {
+          "label": "Dernier Jean-Marie",
+          "valeur": "~2121",
+          "detail": "La moitié vers 2043"
+        },
+        "annee": {
+          "titre": "Jean-Marie en 2025",
+          "rang_deces": {
+            "valeur": "127e",
+            "detail": "1 072 décès"
+          },
+          "rang_naissances": {
+            "valeur": "6 002e",
+            "detail": "5 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 1 067 Jean-Marie.",
+            "Un Jean-Marie disparaît toutes les 8 h 10.",
+            "Ils reculent depuis 1984."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "68 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1948",
+            "detail": "3 510 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "86 960",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "64 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "MARINE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−11",
+          "detail": "35 naissances, 46 décès"
+        },
+        "dernier": {
+          "label": "Dernière Marine",
+          "valeur": "~2129",
+          "detail": "La moitié vers 2082"
+        },
+        "annee": {
+          "titre": "Marine en 2025",
+          "rang_deces": {
+            "valeur": "565e",
+            "detail": "46 décès"
+          },
+          "rang_naissances": {
+            "valeur": "1 919e",
+            "detail": "35 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 11 Marine.",
+            "Une Marine disparaît tous les 8 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "32 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1991",
+            "detail": "8 200 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "119 050",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "98 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "NAPOLEON",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−4",
+          "detail": "Environ : moins de 3 naissances, 4 décès"
+        },
+        "dernier": {
+          "label": "Dernier Napoleon",
+          "valeur": "~2116",
+          "detail": "La moitié vers 2049"
+        },
+        "annee": {
+          "titre": "Napoleon en 2025",
+          "rang_deces": {
+            "valeur": "1 913e",
+            "detail": "4 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Non classé",
+            "detail": "Moins de 3 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 4 Napoleon.",
+            "Un Napoleon disparaît tous les 3 mois."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "57 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1902",
+            "detail": "25 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "485",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "15 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "JESUS",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−2",
+          "detail": "10 naissances, 12 décès"
+        },
+        "dernier": {
+          "label": "Dernier Jesus",
+          "valeur": "~2123",
+          "detail": "La moitié vers 2054"
+        },
+        "annee": {
+          "titre": "Jesus en 2025",
+          "rang_deces": {
+            "valeur": "1 083e",
+            "detail": "12 décès"
+          },
+          "rang_naissances": {
+            "valeur": "4 251e",
+            "detail": "10 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 2 Jesus.",
+            "Un Jesus disparaît tous les 30 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "58 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1963",
+            "detail": "100 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "2 120",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "72 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "JADE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+2 906",
+          "detail": "2 925 naissances, 19 décès"
+        },
+        "dernier": {
+          "label": "Extinction",
+          "valeur": "Pas de sitôt",
+          "detail": "8e prénom donné en 2025. Sans nouvelles naissances : ~2136"
+        },
+        "annee": {
+          "titre": "Jade en 2025",
+          "rang_deces": {
+            "valeur": "872e",
+            "detail": "19 décès"
+          },
+          "rang_naissances": {
+            "valeur": "8e",
+            "detail": "2 925 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a gagné 2 906 Jade.",
+            "Une Jade disparaît tous les 19 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "15 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "2009",
+            "detail": "5 505 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "110 610",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "99 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "GERARD",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−6 624",
+          "detail": "5 naissances, 6 629 décès"
+        },
+        "dernier": {
+          "label": "Dernier Gérard",
+          "valeur": "~2121",
+          "detail": "La moitié vers 2038"
+        },
+        "annee": {
+          "titre": "Gérard en 2025",
+          "rang_deces": {
+            "valeur": "12e",
+            "detail": "6 629 décès"
+          },
+          "rang_naissances": {
+            "valeur": "6 002e",
+            "detail": "5 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 6 624 Gérard.",
+            "Un Gérard disparaît toutes les 1 h 19."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "75 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1949",
+            "detail": "20 010 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "379 640",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "51 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "CAMILLE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+942",
+          "detail": "1 555 naissances, 613 décès"
+        },
+        "dernier": {
+          "label": "Extinction",
+          "valeur": "Pas de sitôt",
+          "detail": "58e prénom donné en 2025. Sans nouvelles naissances : ~2134"
+        },
+        "annee": {
+          "titre": "Camille en 2025",
+          "rang_deces": {
+            "valeur": "175e",
+            "detail": "613 décès"
+          },
+          "rang_naissances": {
+            "valeur": "58e",
+            "detail": "1 555 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a gagné 942 Camille.",
+            "Un Camille disparaît toutes les 14 h 17.",
+            "Ils progressent de nouveau depuis 1984."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "27 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1998",
+            "detail": "7 965 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "292 690",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "76 %",
+            "detail": null
+          },
+          {
+            "label": "Hommes / femmes",
+            "valeur": "35 913 / 186 997",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "JEAN-PIERRE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−3 016",
+          "detail": "5 naissances, 3 021 décès"
+        },
+        "dernier": {
+          "label": "Dernier Jean-Pierre",
+          "valeur": "~2122",
+          "detail": "La moitié vers 2042"
+        },
+        "annee": {
+          "titre": "Jean-Pierre en 2025",
+          "rang_deces": {
+            "valeur": "47e",
+            "detail": "3 021 décès"
+          },
+          "rang_naissances": {
+            "valeur": "6 002e",
+            "detail": "5 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 3 016 Jean-Pierre.",
+            "Un Jean-Pierre disparaît toutes les 2 h 54.",
+            "Ils reculent depuis 1980."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "70 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1947",
+            "detail": "10 565 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "215 420",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "65 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "CLAUDIUS",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−34",
+          "detail": "Environ : moins de 3 naissances, 34 décès"
+        },
+        "dernier": {
+          "label": "Dernier Claudius",
+          "valeur": "~2084",
+          "detail": "La moitié vers 2033"
+        },
+        "annee": {
+          "titre": "Claudius en 2025",
+          "rang_deces": {
+            "valeur": "658e",
+            "detail": "34 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Non classé",
+            "detail": "Moins de 3 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 34 Claudius.",
+            "Un Claudius disparaît tous les 11 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "83 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1909",
+            "detail": "385 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "9 965",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "4 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "ADOLPHE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−57",
+          "detail": "Environ : moins de 3 naissances, 57 décès"
+        },
+        "dernier": {
+          "label": "Dernier Adolphe",
+          "valeur": "~2101",
+          "detail": "La moitié vers 2037"
+        },
+        "annee": {
+          "titre": "Adolphe en 2025",
+          "rang_deces": {
+            "valeur": "512e",
+            "detail": "57 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Non classé",
+            "detail": "Moins de 3 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 57 Adolphe.",
+            "Un Adolphe disparaît tous les 6 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "76 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1908",
+            "detail": "600 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "16 515",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "8 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "ETHAN",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+1 437",
+          "detail": "1 460 naissances, 23 décès"
+        },
+        "dernier": {
+          "label": "Extinction",
+          "valeur": "Pas de sitôt",
+          "detail": "66e prénom donné en 2025. Sans nouvelles naissances : ~2132"
+        },
+        "annee": {
+          "titre": "Ethan en 2025",
+          "rang_deces": {
+            "valeur": "794e",
+            "detail": "23 décès"
+          },
+          "rang_naissances": {
+            "valeur": "66e",
+            "detail": "1 460 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a gagné 1 437 Ethan.",
+            "Un Ethan disparaît tous les 16 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "13 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "2012",
+            "detail": "5 010 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "76 405",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "99 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "GABRIEL",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+3 931",
+          "detail": "4 650 naissances, 719 décès"
+        },
+        "dernier": {
+          "label": "Extinction",
+          "valeur": "Pas de sitôt",
+          "detail": "1er prénom donné en 2025. Sans nouvelles naissances : ~2134"
+        },
+        "annee": {
+          "titre": "Gabriel en 2025",
+          "rang_deces": {
+            "valeur": "160e",
+            "detail": "719 décès"
+          },
+          "rang_naissances": {
+            "valeur": "1er",
+            "detail": "4 650 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a gagné 3 931 Gabriel.",
+            "Un Gabriel disparaît toutes les 12 h 11.",
+            "Ils progressent de nouveau depuis 2000."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "15 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "2016",
+            "detail": "5 880 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "212 285",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "67 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "LEONTINE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+2",
+          "detail": "90 naissances, 88 décès"
+        },
+        "dernier": {
+          "label": "Dernière Léontine",
+          "valeur": "~2130",
+          "detail": "La moitié vers 2092"
+        },
+        "annee": {
+          "titre": "Léontine en 2025",
+          "rang_deces": {
+            "valeur": "419e",
+            "detail": "88 décès"
+          },
+          "rang_naissances": {
+            "valeur": "987e",
+            "detail": "90 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a gagné 2 Léontine.",
+            "Une Léontine disparaît tous les 4 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "17 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1904",
+            "detail": "1 155 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "24 380",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "11 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "NATHALIE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−993",
+          "detail": "10 naissances, 1 003 décès"
+        },
+        "dernier": {
+          "label": "Dernière Nathalie",
+          "valeur": "~2127",
+          "detail": "La moitié vers 2059"
+        },
+        "annee": {
+          "titre": "Nathalie en 2025",
+          "rang_deces": {
+            "valeur": "132e",
+            "detail": "1 003 décès"
+          },
+          "rang_naissances": {
+            "valeur": "4 251e",
+            "detail": "10 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a perdu 993 Nathalie.",
+            "Une Nathalie disparaît toutes les 8 h 44.",
+            "Elles reculent depuis 1997."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "57 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1966",
+            "detail": "31 415 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "382 985",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "93 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "ALEXANE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+10",
+          "detail": "10 naissances, 0 décès"
+        },
+        "dernier": {
+          "label": "Dernière Alexane",
+          "valeur": "~2127",
+          "detail": "La moitié vers 2090"
+        },
+        "annee": {
+          "titre": "Alexane en 2025",
+          "rang_deces": {
+            "valeur": "Non classé",
+            "detail": "0 décès"
+          },
+          "rang_naissances": {
+            "valeur": "4 251e",
+            "detail": "10 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a gagné 10 Alexane."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "24 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "2003",
+            "detail": "190 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "3 715",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "99 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "LAURENCIE",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "0",
+          "detail": "Environ : moins de 3 naissances, 0 décès"
+        },
+        "dernier": {
+          "label": "Dernière Laurencie",
+          "valeur": "Déjà partie",
+          "detail": "Plus aucune en vie, selon notre estimation"
+        },
+        "annee": {
+          "titre": "Laurencie en 2025",
+          "rang_deces": {
+            "valeur": "Non classé",
+            "detail": "0 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Non classé",
+            "detail": "Moins de 3 naissances"
+          },
+          "phrases": []
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "103 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1903",
+            "detail": "20 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "240",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "0 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "TIMEO",
+      "expected": {
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+831",
+          "detail": "840 naissances, 9 décès"
+        },
+        "dernier": {
+          "label": "Extinction",
+          "valeur": "Pas de sitôt",
+          "detail": "Sans nouvelles naissances : ~2131"
+        },
+        "annee": {
+          "titre": "Timéo en 2025",
+          "rang_deces": {
+            "valeur": "1 243e",
+            "detail": "9 décès"
+          },
+          "rang_naissances": {
+            "valeur": "127e",
+            "detail": "840 naissances"
+          },
+          "phrases": [
+            "En 2025, la France a gagné 831 Timéo.",
+            "Un Timéo disparaît tous les 41 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "13 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "2013",
+            "detail": "4 090 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "49 550",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "99 %",
+            "detail": null
+          }
+        ]
+      }
+    }
+  ]
+}

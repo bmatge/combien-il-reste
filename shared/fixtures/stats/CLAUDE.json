@@ -69,99 +69,74 @@
     "national": 1.27
   },
   "nb_elus_total": 4121,
-  "courbe": [
-    {
-      "decade": "1900s",
-      "naissances": 7450,
-      "naissances_h": 7275,
-      "naissances_f": 175,
-      "vivants": 3628
-    },
-    {
-      "decade": "1910s",
-      "naissances": 7440,
-      "naissances_h": 6840,
-      "naissances_f": 600,
-      "vivants": 10026
-    },
-    {
-      "decade": "1920s",
-      "naissances": 39870,
-      "naissances_h": 34945,
-      "naissances_f": 4925,
-      "vivants": 24502
-    },
-    {
-      "decade": "1930s",
-      "naissances": 136475,
-      "naissances_h": 121705,
-      "naissances_f": 14770,
-      "vivants": 113089
-    },
-    {
-      "decade": "1940s",
-      "naissances": 125295,
-      "naissances_h": 109420,
-      "naissances_f": 15875,
-      "vivants": 228962
-    },
-    {
-      "decade": "1950s",
-      "naissances": 93650,
-      "naissances_h": 81030,
-      "naissances_f": 12620,
-      "vivants": 336193
-    },
-    {
-      "decade": "1960s",
-      "naissances": 41835,
-      "naissances_h": 36455,
-      "naissances_f": 5380,
-      "vivants": 390285
-    },
-    {
-      "decade": "1970s",
-      "naissances": 11240,
-      "naissances_h": 9585,
-      "naissances_f": 1655,
-      "vivants": 401362
-    },
-    {
-      "decade": "1980s",
-      "naissances": 3225,
-      "naissances_h": 2810,
-      "naissances_f": 415,
-      "vivants": 390995
-    },
-    {
-      "decade": "1990s",
-      "naissances": 1100,
-      "naissances_h": 980,
-      "naissances_f": 120,
-      "vivants": 368170
-    },
-    {
-      "decade": "2000s",
-      "naissances": 490,
-      "naissances_h": 430,
-      "naissances_f": 60,
-      "vivants": 332647
-    },
-    {
-      "decade": "2010s",
-      "naissances": 165,
-      "naissances_h": 145,
-      "naissances_f": 20,
-      "vivants": 281821
-    },
-    {
-      "decade": "2020s",
-      "naissances": 95,
-      "naissances_h": 85,
-      "naissances_f": 10,
-      "vivants": 208201
-    }
-  ],
+  "annee": {
+    "annee": 2025,
+    "naissances": 20,
+    "deces": 8665,
+    "solde": -8645,
+    "rang_naissances": 2794,
+    "rang_deces": 4
+  },
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      597,
+      3628,
+      6758,
+      10026,
+      13344,
+      24502,
+      55631,
+      113089,
+      180371,
+      228962,
+      290544,
+      336193,
+      369818,
+      390285,
+      400044,
+      401362,
+      397870,
+      390995,
+      381089,
+      368170,
+      352062,
+      332647,
+      309599,
+      281821,
+      247483,
+      208201
+    ],
+    "sans_naissances": [
+      166747,
+      126285,
+      90034,
+      59877,
+      37190,
+      21703,
+      12062,
+      6597,
+      3701,
+      2160,
+      1305
+    ],
+    "stable": [
+      166847,
+      126484,
+      90332,
+      60275,
+      37687,
+      22298,
+      12756,
+      7389,
+      4590,
+      3145,
+      2384
+    ]
+  },
   "celebrites": [
     {
       "nom_complet": "Claude Berda",

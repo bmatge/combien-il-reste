@@ -47,7 +47,8 @@ final class SharedFixturesTests: XCTestCase {
     for name in statsFixtureNames {
       let s = try statsFixture(name)
       XCTAssertEqual(s.prenom, name)
-      XCTAssertEqual(s.courbe.count, 13, name)
+      XCTAssertEqual(s.trajectoire.passe.count, 26, name)
+      XCTAssertEqual(s.trajectoire.suite(stable: false).last?.annee, 2080, name)
     }
     let yvette = try statsFixture("YVETTE")
     XCTAssertEqual(yvette.vivants, 71768)
@@ -59,6 +60,36 @@ final class SharedFixturesTests: XCTestCase {
     XCTAssertNotNil(jm.qpParNiveau["municipal"], "les clés de qp_par_niveau ne sont pas transformées")
     XCTAssertNil(try statsFixture("ETHAN").quotientPouvoir)
     XCTAssertEqual(try statsFixture("ALEXANE").anneeExtinction, 2127, "prénom sans décès récent")
+  }
+
+  /// Les textes de la fiche sont les mêmes que sur le web.
+  func testFiche() throws {
+    struct Cas<I: Decodable, O: Decodable>: Decodable { let input: I; let expected: O }
+    struct Prenom: Decodable { let prenom: String; let expected: Fiche }
+    struct Tout: Decodable {
+      let solde, rang: [Cas<Int, String>]
+      let rythme: [Cas<Int, String?>]
+      let prenoms: [Prenom]
+    }
+    let graphies = try JSONDecoder().decode(
+      [String: String].self, from: Data(contentsOf: Self.root.appendingPathComponent("shared/graphies.json")))
+    let t: Tout = try fixture("fiche.json")
+    for c in t.solde { XCTAssertEqual(Format.solde(c.input), c.expected) }
+    for c in t.rang { XCTAssertEqual(Format.rang(c.input), c.expected) }
+    for c in t.rythme { XCTAssertEqual(rules.rythme(c.input), c.expected, "\(c.input)") }
+    XCTAssertGreaterThanOrEqual(t.prenoms.count, 20)
+    for p in t.prenoms {
+      let s = try statsFixture(p.prenom)
+      XCTAssertEqual(rules.fiche(s, prenom: Format.prenom(p.prenom, graphies: graphies)), p.expected, p.prenom)
+    }
+  }
+
+  func testPalmares() async throws {
+    let p = try await store().palmares()
+    XCTAssertEqual(p?.pertes.count, 10)
+    XCTAssertEqual(p?.pertes.first?.prenom, "JEAN")
+    XCTAssertLessThan(p?.pertes.first?.solde ?? 0, 0)
+    XCTAssertGreaterThan(p?.hausses.first?.solde ?? 0, 0)
   }
 
   func testStoreMatchesFixtures() async throws {
@@ -139,9 +170,9 @@ final class SharedFixturesTests: XCTestCase {
     XCTAssertEqual(Format.number(nil as Int?), "—")
     XCTAssertEqual(Format.normalize("  Gérard "), "GERARD")
     XCTAssertEqual(Format.normalize("anne-élise"), "ANNE-ELISE")
-    XCTAssertEqual(Format.qp(2.38), "2.38x")
-    XCTAssertEqual(Format.qp(4), "4x")
-    XCTAssertEqual(Format.qp(1.9), "1.9x")
+    XCTAssertEqual(Format.decimal(2.38), "2,38")
+    XCTAssertEqual(Format.decimal(4), "4")
+    XCTAssertEqual(Format.decimal(1.9), "1,9")
     XCTAssertEqual(Format.fill("Round {n}/{total}", ["n": "2", "total": "6"]), "Round 2/6")
   }
 

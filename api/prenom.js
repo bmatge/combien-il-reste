@@ -52,3 +52,8 @@ export default function handler(req, res) {
     return res.status(500).json({ error: 'Internal error', message: err.message })
   }
 }
+
+export function servePalmares(req, res) {
+  res.setHeader('Cache-Control', 'public, max-age=3600')
+  res.status(200).json(getStore().getPalmares())
+}

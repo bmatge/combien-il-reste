@@ -69,99 +69,74 @@
     "national": 1.02
   },
   "nb_elus_total": 4800,
-  "courbe": [
-    {
-      "decade": "1900s",
-      "naissances": 2375,
-      "naissances_h": 2360,
-      "naissances_f": 15,
-      "vivants": 941
-    },
-    {
-      "decade": "1910s",
-      "naissances": 4615,
-      "naissances_h": 4590,
-      "naissances_f": 25,
-      "vivants": 4378
-    },
-    {
-      "decade": "1920s",
-      "naissances": 19760,
-      "naissances_h": 19710,
-      "naissances_f": 50,
-      "vivants": 12906
-    },
-    {
-      "decade": "1930s",
-      "naissances": 56650,
-      "naissances_h": 56590,
-      "naissances_f": 60,
-      "vivants": 48697
-    },
-    {
-      "decade": "1940s",
-      "naissances": 137760,
-      "naissances_h": 137715,
-      "naissances_f": 45,
-      "vivants": 125827
-    },
-    {
-      "decade": "1950s",
-      "naissances": 120110,
-      "naissances_h": 120065,
-      "naissances_f": 45,
-      "vivants": 280072
-    },
-    {
-      "decade": "1960s",
-      "naissances": 30920,
-      "naissances_h": 30910,
-      "naissances_f": 10,
-      "vivants": 330000
-    },
-    {
-      "decade": "1970s",
-      "naissances": 5360,
-      "naissances_h": 5360,
-      "naissances_f": 0,
-      "vivants": 334679
-    },
-    {
-      "decade": "1980s",
-      "naissances": 1450,
-      "naissances_h": 1450,
-      "naissances_f": 0,
-      "vivants": 326876
-    },
-    {
-      "decade": "1990s",
-      "naissances": 430,
-      "naissances_h": 430,
-      "naissances_f": 0,
-      "vivants": 311145
-    },
-    {
-      "decade": "2000s",
-      "naissances": 135,
-      "naissances_h": 135,
-      "naissances_f": 0,
-      "vivants": 285738
-    },
-    {
-      "decade": "2010s",
-      "naissances": 50,
-      "naissances_h": 50,
-      "naissances_f": 0,
-      "vivants": 248827
-    },
-    {
-      "decade": "2020s",
-      "naissances": 25,
-      "naissances_h": 25,
-      "naissances_f": 0,
-      "vivants": 194150
-    }
-  ],
+  "annee": {
+    "annee": 2025,
+    "naissances": 5,
+    "deces": 6629,
+    "solde": -6624,
+    "rang_naissances": 6002,
+    "rang_deces": 12
+  },
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      119,
+      941,
+      2329,
+      4378,
+      6539,
+      12906,
+      25996,
+      48697,
+      79856,
+      125827,
+      214936,
+      280072,
+      314245,
+      330000,
+      335102,
+      334679,
+      331632,
+      326876,
+      320182,
+      311145,
+      299760,
+      285738,
+      268964,
+      248827,
+      223934,
+      194150
+    ],
+    "sans_naissances": [
+      159637,
+      120570,
+      80801,
+      47100,
+      24437,
+      11835,
+      5589,
+      2708,
+      1404,
+      769,
+      428
+    ],
+    "stable": [
+      159662,
+      120620,
+      80876,
+      47200,
+      24561,
+      11984,
+      5762,
+      2906,
+      1626,
+      1015,
+      698
+    ]
+  },
   "celebrites": [
     {
       "nom_complet": "Gérard Collomb",

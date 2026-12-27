@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { titleCase, formatNumber } from '../utils/prenomUtils'
+import { nomAffiche, formatNumber } from '../utils/prenomUtils'
 import Header from '../components/Header'
 import { computeScore, scoreLabel } from '../utils/rules'
 import { TEXT } from '../utils/theme'
@@ -43,8 +43,8 @@ function generateAgeChoices(correct) {
 function makeHowManyQuestion(prenom, vivants) {
   return {
     type: 'estimate',
-    question: fill(T.question_combien, { prenom: titleCase(prenom) }),
-    prenom: titleCase(prenom),
+    question: fill(T.question_combien, { prenom: nomAffiche(prenom) }),
+    prenom: nomAffiche(prenom),
     subtitle: null,
     image: null,
     actual: vivants,

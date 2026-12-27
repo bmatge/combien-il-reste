@@ -3,7 +3,7 @@ import { longevityLabel } from '../utils/rules'
 import { TEXT } from '../utils/theme'
 import content, { fill } from '../utils/content'
 
-const { titre, compare, visibles } = content.celebrites
+const { compare, visibles } = content.celebrites
 
 /**
  * Photo ronde, ou initiale si la personnalité n'a pas de photo.
@@ -39,10 +39,7 @@ export default function Celebrites({ celebrites, ageMedian }) {
   const hasMore = celebrites.length > visibles
 
   return (
-    <div className="px-5 py-5">
-      <h3 className="text-sm font-semibold text-gris uppercase tracking-wide mb-0.5">
-        {titre}
-      </h3>
+    <div className="-mt-2">
       {ageMedian != null && (
         <p className="text-xs text-gris mb-3">
           {fill(compare, { age_median: ageMedian })}
