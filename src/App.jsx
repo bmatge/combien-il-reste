@@ -114,8 +114,6 @@ function Home() {
           />
         )}
 
-        {!loading && !notFound && <AppStoreLink />}
-
         {notFound && !loading && (
           <div className="mt-8 text-center text-gris">
             <p className="text-xl">{A.introuvable_titre}</p>
@@ -134,6 +132,8 @@ function Home() {
             </p>
           </div>
         )}
+
+        {!loading && !notFound && <AppStoreLink />}
       </main>
 
       <footer className="text-center py-8 border-t border-gris-clair">
