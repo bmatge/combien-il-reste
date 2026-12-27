@@ -5,7 +5,8 @@
  */
 import { createServer } from 'node:http'
 import { URL } from 'node:url'
-import handler, { servePalmares } from '../api/prenom.js'
+import handler, { serveHasard, servePalmares } from '../api/prenom.js'
+import { serveCompteur } from '../api/compteur.js'
 import { serveEntete, servePlan } from '../api/page.js'
 
 const PORT = process.env.PORT || 3001
@@ -36,6 +37,7 @@ function shimResponse(res) {
 const ROUTES = {
   '/api/prenom': handler,
   '/api/palmares': servePalmares,
+  '/api/hasard': serveHasard,
 }
 
 const server = createServer((req, res) => {
@@ -63,6 +65,8 @@ const server = createServer((req, res) => {
       if (!res.headersSent) res.writeHead(500)
       res.end() // réponse vide : nginx garde les balises par défaut
     }
+  } else if (url.pathname === '/api/compteur') {
+    serveCompteur(req, res)
   } else if (url.pathname === '/health') {
     res.writeHead(200)
     res.end('ok')

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { compter } from '../utils/api'
 import content from '../utils/content'
 
 const FORMATS = [
@@ -11,7 +12,7 @@ const FORMATS = [
  * @param dessiner (canvas, format) => void
  * @param lien     adresse jointe au partage
  */
-export default function Partage({ dessiner, fichier, titre, texte, lien, onClose }) {
+export default function Partage({ dessiner, fichier, titre, texte, lien, evenement, onClose }) {
   const canvasRef = useRef(null)
   const [format, setFormat] = useState('square')
   const [copie, setCopie] = useState(null)
@@ -34,6 +35,7 @@ export default function Partage({ dessiner, fichier, titre, texte, lien, onClose
   const image = useCallback(() => new Promise((res) => canvasRef.current.toBlob(res, 'image/png')), [])
 
   function telecharger() {
+    compter(evenement)
     const a = document.createElement('a')
     a.download = `${fichier}.png`
     a.href = canvasRef.current.toDataURL('image/png')
@@ -43,6 +45,7 @@ export default function Partage({ dessiner, fichier, titre, texte, lien, onClose
   async function copier(quoi, contenu) {
     try {
       await contenu()
+      compter(evenement)
       setCopie(quoi)
       setTimeout(() => setCopie(null), 2000)
     } catch {
@@ -55,6 +58,7 @@ export default function Partage({ dessiner, fichier, titre, texte, lien, onClose
       const files = [new File([await image()], `${fichier}.png`, { type: 'image/png' })]
       const donnees = { title: titre, text: texte, url: lien }
       await navigator.share(navigator.canShare?.({ ...donnees, files }) ? { ...donnees, files } : donnees)
+      compter(evenement)
     } catch {
       // Partage annulé
     }

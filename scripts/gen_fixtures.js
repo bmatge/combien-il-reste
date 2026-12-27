@@ -16,7 +16,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createStore } from '../shared/stats/index.js'
 import { ficheTextes, formatRang, formatSolde, rythme } from '../src/utils/fiche.js'
-import { formatNumber, titleCase } from '../src/utils/prenomUtils.js'
+import { duel } from '../shared/stats/duel.js'
+import { duelTextes, rythmeCourt } from '../src/utils/duel.js'
+import { dePrenom, formatNumber, titleCase } from '../src/utils/prenomUtils.js'
 import { getEasterEgg } from '../src/utils/easterEggs.js'
 import {
   statusConfig, qpConfig, qpBarColor, longevityLabel,
@@ -126,6 +128,20 @@ write('fiche.json', {
   rythme: [0, 3, 4, 11, 12, 88, 157, 182, 183, 1003, 6629, 8760, 8834, 8835, 24030]
     .map((input) => ({ input, expected: rythme(input) })),
   prenoms: PRENOMS.map((prenom) => ({ prenom, expected: ficheTextes(stats[prenom]) })),
+})
+
+// 8. Duels : dépassement à venir, passé, jamais ; air de famille ; prénoms rares ; aucun décès
+const DUELS = [
+  ['KEVIN', 'GERARD'], ['GERARD', 'KEVIN'], ['JEAN', 'MARIE'], ['LEONTINE', 'YVETTE'], ['GABRIEL', 'KEVIN'],
+  ['JADE', 'NATHALIE'], ['LAURENCIE', 'ADOLPHE'], ['ALEXANE', 'NAPOLEON'], ['ETHAN', 'TIMEO'], ['CLAUDE', 'CAMILLE'],
+]
+write('duel.json', {
+  de: ['Kevin', 'Yvette', 'Yanis', 'Hélène', 'Élodie', 'Yves', 'Ambre'].map((input) => ({ input, expected: dePrenom(input) })),
+  rythme: [0, 1, 2, 3, 12, 13, 30, 52, 53, 88, 157, 365, 366, 6629, 8760, 8900, 24030]
+    .map((input) => ({ input, expected: rythmeCourt(input) })),
+  duels: DUELS.map(([a, b]) => ({
+    a, b, calcul: duel(stats[a], stats[b]), textes: duelTextes(stats[a], stats[b]),
+  })),
 })
 
 console.log(`✓ shared/fixtures : ${PRENOMS.length} prénoms, ${SEARCHES.length} recherches`)

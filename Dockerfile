@@ -15,7 +15,7 @@ RUN npm ci --omit=dev
 COPY api/ ./api/
 COPY shared/stats/ ./shared/stats/
 COPY shared/content.fr.json shared/graphies.json ./shared/
-COPY scripts/serve-api.js ./scripts/serve-api.js
+COPY scripts/serve-api.js scripts/usage.js ./scripts/
 EXPOSE 3001
 CMD ["node", "scripts/serve-api.js"]
 

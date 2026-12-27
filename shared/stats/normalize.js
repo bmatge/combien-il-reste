@@ -23,3 +23,9 @@ export function titleCase(str) {
     .toLowerCase()
     .replace(/(^|[-' ])(\w)/g, (_, sep, c) => sep + c.toUpperCase())
 }
+
+/** « de Kevin », « d'Yvette », « d'Hélène », « de Yanis » : le y ne s'élide que devant une consonne. */
+export function dePrenom(nom) {
+  const cle = normalize(nom)
+  return /^([AEIOUH]|Y(?![AEIOU]))/.test(cle) ? `d'${nom}` : `de ${nom}`
+}

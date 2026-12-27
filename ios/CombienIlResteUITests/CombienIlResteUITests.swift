@@ -29,6 +29,39 @@ final class CombienIlResteUITests: XCTestCase {
     XCTAssertTrue(app.buttons["partager-image"].waitForExistence(timeout: 10), "la feuille de partage est ouverte")
   }
 
+  /// De la fiche au duel : adversaire saisi, verdict, partage, puis retour au choix.
+  @MainActor
+  func testDuelDepuisUneFiche() {
+    let app = XCUIApplication()
+    app.launchArguments = dejaVu + ["-prenom", "GERARD"]
+    app.launch()
+
+    let bouton = app.buttons["duel-avec"]
+    XCTAssertTrue(bouton.waitForExistence(timeout: 10))
+    // La barre d'onglets flotte au-dessus de la fiche
+    let barre = app.tabBars.firstMatch.frame.minY
+    for _ in 0..<5 where bouton.frame.maxY > barre { app.swipeUp(velocity: .slow) }
+    bouton.tap()
+
+    let second = app.textFields["duel-2"]
+    XCTAssertTrue(second.waitForExistence(timeout: 5))
+    XCTAssertEqual(app.textFields["duel-1"].value as? String, "Gérard")
+    second.tap()
+    second.typeText("Zzzz\n")
+    XCTAssertTrue(app.staticTexts["Zzzz ne figure pas dans le fichier de l'Insee."].waitForExistence(timeout: 5))
+    second.tap()
+    second.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "Kevin\n")
+
+    XCTAssertTrue(app.descendants(matching: .any)["score-duel"].firstMatch.waitForExistence(timeout: 10))
+    let verdict = app.staticTexts["Il y aura plus de Kevin que de Gérard en 2030"]
+    XCTAssertTrue(verdict.exists)
+    app.buttons["Partager ce duel"].firstMatch.tap()
+    XCTAssertTrue(app.buttons["partager-image"].waitForExistence(timeout: 10))
+    app.buttons["Fermer"].tap()
+    app.buttons["Un autre duel"].firstMatch.tap()
+    XCTAssertTrue(app.buttons["lancer-duel"].waitForExistence(timeout: 5))
+  }
+
   /// Une partie complète à un joueur : inscription, 6 questions, classement final.
   @MainActor
   func testPartieDeQuizComplete() {

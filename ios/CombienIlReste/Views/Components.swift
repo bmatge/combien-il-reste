@@ -161,6 +161,32 @@ struct CelebAvatar: View {
   }
 }
 
+/// Bouton secondaire en contour, pleine largeur.
+struct SecondaryButtonStyle: ButtonStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .font(.headline)
+      .foregroundStyle(Theme.noir)
+      .frame(maxWidth: .infinity)
+      .padding(.vertical, 14)
+      .background(configuration.isPressed ? Theme.grisClair : Theme.blanc, in: RoundedRectangle(cornerRadius: 16))
+      .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.noir, lineWidth: 1.5))
+  }
+}
+
+/// Étiquette arrondie à toucher.
+struct PuceStyle: ButtonStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .font(.subheadline.weight(.semibold))
+      .foregroundStyle(Theme.noir)
+      .padding(.horizontal, 15)
+      .frame(minHeight: 44)
+      .background(configuration.isPressed ? Theme.grisClair : Theme.blanc, in: Capsule())
+      .overlay(Capsule().stroke(Theme.bordure))
+  }
+}
+
 /// Bouton principal noir, pleine largeur.
 struct PrimaryButtonStyle: ButtonStyle {
   @Environment(\.isEnabled) private var isEnabled

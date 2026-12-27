@@ -1,9 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
-import { IconSearch, IconTarget } from './Icons'
+import { IconSearch, IconSwords, IconTarget } from './Icons'
 import content from '../utils/content'
 
 const tabs = [
   { to: '/', label: content.app.onglets.consulter, Icon: IconSearch },
+  { to: '/duel', label: content.app.onglets.duel, Icon: IconSwords },
   { to: '/quiz', label: content.app.onglets.quiz, Icon: IconTarget },
 ]
 
@@ -21,7 +22,7 @@ export default function NavTabs() {
           <Link
             key={tab.to}
             to={tab.to}
-            className={`flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-4 sm:px-5 min-h-11 rounded-full text-sm font-semibold transition-all ${
               active
                 ? 'bg-noir text-white shadow-md'
                 : 'text-gris hover:text-noir'

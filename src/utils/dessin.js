@@ -1,6 +1,7 @@
 /** Dessin des images à partager (canvas), pour la fiche et le duel. */
 import { COLORS } from '../tokens.generated.js'
-import { arrondi, points, sommet, vivantsEn } from './trajectoire.js'
+import { arrondi, points, sommet, traceDuel, vivantsEn } from './trajectoire.js'
+import { DUEL_SOMBRE } from './theme.js'
 import { formatNumber, nomAffiche } from './prenomUtils.js'
 import { ficheTextes } from './fiche.js'
 import content, { fill } from './content.js'
@@ -144,3 +145,68 @@ export function dessinerFiche(canvas, data, format) {
   pied(ctx, M, H - M, COLORS.noir)
 }
 
+
+function courbesDuel(ctx, a, b, textes, { x0, y0, w, h }) {
+  const t = traceDuel(a, b, textes.depassement)
+  const base = y0 + h
+  const X = (annee) => x0 + ((annee - t.debut) / (t.fin - t.debut)) * w
+  const Y = (v) => base - (v / t.maxi) * (h - 70)
+  const pts = (serie) => serie.map((p) => [X(p.annee), Y(p.vivants)])
+  t.series.forEach((s, i) => {
+    ligneBrisee(ctx, pts(s.passe), { couleur: DUEL_SOMBRE[i], epaisseur: 9 })
+    ligneBrisee(ctx, pts(s.futur), { couleur: DUEL_SOMBRE[i], epaisseur: 9, pointilles: [6, 20] })
+  })
+  if (t.croisement) {
+    const [x, y] = [X(t.croisement.annee), Y(t.croisement.vivants)]
+    rond(ctx, x, y, 17, COLORS.noir, COLORS.blanc)
+    ecrire(ctx, String(t.croisement.annee), x, y - 38, { graisse: 800, taille: 38, couleur: COLORS.blanc, align: 'center' })
+  }
+  for (const annee of t.graduations.filter((g) => w > 600 || g % 50 === 0)) {
+    ecrire(ctx, String(annee), X(annee), base + 46, { taille: 28, couleur: '#c3c7d1', align: 'center' })
+  }
+}
+
+/** Texte sur plusieurs lignes, taille réduite jusqu'à tenir en `lignes`. */
+function paragraphe(ctx, texte, x, y, { taille, max, lignes, couleur }) {
+  let morceaux
+  let t = taille
+  for (; ; t -= 4) {
+    ctx.font = police(900, t)
+    morceaux = ['']
+    for (const mot of texte.split(' ')) {
+      const essai = `${morceaux.at(-1)} ${mot}`.trim()
+      if (ctx.measureText(essai).width <= max || !morceaux.at(-1)) morceaux[morceaux.length - 1] = essai
+      else morceaux.push(mot)
+    }
+    if (morceaux.length <= lignes || t <= 24) break
+  }
+  morceaux.forEach((l, i) => ecrire(ctx, l, x, y + i * t * 1.12, { graisse: 900, taille: t, couleur }))
+}
+
+/** Image d'un duel : carrée (1080 × 1080) ou paysage (1200 × 630). */
+export function dessinerDuel(canvas, a, b, textes, format) {
+  const carre = format === 'square'
+  const [W, H, M] = carre ? [1080, 1080, 80] : [1200, 630, 60]
+  canvas.width = W
+  canvas.height = H
+  const ctx = canvas.getContext('2d')
+  ctx.fillStyle = COLORS.noir
+  ctx.fillRect(0, 0, W, H)
+
+  const y = carre ? 190 : 130
+  const score = carre ? 90 : 72
+  const L = ecrire(ctx, textes.score, W / 2, y, { graisse: 900, taille: score, couleur: COLORS.blanc, align: 'center' })
+  const max = (W - 2 * M - L) / 2 - 30
+  const nom = carre ? 120 : 90
+  ecrire(ctx, textes.noms[0], M, y, { graisse: 900, taille: nom, couleur: DUEL_SOMBRE[0], max })
+  ecrire(ctx, textes.noms[1], W - M, y, { graisse: 900, taille: nom, couleur: DUEL_SOMBRE[1], align: 'right', max })
+
+  if (carre) {
+    courbesDuel(ctx, a, b, textes, { x0: M, y0: 250, w: W - 2 * M, h: 400 })
+    paragraphe(ctx, textes.verdict, M, 800, { taille: 68, max: W - 2 * M, lignes: 2, couleur: COLORS.blanc })
+  } else {
+    courbesDuel(ctx, a, b, textes, { x0: 600, y0: 170, w: 540, h: 330 })
+    paragraphe(ctx, textes.verdict, M, 250, { taille: 52, max: 480, lignes: 4, couleur: COLORS.blanc })
+  }
+  pied(ctx, M, H - M, COLORS.blanc)
+}

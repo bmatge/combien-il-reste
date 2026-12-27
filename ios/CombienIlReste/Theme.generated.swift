@@ -30,6 +30,7 @@ enum Theme {
   static let ambreClair = Color(hex: 0xFFFBEB)
   static let ambreBordure = Color(hex: 0xFDE68A)
   static let ambreFonce = Color(hex: 0x92400E)
+  static let duel = Color(hex: 0xB45309)
   static let gris = Color(hex: 0x6B7280)
   static let grisClair = Color(hex: 0xF3F4F6)
   static let bordure = Color(hex: 0xE5E7EB)
@@ -56,6 +57,7 @@ enum Theme {
     case "ambre-clair": return ambreClair
     case "ambre-bordure": return ambreBordure
     case "ambre-fonce": return ambreFonce
+    case "duel": return duel
     case "gris": return gris
     case "gris-clair": return grisClair
     case "bordure": return bordure

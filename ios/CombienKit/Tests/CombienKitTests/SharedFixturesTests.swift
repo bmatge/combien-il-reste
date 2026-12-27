@@ -84,6 +84,31 @@ final class SharedFixturesTests: XCTestCase {
     }
   }
 
+  /// Calculs et textes du duel, identiques au web.
+  func testDuel() throws {
+    struct Cas<I: Decodable>: Decodable { let input: I; let expected: String }
+    struct Un: Decodable { let a, b: String; let calcul: Attendu; let textes: DuelTextes }
+    struct Attendu: Decodable {
+      let manches: [Duel.Manche]; let score: [Int]; let depassement: Duel.Depassement; let ressemblance: Duel.Ressemblance?
+    }
+    struct Tout: Decodable { let de: [Cas<String>]; let rythme: [Cas<Int>]; let duels: [Un] }
+    let graphies = try JSONDecoder().decode(
+      [String: String].self, from: Data(contentsOf: Self.root.appendingPathComponent("shared/graphies.json")))
+    let t: Tout = try fixture("duel.json")
+    for c in t.de { XCTAssertEqual(Format.de(c.input), c.expected) }
+    for c in t.rythme { XCTAssertEqual(rules.rythmeCourt(c.input), c.expected, "\(c.input)") }
+    XCTAssertGreaterThanOrEqual(t.duels.count, 10)
+    for d in t.duels {
+      let (a, b) = (try statsFixture(d.a), try statsFixture(d.b))
+      let calcul = Duel(a, b)
+      XCTAssertEqual(calcul.manches, d.calcul.manches, "\(d.a) / \(d.b)")
+      XCTAssertEqual(calcul.score, d.calcul.score)
+      XCTAssertEqual(calcul.depassement, d.calcul.depassement)
+      XCTAssertEqual(calcul.ressemblance, d.calcul.ressemblance)
+      XCTAssertEqual(rules.duel(a, b) { Format.prenom($0, graphies: graphies) }, d.textes, "\(d.a) / \(d.b)")
+    }
+  }
+
   func testPalmares() async throws {
     let p = try await store().palmares()
     XCTAssertEqual(p?.pertes.count, 10)

@@ -16,6 +16,7 @@ export const COLORS = {
   ambreClair: '#fffbeb',
   ambreBordure: '#fde68a',
   ambreFonce: '#92400e',
+  duel: '#b45309',
   gris: '#6b7280',
   grisClair: '#f3f4f6',
   bordure: '#e5e7eb',

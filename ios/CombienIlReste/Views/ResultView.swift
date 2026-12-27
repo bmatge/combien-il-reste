@@ -23,6 +23,7 @@ struct ResultView: View {
           personnalites(disparus)
         }
         VStack(spacing: 18) {
+          duel
           annee(fiche.annee)
           reperes(fiche.reperes)
           pouvoir
@@ -33,12 +34,19 @@ struct ResultView: View {
       VStack(spacing: 14) {
         entete(fiche, egg)
         courbe
+        duel
         annee(fiche.annee)
         reperes(fiche.reperes)
         pouvoir
         personnalites(disparus)
       }
     }
+  }
+
+  private var duel: some View {
+    Button(Format.fill(app.content.duel.lancerAvec, ["prenom": Format.prenom(stats.prenom)])) { app.lancerDuel(stats.prenom) }
+      .buttonStyle(PrimaryButtonStyle())
+      .accessibilityIdentifier("duel-avec")
   }
 
   private func entete(_ fiche: Fiche, _ egg: Rules.EasterEgg?) -> some View {

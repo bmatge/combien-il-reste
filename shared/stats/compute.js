@@ -6,6 +6,8 @@
  * que lisent l'API web et l'app iOS. Module pur : la connexion est injectée.
  */
 
+import { calculerJumeaux } from './jumeaux.js'
+
 const DEFAULT_CURRENT_YEAR = 2026
 
 /** Décès par an : moyenne des dernières années complètes. */
@@ -102,9 +104,10 @@ export function createSurvie(rows) {
 
 /**
  * @param db connexion better-sqlite3 (lecture seule) sur prenoms.db
+ * @param variantes orthographes proches (shared/variantes.json), écartées des jumeaux
  * @returns {{ computeStats(prenom: string): object|null, listPrenoms(): string[], currentYear: number }}
  */
-export function createCalculator(db) {
+export function createCalculator(db, variantes = {}) {
   // Données identiques pour tous les prénoms : lues une seule fois.
   const meta = {}
   for (const r of db.prepare('SELECT key, value FROM meta').all()) {
@@ -178,6 +181,12 @@ export function createCalculator(db) {
     }
     return { debut, pas, passe, sans_naissances, stable }
   }
+
+  const jumeaux = calculerJumeaux(
+    db.prepare('SELECT prenom, annee, nombre FROM naissances').all(),
+    DERNIERE_ANNEE,
+    (a, b) => Boolean(variantes[a]?.includes(b) || variantes[b]?.includes(a))
+  )
 
   /** Solde de chaque année depuis le début du fichier des décès. */
   function bascule(prenom, naissances) {
@@ -415,6 +424,11 @@ export function createCalculator(db) {
       en_hausse: enHausse,
       bascule: bascule(prenom, naissances),
       trajectoire: trajectoire(naissances),
+      profil: null, // courbe des naissances ; null si le prénom est trop rare pour être comparé
+      jumeaux: [],
+      decale: null,
+      oppose: null,
+      ...jumeaux.get(prenom),
       celebrites: getCelebrites(prenom),
     }
   }

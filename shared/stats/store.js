@@ -53,6 +53,14 @@ export function createStore(db) {
       .all(limit).map((r) => r.prenom)
   }
 
+  /** Deux prénoms différents, au hasard parmi les plus donnés. */
+  function hasard(parmi = 300) {
+    const liste = topPrenoms(parmi)
+    const i = Math.floor(Math.random() * liste.length)
+    const j = (i + 1 + Math.floor(Math.random() * (liste.length - 1))) % liste.length
+    return [liste[i], liste[j]]
+  }
+
   function getMeta() {
     const meta = {}
     for (const r of db.prepare('SELECT key, value FROM meta').all()) meta[r.key] = r.value
@@ -64,5 +72,5 @@ export function createStore(db) {
     return JSON.parse(getMeta().palmares)
   }
 
-  return { getStats, searchPrenoms, topPrenoms, getMeta, getPalmares }
+  return { getStats, searchPrenoms, topPrenoms, hasard, getMeta, getPalmares }
 }

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { nomAffiche, formatNumber } from '../utils/prenomUtils'
 import Header from '../components/Header'
+import { compter } from '../utils/api'
 import { computeScore, scoreLabel } from '../utils/rules'
 import { TEXT } from '../utils/theme'
 import content, { fill } from '../utils/content'
@@ -331,6 +332,7 @@ function FinalScreen({ players, scores, onRestart }) {
 // ─── Main Quiz ─────────────────────────────────────
 
 export default function Quiz() {
+  useEffect(() => compter('page_quiz'), [])
   const [loading, setLoading] = useState(false)
   const [phase, setPhase] = useState('setup')
   const [players, setPlayers] = useState([])

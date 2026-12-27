@@ -4,8 +4,10 @@ import SearchBar from './components/SearchBar'
 import ResultCard from './components/ResultCard'
 import Methode from './components/Methode'
 import Header from './components/Header'
+import Duel from './pages/Duel'
 import Quiz from './pages/Quiz'
 import Palmares from './components/Palmares'
+import { compter } from './utils/api'
 import AppStoreLink from './components/AppStoreLink'
 import { normalize, nomAffiche } from './utils/prenomUtils'
 import content, { fill } from './utils/content'
@@ -63,6 +65,8 @@ function Home() {
       fetchPrenom(urlPrenom)
     }
   }, [urlPrenom, fetchPrenom])
+
+  useEffect(() => compter(urlPrenom ? 'page_fiche' : 'page_accueil'), [urlPrenom])
 
   // Titre de l'onglet pendant la navigation ; au chargement, il vient du serveur
   useEffect(() => {
@@ -162,6 +166,9 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/prenom/:prenom" element={<Home />} />
+      <Route path="/duel" element={<Duel />} />
+      <Route path="/duel/:a" element={<Duel />} />
+      <Route path="/duel/:a/:b" element={<Duel />} />
       <Route path="/quiz" element={<Quiz />} />
     </Routes>
   )

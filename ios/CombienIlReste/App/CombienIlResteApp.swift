@@ -45,6 +45,9 @@ struct RootView: View {
         ConsulterView()
           .tabItem { Label(app.content.app.onglets.consulter, systemImage: "magnifyingglass") }
           .tag(AppModel.Tab.consulter)
+        DuelView()
+          .tabItem { Label(app.content.app.onglets.duel, systemImage: "figure.fencing") }
+          .tag(AppModel.Tab.duel)
         QuizView()
           .tabItem { Label(app.content.app.onglets.quiz, systemImage: "target") }
           .tag(AppModel.Tab.quiz)
