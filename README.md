@@ -310,7 +310,7 @@ open CombienIlReste.xcodeproj
 - **Un de moins** : annonces de disparitions lues dans la base publique CloudKit de l'app, et notifiées par Apple aux abonnés (`App/AnnoncesModel.swift`). Désactivé par défaut ; l'abonnement demande un compte iCloud. Sans réseau, la dernière liste lue reste affichée.
 - **Présentation** : « Bienvenue » à la première installation, « Du nouveau » après une mise à jour depuis la 1.0, une seule fois (`Views/PresentationView.swift`).
 - **Icône** : `python3 scripts/gen_app_icon.py` (tête de mort du logo, même tracé que le site).
-- En debug, `-prenom GERARD`, `-duel KEVIN/GERARD`, `-onglet duel|quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses, `-annonces YES` la base CloudKit par une annonce fictive, et `-nouveautes.1.1 YES` écarte l'écran de présentation.
+- En debug, `-prenom GERARD`, `-duel KEVIN/GERARD`, `-onglet duel|quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses, `-annonces YES` la base CloudKit par une annonce fictive, `-savoir exemple|vide|panne|attente` la réponse de « Tout savoir », et `-nouveautes.1.1 YES` écarte l'écran de présentation.
 
 Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleurs), puis les deux interfaces dans la même PR.
 

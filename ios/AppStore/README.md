@@ -55,13 +55,17 @@ la fiche d'un prénom, reprise de `screenshots/iphone-6.9/02-fiche.png` : relanc
 
 ## Confidentialité de l'app
 
-Ce que l'app fait depuis la 1.1.0 :
+Ce que l'app fait :
 
 - **Contacts** : prénoms et surnoms lus sur l'appareil, si l'utilisateur l'active. Rien n'en sort : Apple ne les
   compte donc pas comme « collectés ».
 - **Annonces « Un de moins »** : l'app lit une base publique CloudKit et, sur demande, y enregistre un abonnement.
   Elle n'envoie aucune donnée de l'utilisateur. CloudKit crée toutefois, pour chaque compte iCloud, un identifiant
   aléatoire propre à cette app, visible dans la console du développeur.
+- **« Tout savoir »** (depuis la 1.2.0) : au toucher du bouton seulement, l'app envoie le prénom affiché à
+  `combien.matge.com`, sans cookie ni identifiant. Le serveur répond et n'en garde rien (journal coupé dans
+  `nginx.conf`) : Apple ne compte pas comme « collecté » ce qui ne sert qu'à répondre. Un appel en erreur peut
+  rester, avec l'adresse IP, dans le journal du répartiteur placé devant.
 - **Progression et réglages** : dans `UserDefaults`, motif `CA92.1`.
 
 Apple demande de déclarer ce que l'éditeur collecte par CloudKit, sans trancher le cas de cet identifiant. Réponse
@@ -75,7 +79,7 @@ retenue, par prudence, et reprise dans `PrivacyInfo.xcprivacy` :
 | Associées à l'identité de l'utilisateur ? | Non |
 | Utilisées pour le suivi ? | Non |
 
-La politique de confidentialité en ligne doit décrire les contacts et les annonces **avant** la soumission.
+La politique de confidentialité en ligne doit décrire les contacts, les annonces et « Tout savoir » **avant** la soumission.
 
 ## Classification par âge
 
@@ -86,8 +90,8 @@ et d'années de décès de personnalités publiques. Résultat attendu : 4+.
 ## Notes pour la vérification
 
 ```
-L'app ne demande pas de compte. Les statistiques sont embarquées et se consultent hors ligne ; seules
-les annonces « Un de moins » utilisent le réseau, par CloudKit.
+L'app ne demande pas de compte. Les statistiques sont embarquées et se consultent hors ligne ; seuls
+les annonces « Un de moins » (CloudKit) et le bouton « Tout savoir » (serveur combien.matge.com) utilisent le réseau.
 
 Elle présente des statistiques par prénom, calculées à partir de données publiques françaises
 diffusées sous Licence Ouverte 2.0 (fichier des prénoms, estimations de population et fichier des
