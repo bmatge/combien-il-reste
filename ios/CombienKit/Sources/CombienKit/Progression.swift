@@ -33,10 +33,10 @@ public struct Progression: Codable, Equatable, Sendable {
 
   // MARK: Enregistrement
 
-  public mutating func recordConsultation(prenom: String, statut: String, hasEgg: Bool) {
+  public mutating func recordConsultation(prenom: String, statut: String?, hasEgg: Bool) {
     consultes.removeAll { $0 == prenom }
     consultes.insert(prenom, at: 0)
-    statuts.insert(statut)
+    if let statut { statuts.insert(statut) } // nil : pas de pastille affichée, rien à collectionner
     if hasEgg { eggs.insert(prenom) }
   }
 
