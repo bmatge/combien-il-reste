@@ -275,6 +275,16 @@
   ],
   "decale": null,
   "oppose": "WILLIAM",
+  "vague": {
+    "duree": 29,
+    "debut": 1900,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 24,
+    "departement": "974",
+    "rapport": 6.9
+  },
   "celebrites": [
     {
       "nom_complet": "Marie Laforêt",

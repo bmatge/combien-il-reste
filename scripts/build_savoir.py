@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""« Tout savoir » : ce qu'un prénom a laissé ailleurs que dans l'état civil → data/savoir.json.
+
+    python3 scripts/build_savoir.py            # réutilise le cache data/savoir
+    python3 scripts/build_savoir.py --collecte # interroge de nouveau les sources
+
+Des totaux par prénom seulement, jamais de nom de personne réelle.
+- Communes « Saint-… » : geo.api.gouv.fr (Licence Ouverte)
+- Personnalités, métiers et personnages de fiction : Wikidata (CC0)
+"""
+
+import argparse
+import csv
+import datetime
+import io
+import json
+import re
+import sqlite3
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import defaultdict
+from pathlib import Path
+
+from build_etymologies import normaliser
+
+RACINE = Path(__file__).resolve().parent.parent
+CACHE = RACINE / "data" / "savoir"
+SORTIE = RACINE / "data" / "savoir.json"
+AGENT = "build-savoir/1.0 (script de construction, faible cadence)"
+NB_PRENOMS = 3000
+LOT = 30
+PERSONNES_MIN = 10  # seuil d'affichage
+# Mentions administratives, pas des métiers
+PAS_UN_METIER = {"pensionné", "anciens cadres", "ancien militaire", "inconnu", "valeur inconnue"}
+
+
+def lire(url: str, accept: str = "application/json", corps: dict | None = None) -> str:
+    donnees = urllib.parse.urlencode(corps).encode() if corps else None
+    requete = urllib.request.Request(url, data=donnees, headers={"User-Agent": AGENT, "Accept": accept})
+    for essai in range(6):
+        try:
+            with urllib.request.urlopen(requete, timeout=90) as r:
+                return r.read().decode()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 502, 503, 504):
+                raise
+            attente = int(e.headers.get("Retry-After") or 20)
+        except (TimeoutError, urllib.error.URLError):
+            attente = 20
+        print(f"  attente {attente} s", flush=True)
+        time.sleep(attente + 10 * essai)
+    raise SystemExit(f"Pas de réponse : {url}")
+
+
+def sparql(requete: str) -> list[dict[str, str]]:
+    time.sleep(1.5)
+    texte = lire("https://query.wikidata.org/sparql", "text/csv", {"query": requete})
+    return list(csv.DictReader(io.StringIO(texte)))
+
+
+def memo(nom: str, calcul):
+    fichier = CACHE / f"{nom}.json"
+    if not fichier.exists():
+        fichier.write_text(json.dumps(calcul(), ensure_ascii=False))
+    return json.loads(fichier.read_text())
+
+
+def communes(connus: set[str]) -> dict[str, dict]:
+    """Prénom → nombre de communes « Saint-… » et les trois plus peuplées."""
+    liste = memo("communes", lambda: json.loads(lire("https://geo.api.gouv.fr/communes?fields=nom,population")))
+    trouvees: dict[str, list] = defaultdict(list)
+    for c in liste:
+        for suite in re.findall(r"(?:^|[- ])Sainte?-(.+)$", c["nom"]):
+            mots = re.split(r"[- ]", suite)
+            for n in (2, 1):  # Jean-Baptiste avant Jean
+                cle = normaliser("-".join(mots[:n]))
+                if len(mots) >= n and cle in connus:
+                    trouvees[cle].append((c.get("population") or 0, c["nom"]))
+                    break
+    return {k: {"n": len(v), "exemples": [nom for _, nom in sorted(v, reverse=True)[:3]]} for k, v in trouvees.items()}
+
+
+def wikidata(cles: list[str]) -> dict[str, dict]:
+    """Prénom → personnes, métier le plus courant, personnages de fiction."""
+    voulus = set(cles)
+    elements: dict[str, list[str]] = defaultdict(list)
+    graphies = json.loads((RACINE / "shared" / "graphies.json").read_text())
+    noms = [graphies.get(c) or "-".join(m.capitalize() for m in c.split("-")) for c in cles]
+    for i in range(0, len(noms), 150):
+        valeurs = " ".join(f'"{n}"@fr' for n in noms[i : i + 150])
+        # Prénom masculin, féminin, épicène
+        lignes = memo(f"prenoms-{i:05}", lambda v=valeurs: sparql(
+            f"SELECT DISTINCT ?i ?l WHERE {{ VALUES ?l {{ {v} }} VALUES ?t {{ wd:Q12308941 wd:Q11879590 wd:Q3409032 }} "
+            "?i rdfs:label ?l; wdt:P31 ?t }"))
+        for li in lignes:
+            if (cle := normaliser(li["l"])) in voulus:
+                elements[cle].append(li["i"].rsplit("/", 1)[1])
+    print(f"{len(elements)} prénoms dans Wikidata", flush=True)
+    prenom_de = {q: cle for cle, qs in elements.items() for q in qs}
+    qids = sorted(prenom_de)
+
+    personnes: dict[str, int] = defaultdict(int)
+    metiers: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    personnages: dict[str, int] = defaultdict(int)
+    for i in range(0, len(qids), LOT):
+        valeurs = " ".join(f"wd:{q}" for q in qids[i : i + LOT])
+        lot = f"VALUES ?n {{ {valeurs} }} ?p wdt:P735 ?n."
+        for li in memo(f"personnes-{i:05}", lambda lot=lot: sparql(
+                f"SELECT ?n (COUNT(DISTINCT ?p) AS ?c) WHERE {{ {lot} ?p wdt:P31 wd:Q5 }} GROUP BY ?n")):
+            personnes[prenom_de[li["n"].rsplit("/", 1)[1]]] += int(li["c"])
+        for li in memo(f"metiers-{i:05}", lambda lot=lot: sparql(
+                f"SELECT ?n ?m ?ml ?c WHERE {{ {{ SELECT ?n ?m (COUNT(DISTINCT ?p) AS ?c) WHERE {{ {lot} ?p wdt:P31 wd:Q5; wdt:P106 ?m }} "
+                f'GROUP BY ?n ?m HAVING(COUNT(DISTINCT ?p) >= 5) }} ?m rdfs:label ?ml FILTER(LANG(?ml)="fr") }}')):
+            metiers[prenom_de[li["n"].rsplit("/", 1)[1]]][li["ml"]] += int(li["c"])
+        for li in memo(f"personnages-{i:05}", lambda lot=lot: sparql(
+                f"SELECT ?n (COUNT(DISTINCT ?p) AS ?c) WHERE {{ {lot} ?p wdt:P31/wdt:P279* wd:Q95074 }} GROUP BY ?n")):
+            personnages[prenom_de[li["n"].rsplit("/", 1)[1]]] += int(li["c"])
+        print(f"  {min(i + LOT, len(qids))} / {len(qids)}", flush=True)
+
+    out = {}
+    for cle in elements:
+        connus = sorted(((c, m) for m, c in metiers[cle].items() if m not in PAS_UN_METIER), reverse=True)
+        out[cle] = {"personnes": personnes[cle], "metier": connus[0][1] if connus else None, "personnages": personnages[cle]}
+    return out
+
+
+def main() -> None:
+    options = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    options.add_argument("--collecte", action="store_true", help="interroge de nouveau les sources")
+    CACHE.mkdir(parents=True, exist_ok=True)
+    if options.parse_args().collecte:
+        for fichier in CACHE.glob("*.json"):
+            fichier.unlink()
+    with sqlite3.connect(f"file:{RACINE / 'data' / 'prenoms.db'}?mode=ro", uri=True) as db:
+        cles = [p for (p,) in db.execute("SELECT prenom FROM naissances GROUP BY prenom ORDER BY SUM(nombre) DESC")]
+    date = memo("date", lambda: datetime.date.today().isoformat())
+    saints = communes(set(cles))
+    wiki = wikidata(cles[:NB_PRENOMS])
+
+    prenoms: dict[str, dict] = {}
+    for cle in sorted(saints.keys() | wiki.keys()):
+        fait: dict = {}
+        if cle in saints:
+            fait["communes"] = saints[cle]
+        w = wiki.get(cle, {})
+        if w.get("personnes", 0) >= PERSONNES_MIN:
+            fait["personnes"] = {"n": w["personnes"], "metier": w["metier"]}
+        if w.get("personnages"):
+            fait["personnages"] = {"n": w["personnages"]}
+        if fait:
+            prenoms[cle] = fait
+    SORTIE.write_text(json.dumps({"date": date, "prenoms": prenoms}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(f"✓ data/savoir.json : {len(prenoms)} prénoms, {SORTIE.stat().st_size // 1024} Ko")
+
+
+if __name__ == "__main__":
+    main()

@@ -11,6 +11,7 @@ Tables créées:
   - deces_par_age (prenom, age_deces, nombre)
   - deces_tous (prenom, annee_deces, nombre) : nés en France ou ailleurs, depuis 2020
   - elus (prenom, niveau, nombre)
+  - regions (prenom, taux, departement, rapport)
   - celebrites (prenom, nom_complet, categorie, annee_naissance, annee_deces, age_deces, image)
 """
 
@@ -23,6 +24,7 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
+import regions
 from deces import lire_deces, ne_en_france, normalize_prenom
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -40,6 +42,7 @@ def create_tables(conn):
         DROP TABLE IF EXISTS deces_par_age;
         DROP TABLE IF EXISTS deces_tous;
         DROP TABLE IF EXISTS elus;
+        DROP TABLE IF EXISTS regions;
         DROP TABLE IF EXISTS meta;
 
         CREATE TABLE naissances (
@@ -61,6 +64,13 @@ def create_tables(conn):
             annee_deces INTEGER NOT NULL,
             nombre INTEGER NOT NULL,
             somme_ages REAL NOT NULL
+        );
+
+        CREATE TABLE regions (
+            prenom TEXT PRIMARY KEY,
+            taux INTEGER NOT NULL,
+            departement TEXT NOT NULL,
+            rapport REAL NOT NULL
         );
 
         CREATE TABLE deces_tous (
@@ -438,7 +448,20 @@ def store_meta(conn):
     conn.execute("INSERT OR REPLACE INTO meta VALUES ('build_date', datetime('now'))")
 
 
-ALL_STEPS = ["naissances", "mortalite", "deces", "elus", "celebrites"]
+def load_regions(conn):
+    """Naissances par département (Insee) : taux de régionalité. Après les naissances."""
+    print("🗺️  Régionalité...")
+    fichiers = sorted(DATA_DIR.glob("prenoms-*-dpt.zip"))
+    if not fichiers:
+        print("   ⚠️  Aucun fichier trouvé")
+        return
+    nationales = dict(conn.execute("SELECT prenom, SUM(nombre) FROM naissances GROUP BY prenom"))
+    lignes = regions.calculer(regions.lire(fichiers[-1]), nationales)
+    conn.executemany("INSERT INTO regions VALUES (?,?,?,?)", lignes)
+    print(f"   {len(lignes):,} prénoms")
+
+
+ALL_STEPS = ["naissances", "mortalite", "deces", "elus", "celebrites", "regions"]
 
 
 def table_exists(conn, name):
@@ -460,6 +483,8 @@ def rebuild_table(conn, table_name):
             prenom TEXT NOT NULL, age_deces INTEGER NOT NULL, nombre INTEGER NOT NULL)""",
         "deces_tous": """CREATE TABLE IF NOT EXISTS deces_tous (
             prenom TEXT NOT NULL, annee_deces INTEGER NOT NULL, nombre INTEGER NOT NULL)""",
+        "regions": """CREATE TABLE IF NOT EXISTS regions (
+            prenom TEXT PRIMARY KEY, taux INTEGER NOT NULL, departement TEXT NOT NULL, rapport REAL NOT NULL)""",
         "elus": """CREATE TABLE IF NOT EXISTS elus (
             prenom TEXT NOT NULL, niveau TEXT NOT NULL, nombre INTEGER NOT NULL)""",
         "celebrites": """CREATE TABLE IF NOT EXISTS celebrites (
@@ -475,6 +500,7 @@ def rebuild_table(conn, table_name):
         "deces": ["deces_par_an", "deces_par_age", "deces_tous"],
         "elus": ["elus"],
         "celebrites": ["celebrites"],
+        "regions": ["regions"],
     }
 
     for t in step_tables.get(table_name, [table_name]):
@@ -521,6 +547,7 @@ def main():
             "deces": "deces_par_an",
             "elus": "elus",
             "celebrites": "celebrites",
+            "regions": "regions",
         }
         steps = [s for s, t in check.items() if not table_exists(conn, t)]
         if not steps:
@@ -553,6 +580,11 @@ def main():
     if "celebrites" in steps:
         rebuild_table(conn, "celebrites")
         load_celebrites(conn)
+        conn.commit()
+
+    if "regions" in steps:
+        rebuild_table(conn, "regions")
+        load_regions(conn)
         conn.commit()
 
     store_meta(conn)

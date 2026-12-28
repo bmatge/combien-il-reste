@@ -285,5 +285,11 @@
     "score": 92
   },
   "oppose": "ELISE",
+  "vague": {
+    "duree": 14,
+    "debut": 1961,
+    "caractere": null
+  },
+  "regionalite": null,
   "celebrites": []
 }

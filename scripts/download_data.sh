@@ -19,6 +19,9 @@ curl -L "https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-2025-nat_c
   -o data/prenoms.zip
 unzip -o data/prenoms.zip -d data/
 rm -f data/prenoms.zip
+# Naissances par département (19 Mo), lues sans décompresser par scripts/regions.py
+curl -L "https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-2025-dpt_csv.zip" \
+  -o data/prenoms-2025-dpt.zip
 echo "   Source A OK"
 
 # ─────────────────────────────────────────────────────

@@ -153,7 +153,34 @@
             "valeur": "34 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "ANDRE",
+              "nom": "André",
+              "score": 89,
+              "valeur": "89 %"
+            },
+            {
+              "cle": "PIERRE",
+              "nom": "Pierre",
+              "score": 88,
+              "valeur": "88 %"
+            }
+          ],
+          "phrases": [
+            "Jean a suivi la courbe de René, 17 ans plus tard.",
+            "Son opposé : Samuel. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Jean ?",
+          "niveau": "Un ancrage local",
+          "phrase": "Prénom 3 fois plus donné à La Réunion qu'en moyenne.",
+          "taux": "Taux de régionalité : 13 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -207,7 +234,27 @@
             "valeur": "36 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "PIERRE",
+              "nom": "Pierre",
+              "score": 82,
+              "valeur": "82 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : William. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Marie ?",
+          "niveau": "Un ancrage local",
+          "phrase": "Prénom 7 fois plus donné à La Réunion qu'en moyenne.",
+          "taux": "Taux de régionalité : 24 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -260,7 +307,40 @@
             "valeur": "35 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "LUCETTE",
+              "nom": "Lucette",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "JEANNINE",
+              "nom": "Jeannine",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "HUGUETTE",
+              "nom": "Huguette",
+              "score": 98,
+              "valeur": "98 %"
+            }
+          ],
+          "phrases": [
+            "Yvette a suivi la courbe de Louise, 27 ans plus tard.",
+            "Son opposé : William. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Yvette ?",
+          "niveau": "Un ancrage local",
+          "phrase": "Prénom 2 fois plus donné dans la Sarthe qu'en moyenne.",
+          "taux": "Taux de régionalité : 12 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -313,8 +393,45 @@
             "label": "Encore en vie",
             "valeur": "98 %",
             "detail": null
+          },
+          {
+            "label": "Caractère",
+            "valeur": "Feu de paille",
+            "detail": "la moitié des naissances en 8 ans"
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "MARINE",
+              "nom": "Marine",
+              "score": 97,
+              "valeur": "97 %"
+            },
+            {
+              "cle": "MARION",
+              "nom": "Marion",
+              "score": 96,
+              "valeur": "96 %"
+            },
+            {
+              "cle": "LAURA",
+              "nom": "Laura",
+              "score": 95,
+              "valeur": "95 %"
+            }
+          ],
+          "phrases": [
+            "Kevin a suivi la courbe de Nathalie, 23 ans plus tard."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Kevin ?",
+          "niveau": "Partout en France",
+          "phrase": "Aucun département ne se détache vraiment.",
+          "taux": "Taux de régionalité : 6 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -373,7 +490,40 @@
             "valeur": "174 436 / 33 766",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "COLETTE",
+              "nom": "Colette",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "MONIQUE",
+              "nom": "Monique",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "GUY",
+              "nom": "Guy",
+              "score": 97,
+              "valeur": "97 %"
+            }
+          ],
+          "phrases": [
+            "Claude a suivi la courbe de Louise, 33 ans plus tard.",
+            "Son opposé : Samuel. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Claude ?",
+          "niveau": "Un ancrage local",
+          "phrase": "Aucun département ne se détache vraiment.",
+          "taux": "Taux de régionalité : 11 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -427,7 +577,40 @@
             "valeur": "64 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "ANNE-MARIE",
+              "nom": "Anne-Marie",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "JEAN-PAUL",
+              "nom": "Jean-Paul",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "MARIE-CLAIRE",
+              "nom": "Marie-Claire",
+              "score": 99,
+              "valeur": "99 %"
+            }
+          ],
+          "phrases": [
+            "Jean-Marie a suivi la courbe de Claude, 15 ans plus tard.",
+            "Son opposé : Élise. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Jean-Marie ?",
+          "niveau": "Un ancrage local",
+          "phrase": "Prénom 3 fois plus donné dans le Nord qu'en moyenne.",
+          "taux": "Taux de régionalité : 24 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -480,7 +663,40 @@
             "valeur": "98 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "LAURA",
+              "nom": "Laura",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "FLORIAN",
+              "nom": "Florian",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "KEVIN",
+              "nom": "Kevin",
+              "score": 97,
+              "valeur": "97 %"
+            }
+          ],
+          "phrases": [
+            "Marine a suivi la courbe de Philippe, 31 ans plus tard.",
+            "Son opposé : Noël. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Marine ?",
+          "niveau": "Partout en France",
+          "phrase": "Aucun département ne se détache vraiment.",
+          "taux": "Taux de régionalité : 5 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -533,7 +749,9 @@
             "valeur": "15 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": null,
+        "regions": null
       }
     },
     {
@@ -587,7 +805,35 @@
             "valeur": "72 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "JOHNY",
+              "nom": "Johny",
+              "score": 85,
+              "valeur": "85 %"
+            },
+            {
+              "cle": "SALVATORE",
+              "nom": "Salvatore",
+              "score": 84,
+              "valeur": "84 %"
+            },
+            {
+              "cle": "GUYLENE",
+              "nom": "Guylene",
+              "score": 82,
+              "valeur": "82 %"
+            }
+          ],
+          "phrases": [
+            "Jesus a suivi la courbe de Jeannine, 34 ans plus tard.",
+            "Son opposé : Élise. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": null
       }
     },
     {
@@ -640,7 +886,39 @@
             "valeur": "99 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "LENA",
+              "nom": "Léna",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "RAYAN",
+              "nom": "Rayan",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "ZOE",
+              "nom": "Zoé",
+              "score": 98,
+              "valeur": "98 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : Anne. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Jade ?",
+          "niveau": "Partout en France",
+          "phrase": "Aucun département ne se détache vraiment.",
+          "taux": "Taux de régionalité : 8 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -693,7 +971,40 @@
             "valeur": "51 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "BERNARD",
+              "nom": "Bernard",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "DANIEL",
+              "nom": "Daniel",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "MICHEL",
+              "nom": "Michel",
+              "score": 97,
+              "valeur": "97 %"
+            }
+          ],
+          "phrases": [
+            "Gérard a suivi la courbe de Denise, 19 ans plus tard.",
+            "Son opposé : Élise. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Gérard ?",
+          "niveau": "Partout en France",
+          "phrase": "Aucun département ne se détache vraiment.",
+          "taux": "Taux de régionalité : 6 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -752,7 +1063,40 @@
             "valeur": "35 913 / 186 997",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "MATHILDE",
+              "nom": "Mathilde",
+              "score": 96,
+              "valeur": "96 %"
+            },
+            {
+              "cle": "CLEMENT",
+              "nom": "Clément",
+              "score": 94,
+              "valeur": "94 %"
+            },
+            {
+              "cle": "ANTOINE",
+              "nom": "Antoine",
+              "score": 93,
+              "valeur": "93 %"
+            }
+          ],
+          "phrases": [
+            "Camille a suivi la courbe d'Alain, 46 ans plus tard.",
+            "Son opposé : Nelly. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Camille ?",
+          "niveau": "Partout en France",
+          "phrase": "Aucun département ne se détache vraiment.",
+          "taux": "Taux de régionalité : 7 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -806,7 +1150,40 @@
             "valeur": "65 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "ALAIN",
+              "nom": "Alain",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "CHRISTIAN",
+              "nom": "Christian",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "ANNIE",
+              "nom": "Annie",
+              "score": 99,
+              "valeur": "99 %"
+            }
+          ],
+          "phrases": [
+            "Jean-Pierre a suivi la courbe de Louise, 45 ans plus tard.",
+            "Son opposé : Élise. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Jean-Pierre ?",
+          "niveau": "Un ancrage local",
+          "phrase": "Prénom 2 fois plus donné en Seine-Maritime qu'en moyenne.",
+          "taux": "Taux de régionalité : 14 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -858,8 +1235,45 @@
             "label": "Encore en vie",
             "valeur": "4 %",
             "detail": null
+          },
+          {
+            "label": "Caractère",
+            "valeur": "Derniers Mohicans",
+            "detail": "394 en vie pour 9 965 naissances"
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "ADOLPHE",
+              "nom": "Adolphe",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "PROSPER",
+              "nom": "Prosper",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "JOANNES",
+              "nom": "Joannes",
+              "score": 100,
+              "valeur": "100 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : William. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Claudius ?",
+          "niveau": "Très localisé",
+          "phrase": "Prénom 21 fois plus donné dans la Loire qu'en moyenne.",
+          "taux": "Taux de régionalité : 86 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -911,8 +1325,45 @@
             "label": "Encore en vie",
             "valeur": "8 %",
             "detail": null
+          },
+          {
+            "label": "Caractère",
+            "valeur": "Derniers Mohicans",
+            "detail": "1 247 en vie pour 16 515 naissances"
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "ALPHONSE",
+              "nom": "Alphonse",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "ADRIENNE",
+              "nom": "Adrienne",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "CLAUDIUS",
+              "nom": "Claudius",
+              "score": 100,
+              "valeur": "100 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : William. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Adolphe ?",
+          "niveau": "Très localisé",
+          "phrase": "Prénom 5 fois plus donné en Moselle qu'en moyenne.",
+          "taux": "Taux de régionalité : 32 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -965,7 +1416,40 @@
             "valeur": "99 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "LANA",
+              "nom": "Lana",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "NOLAN",
+              "nom": "Nolan",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "LOUNA",
+              "nom": "Louna",
+              "score": 99,
+              "valeur": "99 %"
+            }
+          ],
+          "phrases": [
+            "Ethan a suivi la courbe de Philippe, 51 ans plus tard.",
+            "Son opposé : Aline. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Ethan ?",
+          "niveau": "Partout en France",
+          "phrase": "Prénom 2 fois plus donné à La Réunion qu'en moyenne.",
+          "taux": "Taux de régionalité : 8 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -1019,7 +1503,39 @@
             "valeur": "67 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "JULES",
+              "nom": "Jules",
+              "score": 89,
+              "valeur": "89 %"
+            },
+            {
+              "cle": "LINA",
+              "nom": "Lina",
+              "score": 88,
+              "valeur": "88 %"
+            },
+            {
+              "cle": "JULIA",
+              "nom": "Julia",
+              "score": 87,
+              "valeur": "87 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : Lydie. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Gabriel ?",
+          "niveau": "Partout en France",
+          "phrase": "Aucun département ne se détache vraiment.",
+          "taux": "Taux de régionalité : 8 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -1072,7 +1588,39 @@
             "valeur": "11 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "AUGUSTINE",
+              "nom": "Augustine",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "BLANCHE",
+              "nom": "Blanche",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "ERNESTINE",
+              "nom": "Ernestine",
+              "score": 100,
+              "valeur": "100 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : William. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Léontine ?",
+          "niveau": "Très localisé",
+          "phrase": "Prénom 5 fois plus donné en Corrèze qu'en moyenne.",
+          "taux": "Taux de régionalité : 25 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -1125,8 +1673,45 @@
             "label": "Encore en vie",
             "valeur": "93 %",
             "detail": null
+          },
+          {
+            "label": "Caractère",
+            "valeur": "Feu de paille",
+            "detail": "la moitié des naissances en 7 ans"
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "VALERIE",
+              "nom": "Valérie",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "FRANCK",
+              "nom": "Franck",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "LAURENT",
+              "nom": "Laurent",
+              "score": 97,
+              "valeur": "97 %"
+            }
+          ],
+          "phrases": [
+            "Nathalie a suivi la courbe de Martine, 15 ans plus tard."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Nathalie ?",
+          "niveau": "Partout en France",
+          "phrase": "Aucun département ne se détache vraiment.",
+          "taux": "Taux de régionalité : 4 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -1178,7 +1763,35 @@
             "valeur": "99 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "DONOVAN",
+              "nom": "Donovan",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "MADISON",
+              "nom": "Madison",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "ALEXY",
+              "nom": "Alexy",
+              "score": 98,
+              "valeur": "98 %"
+            }
+          ],
+          "phrases": [
+            "Alexane a suivi la courbe de Philippe, 39 ans plus tard.",
+            "Son opposé : Anne. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": null
       }
     },
     {
@@ -1228,7 +1841,9 @@
             "valeur": "0 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": null,
+        "regions": null
       }
     },
     {
@@ -1280,8 +1895,46 @@
             "label": "Encore en vie",
             "valeur": "99 %",
             "detail": null
+          },
+          {
+            "label": "Caractère",
+            "valeur": "Feu de paille",
+            "detail": "la moitié des naissances en 7 ans"
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "NOLAN",
+              "nom": "Nolan",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "ETHAN",
+              "nom": "Ethan",
+              "score": 97,
+              "valeur": "97 %"
+            },
+            {
+              "cle": "LANA",
+              "nom": "Lana",
+              "score": 96,
+              "valeur": "96 %"
+            }
+          ],
+          "phrases": [
+            "Timéo a suivi la courbe de Dominique, 57 ans plus tard.",
+            "Son opposé : Aline. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Timéo ?",
+          "niveau": "Un ancrage local",
+          "phrase": "Prénom 2 fois plus donné dans le Pas-de-Calais qu'en moyenne.",
+          "taux": "Taux de régionalité : 21 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -1335,7 +1988,39 @@
             "valeur": "97 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "RAPHAEL",
+              "nom": "Raphaël",
+              "score": 96,
+              "valeur": "96 %"
+            },
+            {
+              "cle": "LISE",
+              "nom": "Lise",
+              "score": 95,
+              "valeur": "95 %"
+            },
+            {
+              "cle": "OLIVIA",
+              "nom": "Olivia",
+              "score": 94,
+              "valeur": "94 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : François. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Mohamed ?",
+          "niveau": "Très localisé",
+          "phrase": "Prénom 4 fois plus donné en Seine-Saint-Denis qu'en moyenne.",
+          "taux": "Taux de régionalité : 27 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     },
     {
@@ -1389,7 +2074,39 @@
             "valeur": "96 %",
             "detail": null
           }
-        ]
+        ],
+        "jumeaux": {
+          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "liste": [
+            {
+              "cle": "SAID",
+              "nom": "Said",
+              "score": 92,
+              "valeur": "92 %"
+            },
+            {
+              "cle": "MIGUEL",
+              "nom": "Miguel",
+              "score": 89,
+              "valeur": "89 %"
+            },
+            {
+              "cle": "AHMED",
+              "nom": "Ahmed",
+              "score": 86,
+              "valeur": "86 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : Pierre. Quand l'un monte, l'autre descend."
+          ]
+        },
+        "regions": {
+          "titre": "Où naissent les Fatima ?",
+          "niveau": "Très localisé",
+          "phrase": "Prénom 3 fois plus donné en Seine-Saint-Denis qu'en moyenne.",
+          "taux": "Taux de régionalité : 25 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
+        }
       }
     }
   ]

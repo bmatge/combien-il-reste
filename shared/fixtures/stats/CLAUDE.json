@@ -286,6 +286,16 @@
     "score": 99
   },
   "oppose": "SAMUEL",
+  "vague": {
+    "duree": 18,
+    "debut": 1930,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 11,
+    "departement": "75",
+    "rapport": 1.4
+  },
   "celebrites": [
     {
       "nom_complet": "Claude Berda",

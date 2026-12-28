@@ -279,5 +279,15 @@
   ],
   "decale": null,
   "oppose": "PIERRE",
+  "vague": {
+    "duree": 27,
+    "debut": 1963,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 25,
+    "departement": "93",
+    "rapport": 2.8
+  },
   "celebrites": []
 }

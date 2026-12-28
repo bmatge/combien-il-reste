@@ -276,5 +276,15 @@
     "score": 99
   },
   "oppose": null,
+  "vague": {
+    "duree": 8,
+    "debut": 1986,
+    "caractere": "feu"
+  },
+  "regionalite": {
+    "taux": 6,
+    "departement": "93",
+    "rapport": 1.3
+  },
   "celebrites": []
 }

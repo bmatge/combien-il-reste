@@ -3,7 +3,7 @@
  * mêmes règles, résultats attendus dans shared/fixtures/fiche.json.
  */
 import content, { fill } from './content.js'
-import { formatNumber, nomAffiche } from './prenomUtils.js'
+import { dePrenom, formatNumber, nomAffiche } from './prenomUtils.js'
 import { survivalRate } from './rules.js'
 
 const F = content.fiche
@@ -48,6 +48,33 @@ export function enFrance(s) {
   const R = content.resultat
   if (!s.nes_ailleurs) return R.en_france
   return estFeminin(s) ? R.nes_en_france_f : R.nes_en_france
+}
+
+/** Jumeaux, même courbe à une autre époque et opposé ; null s'il n'y a rien à en dire. */
+function jumeauxTextes(s, prenom) {
+  const J = F.jumeaux
+  if (s.jumeaux.length === 0 && !s.decale && !s.oppose) return null
+  return {
+    intro: s.jumeaux.length > 0 ? J.intro : J.aucun,
+    liste: s.jumeaux.map((j) => ({ cle: j.prenom, nom: nomAffiche(j.prenom), score: j.score, valeur: fill(J.score, { n: j.score }) })),
+    phrases: [
+      s.decale && fill(J.decale, { prenom, de_modele: dePrenom(nomAffiche(s.decale.prenom)), ans: s.decale.ans }),
+      s.oppose && fill(J.oppose, { prenom: nomAffiche(s.oppose) }),
+    ].filter(Boolean),
+  }
+}
+
+function regionsTextes(s, prenom) {
+  if (!s.regionalite) return null
+  const R = F.regions
+  const { taux, departement, rapport } = s.regionalite
+  return {
+    titre: fill(R.titre, { prenom }),
+    niveau: R.niveaux.find((n) => taux <= n.max).label,
+    phrase: rapport >= R.rapport_min
+      ? fill(R.phare, { n: formatNumber(rapport), ou: R.departements[departement] }) : R.aucun,
+    taux: fill(R.taux, { n: taux }),
+  }
 }
 
 /** Tout ce que la fiche affiche, déjà mis en forme. */
@@ -112,6 +139,17 @@ export function ficheTextes(s) {
   })
   reperes.push({ label: K.naissances.label, valeur: formatNumber(s.total_naissances), detail: null })
   if (taux != null) reperes.push({ label: K.survie.label, valeur: `${taux}\u00a0%`, detail: null })
+  const { caractere, duree } = s.vague
+  if (caractere) {
+    const C = F.caractere
+    reperes.push({
+      label: C.label,
+      valeur: C[caractere],
+      detail: caractere === 'mohicans'
+        ? fill(C.detail_mohicans, { n: formatNumber(s.vivants), naissances: formatNumber(s.total_naissances) })
+        : fill(C.detail, { n: duree }),
+    })
+  }
   if (s.mixte && s.vivants_h > 0 && s.vivants_f > 0) {
     reperes.push({
       label: K.repartition.label,
@@ -140,5 +178,7 @@ export function ficheTextes(s) {
       phrases,
     },
     reperes,
+    jumeaux: jumeauxTextes(s, prenom),
+    regions: regionsTextes(s, prenom),
   }
 }

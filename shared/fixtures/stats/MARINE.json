@@ -286,5 +286,15 @@
     "score": 98
   },
   "oppose": "NOEL",
+  "vague": {
+    "duree": 9,
+    "debut": 1988,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 5,
+    "departement": "44",
+    "rapport": 1.2
+  },
   "celebrites": []
 }

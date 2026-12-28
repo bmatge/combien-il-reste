@@ -274,5 +274,15 @@
   ],
   "decale": null,
   "oppose": "WILLIAM",
+  "vague": {
+    "duree": 15,
+    "debut": 1900,
+    "caractere": "mohicans"
+  },
+  "regionalite": {
+    "taux": 86,
+    "departement": "42",
+    "rapport": 20.7
+  },
   "celebrites": []
 }
