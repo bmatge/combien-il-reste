@@ -279,6 +279,16 @@
   ],
   "decale": null,
   "oppose": "FRANCOIS",
+  "vague": {
+    "duree": 23,
+    "debut": 2002,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 27,
+    "departement": "93",
+    "rapport": 3.5
+  },
   "celebrites": [
     {
       "nom_complet": "Mohamed Ali",

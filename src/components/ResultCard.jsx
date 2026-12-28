@@ -8,15 +8,46 @@ import Bouton from './Bouton'
 import Carte, { Cle, Ligne } from './Carte'
 import StatusBadge from './StatusBadge'
 import CourbeVivants from './CourbeVivants'
+import Jumeaux from './Jumeaux'
 import Pouvoir from './Pouvoir'
 import EasterEgg from './EasterEgg'
 import Celebrites from './Celebrites'
 import ShareCard from './ShareCard'
+import ToutSavoir from './ToutSavoir'
 import { IconShare } from './Icons'
 
 const { resultat: R, fiche: F, kpis: K, graphique: G } = content
 
 const couleurSolde = (n) => (n < 0 ? 'text-rouge' : n > 0 ? 'text-vert' : 'text-noir')
+
+function Etymologie({ prenom, etymologie, className }) {
+  const E = F.etymologie
+  return (
+    <Carte titre={fill(E.titre, { prenom })} className={className}>
+      {etymologie ? (
+        <>
+          <p className="text-[15px] leading-relaxed text-noir break-words">{etymologie.texte}</p>
+          <a
+            href={fill(E.lien, { article: encodeURIComponent(etymologie.article) })}
+            className="w-fit text-xs leading-normal text-gris underline underline-offset-2 hover:text-noir"
+          >
+            {fill(E.source, { article: etymologie.article })}
+          </a>
+        </>
+      ) : <p className="text-sm leading-normal text-gris">{E.aucune}</p>}
+    </Carte>
+  )
+}
+
+function Regions({ textes, className }) {
+  return (
+    <Carte titre={textes.titre} className={className}>
+      <p className="text-[23px] leading-tight font-black tracking-tight text-noir">{textes.niveau}</p>
+      <p className="text-sm leading-normal text-noir">{textes.phrase}</p>
+      <p className="text-xs leading-normal text-gris">{textes.taux}</p>
+    </Carte>
+  )
+}
 
 export default function ResultCard({ prenom, data }) {
   const [partage, setPartage] = useState(false)
@@ -26,7 +57,8 @@ export default function ResultCard({ prenom, data }) {
   const taux = survivalRate(data)
 
   // Deux colonnes sur grand écran ; sur téléphone, `contents` et `order` remettent
-  // les cartes dans l'ordre de lecture : l'essentiel d'abord.
+  // les cartes dans l'ordre de lecture : l'essentiel d'abord. `order` joue aussi à
+  // l'intérieur de chaque colonne : tout bloc doit en avoir un, sinon il passe en tête.
   return (
     <div className="mt-6 flex flex-col gap-3.5 lg:gap-[18px] lg:grid lg:grid-cols-[5fr_3fr] lg:items-start">
       <div className="contents lg:flex lg:flex-col lg:gap-[18px] lg:min-w-0">
@@ -69,8 +101,13 @@ export default function ResultCard({ prenom, data }) {
           )}
         </Carte>
 
+        <div className="contents lg:flex lg:gap-[18px] lg:items-start lg:order-7">
+          <Etymologie prenom={nom} etymologie={data.etymologie} className="order-7 lg:flex-1 lg:min-w-0" />
+          {t.regions && <Regions textes={t.regions} className="order-8 lg:flex-1 lg:min-w-0" />}
+        </div>
+
         {data.celebrites?.length > 0 && (
-          <Carte titre={content.celebrites.titre} className="order-9">
+          <Carte titre={content.celebrites.titre} className="order-11">
             <Celebrites celebrites={data.celebrites} ageMedian={data.age_median} />
           </Carte>
         )}
@@ -97,9 +134,13 @@ export default function ResultCard({ prenom, data }) {
           <dl>{t.reperes.map((r) => <Ligne key={r.label} {...r} />)}</dl>
         </Carte>
 
+        {t.jumeaux && <Jumeaux textes={t.jumeaux} className="order-6" />}
+
         {(data.quotient_pouvoir != null || data.nb_elus_total > 0) && (
-          <Carte titre={content.pouvoir.titre} className="order-8"><Pouvoir data={data} /></Carte>
+          <Carte titre={content.pouvoir.titre} className="order-10"><Pouvoir data={data} /></Carte>
         )}
+
+        <ToutSavoir key={data.prenom} cle={data.prenom} prenom={nom} className="order-9 lg:order-11" />
       </div>
 
       {partage && <ShareCard data={data} onClose={() => setPartage(false)} />}

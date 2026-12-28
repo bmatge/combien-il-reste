@@ -289,5 +289,15 @@
     "score": 97
   },
   "oppose": "NELLY",
+  "vague": {
+    "duree": 24,
+    "debut": 1986,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 7,
+    "departement": "44",
+    "rapport": 1.1
+  },
   "celebrites": []
 }

@@ -290,5 +290,15 @@
     "score": 98
   },
   "oppose": null,
+  "vague": {
+    "duree": 7,
+    "debut": 1964,
+    "caractere": "feu"
+  },
+  "regionalite": {
+    "taux": 4,
+    "departement": "94",
+    "rapport": 1.2
+  },
   "celebrites": []
 }

@@ -34,6 +34,9 @@ public struct PrenomStats: Codable, Equatable, Sendable, Identifiable {
   public let jumeaux: [Jumeau]
   public let decale: JumeauDecale?
   public let oppose: String?
+  public let vague: Vague
+  /// nil : trop rare, ou trop peu publié par département.
+  public let regionalite: Regionalite?
   public let celebrites: [Celebrite]
 
   public var id: String { prenom }
@@ -75,6 +78,20 @@ public struct Jumeau: Codable, Equatable, Sendable, Identifiable {
 public struct JumeauDecale: Codable, Equatable, Sendable {
   public let prenom: String
   public let ans, score: Int
+}
+
+/// Années les plus courtes qui réunissent la moitié des naissances.
+public struct Vague: Codable, Equatable, Sendable {
+  public let duree, debut: Int
+  /// feu | intemporel | mohicans, ou nil
+  public let caractere: String?
+}
+
+/// Part des naissances à déplacer pour retrouver la répartition du pays, et département le plus marqué.
+public struct Regionalite: Codable, Equatable, Sendable {
+  public let taux: Int
+  public let departement: String
+  public let rapport: Double
 }
 
 /// Décès de la dernière année, tous lieux de naissance confondus.

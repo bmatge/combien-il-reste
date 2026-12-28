@@ -8,6 +8,13 @@ export async function chargerPrenom(cle, signal) {
   return r.json()
 }
 
+/** Communes, personnalités et personnages d'un prénom. Lève une erreur si rien ne répond. */
+export async function chargerSavoir(cle, signal) {
+  const r = await fetch(`/api/savoir?q=${encodeURIComponent(cle)}`, { signal })
+  if (!r.ok) throw new Error(`API ${r.status}`)
+  return r.json()
+}
+
 /** Prénoms qui commencent par la saisie ; liste vide en cas d'échec. */
 export async function chercherPrenoms(saisie, signal) {
   if (!saisie.trim()) return []

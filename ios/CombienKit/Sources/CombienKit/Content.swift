@@ -110,6 +110,11 @@ public struct Content: Decodable, Sendable {
     public let annee: Annee
     public let rythme: Rythme
     public let reperes: String
+    public let caractere: Caractere
+    public let jumeaux: Jumeaux
+    public let regions: Regions
+    public let etymologie: Etymologie
+    public let savoir: Savoir
 
     public struct Solde: Decodable, Sendable { public let label, detail, detailNonPublie: String }
     public struct Dernier: Decodable, Sendable {
@@ -122,6 +127,25 @@ public struct Content: Decodable, Sendable {
       public let tensionNaissancesMin: Int
     }
     public struct Rythme: Decodable, Sendable { public let minutes, heures, jours, mois: String }
+    public struct Caractere: Decodable, Sendable {
+      public let label, feu, intemporel, mohicans, detail, detailMohicans: String
+    }
+    public struct Jumeaux: Decodable, Sendable { public let titre, intro, aucun, score, decale, oppose: String }
+    public struct Regions: Decodable, Sendable {
+      public let titre, phare, aucun, taux: String
+      public let niveaux: [Niveau]
+      public let rapportMin: Double
+      /// « 2A » → « en Corse-du-Sud »
+      public let departements: [String: String]
+      public struct Niveau: Decodable, Sendable {
+        public let max: Int
+        public let label: String
+      }
+    }
+    public struct Etymologie: Decodable, Sendable { public let titre, aucune, source, lien: String }
+    public struct Savoir: Decodable, Sendable {
+      public let titre, accroche, bouton, chargement, horsLigne, reessayer, rien: String
+    }
   }
 
   public struct DuelContent: Decodable, Sendable {

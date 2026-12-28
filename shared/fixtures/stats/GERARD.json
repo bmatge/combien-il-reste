@@ -286,6 +286,16 @@
     "score": 96
   },
   "oppose": "ELISE",
+  "vague": {
+    "duree": 12,
+    "debut": 1943,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 6,
+    "departement": "75",
+    "rapport": 1.2
+  },
   "celebrites": [
     {
       "nom_complet": "Gérard Collomb",

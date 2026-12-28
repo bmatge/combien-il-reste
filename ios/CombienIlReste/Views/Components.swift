@@ -58,6 +58,27 @@ struct CleView: View {
   }
 }
 
+/// Ligne d'un tableau de la fiche, sous son filet.
+struct LigneView: View {
+  let label, valeur: String
+  let detail: String?
+
+  var body: some View {
+    Divider()
+    HStack(alignment: .firstTextBaseline) {
+      Text(label).font(.subheadline).foregroundStyle(Theme.gris)
+      Spacer(minLength: 12)
+      VStack(alignment: .trailing, spacing: 1) {
+        Text(valeur).font(.subheadline.weight(.heavy)).monospacedDigit().foregroundStyle(Theme.noir)
+        if let detail { Text(detail).font(.caption).foregroundStyle(Theme.gris) }
+      }
+      .multilineTextAlignment(.trailing)
+    }
+    .padding(.vertical, 11)
+    .accessibilityElement(children: .combine)
+  }
+}
+
 extension Theme {
   /// Rouge pour une perte, vert pour un gain.
   static func solde(_ n: Int) -> Color { n < 0 ? rouge : n > 0 ? vert : noir }
@@ -126,11 +147,12 @@ struct EasterEggView: View {
   }
 }
 
-/// Barre de progression arrondie (jauges du Quotient de Pouvoir).
+/// Barre de progression arrondie (Quotient de Pouvoir, prénoms jumeaux).
 struct MeterBar: View {
   /// De 0 à 1.
   let fraction: Double
   let color: Color
+  var hauteur: CGFloat = 12
 
   var body: some View {
     GeometryReader { geo in
@@ -139,7 +161,7 @@ struct MeterBar: View {
         Capsule().fill(color).frame(width: max(0, min(1, fraction)) * geo.size.width)
       }
     }
-    .frame(height: 12)
+    .frame(height: hauteur)
     .accessibilityHidden(true)
   }
 }

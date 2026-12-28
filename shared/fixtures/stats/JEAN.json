@@ -282,6 +282,16 @@
     "score": 98
   },
   "oppose": "SAMUEL",
+  "vague": {
+    "duree": 26,
+    "debut": 1925,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 13,
+    "departement": "974",
+    "rapport": 2.5
+  },
   "celebrites": [
     {
       "nom_complet": "Jean Pormanove",

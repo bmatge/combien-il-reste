@@ -289,6 +289,16 @@
     "score": 98
   },
   "oppose": "ELISE",
+  "vague": {
+    "duree": 12,
+    "debut": 1946,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 14,
+    "departement": "76",
+    "rapport": 1.6
+  },
   "celebrites": [
     {
       "nom_complet": "Jean-Pierre Descombes",

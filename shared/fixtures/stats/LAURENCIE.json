@@ -116,5 +116,11 @@
   "jumeaux": [],
   "decale": null,
   "oppose": null,
+  "vague": {
+    "duree": 8,
+    "debut": 1901,
+    "caractere": null
+  },
+  "regionalite": null,
   "celebrites": []
 }

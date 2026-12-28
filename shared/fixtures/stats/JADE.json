@@ -259,5 +259,15 @@
   ],
   "decale": null,
   "oppose": "ANNE",
+  "vague": {
+    "duree": 13,
+    "debut": 2002,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 8,
+    "departement": "76",
+    "rapport": 1.2
+  },
   "celebrites": []
 }

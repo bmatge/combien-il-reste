@@ -62,6 +62,30 @@ final class CombienIlResteUITests: XCTestCase {
     XCTAssertTrue(app.buttons["lancer-duel"].waitForExistence(timeout: 5))
   }
 
+  /// « Tout savoir » : rien avant l'appui, échec avec nouvel essai, puis résultat.
+  @MainActor
+  func testToutSavoir() {
+    let app = XCUIApplication()
+    for (genre, attendu) in [("panne", "Pas de connexion. Le reste de la fiche fonctionne sans internet."), ("exemple", "Personnalités")] {
+      app.launchArguments = dejaVu + ["-prenom", "GERARD", "-savoir", genre]
+      app.launch()
+      let bouton = app.buttons["tout-savoir"]
+      XCTAssertTrue(bouton.waitForExistence(timeout: 15))
+      // La barre d'onglets flotte au-dessus de la fiche
+      let barre = app.tabBars.firstMatch.frame.minY
+      for _ in 0..<12 where bouton.frame.maxY > barre { app.swipeUp(velocity: .slow) }
+      XCTAssertEqual(bouton.label, "Tout savoir")
+      bouton.tap()
+
+      let ligne = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", attendu)).firstMatch
+      XCTAssertTrue(ligne.waitForExistence(timeout: 5), genre)
+      XCTAssertEqual(app.buttons["Réessayer"].exists, genre == "panne")
+      XCTAssertEqual(bouton.exists, genre == "panne")
+      capture(app, "savoir-\(genre)")
+      app.terminate()
+    }
+  }
+
   /// Une partie complète à un joueur : inscription, 6 questions, classement final.
   @MainActor
   func testPartieDeQuizComplete() {

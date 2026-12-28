@@ -289,6 +289,16 @@
     "score": 98
   },
   "oppose": "ELISE",
+  "vague": {
+    "duree": 14,
+    "debut": 1946,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 24,
+    "departement": "59",
+    "rapport": 2.5
+  },
   "celebrites": [
     {
       "nom_complet": "Jean-Marie Pelt",

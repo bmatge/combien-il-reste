@@ -279,5 +279,15 @@
   ],
   "decale": null,
   "oppose": "WILLIAM",
+  "vague": {
+    "duree": 12,
+    "debut": 1900,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 25,
+    "departement": "19",
+    "rapport": 5.1
+  },
   "celebrites": []
 }

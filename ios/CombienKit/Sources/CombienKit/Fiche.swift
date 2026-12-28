@@ -19,12 +19,28 @@ public struct Fiche: Equatable, Sendable {
     public let detail: String?
     public var id: String { label }
   }
+  public struct Jumeaux: Codable, Equatable, Sendable {
+    public struct Ligne: Codable, Equatable, Sendable, Identifiable {
+      public let cle, nom: String
+      public let score: Int
+      public let valeur: String
+      public var id: String { cle }
+    }
+    public let intro: String
+    public let liste: [Ligne]
+    public let phrases: [String]
+  }
+  public struct Regions: Codable, Equatable, Sendable {
+    public let titre, niveau, phrase, taux: String
+  }
 
   /// « en France » ou « nés en France »
   public let enFrance: String
   public let solde, dernier: Cle
   public let annee: Annee
   public let reperes: [Repere]
+  public let jumeaux: Jumeaux?
+  public let regions: Regions?
 }
 
 extension Fiche: Codable {}
@@ -73,11 +89,58 @@ extension Rules {
     return s.sexeMajoritaire == "F" && !s.mixte ? r.nesEnFranceF : r.nesEnFrance
   }
 
+  /// Jumeaux, même courbe à une autre époque et opposé ; nil s'il n'y a rien à en dire.
+  private func jumeaux(_ s: PrenomStats, _ nom: (String) -> String) -> Fiche.Jumeaux? {
+    if s.jumeaux.isEmpty, s.decale == nil, s.oppose == nil { return nil }
+    let t = content.fiche.jumeaux
+    let decale = s.decale.map {
+      Format.fill(t.decale, ["prenom": nom(s.prenom), "de_modele": Format.de(nom($0.prenom)), "ans": "\($0.ans)"])
+    }
+    let oppose = s.oppose.map { Format.fill(t.oppose, ["prenom": nom($0)]) }
+    return .init(
+      intro: s.jumeaux.isEmpty ? t.aucun : t.intro,
+      liste: s.jumeaux.map {
+        .init(cle: $0.prenom, nom: nom($0.prenom), score: $0.score, valeur: Format.fill(t.score, ["n": "\($0.score)"]))
+      },
+      phrases: [decale, oppose].compactMap { $0 }
+    )
+  }
+
+  private func regions(_ s: PrenomStats, _ prenom: String) -> Fiche.Regions? {
+    guard let r = s.regionalite else { return nil }
+    let t = content.fiche.regions
+    let ou = t.departements[r.departement]
+    return .init(
+      titre: Format.fill(t.titre, ["prenom": prenom]),
+      niveau: t.niveaux.first { r.taux <= $0.max }?.label ?? "",
+      phrase: r.rapport >= t.rapportMin && ou != nil
+        ? Format.fill(t.phare, ["n": Format.number(r.rapport), "ou": ou ?? ""]) : t.aucun,
+      taux: Format.fill(t.taux, ["n": "\(r.taux)"])
+    )
+  }
+
+  private func caractere(_ s: PrenomStats) -> Fiche.Repere? {
+    let t = content.fiche.caractere
+    let valeur: String
+    switch s.vague.caractere {
+    case "feu": valeur = t.feu
+    case "intemporel": valeur = t.intemporel
+    case "mohicans": valeur = t.mohicans
+    default: return nil
+    }
+    return .init(
+      label: t.label, valeur: valeur,
+      detail: s.vague.caractere == "mohicans"
+        ? Format.fill(t.detailMohicans, ["n": Format.number(s.vivants), "naissances": Format.number(s.totalNaissances)])
+        : Format.fill(t.detail, ["n": "\(s.vague.duree)"])
+    )
+  }
+
   /// Tout ce que la fiche affiche, déjà mis en forme.
-  public func fiche(_ s: PrenomStats, prenom: String? = nil) -> Fiche {
+  public func fiche(_ s: PrenomStats, nom: (String) -> String = { Format.prenom($0) }) -> Fiche {
     let f = content.fiche
     let k = content.kpis
-    let prenom = prenom ?? Format.prenom(s.prenom)
+    let prenom = nom(s.prenom)
     let feminin = s.sexeMajoritaire == "F" && !s.mixte
     let an = "\(s.annee.annee)"
     let deces = Format.compte(f.deces, s.annee.deces)
@@ -136,6 +199,7 @@ extension Rules {
     if let taux = Self.survivalRate(s) {
       reperes.append(.init(label: k.survie.label, valeur: "\(taux)\u{A0}%", detail: nil))
     }
+    if let c = caractere(s) { reperes.append(c) }
     if s.mixte, s.vivantsH > 0, s.vivantsF > 0 {
       reperes.append(.init(label: k.repartition.label,
                            valeur: "\(Format.number(s.vivantsH)) / \(Format.number(s.vivantsF))", detail: nil))
@@ -157,7 +221,9 @@ extension Rules {
                               detail: naissances ?? f.annee.nonPublie),
         phrases: phrases
       ),
-      reperes: reperes
+      reperes: reperes,
+      jumeaux: jumeaux(s, nom),
+      regions: regions(s, prenom)
     )
   }
 }

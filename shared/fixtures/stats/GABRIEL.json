@@ -285,6 +285,16 @@
   ],
   "decale": null,
   "oppose": "LYDIE",
+  "vague": {
+    "duree": 25,
+    "debut": 2001,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 8,
+    "departement": "92",
+    "rapport": 1.1
+  },
   "celebrites": [
     {
       "nom_complet": "Gabriel García Márquez",

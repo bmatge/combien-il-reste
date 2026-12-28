@@ -248,5 +248,15 @@
     "score": 99
   },
   "oppose": "ALINE",
+  "vague": {
+    "duree": 9,
+    "debut": 2006,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 8,
+    "departement": "974",
+    "rapport": 1.7
+  },
   "celebrites": []
 }

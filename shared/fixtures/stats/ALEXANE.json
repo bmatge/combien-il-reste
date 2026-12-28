@@ -246,5 +246,11 @@
     "score": 98
   },
   "oppose": "ANNE",
+  "vague": {
+    "duree": 12,
+    "debut": 1993,
+    "caractere": null
+  },
+  "regionalite": null,
   "celebrites": []
 }

@@ -284,5 +284,15 @@
     "score": 98
   },
   "oppose": "WILLIAM",
+  "vague": {
+    "duree": 15,
+    "debut": 1923,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 12,
+    "departement": "72",
+    "rapport": 1.9
+  },
   "celebrites": []
 }

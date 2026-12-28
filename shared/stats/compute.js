@@ -6,7 +6,7 @@
  * que lisent l'API web et l'app iOS. Module pur : la connexion est injectée.
  */
 
-import { calculerJumeaux } from './jumeaux.js'
+import { calculerJumeaux, redescendu } from './jumeaux.js'
 
 const DEFAULT_CURRENT_YEAR = 2026
 
@@ -21,6 +21,8 @@ const TRAJECTOIRE = { debut: 1900, fin: 2080, pas: 5 }
 const BASCULE = { solde_min: 20, annees_avant: 5, annees_apres: 3 }
 
 /** « Pas de sitôt » : au moins ce nombre de naissances, et de naissances par décès. */
+// Années qui concentrent la moitié des naissances, et prénoms presque éteints
+const VAGUE = { feu_max: 8, intemporel_min: 35, naissances_min: 2000, mohicans_part: 0.1, mohicans_naissances: 1000 }
 // Porteurs nés à l'étranger, à signaler quand ils pèsent : part des décès récents, et
 // leurs décès de l'année rapportés aux vivants (sinon Laura, jeune, serait signalée)
 const NES_AILLEURS = { part_min: 0.3, deces_min: 10, poids_min: 0.002 }
@@ -105,6 +107,20 @@ export function createSurvie(rows) {
   return { quotient, survie }
 }
 
+/** Plus courte période qui réunit la moitié des naissances : { duree, debut }. */
+export function vague(yearSums) {
+  const annees = Object.entries(yearSums).map(([a, n]) => [Number(a), n]).sort((x, y) => x[0] - y[0])
+  const moitie = annees.reduce((s, [, n]) => s + n, 0) / 2
+  let [i, cumul, best] = [0, 0, null]
+  for (const [annee, n] of annees) {
+    cumul += n
+    while (cumul - annees[i][1] >= moitie) cumul -= annees[i++][1]
+    const duree = annee - annees[i][0] + 1
+    if (cumul >= moitie && (!best || duree < best.duree)) best = { duree, debut: annees[i][0] }
+  }
+  return best
+}
+
 /**
  * @param db connexion better-sqlite3 (lecture seule) sur prenoms.db
  * @param variantes orthographes proches (shared/variantes.json), écartées des jumeaux
@@ -152,6 +168,8 @@ export function createCalculator(db, variantes = {}) {
     SUM(CASE WHEN annee_deces = @fin THEN nombre ELSE 0 END) AS annee FROM deces_tous
     WHERE annee_deces BETWEEN @debut AND @fin GROUP BY prenom`)
     .all({ debut: CURRENT_YEAR - NB_ANNEES_DECES, fin: DERNIERE_ANNEE }).map((r) => [r.prenom, r]))
+  const regions = new Map(db.prepare('SELECT * FROM regions').all()
+    .map(({ prenom, ...r }) => [prenom, r]))
   const premiereAnneeDeces = db.prepare('SELECT MIN(annee_deces) AS a FROM deces_par_an').get().a
 
   function solde(prenom) {
@@ -372,6 +390,17 @@ export function createCalculator(db, variantes = {}) {
     const nesAilleurs = tous && tous.annee >= NES_AILLEURS.deces_min
       && 1 - (decesRecent.total || 0) / tous.tous >= NES_AILLEURS.part_min
       && tous.annee - morts >= NES_AILLEURS.poids_min * vivants ? { deces: tous.annee } : null
+    // Feu de paille, intemporel, ou presque éteint : le trait le plus parlant, s'il y en a un
+    const j = jumeaux.get(prenom)
+    const periode = vague(yearSums)
+    let caractere = null
+    if (totalNaissances >= VAGUE.mohicans_naissances && vivants > 0 && vivants <= VAGUE.mohicans_part * totalNaissances) {
+      caractere = 'mohicans'
+    } else if (totalNaissances >= VAGUE.naissances_min) {
+      if (periode.duree >= VAGUE.intemporel_min) caractere = 'intemporel'
+      // Un prénom encore à la mode n'a pas fini de brûler
+      else if (periode.duree <= VAGUE.feu_max && j && redescendu(j.profil)) caractere = 'feu'
+    }
     const enHausse = nes >= EN_HAUSSE.naissances_min && nes >= EN_HAUSSE.ratio * morts
 
     // 7. Statut : tient compte de la tendance et de la survie, pas seulement de l'effectif
@@ -442,7 +471,9 @@ export function createCalculator(db, variantes = {}) {
       jumeaux: [],
       decale: null,
       oppose: null,
-      ...jumeaux.get(prenom),
+      ...j,
+      vague: { ...periode, caractere },
+      regionalite: regions.get(prenom) ?? null, // null : trop rare ou trop peu publié
       celebrites: getCelebrites(prenom),
     }
   }
