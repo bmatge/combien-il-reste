@@ -1,6 +1,6 @@
 # Fiche App Store
 
-Tout ce qu'il faut saisir dans App Store Connect pour la version 1.1.0.
+Tout ce qu'il faut saisir dans App Store Connect pour la version 1.2.0.
 
 ## Textes
 
@@ -31,14 +31,15 @@ y joue le parcours `CombienIlResteUITests/StoreScreenshots`, puis le supprime.
 | `iphone-6.3/` | iPhone 17 Pro | 1206 × 2622 |
 | `ipad-13/` | iPad Pro 13 pouces | 2064 × 2752 |
 
-Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trophées, quiz, carte à partager, notifications, fêtes des contacts (carnet fictif). Le parcours fige la date au
-19 février (`-jour 2027-02-19`) : le prénom du jour est Berthe, le défi porte sur Magali.
+Ordre : fiche, duel, prénoms jumeaux, accueil, carte à partager, quiz, quotient de pouvoir, trophées, notifications,
+fêtes des contacts (carnet fictif). Le parcours fige la date au 19 février (`-jour 2027-02-19`) : le prénom du jour est
+Berthe, le défi porte sur Magali. `SORTIE=<dossier>` fait un essai sans remplacer les captures versionnées.
 
 ## Bannières
 
 `header/make_header.py` (Pillow) dessine les bannières dans `header/` : en-tête de page produit
 (5244 × 2950 et 3840 × 1646) et visuel des résultats de recherche (3840 × 2560 et 1920 × 1280). Elles montrent
-la fiche d'un prénom, reprise de `screenshots/iphone-6.9/02-fiche.png` : relancer le script après de nouvelles captures.
+la fiche d'un prénom, reprise de `screenshots/iphone-6.9/01-fiche.png` : relancer le script après de nouvelles captures.
 
 ## Informations sur l'app
 
@@ -49,19 +50,23 @@ la fiche d'un prénom, reprise de `screenshots/iphone-6.9/02-fiche.png` : relanc
 | Catégorie principale | Références |
 | Catégorie secondaire | Divertissement |
 | Prix | Gratuit, sans achat intégré |
-| Droits sur le contenu | Contient du contenu tiers : données publiques sous Licence Ouverte 2.0 (INSEE, ministère de l'Intérieur), réutilisation autorisée avec mention de la source |
+| Droits sur le contenu | Contient du contenu tiers : données publiques sous Licence Ouverte 2.0 (Insee, ministère de l'Intérieur, geo.api.gouv.fr), Wikidata (CC0) et Wiktionnaire (CC BY-SA 4.0), réutilisation autorisée avec mention de la source |
 | Chiffrement | Aucun (`ITSAppUsesNonExemptEncryption = false`) |
 | Copyright | Année et nom du titulaire du compte développeur |
 
 ## Confidentialité de l'app
 
-Ce que l'app fait depuis la 1.1.0 :
+Ce que l'app fait :
 
 - **Contacts** : prénoms et surnoms lus sur l'appareil, si l'utilisateur l'active. Rien n'en sort : Apple ne les
   compte donc pas comme « collectés ».
 - **Annonces « Un de moins »** : l'app lit une base publique CloudKit et, sur demande, y enregistre un abonnement.
   Elle n'envoie aucune donnée de l'utilisateur. CloudKit crée toutefois, pour chaque compte iCloud, un identifiant
   aléatoire propre à cette app, visible dans la console du développeur.
+- **« Tout savoir »** (depuis la 1.2.0) : au toucher du bouton seulement, l'app envoie le prénom affiché à
+  `combien.matge.com`, sans cookie ni identifiant. Le serveur répond et n'en garde rien (journal coupé dans
+  `nginx.conf`) : Apple ne compte pas comme « collecté » ce qui ne sert qu'à répondre. Un appel en erreur peut
+  rester, avec l'adresse IP, dans le journal du répartiteur placé devant.
 - **Progression et réglages** : dans `UserDefaults`, motif `CA92.1`.
 
 Apple demande de déclarer ce que l'éditeur collecte par CloudKit, sans trancher le cas de cet identifiant. Réponse
@@ -75,7 +80,7 @@ retenue, par prudence, et reprise dans `PrivacyInfo.xcprivacy` :
 | Associées à l'identité de l'utilisateur ? | Non |
 | Utilisées pour le suivi ? | Non |
 
-La politique de confidentialité en ligne doit décrire les contacts et les annonces **avant** la soumission.
+La politique de confidentialité en ligne doit décrire les contacts, les annonces et « Tout savoir » **avant** la soumission.
 
 ## Classification par âge
 
@@ -86,18 +91,22 @@ et d'années de décès de personnalités publiques. Résultat attendu : 4+.
 ## Notes pour la vérification
 
 ```
-L'app ne demande pas de compte. Les statistiques sont embarquées et se consultent hors ligne ; seules
-les annonces « Un de moins » utilisent le réseau, par CloudKit.
+L'app ne demande pas de compte. Les statistiques sont embarquées et se consultent hors ligne ; seuls
+les annonces « Un de moins » (CloudKit) et le bouton « Tout savoir » (serveur combien.matge.com) utilisent le réseau.
 
 Elle présente des statistiques par prénom, calculées à partir de données publiques françaises
 diffusées sous Licence Ouverte 2.0 (fichier des prénoms, estimations de population et fichier des
-personnes décédées de l'INSEE ; Répertoire national des élus du ministère de l'Intérieur). Les
+personnes décédées de l'Insee ; Répertoire national des élus du ministère de l'Intérieur). Les
 sources et la méthode sont rappelées en bas de chaque fiche.
 
 Les personnalités citées sont des personnalités publiques décédées, avec leurs années de naissance
 et de décès. L'app n'affiche aucune photo.
 
-Nouveau dans la version 1.1.0 : deux notifications facultatives, désactivées par défaut. Pour les
+Nouveau dans la version 1.2.0 : l'onglet « Duel » compare deux prénoms, la fiche est plus complète, et la carte
+« Tout savoir », en bas de la fiche, demande au serveur des totaux par prénom (communes, personnalités, personnages).
+Pour l'essayer : ouvrir la fiche « Marie », puis toucher « Tout savoir ».
+
+Depuis la version 1.1.0 : deux notifications facultatives, désactivées par défaut. Pour les
 essayer, toucher la cloche en haut de l'accueil.
 
 1. « Fêtes de vos contacts » : notification locale le jour de la fête. L'app lit seulement les prénoms
