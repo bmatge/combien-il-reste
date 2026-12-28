@@ -55,7 +55,7 @@ final class ProgressStore {
   }
 
   func consulted(_ stats: PrenomStats, rules: Rules) {
-    let statut = Rules.statusLabel(stats.statut)
+    let statut = stats.statutAffiche.map(Rules.statusLabel)
     let hasEgg = rules.easterEgg(prenom: stats.prenom, stats: stats) != nil
     update { $0.recordConsultation(prenom: stats.prenom, statut: statut, hasEgg: hasEgg) }
   }
