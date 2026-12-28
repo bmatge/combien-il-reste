@@ -7,7 +7,9 @@ petit écart, d'autant plus grand que le prénom est rare : il est retiré.
 
 import csv
 import io
+import json
 import math
+import sys
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -43,8 +45,8 @@ def lire(fichier: Path) -> dict[str, dict[tuple[int, str], int]]:
     return out
 
 
-def calculer(naissances: dict, nationales: dict[str, int]) -> list[Region]:
-    """`nationales` : total par prénom du fichier national, pour mesurer la couverture."""
+def repartition(naissances: dict) -> dict[int, dict[str, float]]:
+    """année → département → part des naissances du pays."""
     totaux: dict = defaultdict(int)
     par_an: dict = defaultdict(int)
     for cellules in naissances.values():
@@ -54,21 +56,42 @@ def calculer(naissances: dict, nationales: dict[str, int]) -> list[Region]:
     parts: dict = defaultdict(dict)
     for (annee, dep), n in totaux.items():
         parts[annee][dep] = n / par_an[annee]
+    return parts
 
+
+def comparer(cellules: dict, parts: dict) -> tuple[dict, dict]:
+    """Naissances d'un prénom par département : observées, et attendues s'il était réparti comme les autres."""
+    observe: dict = defaultdict(int)
+    annees: dict = defaultdict(int)
+    for (annee, dep), v in cellules.items():
+        observe[dep] += v
+        annees[annee] += v
+    attendu: dict = defaultdict(float)
+    for annee, v in annees.items():
+        for dep, part in parts[annee].items():
+            attendu[dep] += v * part
+    return observe, attendu
+
+
+def rapports(naissances: dict, prenoms: list[str]) -> dict[str, dict[str, float]]:
+    """Fréquence de chaque prénom dans chaque département, par rapport au pays : pour les questions du quiz."""
+    parts = repartition(naissances)
+    out = {}
+    for prenom in prenoms:
+        observe, attendu = comparer(naissances[prenom], parts)
+        out[prenom] = {d: round(observe[d] / e, 2) for d, e in attendu.items()}
+    return out
+
+
+def calculer(naissances: dict, nationales: dict[str, int]) -> list[Region]:
+    """`nationales` : total par prénom du fichier national, pour mesurer la couverture."""
+    parts = repartition(naissances)
     out = []
     for prenom, cellules in naissances.items():
         n = sum(cellules.values())
         if n < NAISSANCES_MIN or n < COUVERTURE_MIN * nationales.get(prenom, 0):
             continue
-        observe: dict = defaultdict(int)
-        annees: dict = defaultdict(int)
-        for (annee, dep), v in cellules.items():
-            observe[dep] += v
-            annees[annee] += v
-        attendu: dict = defaultdict(float)
-        for annee, v in annees.items():
-            for dep, part in parts[annee].items():
-                attendu[dep] += v * part
+        observe, attendu = comparer(cellules, parts)
         ecart = sum(abs(observe[d] - e) for d, e in attendu.items()) / 2 / n
         hasard = sum(math.sqrt(2 / math.pi * e) for e in attendu.values()) / 2 / n
         taux = max(0.0, (ecart - hasard) / (1 - hasard))
@@ -77,3 +100,8 @@ def calculer(naissances: dict, nationales: dict[str, int]) -> list[Region]:
             rapport, dep = max(phares)
             out.append(Region(prenom, round(taux * 100), dep, round(rapport, 1)))
     return out
+
+
+if __name__ == "__main__":
+    # python3 scripts/regions.py <zip départemental> PRENOM… → JSON
+    print(json.dumps(rapports(lire(Path(sys.argv[1])), sys.argv[2:])))

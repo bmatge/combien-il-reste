@@ -1,6 +1,6 @@
 import Foundation
 
-/// Date du jour vue par l'app : prénom du jour, défi et série.
+/// Date du jour vue par l'app : prénom et quiz du jour, série.
 /// En Debug, `-jour 2027-02-19` la fige, pour les captures d'écran et les tests.
 enum Horloge {
   static var now: Date {

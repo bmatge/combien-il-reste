@@ -31,7 +31,8 @@ sources Insee ──build_db.py──▶ data/prenoms.db ──build_app_db.js�
 combien-il-reste/
 ├── shared/                      # partagé entre le web et iOS
 │   ├── stats/                   # calcul (compute.js), lecture de stats.db (store.js), normalize
-│   ├── content.fr.json          # textes, seuils, easter eggs, listes du quiz, « Méthode »
+│   ├── content.fr.json          # textes, seuils, easter eggs, règles du quiz, « Méthode »
+│   ├── quiz.json                # questions du quiz et quiz du jour (npm run build:quiz)
 │   ├── fetes/                   # calendrier usuel, alias et autres dates (sources de fetes.json)
 │   ├── fetes.json               # fêtes embarquées dans l'app iOS (généré)
 │   ├── tokens.json              # couleurs (une seule palette)
@@ -66,7 +67,8 @@ combien-il-reste/
 | | Web | iOS |
 |---|---|---|
 | Statistiques | `data/stats.db` via `shared/stats/store.js` | `data/stats.db` via `CombienKit/StatsStore.swift` |
-| Textes, seuils, easter eggs, quiz | `shared/content.fr.json` | `shared/content.fr.json` |
+| Textes, seuils, easter eggs, règles du quiz | `shared/content.fr.json` | `shared/content.fr.json` |
+| Questions du quiz, quiz du jour | `shared/quiz.json` | `shared/quiz.json` |
 | Couleurs | `src/tokens.generated.css` / `.js` | `ios/CombienIlReste/Theme.generated.swift` |
 | Photos | `public/celebrites/` | non embarquées (initiales à la place) |
 | Tests | `npm test` | `swift test` (mêmes fixtures) |
@@ -320,7 +322,7 @@ open CombienIlReste.xcodeproj
 - **Tests** : `cd ios/CombienKit && swift test` (mêmes fixtures que le web), et le scheme `CombienIlReste` pour les tests d'interface.
 - **Liens profonds** : `combien://prenom/GERARD`, `combien://duel/KEVIN/GERARD`.
 - **Widget** « Prénom du jour » (petit et moyen) : lit `data/widget.json`.
-- **Jeu** : défi du jour (une estimation par jour, série de jours consécutifs), badges et record solo au quiz. Les règles sont dans `CombienKit/Progression.swift`, les badges et leurs seuils dans `shared/content.fr.json`. La progression reste sur l'appareil (UserDefaults).
+- **Jeu** : quiz du jour (un essai par jour, série de jours consécutifs), parties libres, badges et record. Le quiz du jour remplace le défi du jour de la 1.1, dont les séries et les badges sont conservés. Les règles sont dans `CombienKit/Progression.swift`, les badges et leurs seuils dans `shared/content.fr.json`. La progression reste sur l'appareil (UserDefaults).
 - **Fêtes des contacts** : une notification locale le jour J, désactivée par défaut. Prénoms et surnoms sont lus sur l'appareil et n'en sortent pas. Rapprochement et planification dans `CombienKit/Fetes.swift`. Une variante (Cathy) est annoncée comme fête « approchante » ; un prénom composé sans fête propre est à confirmer.
 - **Un de moins** : annonces de disparitions lues dans la base publique CloudKit de l'app, et notifiées par Apple aux abonnés (`App/AnnoncesModel.swift`). Désactivé par défaut ; l'abonnement demande un compte iCloud. Sans réseau, la dernière liste lue reste affichée.
 - **Présentation** : « Bienvenue » à la première installation, « Du nouveau » après une mise à jour depuis la 1.0, une seule fois (`Views/PresentationView.swift`).
@@ -333,10 +335,14 @@ Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleur
 
 ## Quiz
 
-Accessible via `/quiz`. Mode multijoueur avec 3 types de questions :
-1. **"Combien il en reste ?"** — estimation libre, scoring logarithmique (0-1000 pts)
-2. **"En quelle année est mort(e) X ?"** — QCM, données célébrités
-3. **"À quel âge est décédé(e) X ?"** — QCM, données célébrités
+`/quiz` sur le site, onglet « Quiz » dans l'app : mêmes questions, mêmes règles.
+
+- **Quiz du jour** : six questions identiques pour tout le monde, un seul essai, un résultat à partager (🟩🟥) qui ne dévoile rien. Une partie interrompue reprend où elle en était.
+- **Partie libre** : six questions au hasard, seul ou à plusieurs sur le même appareil. À plusieurs, les réponses restent cachées jusqu'à la dernière.
+- **Points** : 500, 1 000 puis 1 500 selon la difficulté, plus 100 par bonne réponse consécutive déjà acquise.
+- La progression reste sur l'appareil. Le site compte seulement les partages.
+
+Les questions sont préparées par `npm run build:quiz`, qui écrit `shared/quiz.json` à partir des données du site : seize thèmes (vivants, époque, régions, rues, prénoms jumeaux, origines, personnalités…). Le tirage est reproductible, mais **régénérer le fichier après une mise à jour des données change les quiz du jour à venir** : le site et l'app doivent alors être publiés avec le même fichier, sinon leurs quiz diffèrent. Lancer ensuite `npm run gen:fixtures`.
 
 ## Easter eggs
 

@@ -15,8 +15,8 @@ Les prénoms les plus rares ont une fiche plus courte.
 
 POUR JOUER
 • Le duel : deux prénoms, quatre manches, un verdict. Lequel survivra à l'autre ?
-• Le défi du jour : un prénom, une seule tentative pour estimer combien il en reste. Les jours consécutifs forment une série.
-• Le quiz, seul ou à plusieurs sur le même appareil.
+• Le quiz du jour : six questions, les mêmes pour tout le monde, un seul essai. Le résultat se partage sans dévoiler les réponses, et les jours consécutifs forment une série.
+• Les parties libres : seul ou à plusieurs sur le même appareil, avec une explication après chaque réponse.
 • Seize trophées à débloquer, dont quelques-uns bien cachés.
 • Un widget « Prénom du jour » pour l'écran d'accueil.
 

@@ -33,7 +33,7 @@ y joue le parcours `CombienIlResteUITests/StoreScreenshots`, puis le supprime.
 
 Ordre : fiche, duel, prénoms jumeaux, accueil, carte à partager, quiz, quotient de pouvoir, trophées, notifications,
 fêtes des contacts (carnet fictif). Le parcours fige la date au 19 février (`-jour 2027-02-19`) : le prénom du jour est
-Berthe, le défi porte sur Magali. `SORTIE=<dossier>` fait un essai sans remplacer les captures versionnées.
+Berthe, et le quiz du jour est toujours le même. `SORTIE=<dossier>` fait un essai sans remplacer les captures versionnées.
 
 ## Bannières
 
@@ -118,6 +118,6 @@ publique CloudKit de l'app, et Apple l'envoie aux abonnés. L'abonnement demande
 connecté à iCloud. Les annonces sont rédigées par l'éditeur seul ; les utilisateurs ne peuvent rien
 publier. Elles sont occasionnelles : il est normal de n'en recevoir aucune pendant la vérification.
 
-Pour essayer le reste : saisir « Gérard » dans la recherche, relever le défi du jour sur l'accueil, puis
-lancer une partie de quiz à un joueur.
+Pour essayer le reste : saisir « Gérard » dans la recherche, jouer le quiz du jour depuis l'accueil, puis
+lancer une partie libre dans l'onglet Quiz.
 ```

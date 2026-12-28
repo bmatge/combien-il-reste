@@ -304,25 +304,6 @@ final class SharedFixturesTests: XCTestCase {
     XCTAssertNil(rules.easterEgg(prenom: "X", stats: nil))
   }
 
-  // MARK: Quiz
-
-  struct ScoreCase: Decodable {
-    let guess: Int
-    let actual: Int
-    let score: Int
-    let label: Content.Tag
-  }
-
-  func testQuizScore() throws {
-    for c in try fixture("quiz_score.json", as: [ScoreCase].self) {
-      XCTAssertEqual(rules.score(guess: c.guess, actual: c.actual), c.score, "\(c.guess) / \(c.actual)")
-      XCTAssertEqual(rules.scoreLabel(c.score), c.label)
-    }
-    XCTAssertEqual(rules.score(guess: 100, actual: 100), 1000)
-    XCTAssertEqual(rules.score(guess: 0, actual: 100), 1)
-    XCTAssertEqual(rules.score(guess: 1000, actual: 100), 135)
-  }
-
   // MARK: Règles de présentation
 
   struct RulesFixture: Decodable {

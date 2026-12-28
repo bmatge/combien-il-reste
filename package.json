@@ -12,6 +12,7 @@
     "build:appdb": "node scripts/build_app_db.js",
     "build:fetes": "node scripts/build_fetes.js",
     "build:variantes": "node scripts/build_variantes.js",
+    "build:quiz": "node scripts/build_quiz.js",
     "gen:tokens": "node scripts/gen_tokens.js",
     "gen:fixtures": "node scripts/gen_fixtures.js",
     "usage": "node scripts/usage.js",

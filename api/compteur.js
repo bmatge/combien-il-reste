@@ -11,7 +11,7 @@ const DEFAUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'da
 
 export const EVENEMENTS = [
   'page_accueil', 'page_fiche', 'page_duel_choix', 'page_duel', 'page_quiz',
-  'partage_fiche', 'partage_duel', 'tout_savoir', 'app_store',
+  'partage_fiche', 'partage_duel', 'partage_quiz', 'tout_savoir', 'app_store',
 ]
 const TAILLE_MAX = Math.max(...EVENEMENTS.map((e) => e.length))
 

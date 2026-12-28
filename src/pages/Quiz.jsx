@@ -1,415 +1,334 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
-import { formatNumber, formatVivants } from '../utils/prenomUtils'
+import { useEffect, useRef, useState } from 'react'
+import Bouton from '../components/Bouton'
+import Carte from '../components/Carte'
 import Header from '../components/Header'
 import { compter } from '../utils/api'
-import { computeScore, scoreLabel } from '../utils/rules'
-import { TEXT } from '../utils/theme'
 import content, { fill } from '../utils/content'
-import { melanger, questionAge, questionAnnee, questionVivants } from './questions'
+import { dePrenom, formatNumber, nomAffiche } from '../utils/prenomUtils'
+import {
+  cleDuJour, ecrireProgression, joursFinis, lireProgression, quizDuJour, quizLibre, scorer, serieEnCours, textePartage, verdict,
+} from '../utils/quiz'
 
-const API_BASE = '/api/prenom'
 const Q = content.quiz
 const T = Q.textes
-const ROUNDS = Q.rounds
-const SCORE_MAX = Q.score_max
+const LIEN = `${window.location.origin}/quiz`
+const MEDAILLES = ['🥇', '🥈', '🥉']
 
-// ─── Components ─────────────────────────────────────
+// Chargées à la demande : inutiles sur les autres pages
+const chargerQuestions = () => import('../../shared/quiz.json').then((m) => m.default)
 
-function SetupScreen({ onStart }) {
-  const [names, setNames] = useState(['', ''])
-  const inputRef = useRef(null)
+function BoutonPartage({ resultat, jour }) {
+  const [copie, setCopie] = useState(false)
+  async function partager() {
+    const text = textePartage(resultat, jour)
+    try {
+      if (navigator.share) await navigator.share({ text, url: LIEN })
+      else {
+        await navigator.clipboard.writeText(`${text}\n${LIEN}`)
+        setCopie(true)
+      }
+      compter('partage_quiz')
+    } catch {
+      // Partage annulé
+    }
+  }
+  return <Bouton onClick={partager}><span aria-live="polite">{copie ? T.copie : T.partager}</span></Bouton>
+}
 
-  useEffect(() => { inputRef.current?.focus() }, [])
-
-  const addPlayer = () => setNames([...names, ''])
-  const removePlayer = (i) => setNames(names.filter((_, idx) => idx !== i))
-  const update = (i, val) => { const c = [...names]; c[i] = val; setNames(c) }
-  const validNames = names.filter((n) => n.trim().length > 0)
-  const canStart = validNames.length >= 1
-
+/** Une case par question : verte si la réponse est juste. */
+function Grille({ detail, restantes = 0 }) {
   return (
-    <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-md mx-auto">
-      <h2 className="text-2xl font-bold text-noir mb-1">{T.qui_joue}</h2>
-      <p className="text-gris text-sm mb-6">{T.consigne}</p>
-      <div className="space-y-3">
-        {names.map((name, i) => (
+    <div className="flex gap-1.5" aria-hidden="true">
+      {detail.map((d, i) => <span key={i} className={`h-2.5 flex-1 rounded-full ${d.juste ? 'bg-vert' : 'bg-rouge'}`} />)}
+      {Array.from({ length: restantes }, (_, i) => <span key={`r${i}`} className="h-2.5 flex-1 rounded-full bg-gris-clair" />)}
+    </div>
+  )
+}
+
+function CarteDuJour({ donnees, progression, aujourdhui, onJouer }) {
+  const reponses = progression.jours[aujourdhui] ?? []
+  const serie = serieEnCours(joursFinis(progression), aujourdhui)
+  const fini = reponses.length >= Q.rounds
+  const resultat = fini && donnees ? scorer(quizDuJour(donnees, aujourdhui), reponses) : null
+  return (
+    <Carte>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-2xl font-black text-noir">{T.jour_titre}</h2>
+        {serie > 0 && (
+          <span className="bg-orange-clair text-orange text-xs font-semibold px-3 py-1 rounded-full">
+            🔥 {serie === 1 ? T.serie_un : fill(T.serie, { n: serie })}
+          </span>
+        )}
+      </div>
+      {resultat ? (
+        <>
+          <Grille detail={resultat.detail} />
+          <p className="text-noir font-bold">
+            {fill(T.partage_score, { ...resultat, total: Q.rounds, points: formatNumber(resultat.points) })}
+          </p>
+          <p className="text-sm text-gris">{T.jour_revenir}</p>
+          <BoutonPartage resultat={resultat} jour={aujourdhui} />
+        </>
+      ) : !fini && (
+        <>
+          <p className="text-sm text-gris">{fill(T.jour_detail, { total: Q.rounds })}</p>
+          <Bouton onClick={onJouer}>{reponses.length ? T.jour_reprendre : T.jour_jouer}</Bouton>
+        </>
+      )}
+    </Carte>
+  )
+}
+
+function CarteLibre({ noms, setNoms, record, onJouer }) {
+  const plusieurs = noms.length > 1
+  const changer = (i, nom) => setNoms(noms.map((n, k) => (k === i ? nom : n)))
+  const lien = 'min-h-11 text-sm font-semibold text-bleu hover:underline cursor-pointer'
+  return (
+    <Carte>
+      <h2 className="text-xl font-extrabold text-noir">{T.libre_titre}</h2>
+      <p className="text-sm text-gris">{plusieurs ? T.consigne : fill(T.libre_detail, { total: Q.rounds })}</p>
+      <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); onJouer() }}>
+        {plusieurs && noms.map((nom, i) => (
           <div key={i} className="flex gap-2">
             <input
-              ref={i === 0 ? inputRef : null}
-              type="text"
-              value={name}
-              onChange={(e) => update(i, e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && canStart && onStart(validNames)}
-              placeholder={fill(T.joueur, { n: i + 1 })}
-              className="flex-1 px-4 py-2 rounded-xl border border-gris-clair bg-creme text-noir focus:outline-none focus:ring-2 focus:ring-bleu"
+              type="text" value={nom} maxLength={20} autoComplete="off"
+              onChange={(e) => changer(i, e.target.value)}
+              aria-label={fill(T.joueur, { n: i + 1 })} placeholder={fill(T.joueur, { n: i + 1 })}
+              className="flex-1 min-w-0 px-4 min-h-11 rounded-xl border border-gris-clair bg-creme text-noir focus:outline-none focus:ring-2 focus:ring-bleu"
             />
-            {names.length > 1 && (
-              <button onClick={() => removePlayer(i)} className="px-3 text-gris hover:text-rouge transition-colors cursor-pointer">✕</button>
-            )}
+            <button
+              type="button" onClick={() => setNoms(noms.filter((_, k) => k !== i))} aria-label={fill(T.retirer, { n: i + 1 })}
+              className="w-11 text-gris hover:text-rouge cursor-pointer"
+            >✕</button>
           </div>
         ))}
-      </div>
-      <button onClick={addPlayer} className="mt-3 text-sm text-bleu hover:underline cursor-pointer">{T.ajouter}</button>
-      <button
-        onClick={() => canStart && onStart(validNames)}
-        disabled={!canStart}
-        className="mt-6 w-full py-3 bg-noir text-white font-bold rounded-2xl hover:bg-noir/90 disabled:opacity-40 transition-all cursor-pointer"
-      >
-        {T.demarrer}
+        {plusieurs && <button type="button" className={`${lien} self-start`} onClick={() => setNoms([...noms, ''])}>{T.ajouter}</button>}
+        <Bouton type="submit" plein={plusieurs}>{T.jouer}</Bouton>
+      </form>
+      <button type="button" className={lien} onClick={() => setNoms(plusieurs ? [''] : ['', ''])}>
+        {plusieurs ? T.seul : T.a_plusieurs}
       </button>
-    </div>
+      {record > 0 && <p className="text-center text-xs text-gris">🏆 {fill(T.record, { score: formatNumber(record) })}</p>}
+    </Carte>
   )
 }
 
-function EstimateRound({ question, round, total, players, onSubmit }) {
-  const [guesses, setGuesses] = useState(() => players.map(() => ''))
-  const [currentPlayer, setCurrentPlayer] = useState(0)
-  const [submitted, setSubmitted] = useState([])
-  const inputRef = useRef(null)
-  useEffect(() => { inputRef.current?.focus() }, [currentPlayer])
+function Question({ partie, onRepondre, onSuite, onQuitter }) {
+  const { joueurs, questions, reponses, manche } = partie
+  const q = questions[manche]
+  const revelee = reponses.every((r) => r.length > manche)
+  const joueur = reponses.findIndex((r) => r.length <= manche)
+  const seul = joueurs.length === 1
+  const scores = reponses.map((r) => scorer(questions, r))
+  const titre = useRef(null)
+  const suite = useRef(null)
 
-  const handleSubmitGuess = () => {
-    const val = parseInt(guesses[currentPlayer], 10)
-    if (isNaN(val) || val < 0) return
-    const newSubmitted = [...submitted, { player: currentPlayer, guess: val }]
-    setSubmitted(newSubmitted)
-    if (newSubmitted.length === players.length) {
-      const results = players.map((_, i) => {
-        const g = newSubmitted.find((s) => s.player === i).guess
-        return { guess: g, score: computeScore(g, question.actual) }
-      })
-      onSubmit(results)
-    } else {
-      setCurrentPlayer(currentPlayer + 1)
-    }
+  // Le clavier et les lecteurs d'écran suivent la partie
+  useEffect(() => { titre.current?.focus() }, [manche])
+  useEffect(() => { if (revelee) suite.current?.focus() }, [revelee])
+
+  const style = (i) => {
+    if (!revelee) return 'bg-white border-gris-clair hover:border-bleu cursor-pointer'
+    if (i === q.bonne) return 'bg-vert-clair border-vert text-vert'
+    if (seul && reponses[0][manche] === i) return 'bg-rouge-clair border-rouge text-rouge'
+    return 'bg-white border-gris-clair opacity-50'
   }
 
   return (
-    <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-lg mx-auto">
-      <div className="flex justify-between items-center mb-6">
-        <span className="text-sm text-gris font-medium">{fill(T.round, { n: round, total })}</span>
-        <span className="text-xs text-gris bg-gris-clair px-3 py-1 rounded-full">{players.length} joueur{players.length > 1 ? 's' : ''}</span>
+    <Carte>
+      <Grille detail={seul ? scores[0].detail : []} restantes={seul ? questions.length - reponses[0].length : questions.length - manche} />
+      <div className="flex justify-between text-sm text-gris font-medium">
+        <span>{fill(T.round, { n: manche + 1, total: questions.length })}</span>
+        <span>{fill(T.valeur, { n: formatNumber(Q.points[q.niveau - 1]) })}</span>
       </div>
-      <div className="text-center mb-8">
-        <h2 className="text-xl font-bold text-noir">{question.question}</h2>
+      {q.image && <img src={`/celebrites/${q.image}`} alt="" className="w-24 h-24 rounded-full object-cover mx-auto bg-gris-clair" />}
+      <h2 ref={titre} tabIndex={-1} className="text-xl font-bold text-noir text-center outline-none">{q.texte}</h2>
+      {!seul && !revelee && (
+        <p className="self-center bg-bleu-clair text-bleu font-bold px-4 py-1 rounded-full text-sm" aria-live="polite">
+          {fill(T.au_tour_de, { joueur: joueurs[joueur] })}
+        </p>
+      )}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {q.choix.map((choix, i) => (
+          <button
+            key={choix} type="button" disabled={revelee} onClick={() => onRepondre(joueur, i)}
+            className={`min-h-14 px-4 py-2 rounded-2xl border-2 font-semibold text-base leading-snug transition-colors ${style(i)}`}
+          >
+            {choix}
+          </button>
+        ))}
       </div>
-      <div className="space-y-4">
-        <div className="text-center">
-          <span className="inline-block bg-bleu-clair text-bleu font-bold px-4 py-1 rounded-full text-sm">
-            {fill(T.au_tour_de, { joueur: players[currentPlayer] })}
-          </span>
-        </div>
-        {submitted.length > 0 && (
-          <div className="text-center text-sm text-gris">
-            {submitted.map((s) => (<span key={s.player} className="inline-block mr-2">{players[s.player]} ✓</span>))}
+      {revelee && (
+        <div className="flex flex-col gap-3.5">
+          <div aria-live="polite" className="flex flex-col gap-2">
+            {seul ? <Verdict {...scores[0].detail[manche]} /> : joueurs.map((nom, k) => {
+              const { juste, points } = scores[k].detail[manche]
+              return (
+                <div key={k} className={`flex items-center justify-between gap-3 px-3 py-2 rounded-xl ${juste ? 'bg-vert-clair' : 'bg-gris-clair'}`}>
+                  <span className="min-w-0">
+                    <span className="font-bold text-noir">{nom}</span>{' '}
+                    <span className="text-sm text-gris">{juste ? '✓' : '✗'} {q.choix[reponses[k][manche]]}</span>
+                  </span>
+                  <span className="font-black tabular-nums text-noir whitespace-nowrap">{juste ? `+${formatNumber(points)}` : '0'}</span>
+                </div>
+              )
+            })}
+            <p className="text-sm text-noir leading-relaxed">{q.anecdote}</p>
           </div>
-        )}
-        <div className="flex gap-2">
-          <input
-            ref={inputRef}
-            type="number"
-            min="0"
-            value={guesses[currentPlayer]}
-            onChange={(e) => { const c = [...guesses]; c[currentPlayer] = e.target.value; setGuesses(c) }}
-            onKeyDown={(e) => e.key === 'Enter' && handleSubmitGuess()}
-            placeholder={T.estimation}
-            className="flex-1 min-w-0 px-4 py-3 rounded-xl border border-gris-clair bg-creme text-noir text-lg font-bold text-center focus:outline-none focus:ring-2 focus:ring-bleu [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-          />
-          <button onClick={handleSubmitGuess} className="px-6 py-3 bg-noir text-white font-bold rounded-xl hover:bg-noir/90 transition-all cursor-pointer">OK</button>
+          {q.prenom && (
+            // Nouvel onglet : la partie reste ouverte
+            <a href={`/prenom/${encodeURIComponent(q.prenom)}`} target="_blank" rel="noreferrer" className="text-sm font-semibold text-bleu hover:underline">
+              {fill(T.voir_fiche, { de_prenom: dePrenom(nomAffiche(q.prenom)) })} ↗
+            </a>
+          )}
+          <button
+            ref={suite} type="button" onClick={onSuite}
+            className="min-h-12 px-5 rounded-full text-base font-bold bg-noir text-white hover:bg-noir/85 cursor-pointer"
+          >
+            {manche + 1 < questions.length ? T.suivante : T.voir_resultat}
+          </button>
         </div>
-      </div>
-    </div>
+      )}
+      {!seul && (
+        <div className="flex flex-wrap justify-center gap-2 text-sm">
+          {joueurs.map((nom, k) => (
+            // Pendant la question, le score affiché ne doit pas trahir une réponse
+            <span key={k} className="px-3 py-1 rounded-full border border-gris-clair">
+              <span className="font-medium text-noir">{nom}</span>{' '}
+              <span className="text-gris">{formatNumber(scorer(questions, reponses[k].slice(0, revelee ? manche + 1 : manche)).points)}</span>
+            </span>
+          ))}
+        </div>
+      )}
+      <button type="button" onClick={onQuitter} className="min-h-11 text-sm text-gris hover:underline cursor-pointer">{T.quitter}</button>
+    </Carte>
   )
 }
 
-function QCMRound({ question, round, total, players, onSubmit }) {
-  const [answers, setAnswers] = useState(() => players.map(() => null))
-  const [currentPlayer, setCurrentPlayer] = useState(0)
-  const [submitted, setSubmitted] = useState([])
-
-  const handleAnswer = (choice) => {
-    const newAnswers = [...answers]
-    newAnswers[currentPlayer] = choice
-    setAnswers(newAnswers)
-    const newSubmitted = [...submitted, { player: currentPlayer, choice }]
-    setSubmitted(newSubmitted)
-
-    if (newSubmitted.length === players.length) {
-      const results = players.map((_, i) => {
-        const c = newSubmitted.find((s) => s.player === i).choice
-        return { guess: c, score: c === question.correct ? SCORE_MAX : 0 }
-      })
-      onSubmit(results)
-    } else {
-      setCurrentPlayer(currentPlayer + 1)
-    }
-  }
-
-  const allDone = submitted.length === players.length
-
+function Verdict({ juste, bonus, points }) {
   return (
-    <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-lg mx-auto">
-      <div className="flex justify-between items-center mb-6">
-        <span className="text-sm text-gris font-medium">{fill(T.round, { n: round, total })}</span>
-      </div>
-      {question.image && (
-        <div className="flex justify-center mb-4">
-          <img src={question.image} alt="" className="w-24 h-24 rounded-full object-cover bg-gris-clair" />
-        </div>
-      )}
-      <h2 className="text-xl font-bold text-noir text-center mb-1">{question.question}</h2>
-      {question.subtitle && <p className="text-sm text-gris text-center mb-4">{question.subtitle}</p>}
-
-      {!allDone && (
-        <div className="text-center mb-4">
-          <span className="inline-block bg-bleu-clair text-bleu font-bold px-4 py-1 rounded-full text-sm">
-            {fill(T.au_tour_de, { joueur: players[currentPlayer] })}
-          </span>
-        </div>
-      )}
-
-      <div className="grid grid-cols-2 gap-3 mt-4">
-        {question.choices.map((choice) => {
-          let bg = 'bg-white border-gris-clair hover:border-bleu cursor-pointer'
-          if (allDone) {
-            if (choice === question.correct) bg = 'bg-vert-clair border-vert text-vert'
-            else bg = 'bg-white border-gris-clair opacity-50'
-          }
-          return (
-            <button
-              key={choice}
-              onClick={() => !allDone && handleAnswer(choice)}
-              disabled={allDone}
-              className={`px-4 py-3 rounded-xl border-2 font-semibold text-lg transition-all ${bg}`}
-            >
-              {question.format(choice)}
-            </button>
-          )
-        })}
-      </div>
-    </div>
+    <p className={`font-extrabold ${juste ? 'text-vert' : 'text-rouge'}`}>
+      {juste ? T.juste : T.faux}
+      {juste && <span className="font-semibold text-sm"> {fill(bonus ? T.gain_serie : T.gain, { n: formatNumber(points), bonus: formatNumber(bonus) })}</span>}
+    </p>
   )
 }
 
-function RevealScreen({ question, players, results, onNext, isLast }) {
-  const best = Math.max(...results.map((r) => r.score))
-
+function Fin({ partie, nouveauRecord, onRejouer, onRetour }) {
+  const { joueurs, questions, reponses, jour } = partie
+  const resultats = reponses.map((r) => scorer(questions, r))
+  const [premier] = resultats
+  const total = questions.length
   return (
-    <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-lg mx-auto">
-      <div className="text-center mb-6">
-        {question.type === 'estimate' && (
-          <>
-            <h2 className="text-2xl font-black text-noir">{question.prenom}</h2>
-            <div className="mt-3 inline-block bg-noir text-white rounded-2xl px-6 py-3">
-              <span className="text-3xl font-black tabular-nums">{formatVivants(question.actual)}</span>
-              <span className="block text-xs opacity-70 mt-1">{T.en_vie}</span>
-            </div>
-          </>
-        )}
-        {question.type === 'qcm' && (
-          <>
-            {question.image && <img src={question.image} alt="" className="w-20 h-20 rounded-full object-cover mx-auto mb-3 bg-gris-clair" />}
-            <p className="text-sm text-gris">{question.explanation}</p>
-          </>
-        )}
-      </div>
-
-      <div className="space-y-3">
-        {players.map((name, i) => {
-          const { guess, score } = results[i]
-          const label = scoreLabel(score)
-          const isBest = score === best && players.length > 1
-          return (
-            <div key={i} className={`flex items-center justify-between p-3 rounded-xl ${isBest ? 'bg-vert-clair border border-vert/30' : 'bg-gris-clair'}`}>
-              <div>
-                <span className="font-bold text-noir">{name}{isBest && ' 👑'}</span>
-                <span className="text-gris text-sm ml-2">
-                  {question.type === 'estimate' ? fill(T.a_dit, { estimation: formatNumber(guess) }) : score === SCORE_MAX ? '✓' : '✗'}
+    <Carte className="text-center">
+      {joueurs.length === 1 ? (
+        <>
+          <h2 className="text-sm font-bold text-gris">{jour ? T.jour_titre : T.resultat}</h2>
+          <p className="text-5xl font-black text-noir">{fill(T.bilan, { justes: premier.justes, total })}</p>
+          <p className="text-lg font-bold text-noir">{verdict(premier.justes)}</p>
+          <Grille detail={premier.detail} />
+          <p className="text-gris tabular-nums">{fill(T.total, { n: formatNumber(premier.points) })}</p>
+          {nouveauRecord && <p className="self-center bg-ambre-clair text-ambre font-bold text-sm px-4 py-1 rounded-full">🏆 {T.nouveau_record}</p>}
+          {jour && <p className="text-sm text-gris">{T.jour_revenir}</p>}
+          <BoutonPartage resultat={premier} jour={jour} />
+        </>
+      ) : (
+        <>
+          <h2 className="text-3xl font-black text-noir">{T.classement}</h2>
+          {joueurs.map((nom, k) => ({ nom, k, ...resultats[k] })).sort((a, b) => b.points - a.points).map((j, i, tous) => {
+            const rang = tous.findIndex((x) => x.points === j.points) // ex æquo : même médaille
+            return (
+              <div key={j.k} className={`flex items-center justify-between gap-3 p-4 rounded-xl ${rang === 0 ? 'bg-vert-clair' : 'bg-gris-clair'}`}>
+                <span className="font-bold text-noir min-w-0">{MEDAILLES[rang] ?? `${rang + 1}.`} {j.nom}</span>
+                <span className="text-right whitespace-nowrap">
+                  <span className="font-black text-xl text-noir tabular-nums">{formatNumber(j.points)}</span>
+                  <span className="block text-xs text-gris">{fill(T.bilan, { justes: j.justes, total })}</span>
                 </span>
               </div>
-              <div className="text-right">
-                <span className="font-black text-lg text-noir">{score}</span>
-                <span className={`block text-xs font-medium ${TEXT[label.couleur]}`}>{label.text}</span>
-              </div>
-            </div>
-          )
-        })}
-      </div>
-
-      <button onClick={onNext} className="mt-6 w-full py-3 bg-noir text-white font-bold rounded-2xl hover:bg-noir/90 transition-all cursor-pointer">
-        {isLast ? T.voir_classement : T.suivante}
-      </button>
-    </div>
+            )
+          })}
+        </>
+      )}
+      {!jour && <Bouton plein={joueurs.length > 1} onClick={onRejouer}>{T.rejouer}</Bouton>}
+      <button type="button" onClick={onRetour} className="min-h-11 text-sm font-semibold text-bleu hover:underline cursor-pointer">{T.retour}</button>
+    </Carte>
   )
 }
-
-function FinalScreen({ rounds, players, scores, onRestart }) {
-  const ranked = players.map((name, i) => ({ name, score: scores[i] })).sort((a, b) => b.score - a.score)
-  const medals = ['🥇', '🥈', '🥉']
-
-  return (
-    <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-md mx-auto text-center">
-      <h2 className="text-3xl font-black text-noir mb-2">{T.classement}</h2>
-      <p className="text-gris text-sm mb-8">{fill(T.bilan, { rounds, max: formatNumber(rounds * SCORE_MAX) })}</p>
-      <div className="space-y-3">
-        {ranked.map((p, i) => (
-          <div key={p.name} className={`flex items-center justify-between p-4 rounded-xl ${i === 0 ? 'bg-vert-clair border border-vert/30' : 'bg-gris-clair'}`}>
-            <span className="text-lg"><span className="mr-2">{medals[i] || `${i + 1}.`}</span><span className="font-bold text-noir">{p.name}</span></span>
-            <span className="font-black text-xl text-noir tabular-nums">{formatNumber(p.score)}</span>
-          </div>
-        ))}
-      </div>
-      <button onClick={onRestart} className="mt-8 w-full py-3 bg-noir text-white font-bold rounded-2xl hover:bg-noir/90 transition-all cursor-pointer">{T.rejouer}</button>
-    </div>
-  )
-}
-
-// ─── Main Quiz ─────────────────────────────────────
 
 export default function Quiz() {
-  useEffect(() => compter('page_quiz'), [])
-  const [loading, setLoading] = useState(false)
-  const [phase, setPhase] = useState('setup')
-  const [players, setPlayers] = useState([])
-  const [scores, setScores] = useState([])
-  const [questions, setQuestions] = useState([])
-  const [round, setRound] = useState(0)
-  const [roundResults, setRoundResults] = useState(null)
+  const [donnees, setDonnees] = useState(null)
   const [panne, setPanne] = useState(false)
+  const [progression, setProgression] = useState(lireProgression)
+  const [noms, setNoms] = useState([''])
+  const [partie, setPartie] = useState(null)
+  const [nouveauRecord, setNouveauRecord] = useState(false)
+  const aujourdhui = cleDuJour()
 
-  const buildQuestions = useCallback(async () => {
-    setLoading(true)
+  useEffect(() => compter('page_quiz'), [])
+  useEffect(() => { chargerQuestions().then(setDonnees, () => {}) }, [])
 
-    // Helper: fetch a prenom and build an estimate question
-    async function fetchEstimate(prenom) {
-      try {
-        const res = await fetch(`${API_BASE}?q=${prenom}`)
-        if (!res.ok) return null
-        const data = await res.json()
-        if (data.vivants > Q.vivants_min) return { q: questionVivants(data), data }
-      } catch { /* skip */ }
-      return null
-    }
-
-    // 1. Pick 3 communs
-    const communs = []
-    for (const p of melanger(Q.prenoms_communs)) {
-      if (communs.length >= Q.nb_communs) break
-      const r = await fetchEstimate(p)
-      if (r) communs.push(r)
-    }
-
-    // 2. Pick 2 rares
-    const rares = []
-    for (const p of melanger(Q.prenoms_rares)) {
-      if (rares.length >= Q.nb_rares) break
-      const r = await fetchEstimate(p)
-      if (r) rares.push(r)
-    }
-
-    // 3. Pick 1 celebrity death question from any fetched data
-    let celebQ = null
-    const allData = [...communs, ...rares]
-    for (const { data } of melanger(allData)) {
-      if (!data.celebrites?.length) continue
-      const celeb = data.celebrites[Math.floor(Math.random() * data.celebrites.length)]
-      if (celeb.annee_deces && celeb.age_deces) {
-        celebQ = Math.random() > 0.5 ? questionAnnee(celeb) : questionAge(celeb)
-        break
-      }
-    }
-
-    // Assemble: 2 rares + 3 communs + 1 celeb, shuffled
-    const qs = [
-      ...rares.map((r) => r.q),
-      ...communs.map((r) => r.q),
-      ...(celebQ ? [celebQ] : []),
-    ]
-
-    setLoading(false)
-    return melanger(qs).slice(0, ROUNDS)
-  }, [])
-
-  const startGame = async (playerNames) => {
-    const qs = await buildQuestions()
-    setPanne(qs.length === 0)
-    if (qs.length === 0) return
-    setPlayers(playerNames)
-    setScores(playerNames.map(() => 0))
-    setQuestions(qs)
-    setRound(0)
-    setRoundResults(null)
-    setPhase('round')
+  function memoriser(suite) {
+    setProgression(suite)
+    ecrireProgression(suite)
   }
 
-  const handleRoundSubmit = (results) => {
-    setRoundResults(results)
-    setScores((prev) => prev.map((s, i) => s + results[i].score))
-    setPhase('reveal')
-  }
-
-  const nextRound = () => {
-    if (round + 1 >= questions.length) {
-      setPhase('final')
-    } else {
-      setRound(round + 1)
-      setRoundResults(null)
-      setPhase('round')
+  async function commencer(jour) {
+    let d = donnees
+    try {
+      d ??= await chargerQuestions()
+    } catch {
+      setPanne(true)
+      return
     }
+    setDonnees(d)
+    setPanne(false)
+    setNouveauRecord(false)
+    // Un quiz du jour interrompu reprend où il en était
+    const dejaDites = jour ? progression.jours[jour] ?? [] : []
+    setPartie({
+      jour,
+      joueurs: jour ? [''] : noms.map((n, i) => n.trim() || fill(T.joueur, { n: i + 1 })),
+      questions: jour ? quizDuJour(d, jour) : quizLibre(d),
+      reponses: jour ? [dejaDites] : noms.map(() => []),
+      manche: dejaDites.length,
+      finie: false,
+    })
   }
 
-  const restart = () => {
-    setPhase('setup')
-    setPlayers([])
-    setScores([])
-    setQuestions([])
-    setRound(0)
-    setRoundResults(null)
+  function repondre(joueur, choix) {
+    const reponses = partie.reponses.map((r, k) => (k === joueur ? [...r, choix] : r))
+    setPartie({ ...partie, reponses })
+    if (partie.jour) memoriser({ ...progression, jours: { ...progression.jours, [partie.jour]: reponses[0] } })
   }
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-creme flex items-center justify-center">
-        <p className="text-gris text-lg animate-pulse">{T.preparation}</p>
-      </div>
-    )
+  function suite() {
+    if (partie.manche + 1 < partie.questions.length) {
+      setPartie({ ...partie, manche: partie.manche + 1 })
+      return
+    }
+    const { points } = scorer(partie.questions, partie.reponses[0])
+    if (!partie.jour && partie.joueurs.length === 1 && points > progression.record) {
+      setNouveauRecord(true)
+      memoriser({ ...progression, record: points })
+    }
+    setPartie({ ...partie, finie: true })
   }
 
-  const q = questions[round]
+  const quitter = () => setPartie(null)
 
   return (
     <div className="min-h-screen bg-creme">
       <Header />
-      <main className="max-w-2xl mx-auto px-4 pb-16">
-        {phase === 'setup' && <SetupScreen onStart={startGame} />}
-        {phase === 'setup' && panne && <p role="alert" className="mt-4 text-center text-sm text-rouge">{content.app.indisponible}</p>}
-
-        {phase === 'round' && q?.type === 'estimate' && (
-          <EstimateRound key={round} question={q} round={round + 1} total={questions.length} players={players} onSubmit={handleRoundSubmit} />
+      <main className="max-w-lg mx-auto px-4 pb-16 flex flex-col gap-4">
+        {!partie && (
+          <>
+            <CarteDuJour donnees={donnees} progression={progression} aujourdhui={aujourdhui} onJouer={() => commencer(aujourdhui)} />
+            <CarteLibre noms={noms} setNoms={setNoms} record={progression.record} onJouer={() => commencer(null)} />
+            {panne && <p role="alert" className="text-center text-sm text-rouge">{content.app.indisponible}</p>}
+          </>
         )}
-
-        {phase === 'round' && q?.type === 'qcm' && (
-          <QCMRound key={round} question={q} round={round + 1} total={questions.length} players={players} onSubmit={handleRoundSubmit} />
-        )}
-
-        {phase === 'reveal' && q && roundResults && (
-          <RevealScreen question={q} players={players} results={roundResults} onNext={nextRound} isLast={round + 1 >= questions.length} />
-        )}
-
-        {phase === 'final' && (
-          <FinalScreen rounds={questions.length} players={players} scores={scores} onRestart={restart} />
-        )}
-
-        {(phase === 'round' || phase === 'reveal') && players.length > 1 && (
-          <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm">
-            {players.map((name, i) => (
-              <span key={i} className="bg-white px-3 py-1 rounded-full border border-gris-clair">
-                <span className="font-medium text-noir">{name}</span>
-                <span className="text-gris ml-1">{formatNumber(scores[i])} pts</span>
-              </span>
-            ))}
-          </div>
-        )}
+        {partie && !partie.finie && <Question partie={partie} onRepondre={repondre} onSuite={suite} onQuitter={quitter} />}
+        {partie?.finie && <Fin partie={partie} nouveauRecord={nouveauRecord} onRejouer={() => commencer(null)} onRetour={quitter} />}
       </main>
     </div>
   )

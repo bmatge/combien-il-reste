@@ -60,11 +60,12 @@ final class ProgressStore {
     update { $0.recordConsultation(prenom: stats.prenom, statut: statut, hasEgg: hasEgg) }
   }
 
-  func defiPlayed(_ result: DefiResult) {
-    update { $0.recordDefi(result, on: Horloge.now) }
+  /// `justes` : nil tant que le quiz n'est pas terminé.
+  func quizDuJour(_ reponses: [Int], justes: Int?, on jour: Date) {
+    update { $0.recordQuizDuJour(reponses, justes: justes, on: jour) }
   }
 
-  /// Renvoie vrai si c'est un nouveau record solo.
+  /// Renvoie vrai si c'est un nouveau record en partie libre.
   func quizFinished(score: Int, players: Int) -> Bool {
     var isRecord = false
     update { isRecord = $0.recordQuiz(score: score, players: players) }

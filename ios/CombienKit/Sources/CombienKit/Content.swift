@@ -19,7 +19,6 @@ public struct Content: Decodable, Sendable {
   public let partage: Partage
   public let quiz: QuizContent
   public let accueil: Accueil
-  public let defi: Defi
   public let progres: Progres
   public let badges: [Badge]
   public let notifications: Notifications
@@ -250,34 +249,31 @@ public struct Content: Decodable, Sendable {
   // MARK: Quiz
 
   public struct QuizContent: Decodable, Sendable {
-    public let rounds, scoreMax, nbCommuns, nbRares, nbCelebrites, vivantsMin, ecartAnneeMax: Int
-    public let prenomsCommuns, prenomsRares: [String]
-    public let paliersScore: [PalierScore]
-    public let scoreDefaut: Tag
+    public let rounds, bonusSerie: Int
+    /// Points d'une bonne réponse, par niveau.
+    public let points: [Int]
+    public let verdicts: [Verdict]
     public let textes: Textes
 
-    public struct PalierScore: Decodable, Sendable {
-      public let gte: Int
-      public let text, couleur: String
+    public struct Verdict: Decodable, Sendable {
+      public let min: Int
+      public let text: String
     }
     public struct Textes: Decodable, Sendable {
-      public let quiJoue, consigne, joueur, ajouter, demarrer, preparation, round, auTourDe: String
-      public let estimation, questionCombien, questionCombienDe, questionAnnee, explicationAnnee: String
-      public let questionAge, explicationAge, enVie, aDit: String
-      public let suivante, voirClassement, classement, bilan, rejouer: String
-      public let record, nouveauRecord: String
+      public let jourTitre, jourDetail, jourJouer, jourReprendre, jourRevenir, serieUn: String
+      public let serie, libreTitre, libreDetail, jouer, aPlusieurs, seul: String
+      public let consigne, joueur, ajouter, retirer, preparation, round: String
+      public let valeur, auTourDe, juste, faux, gain, gainSerie: String
+      public let voirFiche, suivante, voirResultat, quitter, classement, bilan: String
+      public let total, rejouer, retour, record, nouveauRecord, partager: String
+      public let partageJour, partageLibre, partageScore: String
     }
   }
 
-  // MARK: Accueil, défi du jour, trophées (app iOS)
+  // MARK: Accueil, trophées (app iOS)
 
   public struct Accueil: Decodable, Sendable {
     public let prenomDuJour, recents, essayer, hasard: String
-  }
-
-  public struct Defi: Decodable, Sendable {
-    public let titre, question, questionDe, consigne, placeholder, valider, jouer: String
-    public let resultat, points, revenir, voirFiche, serieUn, serie: String
   }
 
   public struct Progres: Decodable, Sendable {
@@ -290,7 +286,7 @@ public struct Content: Decodable, Sendable {
     /// Nom de symbole SF.
     public let icone: String
     public let titre, description: String
-    /// consultes | statut | statuts | eggs | defis | serie | defi_score | quiz_record
+    /// consultes | statut | statuts | eggs | defis | serie | sans_faute | quiz_record
     public let type: String
     public let seuil: Int?
     public let valeur: String?

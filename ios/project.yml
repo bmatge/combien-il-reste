@@ -38,6 +38,8 @@ targets:
         buildPhase: resources
       - path: ../shared/content.fr.json
         buildPhase: resources
+      - path: ../shared/quiz.json
+        buildPhase: resources
       - path: ../shared/fetes.json
         buildPhase: resources
       - path: ../shared/variantes.json

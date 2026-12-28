@@ -15,7 +15,9 @@ final class AppModel {
   let store: StatsStore?
   let loadError: String?
   let progress: ProgressStore
-  /// Prénoms du widget : sert au prénom du jour, au défi et au tirage au hasard.
+  /// Questions du quiz ; nil si le fichier embarqué est illisible.
+  let quiz: QuizData?
+  /// Prénoms du widget : sert au prénom du jour et au tirage au hasard.
   let widgetData: WidgetData?
   /// Fêtes des contacts : nil si le calendrier embarqué est illisible.
   let fetes: FetesModel?
@@ -34,6 +36,8 @@ final class AppModel {
   struct DuelDemande: Equatable { let premier: String; let second: String? }
   /// Duel demandé par une fiche ou un lien, à consommer par l'écran Duel.
   var duelDemande: DuelDemande?
+  /// Quiz du jour demandé depuis l'accueil, à consommer par l'écran Quiz.
+  var quizDemande = false
 
   init(bundle: Bundle = .main) {
     // Les contenus sont embarqués : leur absence est une erreur de build, pas d'exécution.
@@ -45,6 +49,7 @@ final class AppModel {
     self.content = content
     self.rules = Rules(content: content)
     self.progress = ProgressStore(badges: content.badges)
+    self.quiz = bundle.url(forResource: "quiz", withExtension: "json").flatMap { try? QuizData.load(from: $0) }
     self.widgetData = bundle.url(forResource: "widget", withExtension: "json").flatMap { try? WidgetData.load(from: $0) }
 
     do {
@@ -126,6 +131,11 @@ final class AppModel {
   func lancerDuel(_ premier: String, contre second: String? = nil) {
     duelDemande = DuelDemande(premier: premier, second: second)
     tab = .duel
+  }
+
+  func lancerQuizDuJour() {
+    quizDemande = true
+    tab = .quiz
   }
 
   func presentationVue() {

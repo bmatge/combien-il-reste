@@ -25,15 +25,27 @@ final class StoreScreenshots: XCTestCase {
     // 4. Accueil, progression vierge
     app.launchArguments = jour + ["-reset", "YES"]
     app.launch()
-    let champ = app.textFields["defi-estimation"]
-    XCTAssertTrue(champ.waitForExistence(timeout: 15))
+    let quiz = app.buttons["Jouer le quiz du jour"]
+    XCTAssertTrue(quiz.waitForExistence(timeout: 15))
     try shoot("04-accueil")
 
-    // Défi du jour relevé, pour lancer la série et un premier trophée
-    champ.tap()
-    champ.typeText("50000")
-    app.buttons["Valider"].tap()
-    XCTAssertTrue(app.staticTexts["1 jour de suite"].waitForExistence(timeout: 5))
+    // 6. Quiz du jour joué en entier, pour lancer la série et un premier trophée. Réponses du
+    // 19 février 2027 (cinq sur six) : à revoir quand `shared/quiz.json` est régénéré.
+    quiz.tap()
+    for (n, choix) in [0, 3, 2, 1, 1, 0].enumerated() {
+      let bouton = app.buttons["choix-\(choix)"]
+      XCTAssertTrue(app.staticTexts["Question \(n + 1)/6"].waitForExistence(timeout: 10))
+      bouton.tap()
+      let suite = app.buttons[n < 5 ? "Question suivante →" : "Voir le résultat"]
+      XCTAssertTrue(suite.waitForExistence(timeout: 5))
+      if n == 3 {
+        sleep(1)
+        try shoot("06-quiz")
+      }
+      for _ in 0..<4 where !suite.isHittable { app.swipeUp(velocity: .slow) }
+      suite.tap()
+    }
+    XCTAssertTrue(app.buttons["Partager mon résultat"].waitForExistence(timeout: 5))
 
     // Quelques fiches consultées, pour peupler les trophées
     for prenom in ["KEVIN", "YVETTE", "ADOLPHE", "CLAUDE", "PHILIPPE"] {
@@ -57,27 +69,6 @@ final class StoreScreenshots: XCTestCase {
     onglet("Trophées", in: app).tap()
     sleep(2)
     try shoot("08-trophees")
-
-    // 6. Quiz : la première question à choix multiples
-    onglet("Quiz", in: app).tap()
-    let joueur1 = app.textFields["joueur-1"]
-    XCTAssertTrue(joueur1.waitForExistence(timeout: 10))
-    app.buttons["Retirer le joueur 2"].tap()
-    joueur1.tap()
-    joueur1.typeText("Ana")
-    app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "C'est parti")).firstMatch.tap()
-    let estimation = app.textFields["estimation"]
-    let annee = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "^(19|20)[0-9]{2}$")).firstMatch
-    for round in 1...6 {
-      XCTAssertTrue(app.staticTexts["Question \(round)/6"].waitForExistence(timeout: 10))
-      if annee.exists || round == 6 { break }
-      estimation.tap()
-      estimation.typeText("50000")
-      app.buttons["OK"].tap()
-      app.buttons["Question suivante →"].tap()
-    }
-    sleep(1)
-    try shoot("06-quiz")
 
     // 2. Duel : le verdict et ses courbes
     app.terminate()
