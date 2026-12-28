@@ -288,7 +288,7 @@ RNE_FICHIERS = {
 
 
 def compter_elus(dossier: Path) -> tuple[Counter, Counter]:
-    """Mandats par (prénom, niveau), et personnes par prénom.
+    """Élus par (prénom, niveau), et personnes par prénom.
 
     Une personne peut figurer dans plusieurs fichiers : presque tous les maires sont
     aussi dans celui des conseillers municipaux. Nom, prénom et date de naissance l'identifient.
@@ -296,6 +296,7 @@ def compter_elus(dossier: Path) -> tuple[Counter, Counter]:
     mandats: Counter = Counter()
     personnes: set[tuple[str, str, str]] = set()
     for niveau, fichiers in RNE_FICHIERS.items():
+        deja: set[tuple[str, str, str]] = set()  # un maire est aussi conseiller municipal
         for nom_fichier in fichiers:
             path = dossier / nom_fichier
             if not path.exists():
@@ -306,8 +307,10 @@ def compter_elus(dossier: Path) -> tuple[Counter, Counter]:
             for nom, prenom_brut, naissance in colonnes.itertuples(index=False, name=None):
                 prenom = normalize_prenom(prenom_brut)
                 if prenom:
-                    mandats[(prenom, niveau)] += 1
-                    personnes.add((normalize_prenom(nom), prenom, naissance.strip()))
+                    personne = (normalize_prenom(nom), prenom, naissance.strip())
+                    mandats[(prenom, niveau)] += personne not in deja
+                    deja.add(personne)
+            personnes |= deja
             print(f"   {nom_fichier}: {len(df)} mandats")
     return mandats, Counter(prenom for _, prenom, _ in personnes)
 

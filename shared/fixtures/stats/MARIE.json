@@ -62,7 +62,7 @@
   ],
   "quotient_pouvoir": 0.26,
   "qp_par_niveau": {
-    "municipal": 0.25,
+    "municipal": 0.26,
     "intercommunal": 0.21,
     "departemental": 0.39,
     "regional": 0.34,

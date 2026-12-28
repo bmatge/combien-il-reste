@@ -107,7 +107,8 @@ function courbeTextes(s, prenom, feminin) {
     note: notes.length ? notes.join(' ') : null,
     resume: haut
       ? fill(G.resume_sommet, { ...valeurs, max: environ(haut.vivants), annee_max: haut.annee })
-      : fill(G.resume_debut, { ...valeurs, depart: environ(passe[0].vivants), debut }),
+      // 1900 : les seules naissances de l'année, pas les porteurs plus âgés
+      : fill(debut === ORIGINE ? G.resume_seul : G.resume_debut, { ...valeurs, depart: environ(passe[0].vivants), debut }),
   }
 }
 
@@ -214,7 +215,7 @@ export function ficheTextes(s) {
     statut: statutAffiche(s), // null : pas de pastille
     en_france: lieu,
     vivants: {
-      avant: s.vivants < 1000 ? V.encore : V.environ,
+      avant: s.vivants === 0 ? V.aucun : s.vivants < 1000 ? V.encore : V.environ,
       valeur: formatVivants(s.vivants),
       apres: lieu,
       date: fill(V.date, { annee }),

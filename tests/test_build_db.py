@@ -47,13 +47,13 @@ def test_lignes_rejetees(brute: str) -> None:
 ENTETE_RNE = "Nom de l'élu;Prénom de l'élu;Date de naissance\n"
 
 
-def test_un_elu_compte_une_fois_ses_mandats_tous(tmp_path: Path) -> None:
+def test_un_elu_compte_une_fois_par_niveau(tmp_path: Path) -> None:
     (tmp_path / "cm.csv").write_text(
         ENTETE_RNE + "DUPONT;Gérard;01/02/1950\nDUPONT;Gérard;03/04/1960\nMARTIN;Na;05/06/1970\n", encoding="utf-8"
     )
     (tmp_path / "maires.csv").write_text(ENTETE_RNE + "DUPONT;Gérard;01/02/1950\n", encoding="utf-8")
     mandats, personnes = build_db.compter_elus(tmp_path)
-    assert mandats[("GERARD", "municipal")] == 3
+    assert mandats[("GERARD", "municipal")] == 2, "le maire est aussi conseiller"
     assert personnes == {"GERARD": 2, "NA": 1}
 
 

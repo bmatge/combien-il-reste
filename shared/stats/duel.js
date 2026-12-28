@@ -3,6 +3,7 @@
  * année de dépassement et ressemblance. Aucun texte ici. Porté en Swift dans
  * ios/CombienKit/Duel.swift ; résultats attendus dans shared/fixtures/duel.json.
  */
+import { arrondi } from './normalize.js'
 import { JUMEAUX, correlation, redescendu, sommet } from './jumeaux.js'
 
 const SIMULTANE_MAX = 50
@@ -88,7 +89,8 @@ export function manches(a, b) {
   const [da, db] = [decesDuRythme(a), decesDuRythme(b)]
   const [ma, mb] = [a.annee_moitie ?? annee, b.annee_moitie ?? annee]
   return [
-    manche('vivants', a.vivants, b.vivants, part(a.vivants, b.vivants)),
+    // À l'arrondi affiché : deux « 121 000 » sont à égalité
+    manche('vivants', arrondi(a.vivants), arrondi(b.vivants), part(a.vivants, b.vivants)),
     manche('solde', a.annee.solde, b.annee.solde, partSolde(a.annee.solde, b.annee.solde)),
     // Moins de décès : un rythme plus lent
     manche('rythme', -da, -db, part(db, da)),
