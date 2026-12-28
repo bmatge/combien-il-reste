@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import Header from '../components/Header'
 import Bouton from '../components/Bouton'
 import Carte from '../components/Carte'
@@ -108,13 +108,15 @@ function Choix({ premier = '', second = '', erreur }) {
   )
 }
 
-function Manche({ m }) {
+function Manche({ m, noms }) {
   return (
     <Carte titre={m.titre} className="!p-[18px] !gap-2.5">
       <div className="flex gap-3">
         {m.valeurs.map((v, i) => (
           <div key={i} className={`flex-1 min-w-0 ${i ? 'text-right' : ''}`}>
-            <p className={`text-[23px] leading-tight font-black tracking-tight tabular-nums ${m.gagnant === i ? DUEL_TEXTE[i] : 'text-gris'}`}>{v}</p>
+            <p className={`text-[23px] leading-tight font-black tracking-tight tabular-nums ${m.gagnant === i ? DUEL_TEXTE[i] : 'text-gris'}`}>
+              <span className="sr-only">{noms[i]} : </span>{v}
+            </p>
             <p className={`text-[13px] font-bold min-h-5 ${DUEL_TEXTE[i]}`}>{m.gagnant === i && D.point}</p>
           </div>
         ))}
@@ -150,7 +152,7 @@ function Resultat({ a, b }) {
         ))}
       </h1>
       <div className="grid gap-3.5 lg:gap-[18px] lg:grid-cols-2 lg:items-start">
-        <div className="flex flex-col gap-3.5">{t.manches.map((m) => <Manche key={m.cle} m={m} />)}</div>
+        <div className="flex flex-col gap-3.5">{t.manches.map((m) => <Manche key={m.cle} m={m} noms={t.noms} />)}</div>
         <div className="flex flex-col gap-3.5 min-w-0">
           <section className="bg-noir text-white rounded-3xl px-5 py-6 flex flex-col gap-4">
             <h2 className="text-[27px] lg:text-4xl leading-[1.12] font-black tracking-tight">{t.verdict}</h2>
@@ -220,6 +222,7 @@ function Affrontement({ cles }) {
 
 export default function Duel() {
   const { a, b } = useParams()
+  const { key: cleNavigation } = useLocation()
   const cles = [a, b].map((p) => (p ? normalize(p) : ''))
   const complet = cles[0] && cles[1]
   const cle = cles.join('/')
@@ -229,7 +232,7 @@ export default function Duel() {
     if (!complet) document.title = content.site.duel.titre
   }, [cle, complet])
 
-  if (complet && cles[0] !== cles[1]) return <Affrontement key={cle} cles={cles} />
+  if (complet && cles[0] !== cles[1]) return <Affrontement key={`${cle} ${cleNavigation}`} cles={cles} />
   return (
     <Page>
       <Choix key={cle} premier={cles[0] && nomAffiche(cles[0])} erreur={complet ? D.identiques : null} />

@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
-import { Routes, Route, useParams, useNavigate } from 'react-router-dom'
+import { useState, useEffect, useCallback } from 'react'
+import { Routes, Route, useLocation, useNavigate, useParams } from 'react-router-dom'
 import SearchBar from './components/SearchBar'
 import ResultCard from './components/ResultCard'
 import Methode from './components/Methode'
@@ -18,53 +18,36 @@ const API_BASE = '/api/prenom'
 
 function Home() {
   const { prenom: urlPrenom } = useParams()
+  const { key: cleNavigation } = useLocation()
   const navigate = useNavigate()
   const [prenomData, setPrenomData] = useState(null)
-  const [selectedPrenom, setSelectedPrenom] = useState(null)
   const [loading, setLoading] = useState(false)
   const [notFound, setNotFound] = useState(false)
   const [showMethode, setShowMethode] = useState(false)
-  const abortRef = useRef(null)
 
-  // Fetch prenom data from API
-  const fetchPrenom = useCallback(async (prenom) => {
-    const key = normalize(prenom)
-    setSelectedPrenom(key)
-    setLoading(true)
-    setNotFound(false)
-    setPrenomData(null)
-
-    // Abort previous request
-    if (abortRef.current) abortRef.current.abort()
-    const controller = new AbortController()
-    abortRef.current = controller
-
-    try {
-      const res = await fetch(`${API_BASE}?q=${encodeURIComponent(key)}`, {
-        signal: controller.signal,
-      })
-      if (!res.ok) {
-        setNotFound(true)
-        setLoading(false)
-        return
-      }
-      const json = await res.json()
-      setPrenomData(json)
-    } catch (err) {
-      if (err.name !== 'AbortError') {
+  // Chaque navigation relance la recherche, même vers la même adresse (nouvel essai après une panne)
+  useEffect(() => {
+    if (!urlPrenom) return
+    const c = new AbortController()
+    async function charger() {
+      setLoading(true)
+      setNotFound(false)
+      setPrenomData(null)
+      try {
+        const res = await fetch(`${API_BASE}?q=${encodeURIComponent(normalize(urlPrenom))}`, { signal: c.signal })
+        const json = res.ok ? await res.json() : null
+        if (c.signal.aborted) return
+        setPrenomData(json)
+        setNotFound(!json)
+      } catch {
+        if (c.signal.aborted) return
         setNotFound(true)
       }
-    } finally {
       setLoading(false)
     }
-  }, [])
-
-  // Load from URL param on mount
-  useEffect(() => {
-    if (urlPrenom) {
-      fetchPrenom(urlPrenom)
-    }
-  }, [urlPrenom, fetchPrenom])
+    charger()
+    return () => c.abort()
+  }, [urlPrenom, cleNavigation])
 
   useEffect(() => compter(urlPrenom ? 'page_fiche' : 'page_accueil'), [urlPrenom])
 
@@ -74,14 +57,7 @@ function Home() {
     else if (!urlPrenom) document.title = content.site.accueil.titre
   }, [prenomData, urlPrenom])
 
-  const handleSelect = useCallback(
-    (prenom) => {
-      const key = normalize(prenom)
-      navigate(`/prenom/${key}`, { replace: true })
-      fetchPrenom(key)
-    },
-    [navigate, fetchPrenom]
-  )
+  const handleSelect = useCallback((prenom) => navigate(`/prenom/${normalize(prenom)}`), [navigate])
 
   // Search function for autocomplete — calls API
   const searchFn = useCallback(async (query) => {
@@ -115,7 +91,7 @@ function Home() {
 
         {prenomData && !loading && (
           <ResultCard
-            prenom={selectedPrenom}
+            prenom={normalize(urlPrenom)}
             data={prenomData}
           />
         )}
@@ -129,7 +105,7 @@ function Home() {
           </div>
         )}
 
-        {!selectedPrenom && !loading && (
+        {!urlPrenom && !loading && (
           <div className="mt-12 text-center text-gris">
             <p className="text-lg">{A.vide_titre}</p>
             <p className="text-sm mt-4 opacity-60">
@@ -139,7 +115,7 @@ function Home() {
           </div>
         )}
 
-        {!selectedPrenom && !loading && <Palmares />}
+        {!urlPrenom && !loading && <Palmares />}
 
         {!loading && !notFound && <AppStoreLink />}
       </main>
@@ -164,8 +140,9 @@ function Home() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/prenom/:prenom" element={<Home />} />
+      {/* Des clés distinctes : revenir à l'accueil efface la fiche affichée */}
+      <Route path="/" element={<Home key="accueil" />} />
+      <Route path="/prenom/:prenom" element={<Home key="fiche" />} />
       <Route path="/duel" element={<Duel />} />
       <Route path="/duel/:a" element={<Duel />} />
       <Route path="/duel/:a/:b" element={<Duel />} />

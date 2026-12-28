@@ -13,6 +13,7 @@ const FORMATS = [
  * @param lien     adresse jointe au partage
  */
 export default function Partage({ dessiner, fichier, titre, texte, lien, evenement, onClose }) {
+  const fenetre = useRef(null)
   const canvasRef = useRef(null)
   const [format, setFormat] = useState('square')
   const [copie, setCopie] = useState(null)
@@ -27,10 +28,10 @@ export default function Partage({ dessiner, fichier, titre, texte, lien, eveneme
   }, [dessiner, format])
 
   useEffect(() => {
-    const fermer = (e) => e.key === 'Escape' && onClose()
-    document.addEventListener('keydown', fermer)
-    return () => document.removeEventListener('keydown', fermer)
-  }, [onClose])
+    const d = fenetre.current
+    d.showModal()
+    return () => d.close()
+  }, [])
 
   const image = useCallback(() => new Promise((res) => canvasRef.current.toBlob(res, 'image/png')), [])
 
@@ -68,12 +69,13 @@ export default function Partage({ dessiner, fichier, titre, texte, lien, eveneme
   const second = `${bouton} bg-gris-clair text-noir hover:bg-noir hover:text-white`
 
   return (
-    <div className="fixed inset-0 z-50 bg-noir/60 backdrop-blur-sm flex items-center justify-center p-4" onClick={onClose}>
-      <div
-        role="dialog" aria-modal="true" aria-label={content.resultat.partager}
-        className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-auto p-5"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <dialog
+      ref={fenetre} aria-label={content.resultat.partager}
+      onCancel={(e) => { e.preventDefault(); onClose() }}
+      onClick={(e) => e.target === fenetre.current && onClose()}
+      className="m-auto bg-white rounded-2xl shadow-2xl max-w-2xl w-[calc(100%-2rem)] max-h-[90vh] overflow-auto backdrop:bg-noir/60 backdrop:backdrop-blur-sm"
+    >
+      <div className="p-5">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-lg font-bold text-noir">{content.resultat.partager}</h3>
           <button onClick={onClose} aria-label="Fermer" className="w-11 h-11 text-gris hover:text-noir text-xl cursor-pointer">✕</button>
@@ -110,6 +112,6 @@ export default function Partage({ dessiner, fichier, titre, texte, lien, eveneme
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }
