@@ -285,13 +285,16 @@
     },
     "savoir": {
       "titre": "Tout savoir sur les {prenom}",
-      "accroche": "Communes, personnalités et personnages qui portent ce prénom.",
+      "accroche": "Rues, communes, personnalités et entrepreneurs qui portent ce prénom.",
       "bouton": "Tout savoir",
       "chargement": "Chargement",
       "hors_ligne": "Impossible de charger ces informations. Vérifiez votre connexion, ou réessayez plus tard : le serveur est peut-être en panne. Le reste de la fiche n'en dépend pas.",
       "reessayer": "Réessayer",
       "rien": "Aucun chiffre à afficher. Personnalités et personnages ne sont cherchés que pour les 3 000 prénoms les plus donnés, et il faut au moins 10 personnalités.",
       "source": "Sources : {sources}. Données du {date}.",
+      "rues": "Rues et places",
+      "rues_detail": "le plus souvent : {nom}",
+      "entrepreneurs": "Entrepreneurs individuels",
       "communes": "Communes",
       "communes_detail": "dont {exemples}",
       "personnes": "Personnalités, dans le monde",
@@ -604,7 +607,7 @@
     "lignes": [
       { "icone": "figure.fencing", "titre": "Le duel", "detail": "Kevin contre Gérard : quatre manches pour savoir lequel survivra à l'autre." },
       { "icone": "person.2.fill", "titre": "Une fiche refondue", "detail": "Solde de l'année, prénoms jumeaux, départements et origine." },
-      { "icone": "books.vertical.fill", "titre": "Tout savoir", "detail": "Communes, personnalités et personnages du même prénom. À la demande, avec une connexion." },
+      { "icone": "books.vertical.fill", "titre": "Tout savoir", "detail": "Rues, communes, personnalités et entrepreneurs du même prénom. À la demande, avec une connexion." },
       { "icone": "checkmark.seal.fill", "titre": "Des chiffres plus justes", "detail": "Gérard passe d'environ 232 000 à 198 000 : seules les personnes nées en France sont comptées." }
     ],
     "choisir": "Choisir mes notifications",

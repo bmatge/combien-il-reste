@@ -8,7 +8,7 @@ Croisement du fichier des naissances Insee depuis 1900, des tables de mortalité
 
 Résultat : vous tapez **YVETTE**, vous apprenez qu'il en reste environ 75 400, qu'elles disparaissent à raison de 5 000 par an, et que la dernière Yvette est attendue vers 2122.
 
-Les chiffres viennent de données officielles de la République française (Licence Ouverte v2). L'origine des prénoms vient du Wiktionnaire, « Tout savoir » de geo.api.gouv.fr et de Wikidata.
+Les chiffres viennent de données officielles de la République française (Licence Ouverte v2). L'origine des prénoms vient du Wiktionnaire, « Tout savoir » de la Base Adresse Nationale, de geo.api.gouv.fr, de Sirene et de Wikidata.
 
 ---
 
@@ -132,6 +132,9 @@ Part des naissances à déplacer pour qu'un prénom soit réparti entre départe
 
 ### Étymologie et « Tout savoir »
 - `scripts/build_etymologies.py` → `shared/etymologies.json` : textes du Wiktionnaire, **sous CC BY-SA 4.0** et non sous la licence du code. Une étymologie vide ou creuse est écartée, et la fiche le dit.
+- `scripts/build_annuaires.py <BAN> <Sirene>` → `data/annuaires.json` : totaux par prénom. Les deux fichiers (1,7 Go) se téléchargent à la main, adresses dans l'en-tête du script ; il faut le paquet Python `duckdb`.
+  - Rues : voies au nom d'une personne ou d'un saint, une fois par commune. « Rue Victor » seul est écarté (prénom ou nom ?), comme « rue de la Rose Blanche ».
+  - Entrepreneurs individuels en activité, nom public seulement (30 % sont masqués). Loueurs de logements, producteurs d'électricité et fiches dormantes sont écartés. Les dirigeants de sociétés n'y figurent pas.
 - `scripts/build_savoir.py` → `data/savoir.json` : totaux par prénom (communes « Saint-… », Wikidata), jamais de nom de personne. Lus par `/api/savoir` au toucher du bouton seulement, sur le web comme dans l'app ; le serveur met les lignes en forme, une nouvelle source n'exige donc pas de nouvelle version de l'app.
 
 ### Duel
@@ -203,7 +206,7 @@ python scripts/build_veille.py veille --nb 12   # douze derniers mois complets �
 | `POST /api/compteur` | Ajoute 1 à un événement de la liste (corps : son nom) |
 | `GET /api/prenom?search=BER` | Autocomplete (8 résultats max) |
 
-L'API ne calcule rien : elle lit `data/stats.db`, `shared/etymologies.json` et `data/savoir.json`.
+L'API ne calcule rien : elle lit `data/stats.db`, `shared/etymologies.json`, `data/savoir.json` et `data/annuaires.json`.
 
 Réponse `?q=` :
 ```json
@@ -359,4 +362,5 @@ Accessible via `/quiz`. Mode multijoueur avec 3 types de questions :
 - **Code** : MIT
 - **Données** : Licence Ouverte v2.0 (Etalab)
 - **Origine des prénoms** (`shared/etymologies.json`) : extraits du Wiktionnaire, CC BY-SA 4.0
+- **Rues et entrepreneurs** (`data/annuaires.json`) : Base Adresse Nationale et Insee, Licence Ouverte v2.0
 - **Personnalités et personnages** (`data/savoir.json`) : Wikidata, CC0

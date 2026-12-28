@@ -103,7 +103,7 @@ Les personnalités citées sont des personnalités publiques décédées, avec l
 et de décès. L'app n'affiche aucune photo.
 
 Nouveau dans la version 1.2.0 : l'onglet « Duel » compare deux prénoms, la fiche est plus complète, et la carte
-« Tout savoir », en bas de la fiche, demande au serveur des totaux par prénom (communes, personnalités, personnages).
+« Tout savoir », en bas de la fiche, demande au serveur des totaux par prénom (rues, communes, personnalités, entrepreneurs, personnages).
 Pour l'essayer : ouvrir la fiche « Marie », puis toucher « Tout savoir ».
 
 Depuis la version 1.1.0 : deux notifications facultatives, désactivées par défaut. Pour les
