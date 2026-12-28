@@ -27,6 +27,7 @@ final class DuelModel {
   func saisir(_ i: Int, store: StatsStore?) {
     erreur = nil
     recherche?.cancel()
+    if i == 0 { oublierPremier() }
     let q = noms[i]
     recherche = Task {
       try? await Task.sleep(for: .milliseconds(150))
@@ -42,12 +43,22 @@ final class DuelModel {
     recherche?.cancel()
     noms[i] = nom
     suggestions = []
-    if i == 0 { Task { await chargerPremier(store) } }
+    if i == 0 { changerPremier(store) }
   }
 
   func fermerSuggestions() {
     recherche?.cancel()
     suggestions = []
+  }
+
+  /// Les adversaires proposés sont ceux du prénom affiché, jamais ceux du précédent.
+  private func oublierPremier() {
+    if premier?.prenom != cle(0) { premier = nil }
+  }
+
+  private func changerPremier(_ store: StatsStore?) {
+    oublierPremier()
+    Task { await chargerPremier(store) }
   }
 
   private func chargerPremier(_ store: StatsStore?) async {
@@ -84,6 +95,7 @@ final class DuelModel {
 
   func lancer(_ a: String, _ b: String, _ app: AppModel) {
     noms = [Format.prenom(a), Format.prenom(b)]
+    changerPremier(app.store)
     lancer(app)
   }
 
@@ -94,6 +106,6 @@ final class DuelModel {
     erreur = nil
     noms = [prenom.map { Format.prenom($0) } ?? "", ""]
     fermerSuggestions()
-    Task { await chargerPremier(store) }
+    changerPremier(store)
   }
 }
