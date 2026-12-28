@@ -37,7 +37,7 @@ export default function CourbesDuel({ a, b, textes }) {
           {t.croisement && (
             <>
               <circle cx={x(t.croisement.annee)} cy={y(t.croisement.vivants)} r="7" className="fill-noir" stroke="#fff" strokeWidth="3" />
-              <text x={x(t.croisement.annee)} y={y(t.croisement.vivants) - 16} fontSize="15" fontWeight="800" fill="#fff" textAnchor="middle">
+              <text x={x(t.croisement.annee)} y={y(t.croisement.vivants) - 16} fontSize="15" fontWeight="800" fill="#fff" textAnchor="middle" className="stroke-noir" strokeWidth="5" paintOrder="stroke">
                 {t.croisement.annee}
               </text>
             </>

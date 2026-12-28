@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { formatNumber, nomAffiche } from '../utils/prenomUtils'
 import { getEasterEgg } from '../utils/easterEggs'
 import { survivalRate } from '../utils/rules'
@@ -16,7 +16,7 @@ import ShareCard from './ShareCard'
 import ToutSavoir from './ToutSavoir'
 import { IconShare } from './Icons'
 
-const { resultat: R, fiche: F, kpis: K, graphique: G } = content
+const { resultat: R, fiche: F, kpis: K } = content
 
 const couleurSolde = (n) => (n < 0 ? 'text-rouge' : n > 0 ? 'text-vert' : 'text-noir')
 
@@ -49,101 +49,131 @@ function Regions({ textes, className }) {
   )
 }
 
+const GRAND_ECRAN = window.matchMedia('(min-width: 64rem)') // `lg` de Tailwind
+const suivreEcran = (f) => {
+  GRAND_ECRAN.addEventListener('change', f)
+  return () => GRAND_ECRAN.removeEventListener('change', f)
+}
+
 export default function ResultCard({ prenom, data }) {
   const [partage, setPartage] = useState(false)
+  const grandEcran = useSyncExternalStore(suivreEcran, () => GRAND_ECRAN.matches)
   const egg = getEasterEgg(prenom, data)
   const t = ficheTextes(data)
   const nom = nomAffiche(data.prenom)
   const taux = survivalRate(data)
 
-  // Deux colonnes sur grand écran ; sur téléphone, `contents` et `order` remettent
-  // les cartes dans l'ordre de lecture : l'essentiel d'abord. `order` joue aussi à
-  // l'intérieur de chaque colonne : tout bloc doit en avoir un, sinon il passe en tête.
-  return (
-    <div className="mt-6 flex flex-col gap-3.5 lg:gap-[18px] lg:grid lg:grid-cols-[5fr_3fr] lg:items-start">
-      <div className="contents lg:flex lg:flex-col lg:gap-[18px] lg:min-w-0">
-        <section className="order-1 relative bg-white border border-bordure rounded-3xl px-5 pt-6 pb-5 flex flex-col gap-5">
-          <button
-            onClick={() => setPartage(true)}
-            className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center rounded-full text-gris hover:text-noir hover:bg-gris-clair transition-colors cursor-pointer"
-            aria-label={R.partager}
-            title={R.partager}
-          >
-            <IconShare className="w-5 h-5" />
-          </button>
-          <div className="flex flex-col items-center gap-2 text-center">
-            <h2 className="text-[46px] lg:text-6xl leading-none font-black text-noir tracking-tighter px-10 break-words max-w-full">{nom}</h2>
-            <StatusBadge statut={data.statut} blink={egg?.blink} />
-            <p className="text-[17px] text-gris">
-              {R.encore}{' '}
-              <strong className="text-[32px] lg:text-[38px] font-black tracking-tight text-noir tabular-nums">{formatNumber(data.vivants)}</strong>{' '}
-              {t.en_france}
-            </p>
+  const principal = (
+    <section className="relative bg-white border border-bordure rounded-3xl px-5 pt-6 pb-5 flex flex-col gap-5">
+      <button
+        onClick={() => setPartage(true)}
+        className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center rounded-full text-gris hover:text-noir hover:bg-gris-clair transition-colors cursor-pointer"
+        aria-label={R.partager}
+        title={R.partager}
+      >
+        <IconShare className="w-5 h-5" />
+      </button>
+      <div className="flex flex-col items-center gap-2 text-center">
+        <h2 className="text-[46px] lg:text-6xl leading-none font-black text-noir tracking-tighter px-10 break-words max-w-full">{nom}</h2>
+        {t.statut && <StatusBadge statut={t.statut} blink={egg?.blink} />}
+        <p className="text-[17px] text-gris">
+          {t.vivants.avant}{' '}
+          <strong className="text-[32px] lg:text-[38px] font-black tracking-tight text-noir tabular-nums">{t.vivants.valeur}</strong>{' '}
+          {t.vivants.apres}
+        </p>
+        <p className="-mt-1 text-xs text-gris">{t.vivants.date}</p>
+      </div>
+      <div className="flex gap-3.5 border-t border-bordure pt-4">
+        <Cle {...t.solde} couleur={couleurSolde(data.annee.solde)} />
+        <Cle {...t.dernier} />
+        {taux != null && (
+          <div className="hidden lg:flex flex-1">
+            <Cle label={K.survie.label} valeur={`${taux}\u00a0%`} detail={fill(K.survie.detail, { n: formatNumber(data.total_naissances) })} />
           </div>
-          <div className="flex gap-3.5 border-t border-bordure pt-4">
-            <Cle {...t.solde} couleur={couleurSolde(data.annee.solde)} />
-            <Cle {...t.dernier} />
-            {taux != null && (
-              <div className="hidden lg:flex flex-1">
-                <Cle label={K.survie.label} valeur={`${taux}\u00a0%`} detail={fill(K.survie.detail, { n: formatNumber(data.total_naissances) })} />
-              </div>
-            )}
-          </div>
-          {egg && <EasterEgg egg={egg} />}
-        </section>
-
-        <Carte titre={data.en_hausse ? G.titre_en_hausse : G.titre} className="order-3">
-          <CourbeVivants data={data} />
-          {data.annee_extinction && (
-            <p className="text-[13px] leading-relaxed text-gris">
-              {fill(G.note, { moitie: data.annee_moitie, dernier: data.annee_extinction })}
-            </p>
-          )}
-        </Carte>
-
-        <div className="contents lg:flex lg:gap-[18px] lg:items-start lg:order-7">
-          <Etymologie prenom={nom} etymologie={data.etymologie} className="order-7 lg:flex-1 lg:min-w-0" />
-          {t.regions && <Regions textes={t.regions} className="order-8 lg:flex-1 lg:min-w-0" />}
+        )}
+      </div>
+      {egg && <EasterEgg egg={egg} />}
+    </section>
+  )
+  const courbe = (
+    <Carte titre={t.courbe.titre}>
+      <CourbeVivants data={data} resume={t.courbe.resume} />
+      {t.courbe.note && <p className="text-[13px] leading-relaxed text-gris">{t.courbe.note}</p>}
+    </Carte>
+  )
+  const duel = (
+    <Bouton to={`/duel/${encodeURIComponent(data.prenom.toLowerCase())}`}>
+      {fill(content.duel.lancer_avec, { prenom: nom })}
+    </Bouton>
+  )
+  const annee = (
+    <Carte titre={t.annee.titre}>
+      <div className="flex gap-3.5">
+        <Cle label={F.annee.rang_deces} {...t.annee.rang_deces} />
+        <Cle label={F.annee.rang_naissances} {...t.annee.rang_naissances} />
+      </div>
+      {t.annee.phrases.length > 0 && (
+        <div className="flex flex-col gap-1 text-sm leading-normal text-gris">
+          {t.annee.phrases.map((p) => <p key={p}>{p}</p>)}
         </div>
+      )}
+    </Carte>
+  )
+  const reperes = (
+    <Carte titre={F.reperes}>
+      <dl>{t.reperes.map((r) => <Ligne key={r.label} {...r} />)}</dl>
+    </Carte>
+  )
+  const jumeaux = t.jumeaux && <Jumeaux textes={t.jumeaux} />
+  const etymologie = <Etymologie prenom={nom} etymologie={data.etymologie} className="lg:flex-1 lg:min-w-0" />
+  const regions = t.regions && <Regions textes={t.regions} className="lg:flex-1 lg:min-w-0" />
+  const pouvoir = (data.quotient_pouvoir != null || data.nb_elus_total > 0) && (
+    <Carte titre={content.pouvoir.titre}><Pouvoir data={data} explication={t.pouvoir} /></Carte>
+  )
+  const savoir = <ToutSavoir key={data.prenom} cle={data.prenom} prenom={nom} />
+  const celebrites = data.celebrites?.length > 0 && (
+    <Carte titre={content.celebrites.titre}>
+      <Celebrites celebrites={data.celebrites} ageMedian={data.age_median} longevite={t.longevite} />
+    </Carte>
+  )
 
-        {data.celebrites?.length > 0 && (
-          <Carte titre={content.celebrites.titre} className="order-11">
-            <Celebrites celebrites={data.celebrites} ageMedian={data.age_median} />
-          </Carte>
-        )}
-      </div>
-
-      <div className="contents lg:flex lg:flex-col lg:gap-[18px] lg:min-w-0">
-        <Bouton to={`/duel/${encodeURIComponent(data.prenom.toLowerCase())}`} className="order-2">
-          {fill(content.duel.lancer_avec, { prenom: nom })}
-        </Bouton>
-
-        <Carte titre={t.annee.titre} className="order-4">
-          <div className="flex gap-3.5">
-            <Cle label={F.annee.rang_deces} {...t.annee.rang_deces} />
-            <Cle label={F.annee.rang_naissances} {...t.annee.rang_naissances} />
+  // L'ordre du document suit l'ordre affiché, pour le clavier et les lecteurs d'écran :
+  // une seule colonne sur téléphone, deux colonnes indépendantes sur grand écran.
+  return (
+    <>
+      {grandEcran ? (
+        <div className="mt-6 grid grid-cols-[5fr_3fr] gap-[18px] items-start">
+          <div className="flex flex-col gap-[18px] min-w-0">
+            {principal}
+            {courbe}
+            <div className="flex gap-[18px] items-start">{etymologie}{regions}</div>
+            {celebrites}
           </div>
-          {t.annee.phrases.length > 0 && (
-            <div className="flex flex-col gap-1 text-sm leading-normal text-gris">
-              {t.annee.phrases.map((p) => <p key={p}>{p}</p>)}
-            </div>
-          )}
-        </Carte>
-
-        <Carte titre={F.reperes} className="order-5">
-          <dl>{t.reperes.map((r) => <Ligne key={r.label} {...r} />)}</dl>
-        </Carte>
-
-        {t.jumeaux && <Jumeaux textes={t.jumeaux} className="order-6" />}
-
-        {(data.quotient_pouvoir != null || data.nb_elus_total > 0) && (
-          <Carte titre={content.pouvoir.titre} className="order-10"><Pouvoir data={data} /></Carte>
-        )}
-
-        <ToutSavoir key={data.prenom} cle={data.prenom} prenom={nom} className="order-9 lg:order-11" />
-      </div>
-
+          <div className="flex flex-col gap-[18px] min-w-0">
+            {duel}
+            {annee}
+            {reperes}
+            {jumeaux}
+            {pouvoir}
+            {savoir}
+          </div>
+        </div>
+      ) : (
+        <div className="mt-6 flex flex-col gap-3.5">
+          {principal}
+          {duel}
+          {courbe}
+          {annee}
+          {reperes}
+          {jumeaux}
+          {etymologie}
+          {regions}
+          {savoir}
+          {pouvoir}
+          {celebrites}
+        </div>
+      )}
       {partage && <ShareCard data={data} onClose={() => setPartage(false)} />}
-    </div>
+    </>
   )
 }

@@ -8,7 +8,7 @@ import CourbesDuel from '../components/CourbesDuel'
 import Partage from '../components/Partage'
 import AppStoreLink from '../components/AppStoreLink'
 import { chargerPrenom, compter, deuxAuHasard } from '../utils/api'
-import { duelTextes } from '../utils/duel'
+import { adversaires, duelTextes } from '../utils/duel'
 import { dessinerDuel } from '../utils/dessin'
 import { dePrenom, nomAffiche, normalize } from '../utils/prenomUtils'
 import { DUEL_BORD, DUEL_FOND, DUEL_TEXTE } from '../utils/theme'
@@ -28,7 +28,6 @@ function Page({ children, large }) {
 
 const puce = 'min-h-11 px-4 flex items-center rounded-full border border-bordure bg-white text-sm font-semibold text-noir hover:border-noir transition-colors'
 
-/** Adversaires suggérés d'un prénom : son jumeau, son aîné, son opposé. */
 function Adversaires({ prenom }) {
   const [s, setS] = useState(null)
   useEffect(() => {
@@ -37,16 +36,12 @@ function Adversaires({ prenom }) {
     return () => c.abort()
   }, [prenom])
   if (!s) return null
-  const choix = [
-    s.jumeaux[0] && [s.jumeaux[0].prenom, D.adversaire_jumeau],
-    s.decale && [s.decale.prenom, D.adversaire_decale],
-    s.oppose && [s.oppose, D.adversaire_oppose],
-  ].filter(Boolean)
+  const choix = adversaires(s)
   if (choix.length === 0) return null
   return (
     <Suggestions
       titre={D.adversaires_titre}
-      liens={choix.map(([p, t]) => ({ to: adresse(s.prenom, p), texte: fill(t, { prenom: nomAffiche(p), ans: s.decale?.ans }) }))}
+      liens={choix.map(({ cle, texte }) => ({ to: adresse(s.prenom, cle), texte }))}
     />
   )
 }
@@ -156,6 +151,7 @@ function Resultat({ a, b }) {
         <div className="flex flex-col gap-3.5 min-w-0">
           <section className="bg-noir text-white rounded-3xl px-5 py-6 flex flex-col gap-4">
             <h2 className="text-[27px] lg:text-4xl leading-[1.12] font-black tracking-tight">{t.verdict}</h2>
+            <p className="text-sm leading-normal text-white/80">{D.verdict.jeunesse}</p>
             <CourbesDuel a={a} b={b} textes={t} />
             <p className="text-xs text-white/70">{D.verdict.note}</p>
           </section>

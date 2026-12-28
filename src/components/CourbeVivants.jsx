@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { formatNumber, nomAffiche } from '../utils/prenomUtils'
-import { arrondi, points, sommet, vivantsEn } from '../utils/trajectoire'
+import { formatVivants } from '../utils/prenomUtils'
+import { graduations, points, sommet, vivantsEn } from '../utils/trajectoire'
 import { useLargeur } from '../utils/useLargeur'
 import { COLORS } from '../tokens.generated'
 import content, { fill } from '../utils/content'
 
 const G = content.graphique
 
-/** Vivants depuis 1900, puis en pointillés si le prénom n'était plus donné. */
-export default function CourbeVivants({ data }) {
+/** Vivants depuis 1900 ou 1975, puis en pointillés si le prénom n'était plus donné. */
+export default function CourbeVivants({ data, resume }) {
   const [ref, w] = useLargeur()
   const [survol, setSurvol] = useState(null)
   const h = w > 500 ? 250 : 190
@@ -23,8 +23,12 @@ export default function CourbeVivants({ data }) {
 
   const auj = passe.at(-1)
   const haut = sommet(passe)
+  const hautPresDAuj = haut && x(auj.annee) - x(haut.annee) < 25
   const moitie = data.annee_moitie && data.annee_moitie < fin
     ? { annee: data.annee_moitie, vivants: vivantsEn(futur, data.annee_moitie) } : null
+  // Étiquette de la moitié : au-dessus de la courbe, sauf si « Aujourd'hui » occupe déjà la place
+  const aGauche = moitie && x(moitie.annee) > w - (w > 400 ? 110 : 45)
+  const libre = moitie && (y(moitie.vivants) - y(auj.vivants) > 16 || x(moitie.annee) - x(auj.annee) > 90)
   const serie = [...passe, ...futur.slice(1)]
 
   function suivre(e) {
@@ -32,13 +36,6 @@ export default function CourbeVivants({ data }) {
     const annee = debut + ((e.clientX - cadre.left) / cadre.width) * (fin - debut)
     setSurvol(serie.reduce((m, p) => (Math.abs(p.annee - annee) < Math.abs(m.annee - annee) ? p : m)))
   }
-
-  const resume = fill(G.resume, {
-    prenom: nomAffiche(data.prenom),
-    max: formatNumber((haut ?? auj).vivants),
-    annee_max: (haut ?? auj).annee,
-    vivants: formatNumber(data.vivants),
-  })
 
   return (
     <div ref={ref} className="relative">
@@ -53,10 +50,10 @@ export default function CourbeVivants({ data }) {
           <polyline points={trace(futur)} fill="none" stroke={COLORS.vert} strokeWidth="2.5" strokeDasharray="2 6" strokeLinecap="round" />
           {haut && !survol && (
             <text
-              x={Math.max(4, x(haut.annee))} y={y(haut.vivants) - 9} fontSize="12" fontWeight="600" fill={COLORS.gris}
-              textAnchor={x(haut.annee) < 40 ? 'start' : 'middle'}
+              x={hautPresDAuj ? x(auj.annee) + 4 : Math.max(4, x(haut.annee))} y={y(haut.vivants) - 9}
+              textAnchor={hautPresDAuj ? 'end' : x(haut.annee) < 40 ? 'start' : 'middle'} fontSize="12" fontWeight="600" fill={COLORS.gris}
             >
-              {formatNumber(arrondi(haut.vivants))}
+              {formatVivants(haut.vivants)}
             </text>
           )}
           <circle cx={x(auj.annee)} cy={y(auj.vivants)} r="5" fill={COLORS.noir} />
@@ -70,8 +67,8 @@ export default function CourbeVivants({ data }) {
               <circle cx={x(moitie.annee)} cy={y(moitie.vivants)} r="4" fill={COLORS.blanc} stroke={COLORS.vert} strokeWidth="2.5" />
               {!survol && (
                 <text
-                  x={x(moitie.annee) + (x(moitie.annee) > w - 100 ? -9 : 9)} y={y(moitie.vivants) + (x(moitie.annee) > w - 100 ? 16 : 3)}
-                  textAnchor={x(moitie.annee) > w - 100 ? 'end' : 'start'} fontSize="12" fontWeight="600" fill={COLORS.gris}
+                  x={x(moitie.annee) + (aGauche ? -9 : 9)} y={y(moitie.vivants) + (aGauche ? 16 : libre ? -7 : 3)}
+                  textAnchor={aGauche ? 'end' : 'start'} fontSize="12" fontWeight="600" fill={COLORS.gris}
                 >
                   {w > 400 ? fill(G.moitie, { annee: moitie.annee }) : moitie.annee}
                 </text>
@@ -84,7 +81,7 @@ export default function CourbeVivants({ data }) {
               <circle cx={x(survol.annee)} cy={y(survol.vivants)} r="4" fill={COLORS.vert} />
             </>
           )}
-          {[1900, 1950, 2000, 2050, 2080].filter((a) => w > 260 || a !== 2050).map((a) => (
+          {graduations(debut, fin).filter((a) => w > 260 || a !== 2050).map((a) => (
             <text key={a} x={x(a)} y={h - 6} fontSize="12" fill={COLORS.gris} textAnchor={a === debut ? 'start' : a === fin ? 'end' : 'middle'}>
               {a}
             </text>
@@ -97,7 +94,7 @@ export default function CourbeVivants({ data }) {
           style={{ left: Math.min(w - 100, Math.max(100, x(survol.annee))) }}
         >
           <strong className="text-noir">{survol.annee}</strong>{' '}
-          {fill(survol.annee > auj.annee ? G.point_projete : G.point, { n: formatNumber(survol.vivants) })}
+          {fill(survol.annee > auj.annee ? G.point_projete : G.point, { n: formatVivants(survol.vivants) })}
         </div>
       )}
     </div>

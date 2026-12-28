@@ -8,12 +8,12 @@ export default function Carte({ titre, children, className = '' }) {
   )
 }
 
-/** Chiffre clé : étiquette, valeur, précision. */
+/** Chiffre clé : étiquette, valeur, précision. Une longue valeur est écrite plus petit, sur la même hauteur. */
 export function Cle({ label, valeur, detail, couleur = 'text-noir' }) {
   return (
     <div className="flex-1 min-w-0 flex flex-col gap-0.5">
       <span className="text-[13px] leading-tight text-gris">{label}</span>
-      <span className={`text-[23px] leading-tight font-black tracking-tight tabular-nums ${couleur}`}>{valeur}</span>
+      <span className={`${String(valeur).length > 14 ? 'text-base leading-[29px]' : 'text-[23px] leading-tight'} font-black tracking-tight tabular-nums ${couleur}`}>{valeur}</span>
       {detail && <span className="text-xs leading-snug text-gris">{detail}</span>}
     </div>
   )

@@ -1,82 +1,17 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { nomAffiche, formatNumber } from '../utils/prenomUtils'
+import { formatNumber, formatVivants } from '../utils/prenomUtils'
 import Header from '../components/Header'
 import { compter } from '../utils/api'
 import { computeScore, scoreLabel } from '../utils/rules'
 import { TEXT } from '../utils/theme'
 import content, { fill } from '../utils/content'
+import { melanger, questionAge, questionAnnee, questionVivants } from './questions'
 
 const API_BASE = '/api/prenom'
 const Q = content.quiz
 const T = Q.textes
 const ROUNDS = Q.rounds
 const SCORE_MAX = Q.score_max
-
-function shuffle(arr) {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
-function generateYearChoices(correct) {
-  const choices = new Set([correct])
-  while (choices.size < 4) {
-    const offset = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * Q.ecart_annee_max) + 1)
-    choices.add(correct + offset)
-  }
-  return shuffle([...choices])
-}
-
-function generateAgeChoices(correct) {
-  const choices = new Set([correct])
-  while (choices.size < 4) {
-    const offset = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 12) + 1)
-    choices.add(Math.max(20, correct + offset))
-  }
-  return shuffle([...choices])
-}
-
-// ─── Question types ─────────────────────────────────────
-
-function makeHowManyQuestion(prenom, vivants) {
-  return {
-    type: 'estimate',
-    question: fill(T.question_combien, { prenom: nomAffiche(prenom) }),
-    prenom: nomAffiche(prenom),
-    subtitle: null,
-    image: null,
-    actual: vivants,
-  }
-}
-
-function makeDeathYearQuestion(celeb) {
-  return {
-    type: 'qcm',
-    question: fill(T.question_annee, { nom: celeb.nom_complet }),
-    subtitle: celeb.categorie,
-    image: celeb.image ? `/celebrites/${celeb.image}` : null,
-    correct: celeb.annee_deces,
-    choices: generateYearChoices(celeb.annee_deces),
-    format: (v) => v.toString(),
-    explanation: fill(T.explication_annee, { nom: celeb.nom_complet, annee: celeb.annee_deces, age: celeb.age_deces }),
-  }
-}
-
-function makeDeathAgeQuestion(celeb) {
-  return {
-    type: 'qcm',
-    question: `À quel âge est décédé(e) ${celeb.nom_complet} ?`,
-    subtitle: `${celeb.categorie} · ${celeb.annee_naissance}–${celeb.annee_deces}`,
-    image: celeb.image ? `/celebrites/${celeb.image}` : null,
-    correct: celeb.age_deces,
-    choices: generateAgeChoices(celeb.age_deces),
-    format: (v) => `${v} ans`,
-    explanation: `${celeb.nom_complet} avait ${celeb.age_deces} ans (${celeb.annee_naissance}–${celeb.annee_deces}).`,
-  }
-}
 
 // ─── Components ─────────────────────────────────────
 
@@ -178,7 +113,7 @@ function EstimateRound({ question, round, total, players, onSubmit }) {
             onChange={(e) => { const c = [...guesses]; c[currentPlayer] = e.target.value; setGuesses(c) }}
             onKeyDown={(e) => e.key === 'Enter' && handleSubmitGuess()}
             placeholder={T.estimation}
-            className="flex-1 px-4 py-3 rounded-xl border border-gris-clair bg-creme text-noir text-lg font-bold text-center focus:outline-none focus:ring-2 focus:ring-bleu [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="flex-1 min-w-0 px-4 py-3 rounded-xl border border-gris-clair bg-creme text-noir text-lg font-bold text-center focus:outline-none focus:ring-2 focus:ring-bleu [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           />
           <button onClick={handleSubmitGuess} className="px-6 py-3 bg-noir text-white font-bold rounded-xl hover:bg-noir/90 transition-all cursor-pointer">OK</button>
         </div>
@@ -266,7 +201,7 @@ function RevealScreen({ question, players, results, onNext, isLast }) {
           <>
             <h2 className="text-2xl font-black text-noir">{question.prenom}</h2>
             <div className="mt-3 inline-block bg-noir text-white rounded-2xl px-6 py-3">
-              <span className="text-3xl font-black tabular-nums">{formatNumber(question.actual)}</span>
+              <span className="text-3xl font-black tabular-nums">{formatVivants(question.actual)}</span>
               <span className="block text-xs opacity-70 mt-1">{T.en_vie}</span>
             </div>
           </>
@@ -308,14 +243,14 @@ function RevealScreen({ question, players, results, onNext, isLast }) {
   )
 }
 
-function FinalScreen({ players, scores, onRestart }) {
+function FinalScreen({ rounds, players, scores, onRestart }) {
   const ranked = players.map((name, i) => ({ name, score: scores[i] })).sort((a, b) => b.score - a.score)
   const medals = ['🥇', '🥈', '🥉']
 
   return (
     <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-md mx-auto text-center">
       <h2 className="text-3xl font-black text-noir mb-2">{T.classement}</h2>
-      <p className="text-gris text-sm mb-8">{fill(T.bilan, { rounds: ROUNDS, max: formatNumber(ROUNDS * SCORE_MAX) })}</p>
+      <p className="text-gris text-sm mb-8">{fill(T.bilan, { rounds, max: formatNumber(rounds * SCORE_MAX) })}</p>
       <div className="space-y-3">
         {ranked.map((p, i) => (
           <div key={p.name} className={`flex items-center justify-between p-4 rounded-xl ${i === 0 ? 'bg-vert-clair border border-vert/30' : 'bg-gris-clair'}`}>
@@ -340,6 +275,7 @@ export default function Quiz() {
   const [questions, setQuestions] = useState([])
   const [round, setRound] = useState(0)
   const [roundResults, setRoundResults] = useState(null)
+  const [panne, setPanne] = useState(false)
 
   const buildQuestions = useCallback(async () => {
     setLoading(true)
@@ -350,14 +286,14 @@ export default function Quiz() {
         const res = await fetch(`${API_BASE}?q=${prenom}`)
         if (!res.ok) return null
         const data = await res.json()
-        if (data.vivants > Q.vivants_min) return { q: makeHowManyQuestion(data.prenom, data.vivants), data }
+        if (data.vivants > Q.vivants_min) return { q: questionVivants(data), data }
       } catch { /* skip */ }
       return null
     }
 
     // 1. Pick 3 communs
     const communs = []
-    for (const p of shuffle(Q.prenoms_communs)) {
+    for (const p of melanger(Q.prenoms_communs)) {
       if (communs.length >= Q.nb_communs) break
       const r = await fetchEstimate(p)
       if (r) communs.push(r)
@@ -365,7 +301,7 @@ export default function Quiz() {
 
     // 2. Pick 2 rares
     const rares = []
-    for (const p of shuffle(Q.prenoms_rares)) {
+    for (const p of melanger(Q.prenoms_rares)) {
       if (rares.length >= Q.nb_rares) break
       const r = await fetchEstimate(p)
       if (r) rares.push(r)
@@ -374,11 +310,11 @@ export default function Quiz() {
     // 3. Pick 1 celebrity death question from any fetched data
     let celebQ = null
     const allData = [...communs, ...rares]
-    for (const { data } of shuffle(allData)) {
+    for (const { data } of melanger(allData)) {
       if (!data.celebrites?.length) continue
       const celeb = data.celebrites[Math.floor(Math.random() * data.celebrites.length)]
       if (celeb.annee_deces && celeb.age_deces) {
-        celebQ = makeDeathYearQuestion(celeb)
+        celebQ = Math.random() > 0.5 ? questionAnnee(celeb) : questionAge(celeb)
         break
       }
     }
@@ -391,11 +327,13 @@ export default function Quiz() {
     ]
 
     setLoading(false)
-    return shuffle(qs).slice(0, ROUNDS)
+    return melanger(qs).slice(0, ROUNDS)
   }, [])
 
   const startGame = async (playerNames) => {
     const qs = await buildQuestions()
+    setPanne(qs.length === 0)
+    if (qs.length === 0) return
     setPlayers(playerNames)
     setScores(playerNames.map(() => 0))
     setQuestions(qs)
@@ -444,6 +382,7 @@ export default function Quiz() {
       <Header />
       <main className="max-w-2xl mx-auto px-4 pb-16">
         {phase === 'setup' && <SetupScreen onStart={startGame} />}
+        {phase === 'setup' && panne && <p role="alert" className="mt-4 text-center text-sm text-rouge">{content.app.indisponible}</p>}
 
         {phase === 'round' && q?.type === 'estimate' && (
           <EstimateRound key={round} question={q} round={round + 1} total={questions.length} players={players} onSubmit={handleRoundSubmit} />
@@ -458,7 +397,7 @@ export default function Quiz() {
         )}
 
         {phase === 'final' && (
-          <FinalScreen players={players} scores={scores} onRestart={restart} />
+          <FinalScreen rounds={questions.length} players={players} scores={scores} onRestart={restart} />
         )}
 
         {(phase === 'round' || phase === 'reveal') && players.length > 1 && (
