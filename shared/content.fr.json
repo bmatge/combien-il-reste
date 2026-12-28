@@ -628,7 +628,7 @@
       "sans_compte": "Pour recevoir les annonces, connectez cet appareil à iCloud dans les Réglages.",
       "echec": "L'abonnement n'a pas abouti. Vérifiez votre connexion, puis réessayez."
     },
-    "exemple": "Exemple",
+    "exemple": "Exemple de notification",
     "exemple_titre": "Bonne fête aux Philippe !",
     "exemple_corps": "Il en reste {n}, dont 2 dans votre téléphone.",
     "confidentialite": "Vos contacts ne quittent jamais votre téléphone. L'app lit seulement leurs prénoms et surnoms.",

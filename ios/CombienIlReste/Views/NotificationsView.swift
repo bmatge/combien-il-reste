@@ -141,23 +141,26 @@ private struct ApercuNotification: View {
 
   var body: some View {
     let t = app.content.notifications
-    HStack(alignment: .top, spacing: 10) {
-      SkullLogo(size: 22, color: .white)
-        .frame(width: 36, height: 36)
-        .background(Theme.noir, in: RoundedRectangle(cornerRadius: 8))
-        .accessibilityHidden(true)
-      VStack(alignment: .leading, spacing: 2) {
-        HStack(alignment: .firstTextBaseline) {
-          Text(titre).font(.subheadline.weight(.semibold))
-          Spacer(minLength: 6)
-          Text(t.maintenant).font(.caption).foregroundStyle(Theme.gris).accessibilityHidden(true)
+    VStack(alignment: .leading, spacing: 6) {
+      Text(t.exemple).font(.caption).foregroundStyle(Theme.gris)
+      HStack(alignment: .top, spacing: 10) {
+        SkullLogo(size: 22, color: .white)
+          .frame(width: 36, height: 36)
+          .background(Theme.noir, in: RoundedRectangle(cornerRadius: 8))
+          .accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 2) {
+          HStack(alignment: .firstTextBaseline) {
+            Text(titre).font(.subheadline.weight(.semibold))
+            Spacer(minLength: 6)
+            Text(t.maintenant).font(.caption).foregroundStyle(Theme.gris).accessibilityHidden(true)
+          }
+          Text(corps).font(.subheadline)
         }
-        Text(corps).font(.subheadline)
       }
+      .padding(12)
+      .background(Theme.creme, in: RoundedRectangle(cornerRadius: 16))
+      .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.bordure))
     }
-    .padding(12)
-    .background(Theme.creme, in: RoundedRectangle(cornerRadius: 16))
-    .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.bordure))
     .padding(.vertical, 4)
     .listRowSeparator(.hidden)
     .accessibilityElement(children: .ignore)
