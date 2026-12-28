@@ -1,6 +1,6 @@
 # Fiche App Store
 
-Tout ce qu'il faut saisir dans App Store Connect pour la version 1.1.0.
+Tout ce qu'il faut saisir dans App Store Connect pour la version 1.2.0.
 
 ## Textes
 
@@ -31,14 +31,15 @@ y joue le parcours `CombienIlResteUITests/StoreScreenshots`, puis le supprime.
 | `iphone-6.3/` | iPhone 17 Pro | 1206 × 2622 |
 | `ipad-13/` | iPad Pro 13 pouces | 2064 × 2752 |
 
-Ordre : accueil, fiche d'un prénom, quotient de pouvoir et personnalités, trophées, quiz, carte à partager, notifications, fêtes des contacts (carnet fictif). Le parcours fige la date au
-19 février (`-jour 2027-02-19`) : le prénom du jour est Berthe, le défi porte sur Magali.
+Ordre : fiche, duel, prénoms jumeaux, accueil, carte à partager, quiz, quotient de pouvoir, trophées, notifications,
+fêtes des contacts (carnet fictif). Le parcours fige la date au 19 février (`-jour 2027-02-19`) : le prénom du jour est
+Berthe, le défi porte sur Magali. `SORTIE=<dossier>` fait un essai sans remplacer les captures versionnées.
 
 ## Bannières
 
 `header/make_header.py` (Pillow) dessine les bannières dans `header/` : en-tête de page produit
 (5244 × 2950 et 3840 × 1646) et visuel des résultats de recherche (3840 × 2560 et 1920 × 1280). Elles montrent
-la fiche d'un prénom, reprise de `screenshots/iphone-6.9/02-fiche.png` : relancer le script après de nouvelles captures.
+la fiche d'un prénom, reprise de `screenshots/iphone-6.9/01-fiche.png` : relancer le script après de nouvelles captures.
 
 ## Informations sur l'app
 
@@ -49,7 +50,7 @@ la fiche d'un prénom, reprise de `screenshots/iphone-6.9/02-fiche.png` : relanc
 | Catégorie principale | Références |
 | Catégorie secondaire | Divertissement |
 | Prix | Gratuit, sans achat intégré |
-| Droits sur le contenu | Contient du contenu tiers : données publiques sous Licence Ouverte 2.0 (INSEE, ministère de l'Intérieur), réutilisation autorisée avec mention de la source |
+| Droits sur le contenu | Contient du contenu tiers : données publiques sous Licence Ouverte 2.0 (Insee, ministère de l'Intérieur, geo.api.gouv.fr), Wikidata (CC0) et Wiktionnaire (CC BY-SA 4.0), réutilisation autorisée avec mention de la source |
 | Chiffrement | Aucun (`ITSAppUsesNonExemptEncryption = false`) |
 | Copyright | Année et nom du titulaire du compte développeur |
 
