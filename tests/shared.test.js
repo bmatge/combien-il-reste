@@ -12,6 +12,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createCalculator, createStore, createSurvie, normalize, rangs, trouverBascule } from '../shared/stats/index.js'
+import { vague } from '../shared/stats/compute.js'
 import { formatNumber, titleCase } from '../src/utils/prenomUtils.js'
 import { ficheTextes, formatRang, formatSolde, rythme } from '../src/utils/fiche.js'
 import { arrondi, points, sommet, vivantsEn } from '../src/utils/trajectoire.js'
@@ -255,4 +256,10 @@ test('prénoms portés par beaucoup de personnes nées à l’étranger', () => 
   assert.equal(ficheTextes(lire('FATIMA')).en_france, 'nées en France')
   assert.equal(ficheTextes(lire('GERARD')).en_france, 'en France')
   assert.equal(lire('GERARD').nes_ailleurs, null)
+})
+
+test('vague : plus courte période réunissant la moitié des naissances', () => {
+  assert.deepEqual(vague({ 1950: 5, 1951: 30, 1952: 35, 1953: 20 }), { duree: 2, debut: 1951 })
+  assert.deepEqual(vague({ 1900: 5, 1950: 5 }), { duree: 1, debut: 1900 })
+  assert.deepEqual(vague({ 1900: 1, 1910: 1, 1920: 1 }), { duree: 11, debut: 1900 }) // années sans naissance comptées
 })

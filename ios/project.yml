@@ -42,6 +42,10 @@ targets:
         buildPhase: resources
       - path: ../shared/variantes.json
         buildPhase: resources
+      # Par motif : l'app se compile aussi sans ce fichier, généré à part.
+      - path: ../shared
+        includes: [etymologies.json]
+        buildPhase: resources
     dependencies:
       - package: CombienKit
       - target: CombienWidget

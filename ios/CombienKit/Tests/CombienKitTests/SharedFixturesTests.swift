@@ -40,6 +40,18 @@ final class SharedFixturesTests: XCTestCase {
     return try StatsStore(url: Self.statsDB)
   }
 
+  /// Compare la valeur ré-encodée au JSON d'origine : un champ absent de Swift se voit aussi.
+  func verifier<T: Encodable>(_ valeur: T, _ attendu: Any?, _ message: String) throws {
+    func sansNull(_ x: Any) -> Any {
+      if let d = x as? [String: Any] { return d.filter { !($0.value is NSNull) }.mapValues(sansNull) }
+      return (x as? [Any])?.map(sansNull) ?? x
+    }
+    let encodeur = JSONEncoder()
+    encodeur.keyEncodingStrategy = .convertToSnakeCase
+    let obtenu = try JSONSerialization.jsonObject(with: encodeur.encode(valeur))
+    XCTAssertEqual(sansNull(obtenu) as? NSDictionary, sansNull(try XCTUnwrap(attendu)) as? NSDictionary, message)
+  }
+
   // MARK: Stats
 
   func testDecodeAllStatsFixtures() throws {
@@ -47,6 +59,7 @@ final class SharedFixturesTests: XCTestCase {
     for name in statsFixtureNames {
       let s = try statsFixture(name)
       XCTAssertEqual(s.prenom, name)
+      try verifier(s, JSONSerialization.jsonObject(with: data("stats/\(name).json")), name)
       XCTAssertEqual(s.trajectoire.passe.count, 26, name)
       XCTAssertEqual(s.trajectoire.suite(stable: false).last?.annee, 2080, name)
     }
@@ -78,10 +91,48 @@ final class SharedFixturesTests: XCTestCase {
     for c in t.rang { XCTAssertEqual(Format.rang(c.input), c.expected) }
     for c in t.rythme { XCTAssertEqual(rules.rythme(c.input), c.expected, "\(c.input)") }
     XCTAssertGreaterThanOrEqual(t.prenoms.count, 20)
-    for p in t.prenoms {
-      let s = try statsFixture(p.prenom)
-      XCTAssertEqual(rules.fiche(s, prenom: Format.prenom(p.prenom, graphies: graphies)), p.expected, p.prenom)
+    let brut = try JSONSerialization.jsonObject(with: data("fiche.json")) as? [String: Any]
+    let attendus = try XCTUnwrap(brut?["prenoms"] as? [[String: Any]])
+    for (p, attendu) in zip(t.prenoms, attendus) {
+      let fiche = rules.fiche(try statsFixture(p.prenom)) { Format.prenom($0, graphies: graphies) }
+      XCTAssertEqual(fiche, p.expected, p.prenom)
+      try verifier(fiche, attendu["expected"], p.prenom)
     }
+  }
+
+  /// Chaque département de la base a son nom, « 2A » et « 971 » compris.
+  func testDepartements() async throws {
+    let noms = Self.content.fiche.regions.departements
+    XCTAssertEqual(noms["2A"], "en Corse-du-Sud")
+    XCTAssertEqual(noms["2B"], "en Haute-Corse")
+    XCTAssertEqual(noms["01"], "dans l'Ain")
+    XCTAssertEqual(noms["971"], "en Guadeloupe")
+    try await store().forEach { s in
+      if let r = s.regionalite { XCTAssertNotNil(noms[r.departement], "\(s.prenom) \(r.departement)") }
+    }
+  }
+
+  func testEtymologies() throws {
+    let e = try JSONDecoder().decode(Etymologies.self, from: Data(
+      #"{"source":"","licence":"","extraction":"","prenoms":{"GERARD":{"article":"Gérard","texte":"t"}}}"#.utf8))
+    let gabarit = Self.content.fiche.etymologie.lien
+    XCTAssertEqual(e.prenoms["GERARD"]?.lien(gabarit)?.absoluteString, "https://fr.wiktionary.org/wiki/G%C3%A9rard")
+    XCTAssertEqual(Etymologies.Origine(article: "A/b ?", texte: "").lien(gabarit)?.absoluteString,
+                   "https://fr.wiktionary.org/wiki/A%2Fb%20%3F")
+    let fichier = Self.root.appendingPathComponent("shared/etymologies.json")
+    guard let data = try? Data(contentsOf: fichier) else { return }
+    for (cle, o) in try JSONDecoder().decode(Etymologies.self, from: data).prenoms {
+      XCTAssertNotNil(o.lien(gabarit), cle)
+      XCTAssertFalse(o.texte.isEmpty, cle)
+    }
+  }
+
+  func testSavoir() throws {
+    let s = try JSONDecoder.combien.decode(Savoir.self, from: Data("""
+      {"prenom":"GERARD","lignes":[{"cle":"personnages","label":"Personnages","valeur":"12","detail":null}],"source":"S"}
+      """.utf8))
+    XCTAssertEqual(s, Savoir(lignes: [.init(cle: "personnages", label: "Personnages", valeur: "12", detail: nil)], source: "S"))
+    XCTAssertEqual(Savoir.adresse("JEAN-PIERRE").absoluteString, "https://combien.matge.com/api/savoir?q=JEAN-PIERRE")
   }
 
   /// Calculs et textes du duel, identiques au web.

@@ -8,6 +8,7 @@ struct ResultView: View {
   let stats: PrenomStats
   let proches: [ConsulterModel.Proche]
   let onSelect: (String) -> Void
+  @ScaledMetric(relativeTo: .subheadline) private var largeurNom = 92.0
 
   var body: some View {
     let egg = app.rules.easterEgg(prenom: stats.prenom, stats: stats)
@@ -20,14 +21,24 @@ struct ResultView: View {
         VStack(spacing: 18) {
           entete(fiche, egg)
           courbe
+          // Côte à côte s'il y a la place : pas sur un petit iPad.
+          ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: 18) { origines(fiche, largeur: 240) }
+            VStack(spacing: 18) { origines(fiche) }
+          }
           personnalites(disparus)
         }
+        // Hauteur naturelle : sinon le prénom peut rétrécir pour égaliser les colonnes.
+        .fixedSize(horizontal: false, vertical: true)
         VStack(spacing: 18) {
           duel
           annee(fiche.annee)
           reperes(fiche.reperes)
+          jumeaux(fiche.jumeaux)
           pouvoir
+          savoir
         }
+        .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: 360)
       }
     } else {
@@ -37,6 +48,9 @@ struct ResultView: View {
         duel
         annee(fiche.annee)
         reperes(fiche.reperes)
+        jumeaux(fiche.jumeaux)
+        origines(fiche)
+        savoir
         pouvoir
         personnalites(disparus)
       }
@@ -121,20 +135,83 @@ struct ResultView: View {
     Carte(titre: app.content.fiche.reperes) {
       VStack(spacing: 0) {
         ForEach(lignes) { l in
-          Divider()
-          HStack(alignment: .firstTextBaseline) {
-            Text(l.label).font(.subheadline).foregroundStyle(Theme.gris)
-            Spacer(minLength: 12)
-            VStack(alignment: .trailing, spacing: 1) {
-              Text(l.valeur).font(.subheadline.weight(.heavy)).monospacedDigit().foregroundStyle(Theme.noir)
-              if let detail = l.detail { Text(detail).font(.caption).foregroundStyle(Theme.gris) }
-            }
-          }
-          .padding(.vertical, 11)
-          .accessibilityElement(children: .combine)
+          LigneView(label: l.label, valeur: l.valeur, detail: l.detail)
         }
       }
     }
+  }
+
+  @ViewBuilder private func jumeaux(_ j: Fiche.Jumeaux?) -> some View {
+    if let j {
+      Carte(titre: app.content.fiche.jumeaux.titre) {
+        Text(j.intro).font(.subheadline).foregroundStyle(Theme.gris)
+        if !j.liste.isEmpty {
+          VStack(spacing: 0) {
+            ForEach(j.liste) { l in
+              Button { onSelect(l.cle) } label: {
+                HStack(spacing: 12) {
+                  Text(l.nom).lineLimit(1).minimumScaleFactor(0.6).frame(width: largeurNom, alignment: .leading)
+                  MeterBar(fraction: Double(l.score) / 100, color: Theme.noir, hauteur: 8)
+                  Text(l.valeur).monospacedDigit().fixedSize()
+                }
+                .font(.subheadline.weight(.heavy))
+                .foregroundStyle(Theme.noir)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+              }
+              .buttonStyle(.plain)
+              .accessibilityElement(children: .combine)
+              .accessibilityIdentifier("jumeau-\(l.cle)")
+            }
+          }
+          .padding(.vertical, -8)
+        }
+        if !j.phrases.isEmpty {
+          VStack(alignment: .leading, spacing: 5) {
+            ForEach(j.phrases, id: \.self) { Text($0) }
+          }
+          .font(.subheadline)
+          .foregroundStyle(Theme.gris)
+        }
+      }
+    }
+  }
+
+  /// Étymologie et régions. `largeur` : largeur minimale de chaque carte.
+  @ViewBuilder private func origines(_ fiche: Fiche, largeur: CGFloat? = nil) -> some View {
+    etymologie.frame(minWidth: largeur, idealWidth: largeur, maxWidth: .infinity)
+    if let r = fiche.regions {
+      Carte(titre: r.titre) {
+        Text(r.niveau).font(.title3.weight(.black)).foregroundStyle(Theme.noir)
+        Text(r.phrase).font(.subheadline).foregroundStyle(Theme.noir)
+        Text(r.taux).font(.caption).foregroundStyle(Theme.gris)
+      }
+      .frame(minWidth: largeur, idealWidth: largeur, maxWidth: .infinity)
+    }
+  }
+
+  private var etymologie: some View {
+    let t = app.content.fiche.etymologie
+    return Carte(titre: Format.fill(t.titre, ["prenom": Format.prenom(stats.prenom)])) {
+      if let o = Etymologies.origine(de: stats.prenom) {
+        Text(o.texte).font(.subheadline).foregroundStyle(Theme.noir)
+        let source = Text(Format.fill(t.source, ["article": o.article])).font(.caption)
+        if let lien = o.lien(t.lien) {
+          Link(destination: lien) { source.underline().multilineTextAlignment(.leading) }
+            .tint(Theme.gris)
+            .accessibilityIdentifier("etymologie-lien")
+        } else {
+          source.foregroundStyle(Theme.gris)
+        }
+      } else {
+        Text(t.aucune).font(.subheadline).foregroundStyle(Theme.gris)
+      }
+    }
+  }
+
+  /// Un autre prénom repart de zéro, et annule la demande en cours.
+  private var savoir: some View {
+    SavoirView(prenom: stats.prenom).id(stats.prenom)
   }
 
   @ViewBuilder private var pouvoir: some View {

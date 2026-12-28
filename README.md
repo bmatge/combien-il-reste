@@ -122,6 +122,16 @@ Un QP de 2 = ce prénom est 2× plus représenté chez les élus que dans la pop
 ### Jumeaux
 Corrélation des courbes de naissances depuis 1900 (`shared/stats/jumeaux.js`), seuils dans `JUMEAUX`. `jumeaux` : les prénoms donnés aux mêmes années ; `decale` : même courbe des années plus tôt ; `oppose` : la courbe la plus différente. Les variantes d'orthographe sont écartées, les prénoms trop rares n'ont pas de jumeau.
 
+### Caractère
+`vague` : plus courte période réunissant la moitié des naissances. « Feu de paille » jusqu'à 8 ans pour un prénom retombé, « Intemporel » à partir de 35 ans ; « Derniers Mohicans » quand il reste moins de 10 % des porteurs. Seuils : `VAGUE` dans `compute.js`.
+
+### Régionalité
+Part des naissances à déplacer pour qu'un prénom soit réparti entre départements comme l'ensemble des naissances des mêmes années ; l'écart dû au hasard est retiré (`scripts/regions.py`). Rien sous 1 000 naissances, ni quand plus de 30 % d'entre elles ne sont pas publiées par département.
+
+### Étymologie et « Tout savoir »
+- `scripts/build_etymologies.py` → `shared/etymologies.json` : textes du Wiktionnaire, **sous CC BY-SA 4.0** et non sous la licence du code. Une étymologie vide ou creuse est écartée, et la fiche le dit.
+- `scripts/build_savoir.py` → `data/savoir.json` : totaux par prénom (communes « Saint-… », Wikidata), jamais de nom de personne. Lus par `/api/savoir` au toucher du bouton seulement, sur le web comme dans l'app ; le serveur met les lignes en forme, une nouvelle source n'exige donc pas de nouvelle version de l'app.
+
 ### Duel
 Quatre manches : vivants, solde de l'année, rythme des décès, année où la moitié aura disparu. Le verdict est l'année de **dépassement**, lue sur les courbes projetées à naissances stables jusqu'en 2080 (`shared/stats/duel.js`). Calcul et textes sont portés dans `CombienKit/Duel.swift` et vérifiés par `shared/fixtures/duel.json`.
 
@@ -183,6 +193,7 @@ python scripts/build_veille.py veille --nb 12   # douze derniers mois complets �
 |----------|-------------|
 | `GET /api/prenom?q=BERNARD` | Stats complètes pour un prénom |
 | `GET /api/palmares` | Plus fortes hausses et pertes de la dernière année |
+| `GET /api/savoir?q=BERNARD` | « Tout savoir » : lignes prêtes à afficher et sources |
 | `GET /api/hasard` | Deux prénoms parmi les 300 plus donnés |
 | `POST /api/compteur` | Ajoute 1 à un événement de la liste (corps : son nom) |
 | `GET /api/prenom?search=BER` | Autocomplete (8 résultats max) |
