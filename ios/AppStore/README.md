@@ -96,13 +96,17 @@ les annonces « Un de moins » (CloudKit) et le bouton « Tout savoir » (serveu
 
 Elle présente des statistiques par prénom, calculées à partir de données publiques françaises
 diffusées sous Licence Ouverte 2.0 (fichier des prénoms, estimations de population et fichier des
-personnes décédées de l'INSEE ; Répertoire national des élus du ministère de l'Intérieur). Les
+personnes décédées de l'Insee ; Répertoire national des élus du ministère de l'Intérieur). Les
 sources et la méthode sont rappelées en bas de chaque fiche.
 
 Les personnalités citées sont des personnalités publiques décédées, avec leurs années de naissance
 et de décès. L'app n'affiche aucune photo.
 
-Nouveau dans la version 1.1.0 : deux notifications facultatives, désactivées par défaut. Pour les
+Nouveau dans la version 1.2.0 : l'onglet « Duel » compare deux prénoms, la fiche est plus complète, et la carte
+« Tout savoir », en bas de la fiche, demande au serveur des totaux par prénom (communes, personnalités, personnages).
+Pour l'essayer : ouvrir la fiche « Marie », puis toucher « Tout savoir ».
+
+Depuis la version 1.1.0 : deux notifications facultatives, désactivées par défaut. Pour les
 essayer, toucher la cloche en haut de l'accueil.
 
 1. « Fêtes de vos contacts » : notification locale le jour de la fête. L'app lit seulement les prénoms
