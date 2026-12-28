@@ -6,6 +6,9 @@ import servePrenom from '../api/prenom.js'
 
 const textes = JSON.parse(fs.readFileSync(new URL('../shared/content.fr.json', import.meta.url), 'utf8')).fiche.savoir
 
+// La typographie (espace insécable avant « : ») appartient aux textes, pas à ces tests
+const simple = (r) => JSON.parse(JSON.stringify(r).replaceAll('\u00a0', ' '))
+
 function appeler(route, query) {
   const r = { code: null, corps: null }
   route({ query }, {
@@ -22,7 +25,7 @@ test('les lignes sont prêtes à afficher, avec leurs seules sources', () => {
     personnes: { n: 8234, metier: 'acteur ou actrice' },
     personnages: { n: 12 },
   }, '2026-12-28', textes)
-  assert.deepEqual(r, {
+  assert.deepEqual(simple(r), {
     prenom: 'MARTIN',
     lignes: [
       { cle: 'communes', label: 'Communes', valeur: '1\u202f250', detail: 'dont Saint-Martin-d\'Hères, Saint-Martin' },
@@ -36,7 +39,7 @@ test('les lignes sont prêtes à afficher, avec leurs seules sources', () => {
 test('liste de communes complète : pas de « dont », et seulement geo.api.gouv.fr en source', () => {
   const r = mettreEnForme('X', { communes: { n: 1, exemples: ['Saint-X'] } }, '2027-01-01', textes)
   assert.equal(r.lignes[0].detail, 'Saint-X')
-  assert.equal(r.source, 'Sources : geo.api.gouv.fr (Licence Ouverte). Données du 1er janvier 2027.')
+  assert.equal(simple(r).source, 'Sources : geo.api.gouv.fr (Licence Ouverte). Données du 1er janvier 2027.')
 })
 
 test('métier inconnu : pas de détail', () => {

@@ -104,6 +104,10 @@
 "article": "Ahmed",
 "texte": "De l'arabe أحمد, ʾaḥmad, dérivé de حمد, ḥámida (« remercier », « louer »)."
 },
+"AICHA": {
+"article": "Aïcha",
+"texte": "D'origine arabe عَائِشَة, ʿāʾiša (« vivant »)."
+},
 "AIME": {
 "article": "Aimé",
 "texte": "Du latin amatus (« aimé ») qui sous-entend dei (« de Dieu »)."
@@ -271,6 +275,10 @@
 "ANAEE": {
 "article": "Anaée",
 "texte": "Variante d'Anaé."
+},
+"ANAELLE": {
+"article": "Anaëlle",
+"texte": "Féminin d'Anaël."
 },
 "ANAIS": {
 "article": "Anaïs",
@@ -657,7 +665,7 @@
 "texte": "Du latin Caelius, nom d'une famille romaine. On a rattaché Caelius au mot latin caelum (« ciel »)."
 },
 "CELIAN": {
-"article": "Celian",
+"article": "Célian",
 "texte": "Du prénom latin Caelius, apparenté au mot caelum (« ciel »)."
 },
 "CELIANE": {
@@ -909,6 +917,10 @@
 "texte": "Féminin de Darius."
 },
 "DEBORA": {
+"article": "Déborah",
+"texte": "Via le latin Debbora de l'hébreu דבורה, dvora (« abeille »)."
+},
+"DEBORAH": {
 "article": "Déborah",
 "texte": "Via le latin Debbora de l'hébreu דבורה, dvora (« abeille »)."
 },
@@ -1481,6 +1493,10 @@
 "texte": "Nom celtique, notamment du breton Gwenael, composé de gwenn (« blanc, pur, sacré ») et hael (« noble, généreux »)."
 },
 "GWENAELE": {
+"article": "Gwenaël",
+"texte": "Nom celtique, notamment du breton Gwenael, composé de gwenn (« blanc, pur, sacré ») et hael (« noble, généreux »)."
+},
+"GWENAELLE": {
 "article": "Gwenaël",
 "texte": "Nom celtique, notamment du breton Gwenael, composé de gwenn (« blanc, pur, sacré ») et hael (« noble, généreux »)."
 },
@@ -2068,10 +2084,6 @@
 "article": "Léger",
 "texte": "Du vieux-francique Leodegar (« lance du peuple ») (en latin Leodegarius), du germanique Leudgari, de leod (« peuple, gens ») et gar (« lance »)."
 },
-"LEILA": {
-"article": "Leila",
-"texte": "Du proto-sémitique layl-, « nuit »."
-},
 "LENA": {
 "article": "Léna",
 "texte": "Diminutif par apocope de Héléna."
@@ -2259,6 +2271,10 @@
 "MAEL": {
 "article": "Maël",
 "texte": "Du breton Mael, de mael (« prince »)."
+},
+"MAELYS": {
+"article": "Maëlys",
+"texte": "Nom breton Maelys, prénom breton signifiant « princesse »."
 },
 "MAEVA": {
 "article": "Maeva",
@@ -2572,6 +2588,10 @@
 "article": "Mélina",
 "texte": "Du grec ancien μέλι, meli (« miel »)."
 },
+"MELINE": {
+"article": "Méline",
+"texte": "Du grec ancien μέλι, meli (« miel »)."
+},
 "MELINEE": {
 "article": "Mélinée",
 "texte": "Du grec ancien μέλι, meli (« miel »)."
@@ -2797,6 +2817,10 @@
 "texte": "Ce prénom latin est donné d'après la fête chrétienne, comme l'est aussi Toussaint. Cette forme vient de la zone d'oïl, on trouve surtout la forme Nouvel dans la zone occitane, qui n'est qu'une forme occitane du latin natale d'après le saint Nouvel."
 },
 "NOEMI": {
+"article": "Noémie",
+"texte": "Du latin Noemi, de l'hébreu ancien נעמי, noʾomí (« plaisante »)."
+},
+"NOEMIE": {
 "article": "Noémie",
 "texte": "Du latin Noemi, de l'hébreu ancien נעמי, noʾomí (« plaisante »)."
 },
@@ -3687,10 +3711,6 @@
 "ZINA": {
 "article": "Zina",
 "texte": "Variante de Zouïna, dérivé de l'arabe زوين, zwīn (« beau »). Du russe Зина, Zina, apparenté à Zénaïde."
-},
-"ZINEDINE": {
-"article": "Zinedine",
-"texte": "Nom arabe زين الدين, Zīn ad-Dīn, lui-même composé de زين (« beauté ») et de دين (« religion »), littéralement « beauté de la religion »."
 },
 "ZOE": {
 "article": "Zoé",
