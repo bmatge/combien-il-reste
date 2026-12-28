@@ -3,9 +3,10 @@
 # Crée un simulateur par format, y joue le parcours StoreScreenshots, puis le supprime.
 #
 # Usage : scripts/store_screenshots.sh [dossier]   (ex. iphone-6.3 ; sans argument, tous les formats)
+# SORTIE=/tmp/essai scripts/store_screenshots.sh iphone-6.9 : essai, sans toucher aux captures versionnées.
 set -euo pipefail
 cd "$(dirname "$0")/../ios"
-OUT="$PWD/AppStore/screenshots"
+OUT="${SORTIE:-$PWD/AppStore/screenshots}"
 
 capture() ( # <dossier> <type de simulateur>
   dir="$OUT/$1"

@@ -36,7 +36,7 @@ struct DefiCard: View {
           if let result = progress.defi(on: Horloge.now) {
             played(result, prenom: prenom, d: d)
           } else {
-            Text(Format.fill(d.question, ["prenom": prenom]))
+            Text(Format.fill(d.questionDe, ["de_prenom": Format.de(prenom)]))
               .font(.headline)
               .foregroundStyle(Theme.noir)
             HStack(spacing: 8) {
@@ -80,7 +80,7 @@ struct DefiCard: View {
         Text(tag.text).font(.caption.weight(.semibold)).foregroundStyle(Theme.color(tag.couleur))
       }
     }
-    Text(Format.fill(d.resultat, ["actual": Format.number(result.actual), "guess": Format.number(result.guess)]))
+    Text(Format.fill(d.resultat, ["actual": Format.vivants(result.actual), "guess": Format.number(result.guess)]))
       .font(.subheadline)
       .foregroundStyle(Theme.gris)
     HStack {
