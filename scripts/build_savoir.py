@@ -32,8 +32,9 @@ AGENT = "build-savoir/1.0 (script de construction, faible cadence)"
 NB_PRENOMS = 3000
 LOT = 30
 PERSONNES_MIN = 10  # seuil d'affichage
-# Mentions administratives, pas des métiers
-PAS_UN_METIER = {"pensionné", "anciens cadres", "ancien militaire", "inconnu", "valeur inconnue"}
+# Mentions administratives, et un métier que la fiche, tout public, laisse de côté
+PAS_UN_METIER = {"pensionné", "anciens cadres", "ancien militaire", "inconnu", "valeur inconnue",
+                 "acteur ou actrice pornographique"}
 
 
 def lire(url: str, accept: str = "application/json", corps: dict | None = None) -> str:
