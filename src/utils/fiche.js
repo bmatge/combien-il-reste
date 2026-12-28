@@ -41,10 +41,19 @@ export function rythme(deces) {
   return fill(F.rythme.mois, { n: Math.round(min / MOIS) })
 }
 
+const estFeminin = (s) => s.sexe_majoritaire === 'F' && !s.mixte
+
+/** « en France », ou « nés en France » quand beaucoup de porteurs sont nés ailleurs. */
+export function enFrance(s) {
+  const R = content.resultat
+  if (!s.nes_ailleurs) return R.en_france
+  return estFeminin(s) ? R.nes_en_france_f : R.nes_en_france
+}
+
 /** Tout ce que la fiche affiche, déjà mis en forme. */
 export function ficheTextes(s) {
   const prenom = nomAffiche(s.prenom)
-  const feminin = s.sexe_majoritaire === 'F' && !s.mixte
+  const feminin = estFeminin(s)
   const { annee, naissances, deces, solde, rang_naissances, rang_deces } = s.annee
   const A = F.annee
   const D = F.dernier
@@ -73,6 +82,11 @@ export function ficheTextes(s) {
   }
 
   const phrases = []
+  if (s.nes_ailleurs) {
+    phrases.push(fill(A.nes_ailleurs, {
+      n: formatNumber(s.nes_ailleurs.deces), prenom, annee, morts: feminin ? A.mortes : A.morts,
+    }))
+  }
   if (solde !== 0) {
     phrases.push(fill(solde < 0 ? A.perte : A.gain, { annee, n: formatNumber(Math.abs(solde)), prenom }))
   }
@@ -107,6 +121,7 @@ export function ficheTextes(s) {
   }
 
   return {
+    en_france: enFrance(s),
     solde: {
       label: fill(F.solde.label, { annee }),
       valeur: formatSolde(solde),

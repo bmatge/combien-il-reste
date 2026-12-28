@@ -36,7 +36,7 @@ struct ShareCardView: View {
       HStack(alignment: .firstTextBaseline, spacing: phrase * 0.3) {
         Text(content.resultat.encore)
         Text(Format.number(stats.vivants)).font(.system(size: nombre, weight: .black)).foregroundStyle(Theme.noir)
-        Text(content.resultat.enFrance)
+        Text(rules.enFrance(stats))
       }
       .font(.system(size: phrase))
       .foregroundStyle(Theme.gris)
@@ -108,7 +108,7 @@ struct ShareSheetView: View {
     let prenom = Format.prenom(stats.prenom)
     PartageView(
       titre: prenom,
-      texte: Format.fill(app.content.partage.texte, ["vivants": Format.number(stats.vivants), "prenom": prenom])
+      texte: Format.fill(app.content.partage.texte, ["vivants": Format.number(stats.vivants), "prenom": prenom, "en_france": app.rules.enFrance(stats)])
     ) { ShareCardView(stats: stats, content: app.content, rules: app.rules, format: $0) }
   }
 }

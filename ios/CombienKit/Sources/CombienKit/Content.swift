@@ -70,7 +70,7 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct Resultat: Decodable, Sendable {
-    public let encore, enFrance, partager, orthographesProches: String
+    public let encore, enFrance, nesEnFrance, nesEnFranceF, partager, orthographesProches: String
   }
 
   // MARK: Indicateurs
@@ -117,7 +117,7 @@ public struct Content: Decodable, Sendable {
       public let enHausseLabel, enHausse, enHausseDetail, enHausseRang: String
     }
     public struct Annee: Decodable, Sendable {
-      public let titre, rangDeces, rangNaissances, nonClasse, nonPublie, perte, gain: String
+      public let titre, rangDeces, rangNaissances, nonClasse, nonPublie, perte, gain, nesAilleurs, morts, mortes: String
       public let rythmeM, rythmeF, tension, baisse, baisseF, hausse, hausseF: String
       public let tensionNaissancesMin: Int
     }
@@ -138,7 +138,7 @@ public struct Content: Decodable, Sendable {
     public let partager, autre, voirFiche: String
     public let partage: Partage
 
-    public struct MancheTextes: Decodable, Sendable { public let titre, note: String; public let noteEgalite: String? }
+    public struct MancheTextes: Decodable, Sendable { public let titre, note: String; public let noteEgalite, nesEnFrance: String? }
     public struct Rythme: Decodable, Sendable {
       public let minutes, heures, jours, jour, joursRonds, mois, an, aucun: String
     }

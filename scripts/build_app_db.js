@@ -16,6 +16,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createCalculator, packStats, SCHEMA_VERSION } from '../shared/stats/index.js'
+import { enFrance } from '../src/utils/fiche.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -89,6 +90,7 @@ prenoms.forEach((prenom, i) => {
     deces_par_an: stats.deces_par_an,
     annee_extinction: stats.annee_extinction,
     total_naissances: stats.total_naissances,
+    ...(stats.nes_ailleurs && { nes_en_france: enFrance(stats) }),
   })
   if ((i + 1) % 5000 === 0) console.log(`  ${i + 1} / ${prenoms.length}`)
 })
@@ -118,6 +120,7 @@ const top = widget
     statut: w.statut,
     deces_par_an: w.deces_par_an,
     annee_extinction: w.annee_extinction,
+    nes_en_france: w.nes_en_france, // absent dans la plupart des cas
   }))
   .sort((a, b) => a.prenom.localeCompare(b.prenom))
 fs.writeFileSync(WIDGET_OUT, JSON.stringify({ current_year: calc.currentYear, prenoms: top }) + '\n')

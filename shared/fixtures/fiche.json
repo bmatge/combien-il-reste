@@ -105,6 +105,7 @@
     {
       "prenom": "JEAN",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−23 450",
@@ -158,6 +159,7 @@
     {
       "prenom": "MARIE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−19 845",
@@ -211,6 +213,7 @@
     {
       "prenom": "YVETTE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−4 572",
@@ -263,6 +266,7 @@
     {
       "prenom": "KEVIN",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−67",
@@ -316,6 +320,7 @@
     {
       "prenom": "CLAUDE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−8 645",
@@ -374,6 +379,7 @@
     {
       "prenom": "JEAN-MARIE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−1 067",
@@ -427,6 +433,7 @@
     {
       "prenom": "MARINE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−11",
@@ -479,6 +486,7 @@
     {
       "prenom": "NAPOLEON",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−4",
@@ -531,6 +539,7 @@
     {
       "prenom": "JESUS",
       "expected": {
+        "en_france": "nés en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−2",
@@ -552,6 +561,7 @@
             "detail": "10 naissances"
           },
           "phrases": [
+            "En comptant les personnes nées à l'étranger, 54 Jesus sont morts en 2025.",
             "En 2025, la France a perdu 2 Jesus.",
             "Un Jesus disparaît tous les 30 jours."
           ]
@@ -583,6 +593,7 @@
     {
       "prenom": "JADE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+2 906",
@@ -635,6 +646,7 @@
     {
       "prenom": "GERARD",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−6 624",
@@ -687,6 +699,7 @@
     {
       "prenom": "CAMILLE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+942",
@@ -745,6 +758,7 @@
     {
       "prenom": "JEAN-PIERRE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−3 016",
@@ -798,6 +812,7 @@
     {
       "prenom": "CLAUDIUS",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−34",
@@ -850,6 +865,7 @@
     {
       "prenom": "ADOLPHE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−57",
@@ -902,6 +918,7 @@
     {
       "prenom": "ETHAN",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+1 437",
@@ -954,6 +971,7 @@
     {
       "prenom": "GABRIEL",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+3 931",
@@ -1007,6 +1025,7 @@
     {
       "prenom": "LEONTINE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+2",
@@ -1059,6 +1078,7 @@
     {
       "prenom": "NATHALIE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−993",
@@ -1112,6 +1132,7 @@
     {
       "prenom": "ALEXANE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+10",
@@ -1163,6 +1184,7 @@
     {
       "prenom": "LAURENCIE",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "0",
@@ -1212,6 +1234,7 @@
     {
       "prenom": "TIMEO",
       "expected": {
+        "en_france": "en France",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+831",
@@ -1256,6 +1279,114 @@
           {
             "label": "Encore en vie",
             "valeur": "99 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "MOHAMED",
+      "expected": {
+        "en_france": "nés en France",
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+1 656",
+          "detail": "1 790 naissances, 134 décès"
+        },
+        "dernier": {
+          "label": "Extinction",
+          "valeur": "Pas de sitôt",
+          "detail": "41e prénom donné en 2025. Sans nouvelles naissances : ~2132"
+        },
+        "annee": {
+          "titre": "Mohamed en 2025",
+          "rang_deces": {
+            "valeur": "352e",
+            "detail": "134 décès"
+          },
+          "rang_naissances": {
+            "valeur": "41e",
+            "detail": "1 790 naissances"
+          },
+          "phrases": [
+            "En comptant les personnes nées à l'étranger, 1 344 Mohamed sont morts en 2025.",
+            "En 2025, la France a gagné 1 656 Mohamed.",
+            "Un Mohamed disparaît tous les 3 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "22 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "2014",
+            "detail": "2 660 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "101 905",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "97 %",
+            "detail": null
+          }
+        ]
+      }
+    },
+    {
+      "prenom": "FATIMA",
+      "expected": {
+        "en_france": "nées en France",
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+365",
+          "detail": "445 naissances, 80 décès"
+        },
+        "dernier": {
+          "label": "Extinction",
+          "valeur": "Pas de sitôt",
+          "detail": "Sans nouvelles naissances : ~2133"
+        },
+        "annee": {
+          "titre": "Fatima en 2025",
+          "rang_deces": {
+            "valeur": "437e",
+            "detail": "80 décès"
+          },
+          "rang_naissances": {
+            "valeur": "262e",
+            "detail": "445 naissances"
+          },
+          "phrases": [
+            "En comptant les personnes nées à l'étranger, 601 Fatima sont mortes en 2025.",
+            "En 2025, la France a gagné 365 Fatima.",
+            "Une Fatima disparaît tous les 5 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "42 ans",
+            "detail": null
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1972",
+            "detail": "695 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "31 025",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "96 %",
             "detail": null
           }
         ]

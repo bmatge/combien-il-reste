@@ -206,10 +206,11 @@ extension Rules {
     let manches = d.manches.map { m -> DuelTextes.Manche in
       let textes = t.manches[m.cle]!
       let note = m.gagnant == nil ? textes.noteEgalite ?? textes.note : textes.note
+      let ailleurs = m.cle == "vivants" && (a.nesAilleurs != nil || b.nesAilleurs != nil) ? " " + (textes.nesEnFrance ?? "") : ""
       return .init(
         cle: m.cle, titre: Format.fill(textes.titre, ["annee": annee]),
         valeurs: [valeur(m.cle, a), valeur(m.cle, b)], gagnant: m.gagnant, part: m.part,
-        note: Format.fill(note, ["annee": annee, "prenom": noms[m.gagnant ?? 0], "n": Format.number(abs(a.vivants - b.vivants))])
+        note: Format.fill(note, ["annee": annee, "prenom": noms[m.gagnant ?? 0], "n": Format.number(abs(a.vivants - b.vivants))]) + ailleurs
       )
     }
 

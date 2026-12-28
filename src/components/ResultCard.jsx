@@ -45,7 +45,7 @@ export default function ResultCard({ prenom, data }) {
             <p className="text-[17px] text-gris">
               {R.encore}{' '}
               <strong className="text-[32px] lg:text-[38px] font-black tracking-tight text-noir tabular-nums">{formatNumber(data.vivants)}</strong>{' '}
-              {R.en_france}
+              {t.en_france}
             </p>
           </div>
           <div className="flex gap-3.5 border-t border-bordure pt-4">

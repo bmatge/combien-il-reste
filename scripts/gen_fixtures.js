@@ -34,6 +34,7 @@ const PRENOMS = [
   'JEAN', 'MARIE', 'YVETTE', 'KEVIN', 'CLAUDE', 'JEAN-MARIE', 'MARINE', 'NAPOLEON',
   'JESUS', 'JADE', 'GERARD', 'CAMILLE', 'JEAN-PIERRE', 'CLAUDIUS', 'ADOLPHE',
   'ETHAN', 'GABRIEL', 'LEONTINE', 'NATHALIE', 'ALEXANE', 'LAURENCIE', 'TIMEO',
+  'MOHAMED', 'FATIMA', // beaucoup de porteurs nés à l'étranger
 ]
 
 const SEARCHES = [
@@ -134,6 +135,7 @@ write('fiche.json', {
 const DUELS = [
   ['KEVIN', 'GERARD'], ['GERARD', 'KEVIN'], ['JEAN', 'MARIE'], ['LEONTINE', 'YVETTE'], ['GABRIEL', 'KEVIN'],
   ['JADE', 'NATHALIE'], ['LAURENCIE', 'ADOLPHE'], ['ALEXANE', 'NAPOLEON'], ['ETHAN', 'TIMEO'], ['CLAUDE', 'CAMILLE'],
+  ['MOHAMED', 'GERARD'],
 ]
 write('duel.json', {
   de: ['Kevin', 'Yvette', 'Yanis', 'Hélène', 'Élodie', 'Yves', 'Ambre'].map((input) => ({ input, expected: dePrenom(input) })),

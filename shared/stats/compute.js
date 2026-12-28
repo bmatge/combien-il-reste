@@ -21,6 +21,9 @@ const TRAJECTOIRE = { debut: 1900, fin: 2080, pas: 5 }
 const BASCULE = { solde_min: 20, annees_avant: 5, annees_apres: 3 }
 
 /** « Pas de sitôt » : au moins ce nombre de naissances, et de naissances par décès. */
+// Porteurs nés à l'étranger, à signaler quand ils pèsent : part des décès récents, et
+// leurs décès de l'année rapportés aux vivants (sinon Laura, jeune, serait signalée)
+const NES_AILLEURS = { part_min: 0.3, deces_min: 10, poids_min: 0.002 }
 const EN_HAUSSE = { naissances_min: 100, ratio: 2 }
 const NB_PALMARES = 10
 
@@ -143,6 +146,12 @@ export function createCalculator(db, variantes = {}) {
     WHERE annee_deces = ? AND prenom IN (SELECT prenom FROM naissances) GROUP BY prenom`)
   const rangNaissances = rangs(naissancesAnnee)
   const rangDeces = rangs(decesAnnee)
+  // Personnes nées à l'étranger : absentes du fichier des naissances, donc des vivants.
+  // Quand elles sont nombreuses, la fiche le dit et donne le total des décès.
+  const decesTous = new Map(db.prepare(`SELECT prenom, SUM(nombre) AS tous,
+    SUM(CASE WHEN annee_deces = @fin THEN nombre ELSE 0 END) AS annee FROM deces_tous
+    WHERE annee_deces BETWEEN @debut AND @fin GROUP BY prenom`)
+    .all({ debut: CURRENT_YEAR - NB_ANNEES_DECES, fin: DERNIERE_ANNEE }).map((r) => [r.prenom, r]))
   const premiereAnneeDeces = db.prepare('SELECT MIN(annee_deces) AS a FROM deces_par_an').get().a
 
   function solde(prenom) {
@@ -359,6 +368,10 @@ export function createCalculator(db, variantes = {}) {
       rang_naissances: rangNaissances.get(prenom) ?? null,
       rang_deces: rangDeces.get(prenom) ?? null,
     }
+    const tous = decesTous.get(prenom)
+    const nesAilleurs = tous && tous.annee >= NES_AILLEURS.deces_min
+      && 1 - (decesRecent.total || 0) / tous.tous >= NES_AILLEURS.part_min
+      && tous.annee - morts >= NES_AILLEURS.poids_min * vivants ? { deces: tous.annee } : null
     const enHausse = nes >= EN_HAUSSE.naissances_min && nes >= EN_HAUSSE.ratio * morts
 
     // 7. Statut : tient compte de la tendance et de la survie, pas seulement de l'effectif
@@ -421,6 +434,7 @@ export function createCalculator(db, variantes = {}) {
       qp_par_niveau: qpParNiveau,
       nb_elus_total: nbElusTotal,
       annee,
+      nes_ailleurs: nesAilleurs, // décès de l'année, tous lieux de naissance confondus
       en_hausse: enHausse,
       bascule: bascule(prenom, naissances),
       trajectoire: trajectoire(naissances),

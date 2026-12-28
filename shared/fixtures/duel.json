@@ -1185,6 +1185,114 @@
         },
         "partage": "Claude contre Camille : 0 – 4. Il y a plus de Camille que de Claude depuis 2024."
       }
+    },
+    {
+      "a": "MOHAMED",
+      "b": "GERARD",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 1,
+            "part": 34
+          },
+          {
+            "cle": "solde",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 0,
+            "part": 82
+          }
+        ],
+        "score": [
+          3,
+          1
+        ],
+        "depassement": {
+          "type": "futur",
+          "prenom": "MOHAMED",
+          "annee": 2036
+        },
+        "ressemblance": {
+          "score": 0,
+          "decalage": null
+        }
+      },
+      "textes": {
+        "noms": [
+          "Mohamed",
+          "Gérard"
+        ],
+        "score": "3 – 1",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "98 462",
+              "194 150"
+            ],
+            "gagnant": 1,
+            "part": 34,
+            "note": "Gérard est devant, avec 95 688 personnes d'écart. Personnes nées en France seulement."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "+1 656",
+              "−6 624"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "2 j 17 h",
+              "1 h 19"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "2083",
+              "2038"
+            ],
+            "gagnant": 0,
+            "part": 82,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y aura plus de Mohamed que de Gérard en 2036",
+        "depassement": {
+          "type": "futur",
+          "prenom": "MOHAMED",
+          "annee": 2036
+        },
+        "ressemblance": {
+          "valeur": "0 %",
+          "phrases": [
+            "Le vrai jumeau de Mohamed : Raphaël, à 96 %.",
+            "Le vrai jumeau de Gérard : Bernard, à 98 %."
+          ]
+        },
+        "partage": "Mohamed contre Gérard : 3 – 1. Il y aura plus de Mohamed que de Gérard en 2036."
+      }
     }
   ]
 }

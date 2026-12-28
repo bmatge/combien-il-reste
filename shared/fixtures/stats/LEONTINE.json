@@ -74,6 +74,7 @@
     "rang_naissances": 987,
     "rang_deces": 419
   },
+  "nes_ailleurs": null,
   "en_hausse": false,
   "bascule": null,
   "trajectoire": {

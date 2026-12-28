@@ -246,3 +246,13 @@ test('règles de présentation', () => {
 test('les fichiers de couleurs générés sont à jour', () => {
   execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'gen_tokens.js'), '--check'], { stdio: 'pipe' })
 })
+
+test('prénoms portés par beaucoup de personnes nées à l’étranger', () => {
+  const lire = (p) => JSON.parse(fs.readFileSync(new URL(`../shared/fixtures/stats/${p}.json`, import.meta.url), 'utf8'))
+  const mohamed = ficheTextes(lire('MOHAMED'))
+  assert.equal(mohamed.en_france, 'nés en France')
+  assert.match(mohamed.annee.phrases[0], /nées à l'étranger, 1\u202f\d{3} Mohamed sont morts en 2025/)
+  assert.equal(ficheTextes(lire('FATIMA')).en_france, 'nées en France')
+  assert.equal(ficheTextes(lire('GERARD')).en_france, 'en France')
+  assert.equal(lire('GERARD').nes_ailleurs, null)
+})

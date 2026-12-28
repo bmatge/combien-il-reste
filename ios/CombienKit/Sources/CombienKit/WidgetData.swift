@@ -12,6 +12,8 @@ public struct WidgetData: Decodable, Sendable {
     public let statut: String
     public let decesParAn: Int
     public let anneeExtinction: Int?
+    /// « nés en France », quand beaucoup de porteurs sont nés ailleurs.
+    public let nesEnFrance: String?
   }
 
   public static func load(from url: URL) throws -> WidgetData {

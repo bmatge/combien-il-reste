@@ -135,6 +135,16 @@
     "expected": null
   },
   {
+    "prenom": "MOHAMED",
+    "stats": "MOHAMED",
+    "expected": null
+  },
+  {
+    "prenom": "FATIMA",
+    "stats": "FATIMA",
+    "expected": null
+  },
+  {
     "prenom": "INCONNU",
     "data": {
       "vivants": 150000,

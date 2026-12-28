@@ -71,7 +71,7 @@ struct PrenomWidgetView: View {
             .foregroundStyle(Theme.noir)
             .minimumScaleFactor(0.5)
             .lineLimit(1)
-          Text("en vie en France").font(.caption2).foregroundStyle(Theme.gris)
+          Text(p.nesEnFrance.map { "en vie, \($0)" } ?? "en vie en France").font(.caption2).foregroundStyle(Theme.gris)
         }
         if family != .systemSmall {
           Spacer()
