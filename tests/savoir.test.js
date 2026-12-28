@@ -26,7 +26,7 @@ test('les lignes sont prêtes à afficher, avec leurs seules sources', () => {
     prenom: 'MARTIN',
     lignes: [
       { cle: 'communes', label: 'Communes', valeur: '1\u202f250', detail: 'dont Saint-Martin-d\'Hères, Saint-Martin' },
-      { cle: 'personnes', label: 'Personnalités', valeur: '8\u202f234', detail: 'le plus souvent : acteur ou actrice' },
+      { cle: 'personnes', label: 'Personnalités, dans le monde', valeur: '8\u202f234', detail: 'le plus souvent : acteur ou actrice' },
       { cle: 'personnages', label: 'Personnages de fiction', valeur: '12', detail: null },
     ],
     source: 'Sources : geo.api.gouv.fr (Licence Ouverte), Wikidata (CC0). Données du 28 décembre 2026.',

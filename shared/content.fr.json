@@ -275,7 +275,7 @@
       "source": "Sources : {sources}. Données du {date}.",
       "communes": "Communes",
       "communes_detail": "dont {exemples}",
-      "personnes": "Personnalités",
+      "personnes": "Personnalités, dans le monde",
       "personnes_detail": "le plus souvent : {metier}",
       "personnages": "Personnages de fiction"
     }
