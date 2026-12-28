@@ -3,23 +3,35 @@
  * année de dépassement et ressemblance. Aucun texte ici. Porté en Swift dans
  * ios/CombienKit/Duel.swift ; résultats attendus dans shared/fixtures/duel.json.
  */
+import { arrondi } from './normalize.js'
 import { JUMEAUX, correlation, redescendu, sommet } from './jumeaux.js'
 
 const SIMULTANE_MAX = 50
 
-/** Vivants tous les `pas` ans : passé, puis projection à naissances stables. */
-const serie = (s) => [...s.trajectoire.passe, ...s.trajectoire.stable]
+/** Première année connue des deux courbes : elles ne partent pas toutes de 1900. */
+export const debutCommun = (a, b) => Math.max(a.trajectoire.debut, b.trajectoire.debut)
+
+/** Vivants tous les `pas` ans depuis `debut` : passé, puis projection à naissances stables. */
+const serie = ({ trajectoire: t }, debut) => [...t.passe.slice((debut - t.debut) / t.pas), ...t.stable]
+
+/**
+ * Décès de l'année, pour en donner le rythme : tous les décès quand beaucoup de porteurs
+ * sont nés à l'étranger, sinon on annoncerait un rythme bien trop lent.
+ */
+export const decesDuRythme = (s) => s.nes_ailleurs?.deces ?? s.annee.deces
 
 /**
  * Qui passe devant l'autre, et quand ?
  * `futur` : le second d'aujourd'hui passera devant. `passe` : le premier l'est devenu.
  * `jamais` : aucun croisement, passé ou à venir d'ici la fin de la projection.
+ * `eteints`, `rejoints` : idem, mais plus personne, ou autant de chaque, à la fin.
  */
 export function depassement(a, b) {
   if (a.vivants === b.vivants) return { type: 'egalite', prenom: null, annee: null }
-  const { debut, pas, passe } = a.trajectoire
-  const [sa, sb] = [serie(a), serie(b)]
-  const present = passe.length - 1
+  const { pas, stable } = a.trajectoire
+  const debut = debutCommun(a, b)
+  const [sa, sb] = [serie(a, debut), serie(b, debut)]
+  const present = sa.length - stable.length - 1
   const signe = Math.sign(a.vivants - b.vivants)
   const ecart = (i) => (sa[i] - sb[i]) * signe // positif quand le premier d'aujourd'hui est devant
   const [premier, second] = signe > 0 ? [a.prenom, b.prenom] : [b.prenom, a.prenom]
@@ -32,7 +44,8 @@ export function depassement(a, b) {
   for (let i = present; i > 0; i--) {
     if (ecart(i - 1) < 0) return { type: 'passe', prenom: premier, annee: Math.ceil(annee(i)) }
   }
-  return { type: 'jamais', prenom: premier, annee: null }
+  const fin = ecart(sa.length - 1) > 0 ? 'jamais' : sa.at(-1) === 0 ? 'eteints' : 'rejoints'
+  return { type: fin, prenom: premier, annee: null }
 }
 
 /** Ressemblance des courbes de naissances, de 0 à 100, et meilleur décalage s'il est parlant. */
@@ -73,12 +86,14 @@ function partSolde(x, y) {
 export function manches(a, b) {
   const annee = a.annee.annee
   const manche = (cle, va, vb, p) => ({ cle, gagnant: va === vb ? null : va > vb ? 0 : 1, part: p })
+  const [da, db] = [decesDuRythme(a), decesDuRythme(b)]
   const [ma, mb] = [a.annee_moitie ?? annee, b.annee_moitie ?? annee]
   return [
-    manche('vivants', a.vivants, b.vivants, part(a.vivants, b.vivants)),
+    // À l'arrondi affiché : deux « 121 000 » sont à égalité
+    manche('vivants', arrondi(a.vivants), arrondi(b.vivants), part(a.vivants, b.vivants)),
     manche('solde', a.annee.solde, b.annee.solde, partSolde(a.annee.solde, b.annee.solde)),
     // Moins de décès : un rythme plus lent
-    manche('rythme', -a.annee.deces, -b.annee.deces, part(b.annee.deces, a.annee.deces)),
+    manche('rythme', -da, -db, part(db, da)),
     manche('moitie', ma, mb, part(ma - annee, mb - annee)),
   ]
 }

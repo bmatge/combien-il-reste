@@ -1,7 +1,7 @@
 {
   "prenom": "JEAN-PIERRE",
-  "vivants": 140175,
-  "vivants_h": 140175,
+  "vivants": 141385,
+  "vivants_h": 141385,
   "vivants_f": 0,
   "total_naissances": 215420,
   "deces_par_an": 2877,
@@ -60,15 +60,15 @@
       "total": 14
     }
   ],
-  "quotient_pouvoir": 3.52,
+  "quotient_pouvoir": 3.13,
   "qp_par_niveau": {
-    "municipal": 3.35,
-    "intercommunal": 5,
+    "municipal": 3.13,
+    "intercommunal": 4.98,
     "departemental": 2.48,
-    "regional": 3.24,
-    "national": 2.36
+    "regional": 3.23,
+    "national": 2.35
   },
-  "nb_elus_total": 4784,
+  "nb_elus_total": 3505,
   "annee": {
     "annee": 2025,
     "naissances": 5,
@@ -79,46 +79,43 @@
   },
   "nes_ailleurs": null,
   "en_hausse": false,
-  "bascule": {
-    "annee": 1980,
-    "sens": "baisse"
-  },
+  "bascule": null,
   "trajectoire": {
     "debut": 1900,
     "pas": 5,
     "passe": [
-      49,
-      384,
-      718,
-      1063,
-      1352,
-      1949,
-      3045,
-      5527,
-      13163,
-      31903,
-      78342,
-      118919,
-      151993,
-      174497,
-      188241,
-      193171,
-      193779,
-      193086,
-      191309,
-      188413,
-      184489,
-      179316,
-      172750,
-      164521,
-      153876,
-      140175
+      55,
+      465,
+      880,
+      1310,
+      1670,
+      2375,
+      3655,
+      6430,
+      14890,
+      35670,
+      82062,
+      122611,
+      155648,
+      178098,
+      191772,
+      196617,
+      197119,
+      196297,
+      194368,
+      191297,
+      187175,
+      181783,
+      174974,
+      166469,
+      155485,
+      141385
     ],
     "sans_naissances": [
-      122748,
-      100927,
-      76216,
-      52292,
+      123512,
+      101274,
+      76308,
+      52303,
       32730,
       18743,
       9887,
@@ -128,11 +125,11 @@
       914
     ],
     "stable": [
-      122773,
-      100976,
-      76291,
-      52391,
-      32854,
+      123537,
+      101324,
+      76382,
+      52402,
+      32855,
       18892,
       10061,
       5200,
@@ -272,15 +269,18 @@
   "jumeaux": [
     {
       "prenom": "ALAIN",
-      "score": 100
+      "score": 100,
+      "feminin": false
     },
     {
       "prenom": "CHRISTIAN",
-      "score": 99
+      "score": 99,
+      "feminin": false
     },
     {
       "prenom": "ANNIE",
-      "score": 99
+      "score": 99,
+      "feminin": true
     }
   ],
   "decale": {
@@ -289,6 +289,7 @@
     "score": 98
   },
   "oppose": "ELISE",
+  "oppose_feminin": true,
   "vague": {
     "duree": 12,
     "debut": 1946,

@@ -14,20 +14,39 @@ const DEFAULT_CURRENT_YEAR = 2026
 const NB_ANNEES_DECES = 6
 const AGE_MAX = 120
 
-/** Trajectoire des vivants : un point tous les 5 ans, de 1900 à 2080. */
-const TRAJECTOIRE = { debut: 1900, fin: 2080, pas: 5 }
+/**
+ * Le fichier des prénoms vient du répertoire ouvert en 1946 : pour les générations
+ * d'avant, il ne contient guère que les personnes encore en vie cette année-là.
+ */
+const DEBUT_REPERTOIRE = 1946
 
-/** Bascule : solde minimal, et durée du signe opposé juste avant, pour ignorer le bruit. */
-const BASCULE = { solde_min: 20, annees_avant: 5, annees_apres: 3 }
+/**
+ * Trajectoire des vivants : un point tous les 5 ans, jusqu'en 2080. Les personnes nées
+ * avant 1900 manquent : la courbe part de 1900 si le prénom était alors presque inconnu
+ * (naissances de 1900-1909 sous `connu_min` du sommet), de 1975 sinon.
+ */
+const TRAJECTOIRE = { debut: 1900, debut_ancien: 1975, fin: 2080, pas: 5, annees_test: 10, connu_min: 0.05 }
 
-/** « Pas de sitôt » : au moins ce nombre de naissances, et de naissances par décès. */
+/**
+ * Bascule : solde minimal, et durée du signe opposé juste avant, pour ignorer le bruit.
+ * Avant 1986, le fichier des décès est trop incomplet pour dater quoi que ce soit.
+ */
+const BASCULE = { solde_min: 20, annees_avant: 5, annees_apres: 3, premiere: 1986 }
+
+/** « Encore donné » : naissances par an, en moyenne sur les dix dernières années. */
+const ENCORE_DONNE = { annees: 10, naissances_min: 5 }
+
 // Années qui concentrent la moitié des naissances, et prénoms presque éteints
 const VAGUE = { feu_max: 8, intemporel_min: 35, naissances_min: 2000, mohicans_part: 0.1, mohicans_naissances: 1000 }
-// Porteurs nés à l'étranger, à signaler quand ils pèsent : part des décès récents, et
-// leurs décès de l'année rapportés aux vivants (sinon Laura, jeune, serait signalée)
-const NES_AILLEURS = { part_min: 0.3, deces_min: 10, poids_min: 0.002 }
+// Porteurs nés à l'étranger, à signaler quand ils pèsent : part des décès récents, et leurs
+// décès de l'année rapportés aux vivants (1,4 ‰ pour Michael ; 0,3 ‰ pour Laura, non signalée)
+const NES_AILLEURS = { part_min: 0.3, deces_min: 10, poids_min: 0.001 }
+/** « Pas de sitôt » : au moins ce nombre de naissances, et de naissances par décès. */
 const EN_HAUSSE = { naissances_min: 100, ratio: 2 }
 const NB_PALMARES = 10
+
+/** Moins d'un vivant attendu : plus personne. */
+const personnes = (v) => (v < 1 ? 0 : Math.round(v))
 
 /** Rang de chaque clé, la plus grande valeur d'abord ; les ex æquo partagent leur rang. */
 export function rangs(valeurs) {
@@ -54,7 +73,7 @@ export function trouverBascule(soldes) {
   while (i > 0 && Math.sign(soldes[i - 1][1]) === signe) i--
   if (soldes.length - i < BASCULE.annees_apres || i < BASCULE.annees_avant) return null
   const avant = soldes.slice(i - BASCULE.annees_avant, i).reduce((t, [, v]) => t + v, 0)
-  if (Math.sign(avant) !== -signe) return null
+  if (Math.sign(avant) !== -signe || soldes[i][0] < BASCULE.premiere) return null
   return { annee: soldes[i][0], sens: signe < 0 ? 'baisse' : 'hausse' }
 }
 
@@ -91,9 +110,14 @@ export function createSurvie(rows) {
   }
 
   const memo = new Map()
-  /** Part de la génération encore en vie au 31 décembre de l'année. */
+  /**
+   * Part de la génération encore en vie au 31 décembre de l'année. Pour les générations
+   * d'avant 1946, part des personnes en vie en 1946 : retirer aussi les décès antérieurs
+   * les compterait deux fois.
+   */
   function survie(naissance, sexe, annee) {
     if (annee < naissance) return 0
+    if (annee < DEBUT_REPERTOIRE) return 1
     const cle = ((annee - 1800) * 1000 + naissance - 1800) * 2 + (sexe === '1' ? 0 : 1)
     let v = memo.get(cle)
     if (v === undefined) {
@@ -105,6 +129,34 @@ export function createSurvie(rows) {
   }
 
   return { quotient, survie }
+}
+
+/** Première année de la courbe des vivants, d'après les naissances par année. */
+export function debutTrajectoire(yearSums) {
+  const { debut, debut_ancien, annees_test, connu_min } = TRAJECTOIRE
+  const premieres = Array.from({ length: annees_test }, (_, i) => yearSums[debut + i] ?? 0)
+  const moyenne = premieres.reduce((s, n) => s + n, 0) / annees_test
+  return moyenne < connu_min * Math.max(...Object.values(yearSums)) ? debut : debut_ancien
+}
+
+/** Le prénom est-il encore donné ? Une année non publiée compte pour 0. */
+export function encoreDonne(yearSums, derniere) {
+  let total = 0
+  for (let a = derniere - ENCORE_DONNE.annees + 1; a <= derniere; a++) total += yearSums[a] ?? 0
+  return total / ENCORE_DONNE.annees >= ENCORE_DONNE.naissances_min
+}
+
+/** Âge médian des vivants au 31 décembre de `annee`, ou null s'il en reste moins d'un. */
+export function ageMedian(vivantsParNaissance, annee) {
+  const lignes = [...vivantsParNaissance].sort((a, b) => b[0] - a[0])
+  const total = lignes.reduce((s, [, v]) => s + v, 0)
+  if (total < 1) return null
+  let cumul = 0
+  for (const [naissance, v] of lignes) {
+    cumul += v
+    if (cumul >= total / 2) return annee - naissance
+  }
+  return null
 }
 
 /** Plus courte période qui réunit la moitié des naissances : { duree, debut }. */
@@ -133,6 +185,7 @@ export function createCalculator(db, variantes = {}) {
     meta[r.key] = r.value
   }
   const CURRENT_YEAR = parseInt(meta.current_year, 10) || DEFAULT_CURRENT_YEAR
+  // Personnes, et non mandats : un maire est aussi conseiller municipal.
   const totalElus = parseInt(meta.total_elus || '0')
   const DERNIERE_ANNEE = CURRENT_YEAR - 1
 
@@ -190,8 +243,8 @@ export function createCalculator(db, variantes = {}) {
    * Vivants tous les 5 ans : `passe` jusqu'à la dernière année connue, puis deux suites,
    * si le prénom n'est plus donné et s'il l'est autant que la dernière année.
    */
-  function trajectoire(naissances) {
-    const { debut, fin, pas } = TRAJECTOIRE
+  function trajectoire(naissances, debut) {
+    const { fin, pas } = TRAJECTOIRE
     const derniere = { 1: 0, 2: 0 }
     for (const r of naissances) if (r.annee === DERNIERE_ANNEE) derniere[r.sexe] += r.nombre
     const passe = []
@@ -200,10 +253,10 @@ export function createCalculator(db, variantes = {}) {
     for (let annee = debut; annee <= fin; annee += pas) {
       const v = enVie(naissances, annee)
       if (annee <= DERNIERE_ANNEE) {
-        passe.push(Math.round(v))
+        passe.push(personnes(v))
       } else {
-        sans_naissances.push(Math.round(v))
-        stable.push(Math.round(v + derniere[1] * cumulFutur[1].get(annee) + derniere[2] * cumulFutur[2].get(annee)))
+        sans_naissances.push(personnes(v))
+        stable.push(personnes(v + derniere[1] * cumulFutur[1].get(annee) + derniere[2] * cumulFutur[2].get(annee)))
       }
     }
     return { debut, pas, passe, sans_naissances, stable }
@@ -214,6 +267,10 @@ export function createCalculator(db, variantes = {}) {
     DERNIERE_ANNEE,
     (a, b) => Boolean(variantes[a]?.includes(b) || variantes[b]?.includes(a))
   )
+
+  // Pour accorder « jumelle » et « opposée »
+  const feminins = new Set(db.prepare(`SELECT prenom FROM naissances GROUP BY prenom
+    HAVING SUM(CASE sexe WHEN '2' THEN nombre ELSE 0 END) > SUM(nombre) / 2.0`).all().map((r) => r.prenom))
 
   /** Solde de chaque année depuis le début du fichier des décès. */
   function bascule(prenom, naissances) {
@@ -267,6 +324,7 @@ export function createCalculator(db, variantes = {}) {
       ORDER BY MIN(age_deces)
     `),
     elus: db.prepare('SELECT niveau, nombre FROM elus WHERE prenom = ?'),
+    elusPersonnes: db.prepare('SELECT nombre FROM elus_personnes WHERE prenom = ?'),
     celebrites: db.prepare(`
       SELECT nom_complet, categorie, annee_naissance, annee_deces, age_deces, image
       FROM celebrites
@@ -292,7 +350,8 @@ export function createCalculator(db, variantes = {}) {
     for (let annee = CURRENT_YEAR; ; annee++) {
       const reste = enVie(naissances, annee)
       if (moitie === null && reste <= depart / 2) moitie = annee
-      if (reste < 1) return { moitie, dernier: annee }
+      // Un ou deux porteurs : le dernier peut disparaître avant que la moitié soit franchie
+      if (reste < 1) return { moitie: moitie ?? annee, dernier: annee }
     }
   }
 
@@ -315,6 +374,7 @@ export function createCalculator(db, variantes = {}) {
     let naissH = 0
     let naissF = 0
     const yearSums = {}
+    const vivantsParNaissance = []
 
     for (const row of naissances) {
       totalNaissances += row.nombre
@@ -323,13 +383,14 @@ export function createCalculator(db, variantes = {}) {
       yearSums[row.annee] = (yearSums[row.annee] || 0) + row.nombre
 
       const v = row.nombre * survie(row.annee, row.sexe, DERNIERE_ANNEE)
+      vivantsParNaissance.push([row.annee, v])
       vivants += v
       if (row.sexe === '1') vivants_h += v
       else vivants_f += v
     }
-    vivants = Math.round(vivants)
-    vivants_h = Math.round(vivants_h)
-    vivants_f = Math.round(vivants_f)
+    vivants = personnes(vivants)
+    vivants_h = personnes(vivants_h)
+    vivants_f = personnes(vivants_f)
 
     // Pic
     let picAnnee = 0
@@ -360,7 +421,7 @@ export function createCalculator(db, variantes = {}) {
 
     // 5. Élus / Quotient de Pouvoir
     const elusRows = stmt.elus.all(prenom)
-    const nbElusTotal = elusRows.reduce((s, r) => s + r.nombre, 0)
+    const nbElusTotal = stmt.elusPersonnes.get(prenom)?.nombre ?? 0
 
     let qp = null
     if (vivants > 0 && nbElusTotal > 0 && totalElus > 0) {
@@ -404,11 +465,7 @@ export function createCalculator(db, variantes = {}) {
     const enHausse = nes >= EN_HAUSSE.naissances_min && nes >= EN_HAUSSE.ratio * morts
 
     // 7. Statut : tient compte de la tendance et de la survie, pas seulement de l'effectif
-    const recentYears = Object.entries(yearSums)
-      .filter(([y]) => parseInt(y) >= CURRENT_YEAR - 10)
-    const recentBirths = recentYears.reduce((s, [, n]) => s + n, 0)
-    const avgRecentBirths = recentYears.length > 0 ? recentBirths / recentYears.length : 0
-    const stillGiven = avgRecentBirths >= 5 // encore donné aux enfants
+    const stillGiven = encoreDonne(yearSums, DERNIERE_ANNEE)
     const survivalRate = totalNaissances > 0 ? vivants / totalNaissances : 0
 
     let statut
@@ -425,24 +482,6 @@ export function createCalculator(db, variantes = {}) {
       statut = '🟢 Commun'
     }
 
-    // 8. Âge médian
-    const vivantsParAge = []
-    for (const row of naissances) {
-      const age = CURRENT_YEAR - row.annee
-      vivantsParAge.push({ age, vivants: row.nombre * survie(row.annee, row.sexe, DERNIERE_ANNEE) })
-    }
-    vivantsParAge.sort((a, b) => a.age - b.age)
-    const totalVivEst = vivantsParAge.reduce((s, r) => s + r.vivants, 0)
-    let cumul = 0
-    let ageMedian = null
-    for (const r of vivantsParAge) {
-      cumul += r.vivants
-      if (cumul >= totalVivEst / 2) {
-        ageMedian = r.age
-        break
-      }
-    }
-
     return {
       vivants,
       vivants_h,
@@ -456,7 +495,7 @@ export function createCalculator(db, variantes = {}) {
       mixte,
       pic_annee: picAnnee,
       pic_naissances: picNaissances,
-      age_median: ageMedian,
+      age_median: ageMedian(vivantsParNaissance, DERNIERE_ANNEE),
       age_moyen_deces: ageMoyenDeces,
       age_distrib_deces: ageDistrib,
       quotient_pouvoir: qp,
@@ -466,12 +505,17 @@ export function createCalculator(db, variantes = {}) {
       nes_ailleurs: nesAilleurs, // décès de l'année, tous lieux de naissance confondus
       en_hausse: enHausse,
       bascule: bascule(prenom, naissances),
-      trajectoire: trajectoire(naissances),
+      trajectoire: trajectoire(naissances, debutTrajectoire(yearSums)),
       profil: null, // courbe des naissances ; null si le prénom est trop rare pour être comparé
       jumeaux: [],
       decale: null,
       oppose: null,
+      oppose_feminin: false,
       ...j,
+      ...(j && {
+        jumeaux: j.jumeaux.map((x) => ({ ...x, feminin: feminins.has(x.prenom) })),
+        oppose_feminin: j.oppose != null && feminins.has(j.oppose),
+      }),
       vague: { ...periode, caractere },
       regionalite: regions.get(prenom) ?? null, // null : trop rare ou trop peu publié
       celebrites: getCelebrites(prenom),

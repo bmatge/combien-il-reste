@@ -4,7 +4,8 @@
  * messageries ne lisent pas ce qu'ajoute JavaScript.
  */
 import { depassement } from './duel.js'
-import { dePrenom, normalize, titleCase } from './normalize.js'
+import { arrondi, normalize, titleCase } from './normalize.js'
+import { verdict } from './verdict.js'
 
 const SITE = 'https://combien.matge.com'
 const APP_ID = '6850277836'
@@ -57,13 +58,14 @@ export function entete(chemin, { store, textes, verdicts, graphies }) {
     if (!s) return introuvable
     const valeurs = {
       prenom: nom(s.prenom),
-      vivants: nombre(s.vivants),
+      vivants: nombre(arrondi(s.vivants)),
       naissances: nombre(s.total_naissances),
     }
+    const { description, description_un, description_aucun } = textes.prenom
     const code = encodeURIComponent(s.prenom)
     return balises({
       titre: fill(textes.prenom.titre, valeurs),
-      description: fill(textes.prenom.description, valeurs),
+      description: fill(s.vivants > 1 ? description : s.vivants ? description_un : description_aucun, valeurs),
       chemin: `/prenom/${code}`,
       app: `combien://prenom/${code}`,
     })
@@ -72,12 +74,7 @@ export function entete(chemin, { store, textes, verdicts, graphies }) {
   if (duel) {
     const [a, b] = [duel[1], duel[2]].map((p) => store.getStats(p))
     if (!a || !b || a.prenom === b.prenom) return introuvable
-    const d = depassement(a, b)
-    const [devant, derriere] = d.prenom === b.prenom ? [b, a] : [a, b]
-    const verdict = fill(verdicts[d.type], {
-      de_devant: dePrenom(nom(devant.prenom)), de_derriere: dePrenom(nom(derriere.prenom)), annee: d.annee,
-    })
-    const valeurs = { a: nom(a.prenom), b: nom(b.prenom), verdict }
+    const valeurs = { a: nom(a.prenom), b: nom(b.prenom), verdict: verdict(verdicts, nom, a, b, depassement(a, b)) }
     // Kevin contre Gérard et Gérard contre Kevin : une seule page pour les moteurs
     const canonique = `/duel/${[a, b].map((s) => encodeURIComponent(s.prenom.toLowerCase())).sort().join('/')}`
     return balises({

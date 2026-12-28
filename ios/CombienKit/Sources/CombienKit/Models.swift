@@ -34,12 +34,16 @@ public struct PrenomStats: Codable, Equatable, Sendable, Identifiable {
   public let jumeaux: [Jumeau]
   public let decale: JumeauDecale?
   public let oppose: String?
+  public let opposeFeminin: Bool
   public let vague: Vague
   /// nil : trop rare, ou trop peu publié par département.
   public let regionalite: Regionalite?
   public let celebrites: [Celebrite]
 
   public var id: String { prenom }
+
+  /// Statut à afficher, ou nil : sans les porteurs nés à l'étranger, Fatima serait « Rare ».
+  public var statutAffiche: String? { nesAilleurs == nil ? statut : nil }
 
   /// Valeur numérique d'un champ, par son nom JSON (règles déclaratives des easter eggs).
   public func number(_ field: String) -> Double? {
@@ -71,6 +75,7 @@ public struct AgeTranche: Codable, Equatable, Sendable {
 public struct Jumeau: Codable, Equatable, Sendable, Identifiable {
   public let prenom: String
   public let score: Int
+  public let feminin: Bool
   public var id: String { prenom }
 }
 

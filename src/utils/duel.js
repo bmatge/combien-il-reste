@@ -2,41 +2,42 @@
  * Textes d'un duel, communs au web et à iOS (ios/CombienKit/Duel.swift) :
  * résultats attendus dans shared/fixtures/duel.json.
  */
-import { duel } from '../../shared/stats/duel.js'
+import { decesDuRythme, duel } from '../../shared/stats/duel.js'
+import { verdict as verdictTexte } from '../../shared/stats/verdict.js'
 import content, { fill } from './content.js'
 import { formatSolde } from './fiche.js'
-import { dePrenom, formatNumber, nomAffiche } from './prenomUtils.js'
+import { arrondi, dePrenom, environ, formatVivants, nomAffiche } from './prenomUtils.js'
 
 const D = content.duel
 const MINUTES_PAR_AN = 365 * 24 * 60
 const HEURE = 60
 const JOUR = 24 * HEURE
 
-/** Temps moyen entre deux décès, en abrégé : « 1 h 19 », « 2 j 8 h ». */
+/** Temps moyen entre deux décès, en abrégé : « 79 min », « 6 h », « 3 jours ». */
 export function rythmeCourt(deces) {
   const R = D.rythme
   if (deces === 0) return R.aucun
   if (deces === 1) return R.an
   const min = Math.round(MINUTES_PAR_AN / deces)
-  if (min < HEURE) return fill(R.minutes, { n: min })
-  if (min < JOUR) return fill(R.heures, { h: Math.floor(min / HEURE), m: String(min % HEURE).padStart(2, '0') })
-  if (min < 10 * JOUR) {
-    const heures = Math.round(min / HEURE)
-    const [j, h] = [Math.floor(heures / 24), heures % 24]
-    if (h) return fill(R.jours, { j, h })
-    return j === 1 ? R.jour : fill(R.jours_ronds, { j })
-  }
+  if (min < 2 * HEURE) return fill(R.minutes, { n: min })
+  if (min < 2 * JOUR) return fill(R.heures, { h: Math.round(min / HEURE) })
   if (min < 60 * JOUR) return fill(R.jours_ronds, { j: Math.round(min / JOUR) })
   return fill(R.mois, { n: Math.round(12 / deces) })
 }
 
-/** « Il y aura plus de Kevin que de Gérard en 2030 » */
+/** « Il y aura plus de Kevin que de Gérard à partir de 2030 » */
 export function verdict(a, b, depassement) {
-  const [na, nb] = [nomAffiche(a.prenom), nomAffiche(b.prenom)]
-  const devant = depassement.prenom === b.prenom ? nb : na
-  return fill(D.verdict[depassement.type], {
-    de_devant: dePrenom(devant), de_derriere: dePrenom(devant === na ? nb : na), annee: depassement.annee,
-  })
+  return verdictTexte(D.verdict, nomAffiche, a, b, depassement)
+}
+
+/** Adversaires suggérés d'un prénom : son jumeau ou sa jumelle, son aîné, son opposé. */
+export function adversaires(s) {
+  const [j] = s.jumeaux
+  return [
+    j && [j.prenom, j.feminin ? D.adversaire_jumeau_f : D.adversaire_jumeau],
+    s.decale && [s.decale.prenom, D.adversaire_decale],
+    s.oppose && [s.oppose, s.oppose_feminin ? D.adversaire_oppose_f : D.adversaire_oppose],
+  ].filter(Boolean).map(([cle, texte]) => ({ cle, texte: fill(texte, { prenom: nomAffiche(cle), ans: s.decale?.ans }) }))
 }
 
 /** Tout ce que l'écran du duel affiche, déjà mis en forme. */
@@ -45,22 +46,28 @@ export function duelTextes(a, b) {
   const noms = [nomAffiche(a.prenom), nomAffiche(b.prenom)]
   const { annee } = a.annee
   const valeurs = {
-    vivants: (s) => formatNumber(s.vivants),
+    vivants: (s) => formatVivants(s.vivants),
     solde: (s) => formatSolde(s.annee.solde),
-    rythme: (s) => rythmeCourt(s.annee.deces),
+    rythme: (s) => rythmeCourt(decesDuRythme(s)),
     moitie: (s) => (s.annee_moitie == null ? D.moitie_aucune : String(s.annee_moitie)),
   }
+  const ailleurs = [a, b].some((s) => s.nes_ailleurs)
+  // Écart des valeurs affichées, pour que la soustraction tombe juste sous les yeux du lecteur
+  const ecart = Math.abs(arrondi(a.vivants) - arrondi(b.vivants))
+  const approche = Math.max(a.vivants, b.vivants) >= 1000
+  const enMots = approche && ecart < 1000 ? `environ ${formatVivants(ecart)}` : environ(ecart)
   const manches = r.manches.map((m) => {
     const t = D.manches[m.cle]
-    const ailleurs = m.cle === 'vivants' && (a.nes_ailleurs || b.nes_ailleurs) ? ` ${t.nes_en_france}` : ''
-    const note = m.cle === 'vivants' && m.gagnant === null ? t.note_egalite : t.note
+    let { note } = t
+    if (m.cle === 'vivants' && ecart < 2) note = ecart ? t.note_un : approche ? t.note_proche : t.note_egalite
+    if (ailleurs && t.nes_ailleurs) note += ` ${t.nes_ailleurs}`
     return {
       cle: m.cle,
       titre: fill(t.titre, { annee }),
       valeurs: [a, b].map(valeurs[m.cle]),
       gagnant: m.gagnant,
       part: m.part,
-      note: fill(note, { annee, prenom: noms[m.gagnant ?? 0], n: formatNumber(Math.abs(a.vivants - b.vivants)) }) + ailleurs,
+      note: fill(note, { annee, prenom: noms[m.gagnant ?? 0], n: enMots }),
     }
   })
 
@@ -76,7 +83,7 @@ export function duelTextes(a, b) {
     }
     for (const [i, s] of [a, b].entries()) {
       const [j] = s.jumeaux
-      if (j) phrases.push(fill(R.jumeau, { de_prenom: dePrenom(noms[i]), jumeau: nomAffiche(j.prenom), score: j.score }))
+      if (j) phrases.push(fill(j.feminin ? R.jumeau_f : R.jumeau, { de_prenom: dePrenom(noms[i]), jumeau: nomAffiche(j.prenom), score: j.score }))
     }
     ressemblance = { valeur: fill(R.valeur, { n: score }), phrases }
   }

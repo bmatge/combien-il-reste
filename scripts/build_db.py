@@ -10,7 +10,8 @@ Tables créées:
   - deces_par_an (prenom, annee_deces, nombre, somme_ages)
   - deces_par_age (prenom, age_deces, nombre)
   - deces_tous (prenom, annee_deces, nombre) : nés en France ou ailleurs, depuis 2020
-  - elus (prenom, niveau, nombre)
+  - elus (prenom, niveau, nombre) : mandats, par niveau
+  - elus_personnes (prenom, nombre) : personnes, quel que soit leur nombre de mandats
   - regions (prenom, taux, departement, rapport)
   - celebrites (prenom, nom_complet, categorie, annee_naissance, annee_deces, age_deces, image)
 """
@@ -19,6 +20,7 @@ import glob
 import os
 import sys
 import sqlite3
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
 import numpy as np
@@ -42,6 +44,7 @@ def create_tables(conn):
         DROP TABLE IF EXISTS deces_par_age;
         DROP TABLE IF EXISTS deces_tous;
         DROP TABLE IF EXISTS elus;
+        DROP TABLE IF EXISTS elus_personnes;
         DROP TABLE IF EXISTS regions;
         DROP TABLE IF EXISTS meta;
 
@@ -91,6 +94,11 @@ def create_tables(conn):
             nombre INTEGER NOT NULL
         );
 
+        CREATE TABLE elus_personnes (
+            prenom TEXT PRIMARY KEY,
+            nombre INTEGER NOT NULL
+        );
+
         CREATE TABLE celebrites (
             prenom TEXT NOT NULL,
             nom_complet TEXT NOT NULL,
@@ -126,7 +134,8 @@ def load_naissances(conn):
     path = max(DATA_DIR.glob("prenoms-*-nat.csv"))  # dernière édition téléchargée
     print(f"   {path.name}")
 
-    df = pd.read_csv(path, sep=";", dtype=str)
+    # « NA » est un prénom, pas une valeur manquante
+    df = pd.read_csv(path, sep=";", dtype=str, keep_default_na=False)
     df.columns = [c.strip().lower() for c in df.columns]
     col_map = {
         "preusuel": "prenom", "prenom": "prenom",
@@ -268,54 +277,52 @@ def load_deces(conn):
     print(f"   {len(rows_age):,} lignes dans deces_par_age")
 
 
-def load_elus(conn):
-    """Source D — Répertoire National des Élus."""
-    print("📊 [D] Chargement du RNE...")
-    rne_files = {
-        "municipal": ["cm.csv", "maires.csv"],
-        "intercommunal": ["epci.csv"],
-        "departemental": ["cd.csv"],
-        "regional": ["cr.csv"],
-        "national": ["deputes.csv", "senateurs.csv"],
-        "europeen": ["europeens.csv"],
-    }
+RNE_FICHIERS = {
+    "municipal": ["cm.csv", "maires.csv"],
+    "intercommunal": ["epci.csv"],
+    "departemental": ["cd.csv"],
+    "regional": ["cr.csv"],
+    "national": ["deputes.csv", "senateurs.csv"],
+    "europeen": ["europeens.csv"],
+}
 
-    all_counts = {}  # (prenom, niveau) -> count
 
-    for niveau, filenames in rne_files.items():
-        for fname in filenames:
-            path = DATA_DIR / "rne" / fname
+def compter_elus(dossier: Path) -> tuple[Counter, Counter]:
+    """Élus par (prénom, niveau), et personnes par prénom.
+
+    Une personne peut figurer dans plusieurs fichiers : presque tous les maires sont
+    aussi dans celui des conseillers municipaux. Nom, prénom et date de naissance l'identifient.
+    """
+    mandats: Counter = Counter()
+    personnes: set[tuple[str, str, str]] = set()
+    for niveau, fichiers in RNE_FICHIERS.items():
+        deja: set[tuple[str, str, str]] = set()  # un maire est aussi conseiller municipal
+        for nom_fichier in fichiers:
+            path = dossier / nom_fichier
             if not path.exists():
-                print(f"   ⚠️  {fname} non trouvé")
+                print(f"   ⚠️  {nom_fichier} non trouvé")
                 continue
-            try:
-                df = pd.read_csv(path, sep=";", dtype=str, encoding="utf-8", on_bad_lines="skip")
-                prenom_col = None
-                for c in df.columns:
-                    if "prénom" in c.lower() or "prenom" in c.lower():
-                        prenom_col = c
-                        break
-                if prenom_col is None:
-                    print(f"   ⚠️  Pas de colonne prénom dans {fname}")
-                    continue
+            df = pd.read_csv(path, sep=";", dtype=str, encoding="utf-8", on_bad_lines="skip", keep_default_na=False)
+            colonnes = df[["Nom de l'élu", "Prénom de l'élu", "Date de naissance"]]
+            for nom, prenom_brut, naissance in colonnes.itertuples(index=False, name=None):
+                prenom = normalize_prenom(prenom_brut)
+                if prenom:
+                    personne = (normalize_prenom(nom), prenom, naissance.strip())
+                    mandats[(prenom, niveau)] += personne not in deja
+                    deja.add(personne)
+            personnes |= deja
+            print(f"   {nom_fichier}: {len(df)} mandats")
+    return mandats, Counter(prenom for _, prenom, _ in personnes)
 
-                for val in df[prenom_col].dropna():
-                    p = normalize_prenom(val)
-                    if p:
-                        key = (p, niveau)
-                        all_counts[key] = all_counts.get(key, 0) + 1
 
-                print(f"   {fname}: {len(df)} élus")
-            except Exception as e:
-                print(f"   ⚠️  Erreur {fname}: {e}")
-
-    rows = [(k[0], k[1], v) for k, v in all_counts.items()]
-    conn.executemany("INSERT INTO elus VALUES (?,?,?)", rows)
-
-    total = sum(v for v in all_counts.values())
-    print(f"   {total:,} élus, {len(rows)} lignes")
-
-    # Store total in meta
+def load_elus(conn):
+    """Source D — Répertoire national des élus."""
+    print("📊 [D] Chargement du RNE...")
+    mandats, personnes = compter_elus(DATA_DIR / "rne")
+    conn.executemany("INSERT INTO elus VALUES (?,?,?)", [(*cle, n) for cle, n in mandats.items()])
+    conn.executemany("INSERT INTO elus_personnes VALUES (?,?)", personnes.items())
+    total = sum(personnes.values())
+    print(f"   {total:,} élus, {sum(mandats.values()):,} mandats")
     conn.execute("INSERT OR REPLACE INTO meta VALUES ('total_elus', ?)", (str(total),))
 
 
@@ -487,6 +494,8 @@ def rebuild_table(conn, table_name):
             prenom TEXT PRIMARY KEY, taux INTEGER NOT NULL, departement TEXT NOT NULL, rapport REAL NOT NULL)""",
         "elus": """CREATE TABLE IF NOT EXISTS elus (
             prenom TEXT NOT NULL, niveau TEXT NOT NULL, nombre INTEGER NOT NULL)""",
+        "elus_personnes": """CREATE TABLE IF NOT EXISTS elus_personnes (
+            prenom TEXT PRIMARY KEY, nombre INTEGER NOT NULL)""",
         "celebrites": """CREATE TABLE IF NOT EXISTS celebrites (
             prenom TEXT NOT NULL, nom_complet TEXT NOT NULL, categorie TEXT,
             annee_naissance INTEGER, annee_deces INTEGER, age_deces INTEGER, image TEXT)""",
@@ -498,7 +507,7 @@ def rebuild_table(conn, table_name):
         "naissances": ["naissances"],
         "mortalite": ["mortalite"],
         "deces": ["deces_par_an", "deces_par_age", "deces_tous"],
-        "elus": ["elus"],
+        "elus": ["elus", "elus_personnes"],
         "celebrites": ["celebrites"],
         "regions": ["regions"],
     }

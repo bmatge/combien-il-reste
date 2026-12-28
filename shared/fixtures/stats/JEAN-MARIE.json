@@ -1,7 +1,7 @@
 {
   "prenom": "JEAN-MARIE",
-  "vivants": 55592,
-  "vivants_h": 55592,
+  "vivants": 55949,
+  "vivants_h": 55949,
   "vivants_f": 0,
   "total_naissances": 86960,
   "deces_par_an": 1039,
@@ -60,15 +60,15 @@
       "total": 48
     }
   ],
-  "quotient_pouvoir": 4.03,
+  "quotient_pouvoir": 3.46,
   "qp_par_niveau": {
-    "municipal": 3.79,
+    "municipal": 3.46,
     "intercommunal": 6.02,
-    "departemental": 2.72,
-    "regional": 3.15,
+    "departemental": 2.45,
+    "regional": 3.14,
     "national": 2.38
   },
-  "nb_elus_total": 2171,
+  "nb_elus_total": 1534,
   "annee": {
     "annee": 2025,
     "naissances": 5,
@@ -79,46 +79,43 @@
   },
   "nes_ailleurs": null,
   "en_hausse": false,
-  "bascule": {
-    "annee": 1984,
-    "sens": "baisse"
-  },
+  "bascule": null,
   "trajectoire": {
     "debut": 1900,
     "pas": 5,
     "passe": [
-      106,
-      761,
-      1518,
-      2198,
-      2677,
-      3621,
-      4814,
-      6568,
-      9283,
-      13831,
-      29123,
-      44079,
-      56521,
-      65162,
-      70654,
-      73417,
-      74584,
-      75197,
-      74961,
-      73888,
-      72307,
-      70221,
-      67632,
-      64477,
-      60519,
-      55592
+      120,
+      925,
+      1855,
+      2710,
+      3315,
+      4445,
+      5875,
+      7905,
+      11010,
+      16175,
+      31429,
+      46346,
+      58737,
+      67306,
+      72701,
+      75345,
+      76369,
+      76817,
+      76412,
+      75168,
+      73420,
+      71177,
+      68441,
+      65140,
+      61029,
+      55949
     ],
     "sans_naissances": [
-      49479,
-      41881,
-      33089,
-      24202,
+      49690,
+      41972,
+      33112,
+      24205,
       16555,
       10761,
       6756,
@@ -128,10 +125,10 @@
       817
     ],
     "stable": [
-      49504,
-      41930,
-      33164,
-      24302,
+      49715,
+      42022,
+      33187,
+      24304,
       16679,
       10910,
       6930,
@@ -272,15 +269,18 @@
   "jumeaux": [
     {
       "prenom": "ANNE-MARIE",
-      "score": 99
+      "score": 99,
+      "feminin": true
     },
     {
       "prenom": "JEAN-PAUL",
-      "score": 99
+      "score": 99,
+      "feminin": false
     },
     {
       "prenom": "MARIE-CLAIRE",
-      "score": 99
+      "score": 99,
+      "feminin": true
     }
   ],
   "decale": {
@@ -289,6 +289,7 @@
     "score": 98
   },
   "oppose": "ELISE",
+  "oppose_feminin": true,
   "vague": {
     "duree": 14,
     "debut": 1946,

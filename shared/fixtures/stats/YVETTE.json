@@ -1,8 +1,8 @@
 {
   "prenom": "YVETTE",
-  "vivants": 71768,
+  "vivants": 75405,
   "vivants_h": 0,
-  "vivants_f": 71768,
+  "vivants_f": 75405,
   "total_naissances": 203400,
   "deces_par_an": 4963,
   "annee_extinction": 2122,
@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 1930,
   "pic_naissances": 8025,
-  "age_median": 82,
+  "age_median": 81,
   "age_moyen_deces": 80,
   "age_distrib_deces": [
     {
@@ -62,11 +62,11 @@
   ],
   "quotient_pouvoir": 0.45,
   "qp_par_niveau": {
-    "municipal": 0.46,
-    "intercommunal": 0.45,
-    "departemental": 0.21
+    "municipal": 0.45,
+    "intercommunal": 0.43,
+    "departemental": 0.2
   },
-  "nb_elus_total": 315,
+  "nb_elus_total": 266,
   "annee": {
     "annee": 2025,
     "naissances": null,
@@ -82,39 +82,39 @@
     "debut": 1900,
     "pas": 5,
     "passe": [
-      63,
-      922,
-      3167,
-      7849,
-      15277,
-      37786,
-      70549,
-      103173,
-      127707,
-      142626,
-      159706,
-      169839,
-      174863,
-      176719,
-      176412,
-      174977,
-      172788,
-      169746,
-      165752,
-      160376,
-      152985,
-      143159,
-      130435,
-      113798,
-      93322,
-      71768
+      70,
+      1070,
+      3685,
+      9180,
+      17720,
+      42980,
+      79945,
+      116400,
+      144130,
+      161730,
+      178650,
+      188658,
+      193549,
+      195235,
+      194696,
+      192947,
+      190348,
+      186760,
+      182058,
+      175752,
+      167119,
+      155734,
+      141136,
+      122236,
+      99252,
+      75405
     ],
     "sans_naissances": [
-      51876,
-      35317,
-      22457,
-      12896,
-      6631,
+      53749,
+      36062,
+      22656,
+      12926,
+      6634,
       3134,
       1416,
       656,
@@ -123,11 +123,11 @@
       130
     ],
     "stable": [
-      51876,
-      35317,
-      22457,
-      12896,
-      6631,
+      53749,
+      36062,
+      22656,
+      12926,
+      6634,
       3134,
       1416,
       656,
@@ -267,15 +267,18 @@
   "jumeaux": [
     {
       "prenom": "LUCETTE",
-      "score": 100
+      "score": 100,
+      "feminin": true
     },
     {
       "prenom": "JEANNINE",
-      "score": 98
+      "score": 98,
+      "feminin": true
     },
     {
       "prenom": "HUGUETTE",
-      "score": 98
+      "score": 98,
+      "feminin": true
     }
   ],
   "decale": {
@@ -284,6 +287,7 @@
     "score": 98
   },
   "oppose": "WILLIAM",
+  "oppose_feminin": false,
   "vague": {
     "duree": 15,
     "debut": 1923,

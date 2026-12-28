@@ -1,8 +1,8 @@
 {
   "prenom": "MARIE",
-  "vivants": 801374,
-  "vivants_h": 3263,
-  "vivants_f": 798111,
+  "vivants": 818056,
+  "vivants_h": 3367,
+  "vivants_f": 814689,
   "total_naissances": 2256975,
   "deces_par_an": 21674,
   "annee_extinction": 2133,
@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 1901,
   "pic_naissances": 53170,
-  "age_median": 70,
+  "age_median": 69,
   "age_moyen_deces": 82,
   "age_distrib_deces": [
     {
@@ -60,16 +60,16 @@
       "total": 33647
     }
   ],
-  "quotient_pouvoir": 0.25,
+  "quotient_pouvoir": 0.26,
   "qp_par_niveau": {
-    "municipal": 0.25,
+    "municipal": 0.26,
     "intercommunal": 0.21,
-    "departemental": 0.4,
-    "regional": 0.35,
+    "departemental": 0.39,
+    "regional": 0.34,
     "national": 0.41,
-    "europeen": 1.88
+    "europeen": 1.85
   },
-  "nb_elus_total": 1950,
+  "nb_elus_total": 1709,
   "annee": {
     "annee": 2025,
     "naissances": 510,
@@ -82,42 +82,27 @@
   "en_hausse": false,
   "bascule": null,
   "trajectoire": {
-    "debut": 1900,
+    "debut": 1975,
     "pas": 5,
     "passe": [
-      44961,
-      260940,
-      456758,
-      619582,
-      718036,
-      857010,
-      969987,
-      1071361,
-      1161443,
-      1252714,
-      1382459,
-      1478638,
-      1545009,
-      1579916,
-      1584861,
-      1565594,
-      1536715,
-      1494186,
-      1433727,
-      1359578,
-      1276396,
-      1187514,
-      1097096,
-      1001264,
-      900835,
-      801374
+      1815368,
+      1766431,
+      1696726,
+      1604041,
+      1495549,
+      1379367,
+      1263518,
+      1152977,
+      1041036,
+      927522,
+      818056
     ],
     "sans_naissances": [
-      701362,
-      601013,
-      501667,
-      409338,
-      332667,
+      710663,
+      605152,
+      502895,
+      409538,
+      332684,
       274038,
       230168,
       195762,
@@ -126,12 +111,12 @@
       103832
     ],
     "stable": [
-      703902,
-      606091,
-      509282,
-      419489,
-      345352,
-      289252,
+      713202,
+      610230,
+      510510,
+      419689,
+      345368,
+      289253,
       247909,
       216024,
       187929,
@@ -270,11 +255,13 @@
   "jumeaux": [
     {
       "prenom": "PIERRE",
-      "score": 82
+      "score": 82,
+      "feminin": false
     }
   ],
   "decale": null,
   "oppose": "WILLIAM",
+  "oppose_feminin": false,
   "vague": {
     "duree": 29,
     "debut": 1900,

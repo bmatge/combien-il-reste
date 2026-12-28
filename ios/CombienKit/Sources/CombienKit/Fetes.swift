@@ -235,7 +235,7 @@ public struct FeteMessage: Equatable, Sendable {
       for p in stricts {
         let k = String(p.contacts.count)
         if let n = vivants[p.fete.cle] {
-          phrases.append(Format.fill(noms.count == 1 ? t.reste : t.resteNomme, ["a": p.fete.nom, "n": Format.number(n), "k": k]))
+          phrases.append(Format.fill(noms.count == 1 ? t.reste : t.resteNomme, ["a": p.fete.nom, "n": Format.environ(n), "k": k]))
         } else if noms.count == 1 {
           phrases.append(Format.fill(t.sansCompte, ["k": k]))
         }
@@ -245,7 +245,7 @@ public struct FeteMessage: Equatable, Sendable {
       phrases.append(Format.fill(t.approchant, ["noms": Self.enumerer(proches.map(\.nom))]))
       let cles = Self.uniques(proches.map(\.fete.cle))
       if stricts.isEmpty, cles.count == 1, let n = vivants[cles[0]] {
-        phrases.append(Format.fill(t.resteApprochant, ["n": Format.number(n), "a": proches[0].fete.nom]))
+        phrases.append(Format.fill(t.resteApprochant, ["n": Format.environ(n), "a": proches[0].fete.nom]))
       }
     } else if stricts.count == 1, stricts[0].contacts.count == 1 {
       phrases.append(t.appel)

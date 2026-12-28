@@ -11,6 +11,18 @@ import { ouvrirCompteur } from '../api/compteur.js'
 const lire = (nom) => JSON.parse(fs.readFileSync(new URL(`../shared/fixtures/${nom}`, import.meta.url), 'utf8'))
 const stats = (p) => lire(`stats/${p}.json`)
 
+test('manche des vivants : jugée et commentée sur les valeurs affichées', () => {
+  const [a, b] = [stats('KEVIN'), stats('GERARD')]
+  const m = (x, y) => duelTextes({ ...a, vivants: x }, { ...b, vivants: y }).manches[0]
+  const proche = m(121_430, 120_600)
+  assert.deepEqual([proche.gagnant, proche.valeurs[0]], [null, proche.valeurs[1]])
+  assert.match(proche.note, /^Presque autant/)
+  assert.match(m(163_457, 197_948).note.replace(/\s/g, ' '), /environ 35 000 personnes/)
+  assert.match(m(10_100, 10_000).note, /environ 100 personnes/)
+  assert.match(m(5, 4).note, /1 personne d'écart/)
+  assert.match(m(5, 5).note, /^Autant/)
+})
+
 test('duels de référence', () => {
   const f = lire('duel.json')
   for (const { input, expected } of f.rythme) assert.equal(rythmeCourt(input), expected)
@@ -20,8 +32,10 @@ test('duels de référence', () => {
     assert.ok(!JSON.stringify(textes).match(/\{\w+\}|null que|undefined|NaN/), `${a} / ${b} : gabarit rempli`)
   }
   // Attendus écrits à la main
-  assert.equal(rythmeCourt(157), '2 j 8 h')
-  assert.equal(duelTextes(stats('KEVIN'), stats('GERARD')).verdict, 'Il y aura plus de Kevin que de Gérard en 2030')
+  assert.equal(rythmeCourt(157), '2 jours')
+  assert.equal(duelTextes(stats('KEVIN'), stats('GERARD')).verdict, 'Il y aura plus de Kevin que de Gérard à partir de 2030')
+  assert.match(duelTextes(stats('MOHAMED'), stats('GERARD')).verdict, /, parmi les personnes nées en France$/)
+  assert.equal(duelTextes(stats('AGNELLA'), stats('LAURENCIE')).manches[3].valeurs[0], '2027', 'encore une en vie')
 })
 
 test('inverser les prénoms inverse le score, pas le verdict', () => {
@@ -41,11 +55,17 @@ test('dépassement', () => {
   assert.deepEqual(depassement(A, p('B', [50, 30, 20], [10, 5])), { type: 'passe', prenom: 'A', annee: 1906 })
   assert.deepEqual(depassement(A, p('B', [0, 5, 20], [10, 5])), { type: 'jamais', prenom: 'A', annee: null })
   assert.equal(depassement(A, p('B', [0, 5, 100], [10, 5])).type, 'egalite')
+  assert.equal(depassement(p('A', [0, 5, 9], [3, 0]), p('B', [0, 2, 4], [2, 0])).type, 'eteints')
+  assert.equal(depassement(p('A', [0, 5, 9], [5, 3]), p('B', [0, 2, 4], [4, 3])).type, 'rejoints')
+  // B n'est connu que depuis 1905 : on ne compare rien avant
+  const tardif = { prenom: 'B', vivants: 20, trajectoire: { debut: 1905, pas: 5, passe: [30, 20], stable: [10, 5] } }
+  assert.deepEqual(depassement(A, tardif), { type: 'passe', prenom: 'A', annee: 1906 })
 })
 
 test('élision', () => {
   for (const [nom, attendu] of [
     ['Kevin', 'de Kevin'], ['Yvette', "d'Yvette"], ['Yanis', 'de Yanis'], ['Hélène', "d'Hélène"], ['Élodie', "d'Élodie"],
+    ['Hugo', "d'Hugo"], ['Honoré', "d'Honoré"], ['Hamza', 'de Hamza'], ['Hassan', 'de Hassan'], ['Hanna', 'de Hanna'],
   ]) assert.equal(dePrenom(nom), attendu)
 })
 

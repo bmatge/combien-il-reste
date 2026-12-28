@@ -1,8 +1,8 @@
 {
   "prenom": "JEAN",
-  "vivants": 650567,
-  "vivants_h": 650314,
-  "vivants_f": 253,
+  "vivants": 667717,
+  "vivants_h": 667459,
+  "vivants_f": 258,
   "total_naissances": 1910805,
   "deces_par_an": 25444,
   "annee_extinction": 2131,
@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 1946,
   "pic_naissances": 53395,
-  "age_median": 74,
+  "age_median": 73,
   "age_moyen_deces": 73,
   "age_distrib_deces": [
     {
@@ -60,15 +60,15 @@
       "total": 3739
     }
   ],
-  "quotient_pouvoir": 0.45,
+  "quotient_pouvoir": 0.4,
   "qp_par_niveau": {
-    "municipal": 0.43,
-    "intercommunal": 0.59,
-    "departemental": 0.49,
-    "regional": 0.27,
-    "national": 0.51
+    "municipal": 0.4,
+    "intercommunal": 0.58,
+    "departemental": 0.48,
+    "regional": 0.26,
+    "national": 0.5
   },
-  "nb_elus_total": 2849,
+  "nb_elus_total": 2103,
   "annee": {
     "annee": 2025,
     "naissances": 580,
@@ -81,42 +81,27 @@
   "en_hausse": false,
   "bascule": null,
   "trajectoire": {
-    "debut": 1900,
+    "debut": 1975,
     "pas": 5,
     "passe": [
-      12466,
-      80432,
-      159811,
-      240105,
-      307304,
-      431307,
-      565072,
-      705561,
-      852247,
-      1011196,
-      1212366,
-      1341822,
-      1424921,
-      1467395,
-      1475552,
-      1452414,
-      1415776,
-      1368062,
-      1307129,
-      1234415,
-      1152551,
-      1064581,
-      971832,
-      872909,
-      764243,
-      650567
+      1618197,
+      1566225,
+      1501108,
+      1422234,
+      1331847,
+      1232896,
+      1129493,
+      1022999,
+      911520,
+      791218,
+      667717
     ],
     "sans_naissances": [
-      531503,
-      411905,
-      301841,
-      212206,
-      147291,
+      540756,
+      415568,
+      302712,
+      212306,
+      147296,
       103136,
       74139,
       55291,
@@ -125,11 +110,11 @@
       24101
     ],
     "stable": [
-      534389,
-      417675,
-      310494,
-      223739,
-      161697,
+      543642,
+      421338,
+      311365,
+      223839,
+      161702,
       120405,
       94260,
       78251,
@@ -269,11 +254,13 @@
   "jumeaux": [
     {
       "prenom": "ANDRE",
-      "score": 89
+      "score": 89,
+      "feminin": false
     },
     {
       "prenom": "PIERRE",
-      "score": 88
+      "score": 88,
+      "feminin": false
     }
   ],
   "decale": {
@@ -282,6 +269,7 @@
     "score": 98
   },
   "oppose": "SAMUEL",
+  "oppose_feminin": false,
   "vague": {
     "duree": 26,
     "debut": 1925,

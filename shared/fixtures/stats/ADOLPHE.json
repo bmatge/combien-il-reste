@@ -1,12 +1,12 @@
 {
   "prenom": "ADOLPHE",
-  "vivants": 1247,
-  "vivants_h": 1192,
-  "vivants_f": 55,
+  "vivants": 1306,
+  "vivants_h": 1250,
+  "vivants_f": 56,
   "total_naissances": 16515,
   "deces_par_an": 88,
   "annee_extinction": 2101,
-  "annee_moitie": 2037,
+  "annee_moitie": 2036,
   "statut": "🟠 Menacé",
   "sexe_majoritaire": "M",
   "mixte": false,
@@ -60,12 +60,12 @@
       "total": 58
     }
   ],
-  "quotient_pouvoir": 0.83,
+  "quotient_pouvoir": 0.77,
   "qp_par_niveau": {
-    "municipal": 0.85,
-    "intercommunal": 0.75
+    "municipal": 0.78,
+    "intercommunal": 0.72
   },
-  "nb_elus_total": 10,
+  "nb_elus_total": 8,
   "annee": {
     "annee": 2025,
     "naissances": null,
@@ -78,40 +78,25 @@
   "en_hausse": false,
   "bascule": null,
   "trajectoire": {
-    "debut": 1900,
+    "debut": 1975,
     "pas": 5,
     "passe": [
-      438,
-      2703,
-      5056,
-      6952,
-      8114,
-      9553,
-      10676,
-      11461,
-      11790,
-      11824,
-      11826,
-      11724,
-      11514,
-      11171,
-      10619,
-      9857,
-      8901,
-      7819,
-      6712,
-      5621,
-      4588,
-      3688,
-      2928,
-      2267,
-      1693,
-      1247
+      12427,
+      11086,
+      9587,
+      8079,
+      6631,
+      5297,
+      4171,
+      3249,
+      2470,
+      1809,
+      1306
     ],
     "sans_naissances": [
-      918,
-      683,
-      518,
+      944,
+      691,
+      519,
       392,
       289,
       205,
@@ -122,9 +107,9 @@
       24
     ],
     "stable": [
-      918,
-      683,
-      518,
+      944,
+      691,
+      519,
       392,
       289,
       205,
@@ -266,28 +251,28 @@
   "jumeaux": [
     {
       "prenom": "ALPHONSE",
-      "score": 100
+      "score": 100,
+      "feminin": false
     },
     {
       "prenom": "ADRIENNE",
-      "score": 100
+      "score": 100,
+      "feminin": true
     },
     {
       "prenom": "CLAUDIUS",
-      "score": 100
+      "score": 100,
+      "feminin": false
     }
   ],
   "decale": null,
   "oppose": "WILLIAM",
+  "oppose_feminin": false,
   "vague": {
     "duree": 15,
     "debut": 1900,
     "caractere": "mohicans"
   },
-  "regionalite": {
-    "taux": 32,
-    "departement": "57",
-    "rapport": 4.9
-  },
+  "regionalite": null,
   "celebrites": []
 }

@@ -1,0 +1,313 @@
+{
+  "prenom": "MARIA",
+  "vivants": 57507,
+  "vivants_h": 0,
+  "vivants_f": 57507,
+  "total_naissances": 144240,
+  "deces_par_an": 779,
+  "annee_extinction": 2134,
+  "annee_moitie": 2060,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "F",
+  "mixte": false,
+  "pic_annee": 1901,
+  "pic_naissances": 4045,
+  "age_median": 55,
+  "age_moyen_deces": 83,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 434
+    },
+    {
+      "tranche": "10-19",
+      "total": 89
+    },
+    {
+      "tranche": "20-29",
+      "total": 139
+    },
+    {
+      "tranche": "30-39",
+      "total": 166
+    },
+    {
+      "tranche": "40-49",
+      "total": 645
+    },
+    {
+      "tranche": "50-59",
+      "total": 1684
+    },
+    {
+      "tranche": "60-69",
+      "total": 5739
+    },
+    {
+      "tranche": "70-79",
+      "total": 21730
+    },
+    {
+      "tranche": "80-89",
+      "total": 44670
+    },
+    {
+      "tranche": "90-99",
+      "total": 27171
+    },
+    {
+      "tranche": "100+",
+      "total": 2258
+    }
+  ],
+  "quotient_pouvoir": 0.6,
+  "qp_par_niveau": {
+    "municipal": 0.6,
+    "intercommunal": 0.43,
+    "departemental": 0.27
+  },
+  "nb_elus_total": 275,
+  "annee": {
+    "annee": 2025,
+    "naissances": 740,
+    "deces": 653,
+    "solde": 87,
+    "rang_naissances": 151,
+    "rang_deces": 166
+  },
+  "nes_ailleurs": {
+    "deces": 3213
+  },
+  "en_hausse": false,
+  "bascule": {
+    "annee": 2022,
+    "sens": "hausse"
+  },
+  "trajectoire": {
+    "debut": 1975,
+    "pas": 5,
+    "passe": [
+      110783,
+      108335,
+      102191,
+      94139,
+      85158,
+      76387,
+      69320,
+      63976,
+      60193,
+      58191,
+      57507
+    ],
+    "sans_naissances": [
+      53792,
+      50688,
+      47725,
+      44327,
+      39989,
+      34406,
+      27908,
+      21745,
+      17308,
+      14843,
+      13457
+    ],
+    "stable": [
+      57477,
+      58056,
+      58774,
+      59056,
+      58393,
+      56483,
+      53651,
+      51146,
+      50354,
+      51517,
+      53727
+    ]
+  },
+  "profil": [
+    255,
+    249,
+    240,
+    228,
+    220,
+    211,
+    201,
+    193,
+    187,
+    181,
+    172,
+    163,
+    156,
+    150,
+    144,
+    135,
+    126,
+    120,
+    112,
+    107,
+    99,
+    95,
+    92,
+    91,
+    91,
+    88,
+    81,
+    73,
+    67,
+    63,
+    62,
+    60,
+    55,
+    49,
+    46,
+    41,
+    37,
+    33,
+    32,
+    30,
+    28,
+    23,
+    19,
+    16,
+    15,
+    12,
+    11,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    15,
+    14,
+    14,
+    15,
+    19,
+    25,
+    30,
+    34,
+    38,
+    44,
+    50,
+    55,
+    61,
+    67,
+    72,
+    74,
+    76,
+    78,
+    78,
+    73,
+    64,
+    54,
+    44,
+    35,
+    27,
+    21,
+    17,
+    13,
+    11,
+    9,
+    8,
+    7,
+    7,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    8,
+    9,
+    10,
+    11,
+    11,
+    10,
+    11,
+    11,
+    12,
+    12,
+    12,
+    12,
+    14,
+    16,
+    19,
+    20,
+    24,
+    26,
+    28,
+    30,
+    30,
+    31,
+    32,
+    35,
+    37,
+    37,
+    36
+  ],
+  "jumeaux": [
+    {
+      "prenom": "BERTHE",
+      "score": 96,
+      "feminin": true
+    },
+    {
+      "prenom": "JOSEPHINE",
+      "score": 95,
+      "feminin": true
+    },
+    {
+      "prenom": "GERMAINE",
+      "score": 94,
+      "feminin": true
+    }
+  ],
+  "decale": null,
+  "oppose": "WILLIAM",
+  "oppose_feminin": false,
+  "vague": {
+    "duree": 27,
+    "debut": 1900,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 21,
+    "departement": "12",
+    "rapport": 5.6
+  },
+  "celebrites": [
+    {
+      "nom_complet": "Maria Pacôme",
+      "categorie": "Actrice",
+      "annee_naissance": 1923,
+      "annee_deces": 2018,
+      "age_deces": 95,
+      "image": "maria-pacome.jpg"
+    },
+    {
+      "nom_complet": "Maria Candido",
+      "categorie": "Chanteuse",
+      "annee_naissance": 1923,
+      "annee_deces": 2017,
+      "age_deces": 94,
+      "image": "maria-candido.jpg"
+    },
+    {
+      "nom_complet": "Maria Schell",
+      "categorie": "Actrice",
+      "annee_naissance": 1926,
+      "annee_deces": 2005,
+      "age_deces": 79,
+      "image": "maria-schell.jpg"
+    }
+  ]
+}

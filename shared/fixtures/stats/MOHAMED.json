@@ -1,7 +1,7 @@
 {
   "prenom": "MOHAMED",
-  "vivants": 98462,
-  "vivants_h": 98462,
+  "vivants": 98467,
+  "vivants_h": 98467,
   "vivants_f": 0,
   "total_naissances": 101905,
   "deces_par_an": 140,
@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 2014,
   "pic_naissances": 2660,
-  "age_median": 22,
+  "age_median": 21,
   "age_moyen_deces": 28,
   "age_distrib_deces": [
     {
@@ -56,14 +56,14 @@
       "total": 6
     }
   ],
-  "quotient_pouvoir": 0.21,
+  "quotient_pouvoir": 0.22,
   "qp_par_niveau": {
-    "municipal": 0.2,
+    "municipal": 0.22,
     "intercommunal": 0.2,
     "departemental": 0.31,
     "regional": 1.07
   },
-  "nb_elus_total": 198,
+  "nb_elus_total": 172,
   "annee": {
     "annee": 2025,
     "naissances": 1790,
@@ -86,31 +86,31 @@
       0,
       0,
       0,
-      9,
-      31,
-      58,
-      93,
-      147,
-      379,
-      1043,
-      2420,
-      4912,
-      8369,
-      12678,
-      18687,
-      26923,
-      34172,
-      40472,
-      46100,
-      54198,
-      64677,
-      77025,
-      88803,
-      98462
+      10,
+      35,
+      65,
+      105,
+      165,
+      397,
+      1060,
+      2438,
+      4930,
+      8387,
+      12695,
+      18704,
+      26939,
+      34188,
+      40486,
+      46113,
+      54210,
+      64688,
+      77034,
+      88810,
+      98467
     ],
     "sans_naissances": [
-      97562,
-      96280,
+      97564,
+      96281,
       94482,
       92022,
       88775,
@@ -122,8 +122,8 @@
       52328
     ],
     "stable": [
-      106469,
-      114088,
+      106472,
+      114089,
       121187,
       127614,
       133233,
@@ -266,19 +266,23 @@
   "jumeaux": [
     {
       "prenom": "RAPHAEL",
-      "score": 96
+      "score": 96,
+      "feminin": false
     },
     {
       "prenom": "LISE",
-      "score": 95
+      "score": 95,
+      "feminin": true
     },
     {
       "prenom": "OLIVIA",
-      "score": 94
+      "score": 94,
+      "feminin": true
     }
   ],
   "decale": null,
   "oppose": "FRANCOIS",
+  "oppose_feminin": false,
   "vague": {
     "duree": 23,
     "debut": 2002,

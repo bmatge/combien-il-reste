@@ -63,8 +63,13 @@ public struct Rules: Sendable {
 
   // MARK: Personnalités
 
+  /// Comparer un âge au décès à celui des vivants n'a de sens que pour un prénom âgé.
+  public func compareLongevite(_ ageMedian: Int?) -> Bool {
+    ageMedian.map { $0 > content.celebrites.longevite.ageMedianGt } ?? false
+  }
+
   public func longevity(ageDeces: Int?, ageMedian: Int?) -> Content.Tag? {
-    guard let ageDeces, let ageMedian else { return nil }
+    guard let ageDeces, let ageMedian, compareLongevite(ageMedian) else { return nil }
     let diff = ageDeces - ageMedian
     let l = content.celebrites.longevite
     let palier = l.paliers.first { p in
@@ -126,7 +131,7 @@ public struct Rules: Sendable {
       var out = message
       while let open = out.firstIndex(of: "{"), let close = out[open...].firstIndex(of: "}") {
         let field = String(out[out.index(after: open)..<close])
-        out.replaceSubrange(open...close, with: Format.number(value(field)))
+        out.replaceSubrange(open...close, with: field == "vivants" ? Format.vivants(value(field).map { Int($0) }) : Format.number(value(field)))
       }
       return out
     }

@@ -1,8 +1,8 @@
 {
   "prenom": "CLAUDE",
-  "vivants": 208201,
-  "vivants_h": 174436,
-  "vivants_f": 33766,
+  "vivants": 214494,
+  "vivants_h": 179749,
+  "vivants_f": 34745,
   "total_naissances": 468330,
   "deces_par_an": 8715,
   "annee_extinction": 2125,
@@ -12,7 +12,7 @@
   "mixte": true,
   "pic_annee": 1936,
   "pic_naissances": 16520,
-  "age_median": 75,
+  "age_median": 74,
   "age_moyen_deces": 70,
   "age_distrib_deces": [
     {
@@ -60,15 +60,15 @@
       "total": 327
     }
   ],
-  "quotient_pouvoir": 2.04,
+  "quotient_pouvoir": 1.8,
   "qp_par_niveau": {
-    "municipal": 1.96,
-    "intercommunal": 2.75,
-    "departemental": 1.45,
-    "regional": 0.84,
-    "national": 1.27
+    "municipal": 1.8,
+    "intercommunal": 2.67,
+    "departemental": 1.42,
+    "regional": 0.82,
+    "national": 1.24
   },
-  "nb_elus_total": 4121,
+  "nb_elus_total": 3059,
   "annee": {
     "annee": 2025,
     "naissances": 20,
@@ -84,39 +84,39 @@
     "debut": 1900,
     "pas": 5,
     "passe": [
-      597,
-      3628,
-      6758,
-      10026,
-      13344,
-      24502,
-      55631,
-      113089,
-      180371,
-      228962,
-      290544,
-      336193,
-      369818,
-      390285,
-      400044,
-      401362,
-      397870,
-      390995,
-      381089,
-      368170,
-      352062,
-      332647,
-      309599,
-      281821,
-      247483,
-      208201
+      675,
+      4405,
+      8280,
+      12345,
+      16395,
+      29235,
+      64570,
+      128760,
+      204420,
+      260340,
+      321603,
+      366956,
+      400200,
+      420160,
+      429249,
+      429696,
+      425091,
+      416833,
+      405331,
+      390612,
+      372454,
+      350785,
+      325263,
+      294677,
+      257091,
+      214494
     ],
     "sans_naissances": [
-      166747,
-      126285,
-      90034,
-      59877,
-      37190,
+      170105,
+      127573,
+      90337,
+      59914,
+      37192,
       21703,
       12062,
       6597,
@@ -125,11 +125,11 @@
       1305
     ],
     "stable": [
-      166847,
-      126484,
-      90332,
-      60275,
-      37687,
+      170205,
+      127772,
+      90635,
+      60312,
+      37689,
       22298,
       12756,
       7389,
@@ -269,15 +269,18 @@
   "jumeaux": [
     {
       "prenom": "COLETTE",
-      "score": 99
+      "score": 99,
+      "feminin": true
     },
     {
       "prenom": "MONIQUE",
-      "score": 98
+      "score": 98,
+      "feminin": true
     },
     {
       "prenom": "GUY",
-      "score": 97
+      "score": 97,
+      "feminin": false
     }
   ],
   "decale": {
@@ -286,6 +289,7 @@
     "score": 99
   },
   "oppose": "SAMUEL",
+  "oppose_feminin": false,
   "vague": {
     "duree": 18,
     "debut": 1930,

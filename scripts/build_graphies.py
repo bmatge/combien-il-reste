@@ -22,6 +22,14 @@ from deces import normalize_prenom
 ROOT = Path(__file__).resolve().parent.parent
 # Accentués dans le calendrier des fêtes, mais donnés sans accent neuf fois sur dix.
 SANS_ACCENT = {"KEVIN", "ELENA", "EMY", "ESTEBAN"}
+# Prénoms que l'état civil écrit le plus souvent sans accent, contre l'usage du français.
+USAGE = """
+Adélaïde Aïcha Aloïs Anaël Anaëlle Aurélia Bérangère Bérengère Cédric Célestin Célestine César Célian Chrystèle
+Clélia Déborah Dorothée Edmée Églantine Éléa Éléonore Élie Éliette Éline Éloi Éloïse Élyane Émeric
+Évariste Éveline Évelyne Félicia Géraldine Guylène Gwenaël Gwenaëlle Gwénola Ismaël Jésus Josèphe Josué Leïla
+Léocadie Léonard Lorène Maëlle Maëlys Maëva Maïlys Maïté Mégane Méline Mélodie Moïse Naïma Naïs Napoléon
+Nathanaël Noélie Noëlla Noémie Pénélope Philomène Régis Réjane Saïd Séphora Valère Yaël Zinédine
+""".split()
 
 
 def titre(prenom: str) -> str:
@@ -60,7 +68,8 @@ def main() -> None:
             for r in csv.DictReader(f, delimiter=";")
             if r["periode"].isdigit() and r["prenom"] != "_PRENOMS_RARES_"
         ]
-    graphies = choisir(naissances, graphies_du_calendrier(ROOT / "shared" / "fetes"))
+    usage = {normalize_prenom(p): p for p in USAGE}
+    graphies = choisir(naissances, graphies_du_calendrier(ROOT / "shared" / "fetes") | usage)
     sortie = ROOT / "shared" / "graphies.json"
     sortie.write_text(json.dumps(graphies, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     print(f"✓ {sortie.relative_to(ROOT)} : {len(graphies)} prénoms à accent, {sortie.stat().st_size // 1024} Ko")

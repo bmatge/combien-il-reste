@@ -1,7 +1,7 @@
 {
   "prenom": "JESUS",
-  "vivants": 1529,
-  "vivants_h": 1529,
+  "vivants": 1534,
+  "vivants_h": 1534,
   "vivants_f": 0,
   "total_naissances": 2120,
   "deces_par_an": 13,
@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 1963,
   "pic_naissances": 100,
-  "age_median": 58,
+  "age_median": 57,
   "age_moyen_deces": 64,
   "age_distrib_deces": [
     {
@@ -60,12 +60,12 @@
       "total": 1
     }
   ],
-  "quotient_pouvoir": 0.47,
+  "quotient_pouvoir": 0.41,
   "qp_par_niveau": {
-    "municipal": 0.46,
-    "intercommunal": 0.61
+    "municipal": 0.41,
+    "intercommunal": 0.62
   },
-  "nb_elus_total": 7,
+  "nb_elus_total": 5,
   "annee": {
     "annee": 2025,
     "naissances": 10,
@@ -86,33 +86,33 @@
       0,
       0,
       0,
-      17,
-      55,
-      129,
-      220,
-      284,
-      326,
-      358,
-      396,
-      440,
-      557,
-      925,
-      1350,
-      1582,
-      1643,
-      1673,
-      1673,
-      1646,
+      20,
+      65,
+      150,
+      255,
+      330,
+      380,
+      420,
+      458,
+      501,
+      617,
+      984,
+      1408,
       1638,
-      1616,
-      1602,
-      1583,
-      1566,
-      1529
+      1696,
+      1722,
+      1717,
+      1685,
+      1672,
+      1643,
+      1623,
+      1597,
+      1575,
+      1534
     ],
     "sans_naissances": [
-      1449,
-      1352,
+      1451,
+      1353,
       1235,
       1090,
       912,
@@ -124,8 +124,8 @@
       189
     ],
     "stable": [
-      1499,
-      1452,
+      1501,
+      1453,
       1384,
       1289,
       1160,
@@ -268,15 +268,18 @@
   "jumeaux": [
     {
       "prenom": "JOHNY",
-      "score": 85
+      "score": 85,
+      "feminin": false
     },
     {
       "prenom": "SALVATORE",
-      "score": 84
+      "score": 84,
+      "feminin": false
     },
     {
       "prenom": "GUYLENE",
-      "score": 82
+      "score": 82,
+      "feminin": true
     }
   ],
   "decale": {
@@ -285,6 +288,7 @@
     "score": 92
   },
   "oppose": "ELISE",
+  "oppose_feminin": true,
   "vague": {
     "duree": 14,
     "debut": 1961,

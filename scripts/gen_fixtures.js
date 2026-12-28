@@ -15,10 +15,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createStore } from '../shared/stats/index.js'
-import { ficheTextes, formatRang, formatSolde, rythme } from '../src/utils/fiche.js'
+import { ficheTextes, formatRang, formatRapport, formatSolde, rythme } from '../src/utils/fiche.js'
 import { duel } from '../shared/stats/duel.js'
-import { duelTextes, rythmeCourt } from '../src/utils/duel.js'
-import { dePrenom, formatNumber, titleCase } from '../src/utils/prenomUtils.js'
+import { adversaires, duelTextes, rythmeCourt } from '../src/utils/duel.js'
+import { dePrenom, environ, formatNumber, formatVivants, titleCase } from '../src/utils/prenomUtils.js'
 import { getEasterEgg } from '../src/utils/easterEggs.js'
 import {
   statusConfig, qpConfig, qpBarColor, longevityLabel,
@@ -34,7 +34,9 @@ const PRENOMS = [
   'JEAN', 'MARIE', 'YVETTE', 'KEVIN', 'CLAUDE', 'JEAN-MARIE', 'MARINE', 'NAPOLEON',
   'JESUS', 'JADE', 'GERARD', 'CAMILLE', 'JEAN-PIERRE', 'CLAUDIUS', 'ADOLPHE',
   'ETHAN', 'GABRIEL', 'LEONTINE', 'NATHALIE', 'ALEXANE', 'LAURENCIE', 'TIMEO',
-  'MOHAMED', 'FATIMA', // beaucoup de porteurs nés à l'étranger
+  'MOHAMED', 'FATIMA', 'MARIA', 'MICHAEL', // beaucoup de porteurs nés à l'étranger
+  'AGNELLA', // un seul vivant : le dernier part avant la moitié
+  'GERMAINE', 'BERTHE', 'MARIE-THERESE', 'HUGO', 'HAMZA', 'LUCETTE',
 ]
 
 const SEARCHES = [
@@ -98,6 +100,8 @@ write('quiz_score.json', SCORES.map(([guess, actual]) => {
 write('format.json', {
   formatNumber: [0, 7, 999, 1000, 86347, 1234567, 906883, 1234.5, 1234.4, null]
     .map((input) => ({ input, expected: formatNumber(input) })),
+  formatVivants: [0, 1, 999, 1000, 1005, 4832, 9995, 197948, 818056, 999500, 1234567, null]
+    .map((input) => ({ input, expected: formatVivants(input), phrase: input == null ? null : environ(input) })),
   titleCase: ['JEAN', 'JEAN-PIERRE', "ABD'ALLAH", 'MARIE ANGE', 'jean-marie', 'ÉLODIE', 'ANNE-ÉLISE', 'X']
     .map((input) => ({ input, expected: titleCase(input) })),
 })
@@ -108,7 +112,7 @@ write('rules.json', {
     .map((input) => ({ input, expected: statusConfig(input) })),
   qp: [null, 0, 0.1, 0.5, 0.51, 1.5, 1.51, 3, 3.01, 4.15, 5, 7.2]
     .map((input) => ({ input, expected: qpConfig(input), barre: input == null ? null : qpBarColor(input) })),
-  longevite: [[50, 70], [55, 70], [64, 70], [65, 70], [66, 70], [70, 70], [74, 70], [75, 70], [84, 70], [85, 70], [101, 70], [80, null], [null, 70]]
+  longevite: [[50, 70], [55, 70], [64, 70], [65, 70], [66, 70], [70, 70], [74, 70], [75, 70], [84, 70], [85, 70], [101, 70], [80, null], [null, 70], [49, 32], [90, 60], [90, 61]]
     .map(([age_deces, age_median]) => ({ age_deces, age_median, expected: longevityLabel(age_deces, age_median) })),
   kpis: PRENOMS.map((prenom) => {
     const s = stats[prenom]
@@ -125,8 +129,9 @@ write('rules.json', {
 // 7. Textes de la fiche
 write('fiche.json', {
   solde: [0, 5, -67, 3931, -23450].map((input) => ({ input, expected: formatSolde(input) })),
-  rang: [1, 2, 12, 6002].map((input) => ({ input, expected: formatRang(input) })),
-  rythme: [0, 3, 4, 11, 12, 88, 157, 182, 183, 1003, 6629, 8760, 8834, 8835, 24030]
+  rang: [1, 2, 12, 1000, 1001, 6002].map((input) => ({ input, expected: formatRang(input) })),
+  rapport: [1.5, 2, 3.8, 9.9, 9.96, 10, 12.4, 24.6].map((input) => ({ input, expected: formatRapport(input) })),
+  rythme: [0, 3, 4, 11, 12, 88, 157, 182, 183, 1003, 1344, 4380, 4398, 4399, 6629, 8760, 24030]
     .map((input) => ({ input, expected: rythme(input) })),
   prenoms: PRENOMS.map((prenom) => ({ prenom, expected: ficheTextes(stats[prenom]) })),
 })
@@ -135,12 +140,14 @@ write('fiche.json', {
 const DUELS = [
   ['KEVIN', 'GERARD'], ['GERARD', 'KEVIN'], ['JEAN', 'MARIE'], ['LEONTINE', 'YVETTE'], ['GABRIEL', 'KEVIN'],
   ['JADE', 'NATHALIE'], ['LAURENCIE', 'ADOLPHE'], ['ALEXANE', 'NAPOLEON'], ['ETHAN', 'TIMEO'], ['CLAUDE', 'CAMILLE'],
-  ['MOHAMED', 'GERARD'],
+  ['MOHAMED', 'GERARD'], ['AGNELLA', 'LAURENCIE'], ['FATIMA', 'MARIA'], ['GERMAINE', 'BERTHE'], ['HUGO', 'HAMZA'],
 ]
 write('duel.json', {
-  de: ['Kevin', 'Yvette', 'Yanis', 'Hélène', 'Élodie', 'Yves', 'Ambre'].map((input) => ({ input, expected: dePrenom(input) })),
-  rythme: [0, 1, 2, 3, 12, 13, 30, 52, 53, 88, 157, 365, 366, 6629, 8760, 8900, 24030]
+  de: ['Kevin', 'Yvette', 'Yanis', 'Hélène', 'Élodie', 'Yves', 'Ambre', 'Hugo', 'Hugues', 'Honoré', 'Henri', 'Hector',
+    'Héloïse', 'Hyacinthe', 'Hamza', 'Hassan', 'Hanna', 'Harry', 'Hugh', 'Heidi', 'Hélin', 'Héliane', 'Hermione', 'Hilarion'].map((input) => ({ input, expected: dePrenom(input) })),
+  rythme: [0, 1, 2, 3, 12, 13, 30, 52, 53, 88, 157, 182, 183, 365, 366, 4398, 4399, 6629, 8760, 24030]
     .map((input) => ({ input, expected: rythmeCourt(input) })),
+  adversaires: PRENOMS.map((prenom) => ({ prenom, expected: adversaires(stats[prenom]) })),
   duels: DUELS.map(([a, b]) => ({
     a, b, calcul: duel(stats[a], stats[b]), textes: duelTextes(stats[a], stats[b]),
   })),

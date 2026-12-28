@@ -126,7 +126,7 @@ public enum QuizBuilder {
     var questions = (rares + communs).map { s -> QuizQuestion in
       let prenom = Format.prenom(s.prenom)
       return QuizQuestion(
-        question: Format.fill(t.questionCombien, ["prenom": prenom]),
+        question: Format.fill(t.questionCombienDe, ["de_prenom": Format.de(prenom)]),
         kind: .estimate(prenom: prenom, actual: s.vivants)
       )
     }

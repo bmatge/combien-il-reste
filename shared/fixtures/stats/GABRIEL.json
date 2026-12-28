@@ -1,7 +1,7 @@
 {
   "prenom": "GABRIEL",
-  "vivants": 141896,
-  "vivants_h": 141758,
+  "vivants": 142402,
+  "vivants_h": 142264,
   "vivants_f": 138,
   "total_naissances": 212285,
   "deces_par_an": 887,
@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 2016,
   "pic_naissances": 5880,
-  "age_median": 15,
+  "age_median": 14,
   "age_moyen_deces": 75,
   "age_distrib_deces": [
     {
@@ -60,7 +60,7 @@
       "total": 317
     }
   ],
-  "quotient_pouvoir": 0.3,
+  "quotient_pouvoir": 0.29,
   "qp_par_niveau": {
     "municipal": 0.29,
     "intercommunal": 0.31,
@@ -68,7 +68,7 @@
     "regional": 0.25,
     "national": 0.93
   },
-  "nb_elus_total": 406,
+  "nb_elus_total": 324,
   "annee": {
     "annee": 2025,
     "naissances": 4650,
@@ -84,41 +84,26 @@
     "sens": "hausse"
   },
   "trajectoire": {
-    "debut": 1900,
+    "debut": 1975,
     "pas": 5,
     "passe": [
-      1154,
-      7745,
-      15091,
-      21977,
-      27381,
-      35492,
-      42150,
-      47883,
-      51956,
-      54753,
-      58556,
-      60837,
-      62056,
-      62233,
-      61518,
-      60094,
-      59102,
-      57788,
-      56600,
-      56021,
-      57321,
-      62859,
-      78723,
-      100370,
-      122235,
-      141896
+      70696,
+      68416,
+      65672,
+      63056,
+      61134,
+      61215,
+      65744,
+      80798,
+      101787,
+      123122,
+      142402
     ],
     "sans_naissances": [
-      138268,
-      134839,
-      131587,
-      128516,
+      138514,
+      134928,
+      131607,
+      128518,
       125591,
       122590,
       119205,
@@ -128,10 +113,10 @@
       95482
     ],
     "stable": [
-      161407,
-      181100,
-      200959,
-      220977,
+      161653,
+      181189,
+      200979,
+      220979,
       241083,
       261040,
       280525,
@@ -272,19 +257,23 @@
   "jumeaux": [
     {
       "prenom": "JULES",
-      "score": 89
+      "score": 89,
+      "feminin": false
     },
     {
       "prenom": "LINA",
-      "score": 88
+      "score": 88,
+      "feminin": true
     },
     {
       "prenom": "JULIA",
-      "score": 87
+      "score": 87,
+      "feminin": true
     }
   ],
   "decale": null,
   "oppose": "LYDIE",
+  "oppose_feminin": true,
   "vague": {
     "duree": 25,
     "debut": 2001,

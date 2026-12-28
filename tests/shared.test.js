@@ -11,15 +11,16 @@ import Database from 'better-sqlite3'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createCalculator, createStore, createSurvie, normalize, rangs, trouverBascule } from '../shared/stats/index.js'
-import { vague } from '../shared/stats/compute.js'
-import { formatNumber, titleCase } from '../src/utils/prenomUtils.js'
-import { ficheTextes, formatRang, formatSolde, rythme } from '../src/utils/fiche.js'
-import { arrondi, points, sommet, vivantsEn } from '../src/utils/trajectoire.js'
+import {
+  ageMedian, createCalculator, createStore, createSurvie, debutTrajectoire, encoreDonne, normalize, rangs, trouverBascule, vague,
+} from '../shared/stats/index.js'
+import { environ, formatNumber, formatVivants, titleCase } from '../src/utils/prenomUtils.js'
+import { ficheTextes, formatRang, formatRapport, formatSolde, rythme } from '../src/utils/fiche.js'
+import { arrondi, graduations, points, sommet, vivantsEn } from '../src/utils/trajectoire.js'
 import { getEasterEgg } from '../src/utils/easterEggs.js'
 import {
   statusConfig, qpConfig, qpBarColor, longevityLabel,
-  survivalRate, ageMedianSub, survivalSub, computeScore, scoreLabel,
+  survivalRate, ageMedianSub, survivalSub, statutAffiche, computeScore, scoreLabel,
 } from '../src/utils/rules.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -69,6 +70,47 @@ test('table de survie', () => {
   proche(survie(2024, '1', 2026), 0.405) // au-delà des données : mortalité stable
   assert.equal(survie(2025, '1', 2024), 0, 'pas encore né')
   assert.equal(quotient(2025, '1', 120), 1, 'personne après 120 ans')
+  // Avant 1946, le fichier ne contient que les personnes en vie cette année-là
+  assert.equal(survie(1920, '1', 1945), 1)
+  proche(survie(1920, '1', 1946), 0.9)
+  proche(survie(1945, '1', 1946), 0.5)
+  proche(survie(1946, '1', 1946), 0.9)
+})
+
+test('courbe : départ en 1900 si le prénom était presque inconnu avant, en 1975 sinon', () => {
+  const premieres = (n) => Object.fromEntries(Array.from({ length: 10 }, (_, i) => [1900 + i, n]))
+  assert.equal(debutTrajectoire({ ...premieres(49), 1950: 1000 }), 1900)
+  assert.equal(debutTrajectoire({ ...premieres(50), 1950: 1000 }), 1975)
+  assert.equal(debutTrajectoire({ 1900: 400, 1950: 1000 }), 1900, 'moyenne sur dix ans')
+  for (const [prenom, debut] of [['GERARD', 1900], ['YVETTE', 1900], ['KEVIN', 1900], ['MARIE', 1975], ['GERMAINE', 1975]]) {
+    assert.equal(statsOf(prenom).trajectoire.debut, debut, prenom)
+  }
+})
+
+test('encore donné : moyenne sur dix ans, année non publiée comptée 0', () => {
+  assert.equal(encoreDonne({ 2016: 25, 2025: 25 }, 2025), true)
+  assert.equal(encoreDonne({ 2016: 25, 2025: 20 }, 2025), false)
+  assert.equal(encoreDonne({ 2015: 500, 2025: 20 }, 2025), false, 'onze ans : hors période')
+})
+
+test('âge médian : au 31 décembre, null sans vivant', () => {
+  assert.equal(ageMedian([[1950, 10], [2000, 11]], 2025), 25)
+  assert.equal(ageMedian([[1950, 0.6], [1951, 0.3]], 2025), null)
+  assert.equal(statsOf('LAURENCIE').age_median, null)
+})
+
+test('moitié : jamais null quand il reste quelqu’un', { skip: skipDb('stats.db') }, () => {
+  assert.equal(statsOf('AGNELLA').vivants, 1)
+  assert.equal(statsOf('AGNELLA').annee_moitie, statsOf('AGNELLA').annee_extinction)
+  const store = createStore(new Database(dbPath('stats.db'), { readonly: true }))
+  assert.equal(store.getStats('NA').prenom, 'NA', 'un prénom, pas une valeur manquante')
+})
+
+test('élus : des personnes, pas des mandats', () => {
+  const s = statsOf('GERARD')
+  const mandats = 4800
+  assert.ok(s.nb_elus_total < mandats, 'un maire est aussi conseiller municipal')
+  assert.equal(s.nb_elus_total, 3494)
 })
 
 test('les décès prévus sont proches des décès réels', { skip: skipDb('prenoms.db') }, () => {
@@ -105,6 +147,9 @@ test('bascule', () => {
   assert.equal(b(50, 50, 50, 50, 50, -10, -30, -5), null, 'solde trop faible')
   assert.equal(b(-90, -90, -90, -90, 5, -30, -30, -30), null, 'une seule bonne année ne fait pas une période')
   assert.equal(b(-90, -90, -90), null, 'toujours en baisse')
+  const depuis1980 = [50, 50, 50, 50, 50, -30, -30, -30].map((v, i) => [1980 + i, v])
+  assert.equal(trouverBascule(depuis1980), null, 'avant 1986, trop peu de décès enregistrés')
+  assert.equal(trouverBascule(depuis1980.map(([a, v]) => [a + 1, v])).annee, 1986)
   // Repères connus
   assert.deepEqual(statsOf('KEVIN').bascule, { annee: 2022, sens: 'baisse' })
   assert.deepEqual(statsOf('NATHALIE').bascule, { annee: 1997, sens: 'baisse' })
@@ -137,15 +182,34 @@ test('textes de la fiche', () => {
   for (const { input, expected } of f.solde) assert.equal(formatSolde(input), expected)
   for (const { input, expected } of f.rang) assert.equal(formatRang(input), expected)
   for (const { input, expected } of f.rythme) assert.equal(rythme(input), expected)
+  for (const { input, expected } of f.rapport) assert.equal(formatRapport(input), expected)
   for (const { prenom, expected } of f.prenoms) assert.deepEqual(ficheTextes(statsOf(prenom)), expected, prenom)
   // Attendus écrits à la main
-  assert.equal(rythme(6629), 'toutes les 1 h 19')
+  assert.equal(rythme(6629), 'toutes les 79 minutes')
+  assert.equal(rythme(4398), 'toutes les 2 heures')
+  assert.equal(rythme(1344), 'toutes les 7 heures')
   assert.equal(rythme(157), 'tous les 2 jours')
-  assert.equal(ficheTextes(statsOf('GERARD')).annee.phrases[0], 'En 2025, la France a perdu 6\u202f624 Gérard.')
+  assert.equal(ficheTextes(statsOf('GERARD')).annee.phrases[0], 'En 2025, 6\u202f624 Gérard de moins\u00a0: les décès dépassent les naissances.')
   assert.equal(ficheTextes(statsOf('GABRIEL')).dernier.valeur, 'Pas de sitôt')
-  assert.match(ficheTextes(statsOf('YVETTE')).solde.detail, /moins de 3 naissances/)
+  assert.match(ficheTextes(statsOf('YVETTE')).solde.detail, /^Moins de 3 naissances, /)
   assert.equal(arrondi(334679), 335000)
   assert.equal(sommet([{ vivants: 1 }, { vivants: 2 }]), null)
+  assert.equal(sommet([{ vivants: 3 }, { vivants: 2 }]), null, 'le vrai sommet est peut-être plus ancien')
+  assert.equal(sommet([{ vivants: 1 }, { vivants: 3 }, { vivants: 2 }]).vivants, 3)
+  assert.deepEqual(graduations(1900, 2121), [1900, 1950, 2000, 2050, 2121])
+  assert.deepEqual(graduations(1975, 2133), [1975, 2000, 2050, 2133])
+  assert.equal(formatRang(1000), '1\u202f000e')
+  assert.equal(formatRang(6002), 'Au-delà du 1\u202f000e')
+  assert.equal(formatRapport(1.53), '1,5')
+  assert.equal(formatRapport(12.4), '12')
+  const gerard = ficheTextes(statsOf('GERARD'))
+  assert.deepEqual(gerard.vivants, {
+    avant: 'Environ', valeur: '198\u202f000', apres: 'en France', date: 'Estimation au 31 décembre 2025',
+  })
+  assert.equal(gerard.dernier.valeur, 'vers 2121')
+  assert.match(gerard.dernier.detail, /^Si on ne le donne plus/)
+  assert.equal(ficheTextes(statsOf('LAURENCIE')).partage, 'Plus aucune Laurencie en France\u00a0!')
+  assert.doesNotMatch(JSON.stringify(f), /\{\w+\}|vers null|undefined|NaN/, 'gabarits remplis')
 })
 
 test('aucune photo référencée ne manque', () => {
@@ -178,9 +242,16 @@ test('normalize', () => {
 test('formatNumber et titleCase', () => {
   const f = json('format.json')
   for (const { input, expected } of f.formatNumber) assert.equal(formatNumber(input), expected)
+  for (const { input, expected, phrase } of f.formatVivants) {
+    assert.equal(formatVivants(input), expected)
+    if (input != null) assert.equal(environ(input), phrase)
+  }
   for (const { input, expected } of f.titleCase) assert.equal(titleCase(input), expected)
   assert.equal(formatNumber(86347), '86\u202f347', 'espace fine insécable')
   assert.equal(titleCase('JEAN-PIERRE'), 'Jean-Pierre')
+  assert.equal(formatVivants(197948), '198\u202f000')
+  assert.equal(formatVivants(962), '962')
+  assert.equal(environ(4832), 'environ 4\u202f830')
 })
 
 test('easter eggs', () => {
@@ -195,7 +266,7 @@ test('easter eggs', () => {
   assert.equal(getEasterEgg('JEAN-MARIE', { quotient_pouvoir: 2 }), null)
   assert.equal(
     getEasterEgg('X', { vivants: 150000, nb_elus_total: 0, pic_annee: 1990 }).message,
-    '150\u202f000+ vivants, 0 élu. La République ne vous a pas encore trouvés.'
+    '150\u202f000 vivants, aucun élu. La République ne les a pas encore trouvés.'
   )
   assert.equal(getEasterEgg('X', null), null)
 })
@@ -212,7 +283,7 @@ test('score du quiz', () => {
   assert.equal(computeScore(1000, 100), 135) // facteur 10 : 1000·e⁻²
   assert.equal(computeScore(10, 100), 135)
   assert.equal(computeScore(10000, 100), 18) // facteur 100 : 1000·e⁻⁴
-  assert.equal(scoreLabel(900).text, 'Incroyable !')
+  assert.equal(scoreLabel(900).text, 'Incroyable\u00a0!')
   assert.equal(scoreLabel(149).text, 'Aïe')
 })
 
@@ -242,6 +313,8 @@ test('règles de présentation', () => {
   assert.equal(longevityLabel(50, 70).text, 'Parti trop tôt')
   assert.equal(longevityLabel(85, 70).text, 'Doyen')
   assert.equal(longevityLabel(70, 70).text, 'Dans la moyenne')
+  assert.equal(longevityLabel(90, 60), null, 'prénom trop jeune pour comparer')
+  assert.equal(longevityLabel(90, 61).text, 'Doyen')
 })
 
 test('les fichiers de couleurs générés sont à jour', () => {
@@ -256,6 +329,14 @@ test('prénoms portés par beaucoup de personnes nées à l’étranger', () => 
   assert.equal(ficheTextes(lire('FATIMA')).en_france, 'nées en France')
   assert.equal(ficheTextes(lire('GERARD')).en_france, 'en France')
   assert.equal(lire('GERARD').nes_ailleurs, null)
+  // Signalés, donc sans pastille de statut ; Laura, Robin et Kevin ne le sont pas
+  for (const p of ['MOHAMED', 'FATIMA', 'MARIA', 'MICHAEL']) assert.equal(statutAffiche(lire(p)), null, p)
+  assert.equal(statutAffiche(lire('KEVIN')), '🟢 Commun')
+  assert.equal(mohamed.statut, null)
+  assert.match(mohamed.partage, /Mohamed nés en France/)
+  assert.match(mohamed.solde.label, /nés en France$/)
+  assert.match(mohamed.pouvoir, /nés à l'étranger/)
+  assert.match(mohamed.annee.phrases[1], /toutes les 7 heures/, 'rythme sur tous les décès')
 })
 
 test('vague : plus courte période réunissant la moitié des naissances', () => {

@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 2003,
   "pic_naissances": 190,
-  "age_median": 24,
+  "age_median": 23,
   "age_moyen_deces": 5,
   "age_distrib_deces": [
     {
@@ -229,15 +229,18 @@
   "jumeaux": [
     {
       "prenom": "DONOVAN",
-      "score": 99
+      "score": 99,
+      "feminin": false
     },
     {
       "prenom": "MADISON",
-      "score": 98
+      "score": 98,
+      "feminin": true
     },
     {
       "prenom": "ALEXY",
-      "score": 98
+      "score": 98,
+      "feminin": false
     }
   ],
   "decale": {
@@ -246,6 +249,7 @@
     "score": 98
   },
   "oppose": "ANNE",
+  "oppose_feminin": true,
   "vague": {
     "duree": 12,
     "debut": 1993,

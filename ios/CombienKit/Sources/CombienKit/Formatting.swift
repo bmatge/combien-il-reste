@@ -23,6 +23,18 @@ public enum Format {
     return number(Int((n + 0.5).rounded(.down)))
   }
 
+  /// 334679 → 335000 : trois chiffres significatifs. Pour l'affichage seulement, jamais pour un calcul.
+  public static func arrondi(_ n: Double) -> Int {
+    let u = pow(10, max(0, log10(max(1, n)).rounded(.down) - 2))
+    return Int((n / u + 0.5).rounded(.down) * u)
+  }
+
+  /// Nombre de vivants affiché : 197948 → « 198 000 », 962 → « 962 ». C'est une estimation.
+  public static func vivants(_ n: Int?) -> String { number(n.map { arrondi(Double($0)) }) }
+
+  /// Dans une phrase : « environ 198 000 », mais « 962 ».
+  public static func environ(_ n: Int) -> String { n < 1000 ? vivants(n) : "environ \(vivants(n))" }
+
   /// JEAN-PIERRE → Jean-Pierre. Majuscule seulement en début de chaîne ou après
   /// `-`, `'` ou un espace, et seulement sur un caractère ASCII (comme `\w` en JS).
   public static func titleCase(_ str: String) -> String {

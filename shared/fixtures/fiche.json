@@ -35,8 +35,50 @@
       "expected": "12e"
     },
     {
+      "input": 1000,
+      "expected": "1 000e"
+    },
+    {
+      "input": 1001,
+      "expected": "Au-delà du 1 000e"
+    },
+    {
       "input": 6002,
-      "expected": "6 002e"
+      "expected": "Au-delà du 1 000e"
+    }
+  ],
+  "rapport": [
+    {
+      "input": 1.5,
+      "expected": "1,5"
+    },
+    {
+      "input": 2,
+      "expected": "2"
+    },
+    {
+      "input": 3.8,
+      "expected": "3,8"
+    },
+    {
+      "input": 9.9,
+      "expected": "9,9"
+    },
+    {
+      "input": 9.96,
+      "expected": "10"
+    },
+    {
+      "input": 10,
+      "expected": "10"
+    },
+    {
+      "input": 12.4,
+      "expected": "12"
+    },
+    {
+      "input": 24.6,
+      "expected": "25"
     }
   ],
   "rythme": [
@@ -74,27 +116,35 @@
     },
     {
       "input": 183,
-      "expected": "toutes les 47 h 52"
+      "expected": "toutes les 48 heures"
     },
     {
       "input": 1003,
-      "expected": "toutes les 8 h 44"
+      "expected": "toutes les 9 heures"
+    },
+    {
+      "input": 1344,
+      "expected": "toutes les 7 heures"
+    },
+    {
+      "input": 4380,
+      "expected": "toutes les 2 heures"
+    },
+    {
+      "input": 4398,
+      "expected": "toutes les 2 heures"
+    },
+    {
+      "input": 4399,
+      "expected": "toutes les 119 minutes"
     },
     {
       "input": 6629,
-      "expected": "toutes les 1 h 19"
+      "expected": "toutes les 79 minutes"
     },
     {
       "input": 8760,
-      "expected": "toutes les 1 h 00"
-    },
-    {
-      "input": 8834,
-      "expected": "toutes les 59 minutes"
-    },
-    {
-      "input": 8835,
-      "expected": "toutes les 59 minutes"
+      "expected": "toutes les 60 minutes"
     },
     {
       "input": 24030,
@@ -105,7 +155,15 @@
     {
       "prenom": "JEAN",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "668 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 668 000 Jean en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−23 450",
@@ -113,8 +171,13 @@
         },
         "dernier": {
           "label": "Dernier Jean",
-          "valeur": "~2131",
-          "detail": "La moitié vers 2039"
+          "valeur": "vers 2131",
+          "detail": "Si on ne le donne plus. La moitié vers 2039"
+        },
+        "courbe": {
+          "titre": "De 1975 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2039, le dernier vers 2131. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Jean en vie : environ 1 620 000 en 1975, environ 668 000 fin 2025."
         },
         "annee": {
           "titre": "Jean en 2025",
@@ -127,16 +190,16 @@
             "detail": "580 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 23 450 Jean.",
-            "Un Jean disparaît toutes les 22 minutes.",
+            "En 2025, 23 450 Jean de moins : les décès dépassent les naissances.",
+            "En moyenne, un Jean disparaît toutes les 22 minutes.",
             "Pour une naissance, environ 41 décès."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "74 ans",
-            "detail": null
+            "valeur": "73 ans",
+            "detail": "la moitié a plus de 73 ans"
           },
           {
             "label": "Pic de naissances",
@@ -150,12 +213,12 @@
           },
           {
             "label": "Encore en vie",
-            "valeur": "34 %",
+            "valeur": "35 %",
             "detail": null
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "ANDRE",
@@ -172,21 +235,31 @@
           ],
           "phrases": [
             "Jean a suivi la courbe de René, 17 ans plus tard.",
-            "Son opposé : Samuel. Quand l'un monte, l'autre descend."
+            "Son opposé : Samuel. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Jean ?",
+          "titre": "Où sont nés les Jean ?",
           "niveau": "Un ancrage local",
-          "phrase": "Prénom 3 fois plus donné à La Réunion qu'en moyenne.",
-          "taux": "Taux de régionalité : 13 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "2,5 fois plus fréquent à La Réunion que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 13 %. Il faudrait déplacer 13 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (73 ans)."
       }
     },
     {
       "prenom": "MARIE",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "818 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 818 000 Marie en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−19 845",
@@ -194,8 +267,13 @@
         },
         "dernier": {
           "label": "Dernière Marie",
-          "valeur": "~2133",
-          "detail": "La moitié vers 2046"
+          "valeur": "vers 2133",
+          "detail": "Si on ne le donne plus. La moitié vers 2046"
+        },
+        "courbe": {
+          "titre": "De 1975 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2046, la dernière vers 2133. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Marie en vie : environ 1 820 000 en 1975, environ 818 000 fin 2025."
         },
         "annee": {
           "titre": "Marie en 2025",
@@ -208,16 +286,16 @@
             "detail": "510 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 19 845 Marie.",
-            "Une Marie disparaît toutes les 26 minutes.",
+            "En 2025, 19 845 Marie de moins : les décès dépassent les naissances.",
+            "En moyenne, une Marie disparaît toutes les 26 minutes.",
             "Pour une naissance, environ 40 décès."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "70 ans",
-            "detail": null
+            "valeur": "69 ans",
+            "detail": "la moitié a plus de 69 ans"
           },
           {
             "label": "Pic de naissances",
@@ -236,7 +314,7 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "PIERRE",
@@ -246,30 +324,45 @@
             }
           ],
           "phrases": [
-            "Son opposé : William. Quand l'un monte, l'autre descend."
+            "Son opposé : William. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Marie ?",
+          "titre": "Où sont nés les Marie ?",
           "niveau": "Un ancrage local",
-          "phrase": "Prénom 7 fois plus donné à La Réunion qu'en moyenne.",
-          "taux": "Taux de régionalité : 24 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "6,9 fois plus fréquent à La Réunion que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 24 %. Il faudrait déplacer 24 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (69 ans)."
       }
     },
     {
       "prenom": "YVETTE",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "75 400",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 75 400 Yvette en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−4 572",
-          "detail": "Environ : moins de 3 naissances, 4 572 décès"
+          "detail": "Moins de 3 naissances, 4 572 décès"
         },
         "dernier": {
           "label": "Dernière Yvette",
-          "valeur": "~2122",
-          "detail": "La moitié vers 2035"
+          "valeur": "vers 2122",
+          "detail": "Si on ne le donne plus. La moitié vers 2035"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2035, la dernière vers 2122.",
+          "resume": "Yvette en vie : environ 195 000 au plus haut vers 1965, environ 75 400 fin 2025."
         },
         "annee": {
           "titre": "Yvette en 2025",
@@ -282,15 +375,15 @@
             "detail": "Moins de 3 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 4 572 Yvette.",
-            "Une Yvette disparaît toutes les 1 h 55."
+            "En 2025, 4 572 Yvette de moins : les décès dépassent les naissances.",
+            "En moyenne, une Yvette disparaît toutes les 115 minutes."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "82 ans",
-            "detail": null
+            "valeur": "81 ans",
+            "detail": "la moitié a plus de 81 ans"
           },
           {
             "label": "Pic de naissances",
@@ -304,12 +397,12 @@
           },
           {
             "label": "Encore en vie",
-            "valeur": "35 %",
+            "valeur": "37 %",
             "detail": null
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "LUCETTE",
@@ -332,21 +425,31 @@
           ],
           "phrases": [
             "Yvette a suivi la courbe de Louise, 27 ans plus tard.",
-            "Son opposé : William. Quand l'un monte, l'autre descend."
+            "Son opposé : William. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Yvette ?",
+          "titre": "Où sont nés les Yvette ?",
           "niveau": "Un ancrage local",
-          "phrase": "Prénom 2 fois plus donné dans la Sarthe qu'en moyenne.",
-          "taux": "Taux de régionalité : 12 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "1,9 fois plus fréquent dans la Sarthe que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 12 %. Il faudrait déplacer 12 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (81 ans)."
       }
     },
     {
       "prenom": "KEVIN",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "163 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 163 000 Kevin en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−67",
@@ -354,8 +457,13 @@
         },
         "dernier": {
           "label": "Dernier Kevin",
-          "valeur": "~2128",
-          "detail": "La moitié vers 2076"
+          "valeur": "vers 2128",
+          "detail": "Si on ne le donne plus. La moitié vers 2076"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2076, le dernier vers 2128.",
+          "resume": "Kevin en vie : environ 164 000 au plus haut vers 2020, environ 163 000 fin 2025."
         },
         "annee": {
           "titre": "Kevin en 2025",
@@ -368,16 +476,16 @@
             "detail": "90 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 67 Kevin.",
-            "Un Kevin disparaît tous les 2 jours.",
-            "Ils reculent depuis 2022."
+            "En 2025, 67 Kevin de moins : les décès dépassent les naissances.",
+            "En moyenne, un Kevin disparaît tous les 2 jours.",
+            "Leur nombre baisse depuis 2022."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "34 ans",
-            "detail": null
+            "valeur": "33 ans",
+            "detail": "la moitié a plus de 33 ans"
           },
           {
             "label": "Pic de naissances",
@@ -395,13 +503,13 @@
             "detail": null
           },
           {
-            "label": "Caractère",
+            "label": "Trajectoire",
             "valeur": "Feu de paille",
             "detail": "la moitié des naissances en 8 ans"
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "MARINE",
@@ -427,17 +535,27 @@
           ]
         },
         "regions": {
-          "titre": "Où naissent les Kevin ?",
+          "titre": "Où sont nés les Kevin ?",
           "niveau": "Partout en France",
-          "phrase": "Aucun département ne se détache vraiment.",
-          "taux": "Taux de régionalité : 6 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
+          "taux": "Indice de concentration : 6 %. Il faudrait déplacer 6 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
       }
     },
     {
       "prenom": "CLAUDE",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "214 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 214 000 Claude en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−8 645",
@@ -445,8 +563,13 @@
         },
         "dernier": {
           "label": "Dernier Claude",
-          "valeur": "~2125",
-          "detail": "La moitié vers 2038"
+          "valeur": "vers 2125",
+          "detail": "Si on ne le donne plus. La moitié vers 2038"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2038, le dernier vers 2125.",
+          "resume": "Claude en vie : environ 430 000 au plus haut vers 1975, environ 214 000 fin 2025."
         },
         "annee": {
           "titre": "Claude en 2025",
@@ -455,20 +578,20 @@
             "detail": "8 665 décès"
           },
           "rang_naissances": {
-            "valeur": "2 794e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "20 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 8 645 Claude.",
-            "Un Claude disparaît toutes les 1 h 01.",
+            "En 2025, 8 645 Claude de moins : les décès dépassent les naissances.",
+            "En moyenne, un Claude disparaît toutes les 61 minutes.",
             "Pour une naissance, environ 433 décès."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "75 ans",
-            "detail": null
+            "valeur": "74 ans",
+            "detail": "la moitié a plus de 74 ans"
           },
           {
             "label": "Pic de naissances",
@@ -482,17 +605,17 @@
           },
           {
             "label": "Encore en vie",
-            "valeur": "44 %",
+            "valeur": "46 %",
             "detail": null
           },
           {
             "label": "Hommes / femmes",
-            "valeur": "174 436 / 33 766",
+            "valeur": "180 000 / 34 700",
             "detail": null
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "COLETTE",
@@ -515,21 +638,31 @@
           ],
           "phrases": [
             "Claude a suivi la courbe de Louise, 33 ans plus tard.",
-            "Son opposé : Samuel. Quand l'un monte, l'autre descend."
+            "Son opposé : Samuel. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Claude ?",
+          "titre": "Où sont nés les Claude ?",
           "niveau": "Un ancrage local",
-          "phrase": "Aucun département ne se détache vraiment.",
-          "taux": "Taux de régionalité : 11 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "Plusieurs départements s'écartent de la moyenne, mais aucun des principaux ne dépasse 1,5 fois cette moyenne.",
+          "taux": "Indice de concentration : 11 %. Il faudrait déplacer 11 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (74 ans)."
       }
     },
     {
       "prenom": "JEAN-MARIE",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "55 900",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 55 900 Jean-Marie en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−1 067",
@@ -537,8 +670,13 @@
         },
         "dernier": {
           "label": "Dernier Jean-Marie",
-          "valeur": "~2121",
-          "detail": "La moitié vers 2043"
+          "valeur": "vers 2121",
+          "detail": "Si on ne le donne plus. La moitié vers 2043"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2043, le dernier vers 2121.",
+          "resume": "Jean-Marie en vie : environ 76 800 au plus haut vers 1985, environ 55 900 fin 2025."
         },
         "annee": {
           "titre": "Jean-Marie en 2025",
@@ -547,20 +685,19 @@
             "detail": "1 072 décès"
           },
           "rang_naissances": {
-            "valeur": "6 002e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "5 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 1 067 Jean-Marie.",
-            "Un Jean-Marie disparaît toutes les 8 h 10.",
-            "Ils reculent depuis 1984."
+            "En 2025, 1 067 Jean-Marie de moins : les décès dépassent les naissances.",
+            "En moyenne, un Jean-Marie disparaît toutes les 8 heures."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
             "valeur": "68 ans",
-            "detail": null
+            "detail": "la moitié a plus de 68 ans"
           },
           {
             "label": "Pic de naissances",
@@ -579,7 +716,7 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "ANNE-MARIE",
@@ -602,21 +739,31 @@
           ],
           "phrases": [
             "Jean-Marie a suivi la courbe de Claude, 15 ans plus tard.",
-            "Son opposé : Élise. Quand l'un monte, l'autre descend."
+            "Son opposée : Élise. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Jean-Marie ?",
+          "titre": "Où sont nés les Jean-Marie ?",
           "niveau": "Un ancrage local",
-          "phrase": "Prénom 3 fois plus donné dans le Nord qu'en moyenne.",
-          "taux": "Taux de régionalité : 24 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "2,5 fois plus fréquent dans le Nord que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 24 %. Il faudrait déplacer 24 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (68 ans)."
       }
     },
     {
       "prenom": "MARINE",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "117 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 117 000 Marine en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−11",
@@ -624,8 +771,13 @@
         },
         "dernier": {
           "label": "Dernière Marine",
-          "valeur": "~2129",
-          "detail": "La moitié vers 2082"
+          "valeur": "vers 2129",
+          "detail": "Si on ne le donne plus. La moitié vers 2082"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2082, la dernière vers 2129.",
+          "resume": "Marine en vie : environ 117 000 au plus haut vers 2020, environ 117 000 fin 2025."
         },
         "annee": {
           "titre": "Marine en 2025",
@@ -634,19 +786,19 @@
             "detail": "46 décès"
           },
           "rang_naissances": {
-            "valeur": "1 919e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "35 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 11 Marine.",
-            "Une Marine disparaît tous les 8 jours."
+            "En 2025, 11 Marine de moins : les décès dépassent les naissances.",
+            "En moyenne, une Marine disparaît tous les 8 jours."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "32 ans",
-            "detail": null
+            "valeur": "31 ans",
+            "detail": "la moitié a plus de 31 ans"
           },
           {
             "label": "Pic de naissances",
@@ -665,7 +817,7 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "LAURA",
@@ -688,35 +840,50 @@
           ],
           "phrases": [
             "Marine a suivi la courbe de Philippe, 31 ans plus tard.",
-            "Son opposé : Noël. Quand l'un monte, l'autre descend."
+            "Son opposé : Noël. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Marine ?",
+          "titre": "Où sont nés les Marine ?",
           "niveau": "Partout en France",
-          "phrase": "Aucun département ne se détache vraiment.",
-          "taux": "Taux de régionalité : 5 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
+          "taux": "Indice de concentration : 5 %. Il faudrait déplacer 5 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
       }
     },
     {
       "prenom": "NAPOLEON",
       "expected": {
+        "statut": "🔴 En voie d'extinction",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Encore",
+          "valeur": "74",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste 74 Napoléon en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−4",
-          "detail": "Environ : moins de 3 naissances, 4 décès"
+          "detail": "Moins de 3 naissances, 4 décès"
         },
         "dernier": {
-          "label": "Dernier Napoleon",
-          "valeur": "~2116",
-          "detail": "La moitié vers 2049"
+          "label": "Dernier Napoléon",
+          "valeur": "vers 2116",
+          "detail": "Si on ne le donne plus. La moitié vers 2048"
+        },
+        "courbe": {
+          "titre": "De 1975 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2048, le dernier vers 2116. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Napoléon en vie : 362 en 1975, 74 fin 2025."
         },
         "annee": {
-          "titre": "Napoleon en 2025",
+          "titre": "Napoléon en 2025",
           "rang_deces": {
-            "valeur": "1 913e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "4 décès"
           },
           "rang_naissances": {
@@ -724,15 +891,15 @@
             "detail": "Moins de 3 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 4 Napoleon.",
-            "Un Napoleon disparaît tous les 3 mois."
+            "En 2025, 4 Napoléon de moins : les décès dépassent les naissances.",
+            "En moyenne, un Napoléon disparaît tous les 3 mois."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "57 ans",
-            "detail": null
+            "valeur": "56 ans",
+            "detail": "la moitié a plus de 56 ans"
           },
           {
             "label": "Pic de naissances",
@@ -751,44 +918,59 @@
           }
         ],
         "jumeaux": null,
-        "regions": null
+        "regions": null,
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
       }
     },
     {
       "prenom": "JESUS",
       "expected": {
+        "statut": null,
         "en_france": "nés en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "1 530",
+          "apres": "nés en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 1 530 Jésus nés en France !",
         "solde": {
-          "label": "Solde 2025",
+          "label": "Solde 2025, nés en France",
           "valeur": "−2",
           "detail": "10 naissances, 12 décès"
         },
         "dernier": {
-          "label": "Dernier Jesus",
-          "valeur": "~2123",
-          "detail": "La moitié vers 2054"
+          "label": "Dernier Jésus",
+          "valeur": "vers 2123",
+          "detail": "Si on ne le donne plus. La moitié vers 2054"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2054, le dernier vers 2123.",
+          "resume": "Jésus en vie : environ 1 720 au plus haut vers 1985, environ 1 530 fin 2025."
         },
         "annee": {
-          "titre": "Jesus en 2025",
+          "titre": "Jésus en 2025",
           "rang_deces": {
-            "valeur": "1 083e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "12 décès"
           },
           "rang_naissances": {
-            "valeur": "4 251e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "10 naissances"
           },
           "phrases": [
-            "En comptant les personnes nées à l'étranger, 54 Jesus sont morts en 2025.",
-            "En 2025, la France a perdu 2 Jesus.",
-            "Un Jesus disparaît tous les 30 jours."
+            "En comptant les personnes nées à l'étranger, 54 Jésus sont morts en 2025. Leur nombre de vivants n'est pas connu.",
+            "En moyenne, un Jésus disparaît tous les 7 jours.",
+            "Parmi ceux nés en France, 2 Jésus de moins en 2025 : les décès dépassent les naissances."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "58 ans",
-            "detail": null
+            "valeur": "57 ans",
+            "detail": "la moitié a plus de 57 ans"
           },
           {
             "label": "Pic de naissances",
@@ -807,7 +989,7 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "JOHNY",
@@ -823,23 +1005,33 @@
             },
             {
               "cle": "GUYLENE",
-              "nom": "Guylene",
+              "nom": "Guylène",
               "score": 82,
               "valeur": "82 %"
             }
           ],
           "phrases": [
-            "Jesus a suivi la courbe de Jeannine, 34 ans plus tard.",
-            "Son opposé : Élise. Quand l'un monte, l'autre descend."
+            "Jésus a suivi la courbe de Jeannine, 34 ans plus tard.",
+            "Son opposée : Élise. Quand l'un montait, l'autre descendait."
           ]
         },
-        "regions": null
+        "regions": null,
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo. À lire avec prudence : les élus nés à l'étranger sont comptés, les autres porteurs nés à l'étranger ne le sont pas.",
+        "longevite": null
       }
     },
     {
       "prenom": "JADE",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "110 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 110 000 Jade en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+2 906",
@@ -848,7 +1040,12 @@
         "dernier": {
           "label": "Extinction",
           "valeur": "Pas de sitôt",
-          "detail": "8e prénom donné en 2025. Sans nouvelles naissances : ~2136"
+          "detail": "8e des naissances en 2025. Sans nouvelles naissances : vers 2136"
+        },
+        "courbe": {
+          "titre": "Depuis 1900",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2099, la dernière vers 2136.",
+          "resume": "Jade en vie : environ 110 000 fin 2025."
         },
         "annee": {
           "titre": "Jade en 2025",
@@ -861,15 +1058,15 @@
             "detail": "2 925 naissances"
           },
           "phrases": [
-            "En 2025, la France a gagné 2 906 Jade.",
-            "Une Jade disparaît tous les 19 jours."
+            "En 2025, 2 906 Jade de plus : les naissances dépassent les décès.",
+            "En moyenne, une Jade disparaît tous les 19 jours."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "15 ans",
-            "detail": null
+            "valeur": "14 ans",
+            "detail": "la moitié a plus de 14 ans"
           },
           {
             "label": "Pic de naissances",
@@ -888,7 +1085,7 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "LENA",
@@ -910,21 +1107,31 @@
             }
           ],
           "phrases": [
-            "Son opposé : Anne. Quand l'un monte, l'autre descend."
+            "Son opposée : Anne. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Jade ?",
+          "titre": "Où sont nés les Jade ?",
           "niveau": "Partout en France",
-          "phrase": "Aucun département ne se détache vraiment.",
-          "taux": "Taux de régionalité : 8 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
+          "taux": "Indice de concentration : 8 %. Il faudrait déplacer 8 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
       }
     },
     {
       "prenom": "GERARD",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "198 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 198 000 Gérard en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−6 624",
@@ -932,8 +1139,13 @@
         },
         "dernier": {
           "label": "Dernier Gérard",
-          "valeur": "~2121",
-          "detail": "La moitié vers 2038"
+          "valeur": "vers 2121",
+          "detail": "Si on ne le donne plus. La moitié vers 2038"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2038, le dernier vers 2121.",
+          "resume": "Gérard en vie : environ 351 000 au plus haut vers 1970, environ 198 000 fin 2025."
         },
         "annee": {
           "titre": "Gérard en 2025",
@@ -942,19 +1154,19 @@
             "detail": "6 629 décès"
           },
           "rang_naissances": {
-            "valeur": "6 002e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "5 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 6 624 Gérard.",
-            "Un Gérard disparaît toutes les 1 h 19."
+            "En 2025, 6 624 Gérard de moins : les décès dépassent les naissances.",
+            "En moyenne, un Gérard disparaît toutes les 79 minutes."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "75 ans",
-            "detail": null
+            "valeur": "74 ans",
+            "detail": "la moitié a plus de 74 ans"
           },
           {
             "label": "Pic de naissances",
@@ -968,12 +1180,12 @@
           },
           {
             "label": "Encore en vie",
-            "valeur": "51 %",
+            "valeur": "52 %",
             "detail": null
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "BERNARD",
@@ -996,21 +1208,31 @@
           ],
           "phrases": [
             "Gérard a suivi la courbe de Denise, 19 ans plus tard.",
-            "Son opposé : Élise. Quand l'un monte, l'autre descend."
+            "Son opposée : Élise. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Gérard ?",
+          "titre": "Où sont nés les Gérard ?",
           "niveau": "Partout en France",
-          "phrase": "Aucun département ne se détache vraiment.",
-          "taux": "Taux de régionalité : 6 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
+          "taux": "Indice de concentration : 6 %. Il faudrait déplacer 6 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (74 ans)."
       }
     },
     {
       "prenom": "CAMILLE",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "223 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 223 000 Camille en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+942",
@@ -1019,7 +1241,12 @@
         "dernier": {
           "label": "Extinction",
           "valeur": "Pas de sitôt",
-          "detail": "58e prénom donné en 2025. Sans nouvelles naissances : ~2134"
+          "detail": "58e des naissances en 2025. Sans nouvelles naissances : vers 2134"
+        },
+        "courbe": {
+          "titre": "Depuis 1975",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2087, le dernier vers 2134. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Camille en vie : environ 64 600 en 1975, environ 223 000 fin 2025."
         },
         "annee": {
           "titre": "Camille en 2025",
@@ -1032,16 +1259,15 @@
             "detail": "1 555 naissances"
           },
           "phrases": [
-            "En 2025, la France a gagné 942 Camille.",
-            "Un Camille disparaît toutes les 14 h 17.",
-            "Ils progressent de nouveau depuis 1984."
+            "En 2025, 942 Camille de plus : les naissances dépassent les décès.",
+            "En moyenne, un Camille disparaît toutes les 14 heures."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "27 ans",
-            "detail": null
+            "valeur": "26 ans",
+            "detail": "la moitié a plus de 26 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1060,12 +1286,12 @@
           },
           {
             "label": "Hommes / femmes",
-            "valeur": "35 913 / 186 997",
+            "valeur": "36 200 / 187 000",
             "detail": null
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "MATHILDE",
@@ -1088,21 +1314,31 @@
           ],
           "phrases": [
             "Camille a suivi la courbe d'Alain, 46 ans plus tard.",
-            "Son opposé : Nelly. Quand l'un monte, l'autre descend."
+            "Son opposée : Nelly. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Camille ?",
+          "titre": "Où sont nés les Camille ?",
           "niveau": "Partout en France",
-          "phrase": "Aucun département ne se détache vraiment.",
-          "taux": "Taux de régionalité : 7 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
+          "taux": "Indice de concentration : 7 %. Il faudrait déplacer 7 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
       }
     },
     {
       "prenom": "JEAN-PIERRE",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "141 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 141 000 Jean-Pierre en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−3 016",
@@ -1110,8 +1346,13 @@
         },
         "dernier": {
           "label": "Dernier Jean-Pierre",
-          "valeur": "~2122",
-          "detail": "La moitié vers 2042"
+          "valeur": "vers 2122",
+          "detail": "Si on ne le donne plus. La moitié vers 2042"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2042, le dernier vers 2122.",
+          "resume": "Jean-Pierre en vie : environ 197 000 au plus haut vers 1980, environ 141 000 fin 2025."
         },
         "annee": {
           "titre": "Jean-Pierre en 2025",
@@ -1120,20 +1361,19 @@
             "detail": "3 021 décès"
           },
           "rang_naissances": {
-            "valeur": "6 002e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "5 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 3 016 Jean-Pierre.",
-            "Un Jean-Pierre disparaît toutes les 2 h 54.",
-            "Ils reculent depuis 1980."
+            "En 2025, 3 016 Jean-Pierre de moins : les décès dépassent les naissances.",
+            "En moyenne, un Jean-Pierre disparaît toutes les 3 heures."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
             "valeur": "70 ans",
-            "detail": null
+            "detail": "la moitié a plus de 70 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1147,12 +1387,12 @@
           },
           {
             "label": "Encore en vie",
-            "valeur": "65 %",
+            "valeur": "66 %",
             "detail": null
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "ALAIN",
@@ -1175,30 +1415,45 @@
           ],
           "phrases": [
             "Jean-Pierre a suivi la courbe de Louise, 45 ans plus tard.",
-            "Son opposé : Élise. Quand l'un monte, l'autre descend."
+            "Son opposée : Élise. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Jean-Pierre ?",
+          "titre": "Où sont nés les Jean-Pierre ?",
           "niveau": "Un ancrage local",
-          "phrase": "Prénom 2 fois plus donné en Seine-Maritime qu'en moyenne.",
-          "taux": "Taux de régionalité : 14 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "1,6 fois plus fréquent en Seine-Maritime que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 14 %. Il faudrait déplacer 14 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (70 ans)."
       }
     },
     {
       "prenom": "CLAUDIUS",
       "expected": {
+        "statut": "🔴 En voie d'extinction",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Encore",
+          "valeur": "422",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste 422 Claudius en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−34",
-          "detail": "Environ : moins de 3 naissances, 34 décès"
+          "detail": "Moins de 3 naissances, 34 décès"
         },
         "dernier": {
           "label": "Dernier Claudius",
-          "valeur": "~2084",
-          "detail": "La moitié vers 2033"
+          "valeur": "vers 2084",
+          "detail": "Si on ne le donne plus. La moitié vers 2033"
+        },
+        "courbe": {
+          "titre": "De 1975 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2033, le dernier vers 2084. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Claudius en vie : environ 7 470 en 1975, 422 fin 2025."
         },
         "annee": {
           "titre": "Claudius en 2025",
@@ -1211,15 +1466,15 @@
             "detail": "Moins de 3 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 34 Claudius.",
-            "Un Claudius disparaît tous les 11 jours."
+            "En 2025, 34 Claudius de moins : les décès dépassent les naissances.",
+            "En moyenne, un Claudius disparaît tous les 11 jours."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
             "valeur": "83 ans",
-            "detail": null
+            "detail": "la moitié a plus de 83 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1237,13 +1492,13 @@
             "detail": null
           },
           {
-            "label": "Caractère",
-            "valeur": "Derniers Mohicans",
-            "detail": "394 en vie pour 9 965 naissances"
+            "label": "Trajectoire",
+            "valeur": "Derniers des Mohicans",
+            "detail": "422 en vie pour 9 965 naissances"
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "ADOLPHE",
@@ -1265,30 +1520,45 @@
             }
           ],
           "phrases": [
-            "Son opposé : William. Quand l'un monte, l'autre descend."
+            "Son opposé : William. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Claudius ?",
+          "titre": "Où sont nés les Claudius ?",
           "niveau": "Très localisé",
-          "phrase": "Prénom 21 fois plus donné dans la Loire qu'en moyenne.",
-          "taux": "Taux de régionalité : 86 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "21 fois plus fréquent dans la Loire que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 86 %. Il faudrait déplacer 86 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (83 ans)."
       }
     },
     {
       "prenom": "ADOLPHE",
       "expected": {
+        "statut": "🟠 Menacé",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "1 310",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 1 310 Adolphe en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−57",
-          "detail": "Environ : moins de 3 naissances, 57 décès"
+          "detail": "Moins de 3 naissances, 57 décès"
         },
         "dernier": {
           "label": "Dernier Adolphe",
-          "valeur": "~2101",
-          "detail": "La moitié vers 2037"
+          "valeur": "vers 2101",
+          "detail": "Si on ne le donne plus. La moitié vers 2036"
+        },
+        "courbe": {
+          "titre": "De 1975 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2036, le dernier vers 2101. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Adolphe en vie : environ 12 400 en 1975, environ 1 310 fin 2025."
         },
         "annee": {
           "titre": "Adolphe en 2025",
@@ -1301,15 +1571,15 @@
             "detail": "Moins de 3 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 57 Adolphe.",
-            "Un Adolphe disparaît tous les 6 jours."
+            "En 2025, 57 Adolphe de moins : les décès dépassent les naissances.",
+            "En moyenne, un Adolphe disparaît tous les 6 jours."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
             "valeur": "76 ans",
-            "detail": null
+            "detail": "la moitié a plus de 76 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1327,13 +1597,13 @@
             "detail": null
           },
           {
-            "label": "Caractère",
-            "valeur": "Derniers Mohicans",
-            "detail": "1 247 en vie pour 16 515 naissances"
+            "label": "Trajectoire",
+            "valeur": "Derniers des Mohicans",
+            "detail": "environ 1 310 en vie pour 16 515 naissances"
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "ALPHONSE",
@@ -1355,21 +1625,26 @@
             }
           ],
           "phrases": [
-            "Son opposé : William. Quand l'un monte, l'autre descend."
+            "Son opposé : William. Quand l'un montait, l'autre descendait."
           ]
         },
-        "regions": {
-          "titre": "Où naissent les Adolphe ?",
-          "niveau": "Très localisé",
-          "phrase": "Prénom 5 fois plus donné en Moselle qu'en moyenne.",
-          "taux": "Taux de régionalité : 32 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+        "regions": null,
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (76 ans)."
       }
     },
     {
       "prenom": "ETHAN",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "75 900",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 75 900 Ethan en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+1 437",
@@ -1378,7 +1653,12 @@
         "dernier": {
           "label": "Extinction",
           "valeur": "Pas de sitôt",
-          "detail": "66e prénom donné en 2025. Sans nouvelles naissances : ~2132"
+          "detail": "66e des naissances en 2025. Sans nouvelles naissances : vers 2132"
+        },
+        "courbe": {
+          "titre": "Depuis 1900",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2096, le dernier vers 2132.",
+          "resume": "Ethan en vie : environ 75 900 fin 2025."
         },
         "annee": {
           "titre": "Ethan en 2025",
@@ -1391,15 +1671,15 @@
             "detail": "1 460 naissances"
           },
           "phrases": [
-            "En 2025, la France a gagné 1 437 Ethan.",
-            "Un Ethan disparaît tous les 16 jours."
+            "En 2025, 1 437 Ethan de plus : les naissances dépassent les décès.",
+            "En moyenne, un Ethan disparaît tous les 16 jours."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "13 ans",
-            "detail": null
+            "valeur": "12 ans",
+            "detail": "la moitié a plus de 12 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1418,7 +1698,7 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "LANA",
@@ -1441,21 +1721,31 @@
           ],
           "phrases": [
             "Ethan a suivi la courbe de Philippe, 51 ans plus tard.",
-            "Son opposé : Aline. Quand l'un monte, l'autre descend."
+            "Son opposée : Aline. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Ethan ?",
+          "titre": "Où sont nés les Ethan ?",
           "niveau": "Partout en France",
-          "phrase": "Prénom 2 fois plus donné à La Réunion qu'en moyenne.",
-          "taux": "Taux de régionalité : 8 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "Donné partout, mais 1,7 fois plus fréquent à La Réunion que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 8 %. Il faudrait déplacer 8 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": null,
+        "longevite": null
       }
     },
     {
       "prenom": "GABRIEL",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "142 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 142 000 Gabriel en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+3 931",
@@ -1464,7 +1754,12 @@
         "dernier": {
           "label": "Extinction",
           "valeur": "Pas de sitôt",
-          "detail": "1er prénom donné en 2025. Sans nouvelles naissances : ~2134"
+          "detail": "1er des naissances en 2025. Sans nouvelles naissances : vers 2134"
+        },
+        "courbe": {
+          "titre": "Depuis 1975",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2092, le dernier vers 2134. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Gabriel en vie : environ 70 700 en 1975, environ 142 000 fin 2025."
         },
         "annee": {
           "titre": "Gabriel en 2025",
@@ -1477,16 +1772,16 @@
             "detail": "4 650 naissances"
           },
           "phrases": [
-            "En 2025, la France a gagné 3 931 Gabriel.",
-            "Un Gabriel disparaît toutes les 12 h 11.",
-            "Ils progressent de nouveau depuis 2000."
+            "En 2025, 3 931 Gabriel de plus : les naissances dépassent les décès.",
+            "En moyenne, un Gabriel disparaît toutes les 12 heures.",
+            "Leur nombre remonte depuis 2000."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "15 ans",
-            "detail": null
+            "valeur": "14 ans",
+            "detail": "la moitié a plus de 14 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1505,7 +1800,7 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "JULES",
@@ -1527,21 +1822,31 @@
             }
           ],
           "phrases": [
-            "Son opposé : Lydie. Quand l'un monte, l'autre descend."
+            "Son opposée : Lydie. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Gabriel ?",
+          "titre": "Où sont nés les Gabriel ?",
           "niveau": "Partout en France",
-          "phrase": "Aucun département ne se détache vraiment.",
-          "taux": "Taux de régionalité : 8 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
+          "taux": "Indice de concentration : 8 %. Il faudrait déplacer 8 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
       }
     },
     {
       "prenom": "LEONTINE",
       "expected": {
+        "statut": "🟡 Rare",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "2 690",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 2 690 Léontine en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+2",
@@ -1549,8 +1854,13 @@
         },
         "dernier": {
           "label": "Dernière Léontine",
-          "valeur": "~2130",
-          "detail": "La moitié vers 2092"
+          "valeur": "vers 2130",
+          "detail": "Si on ne le donne plus. La moitié vers 2091"
+        },
+        "courbe": {
+          "titre": "De 1975 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2091, la dernière vers 2130. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Léontine en vie : environ 18 900 en 1975, environ 2 690 fin 2025."
         },
         "annee": {
           "titre": "Léontine en 2025",
@@ -1563,15 +1873,15 @@
             "detail": "90 naissances"
           },
           "phrases": [
-            "En 2025, la France a gagné 2 Léontine.",
-            "Une Léontine disparaît tous les 4 jours."
+            "En 2025, 2 Léontine de plus : les naissances dépassent les décès.",
+            "En moyenne, une Léontine disparaît tous les 4 jours."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "17 ans",
-            "detail": null
+            "valeur": "16 ans",
+            "detail": "la moitié a plus de 16 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1590,7 +1900,7 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "AUGUSTINE",
@@ -1612,21 +1922,31 @@
             }
           ],
           "phrases": [
-            "Son opposé : William. Quand l'un monte, l'autre descend."
+            "Son opposé : William. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Léontine ?",
+          "titre": "Où sont nés les Léontine ?",
           "niveau": "Très localisé",
-          "phrase": "Prénom 5 fois plus donné en Corrèze qu'en moyenne.",
-          "taux": "Taux de régionalité : 25 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "5,1 fois plus fréquent en Corrèze que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 25 %. Il faudrait déplacer 25 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
       }
     },
     {
       "prenom": "NATHALIE",
       "expected": {
+        "statut": "🟢 Commun",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "357 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 357 000 Nathalie en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "−993",
@@ -1634,8 +1954,13 @@
         },
         "dernier": {
           "label": "Dernière Nathalie",
-          "valeur": "~2127",
-          "detail": "La moitié vers 2059"
+          "valeur": "vers 2127",
+          "detail": "Si on ne le donne plus. La moitié vers 2059"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2059, la dernière vers 2127.",
+          "resume": "Nathalie en vie : environ 369 000 au plus haut vers 1995, environ 357 000 fin 2025."
         },
         "annee": {
           "titre": "Nathalie en 2025",
@@ -1644,20 +1969,20 @@
             "detail": "1 003 décès"
           },
           "rang_naissances": {
-            "valeur": "4 251e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "10 naissances"
           },
           "phrases": [
-            "En 2025, la France a perdu 993 Nathalie.",
-            "Une Nathalie disparaît toutes les 8 h 44.",
-            "Elles reculent depuis 1997."
+            "En 2025, 993 Nathalie de moins : les décès dépassent les naissances.",
+            "En moyenne, une Nathalie disparaît toutes les 9 heures.",
+            "Leur nombre baisse depuis 1997."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "57 ans",
-            "detail": null
+            "valeur": "56 ans",
+            "detail": "la moitié a plus de 56 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1675,13 +2000,13 @@
             "detail": null
           },
           {
-            "label": "Caractère",
+            "label": "Trajectoire",
             "valeur": "Feu de paille",
             "detail": "la moitié des naissances en 7 ans"
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "VALERIE",
@@ -1707,17 +2032,27 @@
           ]
         },
         "regions": {
-          "titre": "Où naissent les Nathalie ?",
+          "titre": "Où sont nés les Nathalie ?",
           "niveau": "Partout en France",
-          "phrase": "Aucun département ne se détache vraiment.",
-          "taux": "Taux de régionalité : 4 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
+          "taux": "Indice de concentration : 4 %. Il faudrait déplacer 4 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
       }
     },
     {
       "prenom": "ALEXANE",
       "expected": {
+        "statut": "🟡 Rare",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "3 690",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 3 690 Alexane en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+10",
@@ -1725,8 +2060,13 @@
         },
         "dernier": {
           "label": "Dernière Alexane",
-          "valeur": "~2127",
-          "detail": "La moitié vers 2090"
+          "valeur": "vers 2127",
+          "detail": "Si on ne le donne plus. La moitié vers 2090"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2090, la dernière vers 2127.",
+          "resume": "Alexane en vie : environ 3 690 fin 2025."
         },
         "annee": {
           "titre": "Alexane en 2025",
@@ -1735,18 +2075,18 @@
             "detail": "0 décès"
           },
           "rang_naissances": {
-            "valeur": "4 251e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "10 naissances"
           },
           "phrases": [
-            "En 2025, la France a gagné 10 Alexane."
+            "En 2025, 10 Alexane de plus : les naissances dépassent les décès."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "24 ans",
-            "detail": null
+            "valeur": "23 ans",
+            "detail": "la moitié a plus de 23 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1765,7 +2105,7 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "DONOVAN",
@@ -1788,25 +2128,40 @@
           ],
           "phrases": [
             "Alexane a suivi la courbe de Philippe, 39 ans plus tard.",
-            "Son opposé : Anne. Quand l'un monte, l'autre descend."
+            "Son opposée : Anne. Quand l'un montait, l'autre descendait."
           ]
         },
-        "regions": null
+        "regions": null,
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
       }
     },
     {
       "prenom": "LAURENCIE",
       "expected": {
+        "statut": "🔴 En voie d'extinction",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Il en reste",
+          "valeur": "0",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Plus aucune Laurencie en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "0",
-          "detail": "Environ : moins de 3 naissances, 0 décès"
+          "detail": "Moins de 3 naissances, 0 décès"
         },
         "dernier": {
           "label": "Dernière Laurencie",
           "valeur": "Déjà partie",
           "detail": "Plus aucune en vie, selon notre estimation"
+        },
+        "courbe": {
+          "titre": "Depuis 1975",
+          "note": "La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Laurencie en vie : 195 en 1975, 0 fin 2025."
         },
         "annee": {
           "titre": "Laurencie en 2025",
@@ -1821,11 +2176,6 @@
           "phrases": []
         },
         "reperes": [
-          {
-            "label": "Âge médian",
-            "valeur": "103 ans",
-            "detail": null
-          },
           {
             "label": "Pic de naissances",
             "valeur": "1903",
@@ -1843,13 +2193,23 @@
           }
         ],
         "jumeaux": null,
-        "regions": null
+        "regions": null,
+        "pouvoir": null,
+        "longevite": null
       }
     },
     {
       "prenom": "TIMEO",
       "expected": {
+        "statut": "🟡 Rare",
         "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "49 300",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 49 300 Timéo en France !",
         "solde": {
           "label": "Solde 2025",
           "valeur": "+831",
@@ -1858,12 +2218,17 @@
         "dernier": {
           "label": "Extinction",
           "valeur": "Pas de sitôt",
-          "detail": "Sans nouvelles naissances : ~2131"
+          "detail": "Sans nouvelles naissances : vers 2131"
+        },
+        "courbe": {
+          "titre": "Depuis 1900",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2097, le dernier vers 2131.",
+          "resume": "Timéo en vie : environ 49 300 fin 2025."
         },
         "annee": {
           "titre": "Timéo en 2025",
           "rang_deces": {
-            "valeur": "1 243e",
+            "valeur": "Au-delà du 1 000e",
             "detail": "9 décès"
           },
           "rang_naissances": {
@@ -1871,15 +2236,15 @@
             "detail": "840 naissances"
           },
           "phrases": [
-            "En 2025, la France a gagné 831 Timéo.",
-            "Un Timéo disparaît tous les 41 jours."
+            "En 2025, 831 Timéo de plus : les naissances dépassent les décès.",
+            "En moyenne, un Timéo disparaît tous les 41 jours."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "13 ans",
-            "detail": null
+            "valeur": "12 ans",
+            "detail": "la moitié a plus de 12 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1897,13 +2262,13 @@
             "detail": null
           },
           {
-            "label": "Caractère",
+            "label": "Trajectoire",
             "valeur": "Feu de paille",
             "detail": "la moitié des naissances en 7 ans"
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "NOLAN",
@@ -1926,30 +2291,45 @@
           ],
           "phrases": [
             "Timéo a suivi la courbe de Dominique, 57 ans plus tard.",
-            "Son opposé : Aline. Quand l'un monte, l'autre descend."
+            "Son opposée : Aline. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Timéo ?",
+          "titre": "Où sont nés les Timéo ?",
           "niveau": "Un ancrage local",
-          "phrase": "Prénom 2 fois plus donné dans le Pas-de-Calais qu'en moyenne.",
-          "taux": "Taux de régionalité : 21 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "1,7 fois plus fréquent dans le Pas-de-Calais que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 21 %. Il faudrait déplacer 21 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": null,
+        "longevite": null
       }
     },
     {
       "prenom": "MOHAMED",
       "expected": {
+        "statut": null,
         "en_france": "nés en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "98 500",
+          "apres": "nés en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 98 500 Mohamed nés en France !",
         "solde": {
-          "label": "Solde 2025",
+          "label": "Solde 2025, nés en France",
           "valeur": "+1 656",
           "detail": "1 790 naissances, 134 décès"
         },
         "dernier": {
           "label": "Extinction",
           "valeur": "Pas de sitôt",
-          "detail": "41e prénom donné en 2025. Sans nouvelles naissances : ~2132"
+          "detail": "41e des naissances en 2025. Sans nouvelles naissances : vers 2132"
+        },
+        "courbe": {
+          "titre": "Depuis 1900",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2083, le dernier vers 2132.",
+          "resume": "Mohamed en vie : environ 98 500 fin 2025."
         },
         "annee": {
           "titre": "Mohamed en 2025",
@@ -1962,16 +2342,16 @@
             "detail": "1 790 naissances"
           },
           "phrases": [
-            "En comptant les personnes nées à l'étranger, 1 344 Mohamed sont morts en 2025.",
-            "En 2025, la France a gagné 1 656 Mohamed.",
-            "Un Mohamed disparaît tous les 3 jours."
+            "En comptant les personnes nées à l'étranger, 1 344 Mohamed sont morts en 2025. Leur nombre de vivants n'est pas connu.",
+            "En moyenne, un Mohamed disparaît toutes les 7 heures.",
+            "Parmi ceux nés en France, 1 656 Mohamed de plus en 2025 : les naissances dépassent les décès."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "22 ans",
-            "detail": null
+            "valeur": "21 ans",
+            "detail": "la moitié a plus de 21 ans"
           },
           {
             "label": "Pic de naissances",
@@ -1990,7 +2370,7 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "RAPHAEL",
@@ -2012,30 +2392,45 @@
             }
           ],
           "phrases": [
-            "Son opposé : François. Quand l'un monte, l'autre descend."
+            "Son opposé : François. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Mohamed ?",
+          "titre": "Où sont nés les Mohamed ?",
           "niveau": "Très localisé",
-          "phrase": "Prénom 4 fois plus donné en Seine-Saint-Denis qu'en moyenne.",
-          "taux": "Taux de régionalité : 27 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "3,5 fois plus fréquent en Seine-Saint-Denis que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 27 %. Il faudrait déplacer 27 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo. À lire avec prudence : les élus nés à l'étranger sont comptés, les autres porteurs nés à l'étranger ne le sont pas.",
+        "longevite": null
       }
     },
     {
       "prenom": "FATIMA",
       "expected": {
+        "statut": null,
         "en_france": "nées en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "29 800",
+          "apres": "nées en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 29 800 Fatima nées en France !",
         "solde": {
-          "label": "Solde 2025",
+          "label": "Solde 2025, nées en France",
           "valeur": "+365",
           "detail": "445 naissances, 80 décès"
         },
         "dernier": {
           "label": "Extinction",
           "valeur": "Pas de sitôt",
-          "detail": "Sans nouvelles naissances : ~2133"
+          "detail": "Sans nouvelles naissances : vers 2133"
+        },
+        "courbe": {
+          "titre": "Depuis 1900",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2072, la dernière vers 2133.",
+          "resume": "Fatima en vie : environ 29 800 fin 2025."
         },
         "annee": {
           "titre": "Fatima en 2025",
@@ -2048,16 +2443,16 @@
             "detail": "445 naissances"
           },
           "phrases": [
-            "En comptant les personnes nées à l'étranger, 601 Fatima sont mortes en 2025.",
-            "En 2025, la France a gagné 365 Fatima.",
-            "Une Fatima disparaît tous les 5 jours."
+            "En comptant les personnes nées à l'étranger, 601 Fatima sont mortes en 2025. Leur nombre de vivants n'est pas connu.",
+            "En moyenne, une Fatima disparaît toutes les 15 heures.",
+            "Parmi celles nées en France, 365 Fatima de plus en 2025 : les naissances dépassent les décès."
           ]
         },
         "reperes": [
           {
             "label": "Âge médian",
-            "valeur": "42 ans",
-            "detail": null
+            "valeur": "41 ans",
+            "detail": "la moitié a plus de 41 ans"
           },
           {
             "label": "Pic de naissances",
@@ -2076,11 +2471,11 @@
           }
         ],
         "jumeaux": {
-          "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
           "liste": [
             {
               "cle": "SAID",
-              "nom": "Said",
+              "nom": "Saïd",
               "score": 92,
               "valeur": "92 %"
             },
@@ -2098,15 +2493,902 @@
             }
           ],
           "phrases": [
-            "Son opposé : Pierre. Quand l'un monte, l'autre descend."
+            "Son opposé : Pierre. Quand l'un montait, l'autre descendait."
           ]
         },
         "regions": {
-          "titre": "Où naissent les Fatima ?",
+          "titre": "Où sont nés les Fatima ?",
           "niveau": "Très localisé",
-          "phrase": "Prénom 3 fois plus donné en Seine-Saint-Denis qu'en moyenne.",
-          "taux": "Taux de régionalité : 25 %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays."
-        }
+          "phrase": "2,8 fois plus fréquent en Seine-Saint-Denis que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 25 %. Il faudrait déplacer 25 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo. À lire avec prudence : les élus nés à l'étranger sont comptés, les autres porteurs nés à l'étranger ne le sont pas.",
+        "longevite": null
+      }
+    },
+    {
+      "prenom": "MARIA",
+      "expected": {
+        "statut": null,
+        "en_france": "nées en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "57 500",
+          "apres": "nées en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 57 500 Maria nées en France !",
+        "solde": {
+          "label": "Solde 2025, nées en France",
+          "valeur": "+87",
+          "detail": "740 naissances, 653 décès"
+        },
+        "dernier": {
+          "label": "Dernière Maria",
+          "valeur": "vers 2134",
+          "detail": "Si on ne le donne plus. La moitié vers 2060"
+        },
+        "courbe": {
+          "titre": "De 1975 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2060, la dernière vers 2134. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Maria en vie : environ 111 000 en 1975, environ 57 500 fin 2025."
+        },
+        "annee": {
+          "titre": "Maria en 2025",
+          "rang_deces": {
+            "valeur": "166e",
+            "detail": "653 décès"
+          },
+          "rang_naissances": {
+            "valeur": "151e",
+            "detail": "740 naissances"
+          },
+          "phrases": [
+            "En comptant les personnes nées à l'étranger, 3 213 Maria sont mortes en 2025. Leur nombre de vivants n'est pas connu.",
+            "En moyenne, une Maria disparaît toutes les 3 heures.",
+            "Parmi celles nées en France, 87 Maria de plus en 2025 : les naissances dépassent les décès.",
+            "Leur nombre remonte depuis 2022."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "55 ans",
+            "detail": "la moitié a plus de 55 ans"
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1901",
+            "detail": "4 045 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "144 240",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "40 %",
+            "detail": null
+          }
+        ],
+        "jumeaux": {
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
+          "liste": [
+            {
+              "cle": "BERTHE",
+              "nom": "Berthe",
+              "score": 96,
+              "valeur": "96 %"
+            },
+            {
+              "cle": "JOSEPHINE",
+              "nom": "Joséphine",
+              "score": 95,
+              "valeur": "95 %"
+            },
+            {
+              "cle": "GERMAINE",
+              "nom": "Germaine",
+              "score": 94,
+              "valeur": "94 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : William. Quand l'un montait, l'autre descendait."
+          ]
+        },
+        "regions": {
+          "titre": "Où sont nés les Maria ?",
+          "niveau": "Un ancrage local",
+          "phrase": "5,6 fois plus fréquent en Aveyron que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 21 %. Il faudrait déplacer 21 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo. À lire avec prudence : les élus nés à l'étranger sont comptés, les autres porteurs nés à l'étranger ne le sont pas.",
+        "longevite": null
+      }
+    },
+    {
+      "prenom": "MICHAEL",
+      "expected": {
+        "statut": null,
+        "en_france": "nés en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "85 100",
+          "apres": "nés en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 85 100 Michaël nés en France !",
+        "solde": {
+          "label": "Solde 2025, nés en France",
+          "valeur": "−143",
+          "detail": "80 naissances, 223 décès"
+        },
+        "dernier": {
+          "label": "Dernier Michaël",
+          "valeur": "vers 2128",
+          "detail": "Si on ne le donne plus. La moitié vers 2064"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2064, le dernier vers 2128.",
+          "resume": "Michaël en vie : environ 85 900 au plus haut vers 2010, environ 85 100 fin 2025."
+        },
+        "annee": {
+          "titre": "Michaël en 2025",
+          "rang_deces": {
+            "valeur": "284e",
+            "detail": "223 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Au-delà du 1 000e",
+            "detail": "80 naissances"
+          },
+          "phrases": [
+            "En comptant les personnes nées à l'étranger, 344 Michaël sont morts en 2025. Leur nombre de vivants n'est pas connu.",
+            "En moyenne, un Michaël disparaît toutes les 25 heures.",
+            "Parmi ceux nés en France, 143 Michaël de moins en 2025 : les décès dépassent les naissances.",
+            "Pour une naissance, environ 3 décès."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "45 ans",
+            "detail": "la moitié a plus de 45 ans"
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1973",
+            "detail": "4 885 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "90 590",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "94 %",
+            "detail": null
+          }
+        ],
+        "jumeaux": {
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
+          "liste": [
+            {
+              "cle": "CELINE",
+              "nom": "Céline",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "ARNAUD",
+              "nom": "Arnaud",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "CYRIL",
+              "nom": "Cyril",
+              "score": 98,
+              "valeur": "98 %"
+            }
+          ],
+          "phrases": [
+            "Michaël a suivi la courbe de Philippe, 17 ans plus tard.",
+            "Son opposée : Rose. Quand l'un montait, l'autre descendait."
+          ]
+        },
+        "regions": {
+          "titre": "Où sont nés les Michaël ?",
+          "niveau": "Un ancrage local",
+          "phrase": "1,7 fois plus fréquent en Moselle que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 13 %. Il faudrait déplacer 13 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo. À lire avec prudence : les élus nés à l'étranger sont comptés, les autres porteurs nés à l'étranger ne le sont pas.",
+        "longevite": null
+      }
+    },
+    {
+      "prenom": "AGNELLA",
+      "expected": {
+        "statut": "🔴 En voie d'extinction",
+        "en_france": "en France",
+        "vivants": {
+          "avant": "Encore",
+          "valeur": "1",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste 1 Agnella en France !",
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−1",
+          "detail": "Moins de 3 naissances, 1 décès"
+        },
+        "dernier": {
+          "label": "Dernière Agnella",
+          "valeur": "vers 2027",
+          "detail": "Si on ne le donne plus."
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la dernière disparaît vers 2027.",
+          "resume": "Agnella en vie : 5 au plus haut vers 1935, 1 fin 2025."
+        },
+        "annee": {
+          "titre": "Agnella en 2025",
+          "rang_deces": {
+            "valeur": "Au-delà du 1 000e",
+            "detail": "1 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Non classé",
+            "detail": "Moins de 3 naissances"
+          },
+          "phrases": []
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "93 ans",
+            "detail": "la moitié a plus de 93 ans"
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1932",
+            "detail": "5 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "5",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "20 %",
+            "detail": null
+          }
+        ],
+        "jumeaux": null,
+        "regions": null,
+        "pouvoir": null,
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (93 ans)."
+      }
+    },
+    {
+      "prenom": "GERMAINE",
+      "expected": {
+        "statut": "🟡 Rare",
+        "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "16 500",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 16 500 Germaine en France !",
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−1 480",
+          "detail": "Moins de 3 naissances, 1 480 décès"
+        },
+        "dernier": {
+          "label": "Dernière Germaine",
+          "valeur": "vers 2122",
+          "detail": "Si on ne le donne plus. La moitié vers 2032"
+        },
+        "courbe": {
+          "titre": "De 1975 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2032, la dernière vers 2122. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Germaine en vie : environ 181 000 en 1975, environ 16 500 fin 2025."
+        },
+        "annee": {
+          "titre": "Germaine en 2025",
+          "rang_deces": {
+            "valeur": "98e",
+            "detail": "1 480 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Non classé",
+            "detail": "Moins de 3 naissances"
+          },
+          "phrases": [
+            "En 2025, 1 480 Germaine de moins : les décès dépassent les naissances.",
+            "En moyenne, une Germaine disparaît toutes les 6 heures."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "86 ans",
+            "detail": "la moitié a plus de 86 ans"
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1902",
+            "detail": "8 340 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "211 020",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "8 %",
+            "detail": null
+          },
+          {
+            "label": "Trajectoire",
+            "valeur": "Derniers des Mohicans",
+            "detail": "environ 16 500 en vie pour 211 020 naissances"
+          }
+        ],
+        "jumeaux": {
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
+          "liste": [
+            {
+              "cle": "MARGUERITE",
+              "nom": "Marguerite",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "MARTHE",
+              "nom": "Marthe",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "EUGENE",
+              "nom": "Eugène",
+              "score": 100,
+              "valeur": "100 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : William. Quand l'un montait, l'autre descendait."
+          ]
+        },
+        "regions": {
+          "titre": "Où sont nés les Germaine ?",
+          "niveau": "Un ancrage local",
+          "phrase": "1,7 fois plus fréquent en Ille-et-Vilaine que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 11 %. Il faudrait déplacer 11 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (86 ans)."
+      }
+    },
+    {
+      "prenom": "BERTHE",
+      "expected": {
+        "statut": "🟠 Menacé",
+        "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "4 830",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 4 830 Berthe en France !",
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−402",
+          "detail": "Moins de 3 naissances, 402 décès"
+        },
+        "dernier": {
+          "label": "Dernière Berthe",
+          "valeur": "vers 2118",
+          "detail": "Si on ne le donne plus. La moitié vers 2033"
+        },
+        "courbe": {
+          "titre": "De 1975 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2033, la dernière vers 2118. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Berthe en vie : environ 59 900 en 1975, environ 4 830 fin 2025."
+        },
+        "annee": {
+          "titre": "Berthe en 2025",
+          "rang_deces": {
+            "valeur": "222e",
+            "detail": "402 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Non classé",
+            "detail": "Moins de 3 naissances"
+          },
+          "phrases": [
+            "En 2025, 402 Berthe de moins : les décès dépassent les naissances.",
+            "En moyenne, une Berthe disparaît toutes les 22 heures."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "85 ans",
+            "detail": "la moitié a plus de 85 ans"
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1901",
+            "detail": "3 135 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "70 770",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "7 %",
+            "detail": null
+          },
+          {
+            "label": "Trajectoire",
+            "valeur": "Derniers des Mohicans",
+            "detail": "environ 4 830 en vie pour 70 770 naissances"
+          }
+        ],
+        "jumeaux": {
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
+          "liste": [
+            {
+              "cle": "GERMAINE",
+              "nom": "Germaine",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "MARTHE",
+              "nom": "Marthe",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "JOSEPHINE",
+              "nom": "Joséphine",
+              "score": 99,
+              "valeur": "99 %"
+            }
+          ],
+          "phrases": [
+            "Son opposé : William. Quand l'un montait, l'autre descendait."
+          ]
+        },
+        "regions": {
+          "titre": "Où sont nés les Berthe ?",
+          "niveau": "Un ancrage local",
+          "phrase": "2,4 fois plus fréquent dans le Bas-Rhin que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 19 %. Il faudrait déplacer 19 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (85 ans)."
+      }
+    },
+    {
+      "prenom": "MARIE-THERESE",
+      "expected": {
+        "statut": "🟢 Commun",
+        "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "52 700",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 52 700 Marie-Thérèse en France !",
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−1 409",
+          "detail": "Moins de 3 naissances, 1 409 décès"
+        },
+        "dernier": {
+          "label": "Dernière Marie-Thérèse",
+          "valeur": "vers 2123",
+          "detail": "Si on ne le donne plus. La moitié vers 2041"
+        },
+        "courbe": {
+          "titre": "De 1975 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2041, la dernière vers 2123. La courbe part de 1975 : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+          "resume": "Marie-Thérèse en vie : environ 83 700 en 1975, environ 52 700 fin 2025."
+        },
+        "annee": {
+          "titre": "Marie-Thérèse en 2025",
+          "rang_deces": {
+            "valeur": "102e",
+            "detail": "1 409 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Non classé",
+            "detail": "Moins de 3 naissances"
+          },
+          "phrases": [
+            "En 2025, 1 409 Marie-Thérèse de moins : les décès dépassent les naissances.",
+            "En moyenne, une Marie-Thérèse disparaît toutes les 6 heures."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "74 ans",
+            "detail": "la moitié a plus de 74 ans"
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1946",
+            "detail": "3 680 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "89 360",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "59 %",
+            "detail": null
+          }
+        ],
+        "jumeaux": {
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
+          "liste": [
+            {
+              "cle": "YVON",
+              "nom": "Yvon",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "YVES",
+              "nom": "Yves",
+              "score": 97,
+              "valeur": "97 %"
+            },
+            {
+              "cle": "BERNADETTE",
+              "nom": "Bernadette",
+              "score": 97,
+              "valeur": "97 %"
+            }
+          ],
+          "phrases": [
+            "Marie-Thérèse a suivi la courbe de René, 22 ans plus tard.",
+            "Son opposé : Samuel. Quand l'un montait, l'autre descendait."
+          ]
+        },
+        "regions": {
+          "titre": "Où sont nés les Marie-Thérèse ?",
+          "niveau": "Un ancrage local",
+          "phrase": "2,9 fois plus fréquent dans les Pyrénées-Atlantiques que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 15 %. Il faudrait déplacer 15 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (74 ans)."
+      }
+    },
+    {
+      "prenom": "HUGO",
+      "expected": {
+        "statut": "🟢 Commun",
+        "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "154 000",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 154 000 Hugo en France !",
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+1 552",
+          "detail": "1 600 naissances, 48 décès"
+        },
+        "dernier": {
+          "label": "Extinction",
+          "valeur": "Pas de sitôt",
+          "detail": "54e des naissances en 2025. Sans nouvelles naissances : vers 2132"
+        },
+        "courbe": {
+          "titre": "Depuis 1900",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2089, le dernier vers 2132.",
+          "resume": "Hugo en vie : environ 154 000 fin 2025."
+        },
+        "annee": {
+          "titre": "Hugo en 2025",
+          "rang_deces": {
+            "valeur": "551e",
+            "detail": "48 décès"
+          },
+          "rang_naissances": {
+            "valeur": "54e",
+            "detail": "1 600 naissances"
+          },
+          "phrases": [
+            "En 2025, 1 552 Hugo de plus : les naissances dépassent les décès.",
+            "En moyenne, un Hugo disparaît tous les 8 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "20 ans",
+            "detail": "la moitié a plus de 20 ans"
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "2000",
+            "detail": "7 695 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "156 485",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "99 %",
+            "detail": null
+          }
+        ],
+        "jumeaux": {
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
+          "liste": [
+            {
+              "cle": "LUCAS",
+              "nom": "Lucas",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "THEO",
+              "nom": "Théo",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "AXEL",
+              "nom": "Axel",
+              "score": 98,
+              "valeur": "98 %"
+            }
+          ],
+          "phrases": [
+            "Hugo a suivi la courbe d'Alain, 52 ans plus tard.",
+            "Son opposée : Anne. Quand l'un montait, l'autre descendait."
+          ]
+        },
+        "regions": {
+          "titre": "Où sont nés les Hugo ?",
+          "niveau": "Partout en France",
+          "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
+          "taux": "Indice de concentration : 8 %. Il faudrait déplacer 8 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
+      }
+    },
+    {
+      "prenom": "HAMZA",
+      "expected": {
+        "statut": "🟡 Rare",
+        "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "17 100",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 17 100 Hamza en France !",
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "+454",
+          "detail": "465 naissances, 11 décès"
+        },
+        "dernier": {
+          "label": "Extinction",
+          "valeur": "Pas de sitôt",
+          "detail": "Sans nouvelles naissances : vers 2130"
+        },
+        "courbe": {
+          "titre": "Depuis 1900",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2092, le dernier vers 2130.",
+          "resume": "Hamza en vie : environ 17 100 fin 2025."
+        },
+        "annee": {
+          "titre": "Hamza en 2025",
+          "rang_deces": {
+            "valeur": "Au-delà du 1 000e",
+            "detail": "11 décès"
+          },
+          "rang_naissances": {
+            "valeur": "250e",
+            "detail": "465 naissances"
+          },
+          "phrases": [
+            "En 2025, 454 Hamza de plus : les naissances dépassent les décès.",
+            "En moyenne, un Hamza disparaît tous les 33 jours."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "14 ans",
+            "detail": "la moitié a plus de 14 ans"
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "2013",
+            "detail": "695 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "17 270",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "99 %",
+            "detail": null
+          }
+        ],
+        "jumeaux": {
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
+          "liste": [
+            {
+              "cle": "NINA",
+              "nom": "Nina",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "CAPUCINE",
+              "nom": "Capucine",
+              "score": 99,
+              "valeur": "99 %"
+            },
+            {
+              "cle": "YOUNES",
+              "nom": "Younes",
+              "score": 99,
+              "valeur": "99 %"
+            }
+          ],
+          "phrases": [
+            "Son opposée : Anne. Quand l'un montait, l'autre descendait."
+          ]
+        },
+        "regions": {
+          "titre": "Où sont nés les Hamza ?",
+          "niveau": "Un ancrage local",
+          "phrase": "3,3 fois plus fréquent en Seine-Saint-Denis que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 24 %. Il faudrait déplacer 24 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": null
+      }
+    },
+    {
+      "prenom": "LUCETTE",
+      "expected": {
+        "statut": "🟡 Rare",
+        "en_france": "en France",
+        "vivants": {
+          "avant": "Environ",
+          "valeur": "27 400",
+          "apres": "en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste environ 27 400 Lucette en France !",
+        "solde": {
+          "label": "Solde 2025",
+          "valeur": "−1 578",
+          "detail": "5 naissances, 1 583 décès"
+        },
+        "dernier": {
+          "label": "Dernière Lucette",
+          "valeur": "vers 2123",
+          "detail": "Si on ne le donne plus. La moitié vers 2035"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2035, la dernière vers 2123.",
+          "resume": "Lucette en vie : environ 67 000 au plus haut vers 1965, environ 27 400 fin 2025."
+        },
+        "annee": {
+          "titre": "Lucette en 2025",
+          "rang_deces": {
+            "valeur": "93e",
+            "detail": "1 583 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Au-delà du 1 000e",
+            "detail": "5 naissances"
+          },
+          "phrases": [
+            "En 2025, 1 578 Lucette de moins : les décès dépassent les naissances.",
+            "En moyenne, une Lucette disparaît toutes les 6 heures."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "81 ans",
+            "detail": "la moitié a plus de 81 ans"
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1932",
+            "detail": "2 535 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "69 880",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "39 %",
+            "detail": null
+          }
+        ],
+        "jumeaux": {
+          "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
+          "liste": [
+            {
+              "cle": "YVETTE",
+              "nom": "Yvette",
+              "score": 100,
+              "valeur": "100 %"
+            },
+            {
+              "cle": "GISELE",
+              "nom": "Gisèle",
+              "score": 98,
+              "valeur": "98 %"
+            },
+            {
+              "cle": "HUGUETTE",
+              "nom": "Huguette",
+              "score": 98,
+              "valeur": "98 %"
+            }
+          ],
+          "phrases": [
+            "Lucette a suivi la courbe de Louise, 29 ans plus tard.",
+            "Son opposé : Samuel. Quand l'un montait, l'autre descendait."
+          ]
+        },
+        "regions": {
+          "titre": "Où sont nés les Lucette ?",
+          "niveau": "Un ancrage local",
+          "phrase": "2,3 fois plus fréquent en Charente-Maritime que dans l'ensemble du pays.",
+          "taux": "Indice de concentration : 22 %. Il faudrait déplacer 22 % des naissances pour les répartir comme l'ensemble des naissances du pays."
+        },
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+        "longevite": "Âge au décès, comparé à l'âge médian des porteurs en vie (81 ans)."
       }
     }
   ]
