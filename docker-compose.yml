@@ -5,7 +5,9 @@ services:
       target: api
     volumes:
       - ./data/stats.db:/app/data/stats.db:ro
-      - usage:/app/data/usage
+      - usage:/app/usage
+    environment:
+      USAGE_DB: /app/usage/usage.db
     restart: unless-stopped
     deploy:
       resources:

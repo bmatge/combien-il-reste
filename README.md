@@ -226,7 +226,9 @@ Réponse `?q=` :
 
 ### Compteur d'usage
 
-Pages vues, duels, partages et clics vers l'App Store : un total par jour et par événement dans `data/usage/usage.db` (volume Docker `usage`). Ni cookie, ni identifiant, ni adresse IP, ni prénom consulté. Aucune adresse ne publie ces chiffres ; sur le serveur : `docker compose exec api node scripts/usage.js 30`.
+Pages vues, duels, partages et clics vers l'App Store : un total par jour et par événement dans `usage.db` (volume Docker `usage`, `data/usage/` en local). Ni cookie, ni identifiant, ni adresse IP, ni prénom consulté. Les appels s'écrivent par paquets toutes les 10 secondes, et nginx plafonne l'ensemble des visiteurs à 20 par seconde. Aucune adresse ne publie ces chiffres ; sur le serveur : `docker compose exec api node scripts/usage.js 30`.
+
+Le journal de nginx garde l'heure, la page et le code de réponse, sans adresse IP ni navigateur ; `/api/savoir` et `/api/compteur` n'y figurent pas. Un répartiteur placé devant (Traefik en production) a son propre journal.
 
 ## Installation
 
