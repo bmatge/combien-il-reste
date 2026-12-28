@@ -2,7 +2,7 @@
 """Bannières App Store (en-tête de page produit, résultats de recherche) : logo, nom, sous-titre et fiche d'un prénom.
 
 Usage : python3 make_header.py   (nécessite Pillow ; écrit les PNG à côté du script)
-L'écran vient de ../screenshots/iphone-6.9/02-fiche.png : relancer le script après de nouvelles captures.
+L'écran vient de ../screenshots/iphone-6.9/01-fiche.png : relancer le script après de nouvelles captures.
 """
 from __future__ import annotations
 
@@ -16,8 +16,8 @@ CREME = (0xFA, 0xF9, 0xF6)
 AMBRE = (0xF5, 0x9E, 0x0B)
 GRIS = (0xA6, 0xAB, 0xB8)
 FONT = "/System/Library/Fonts/SFNS.ttf"
-TITRE, POINT, SOUS_TITRE = ("Combien il", "en reste"), " ?", "Le destin des prénoms français"
-ECRAN = Path(__file__).resolve().parent.parent / "screenshots/iphone-6.9/02-fiche.png"
+TITRE, POINT, SOUS_TITRE = ("Combien il", "en reste"), " ?", "Le destin des prénoms en France"
+ECRAN = Path(__file__).resolve().parent.parent / "screenshots/iphone-6.9/01-fiche.png"
 # Taille de l'image : zone centrale où tout doit tenir. Apple ne garantit que celle-ci (3840 × 1646 et 3840 × 2560) ;
 # les deux autres formats en reprennent les proportions.
 SIZES = {

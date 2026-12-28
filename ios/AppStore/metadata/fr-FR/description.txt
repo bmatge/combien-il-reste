@@ -1,29 +1,35 @@
-Combien de Gérard reste-t-il en France ? Tapez un prénom : l'app estime combien de ses porteurs sont encore en vie, à quel rythme ils disparaissent, et en quelle année le dernier pourrait s'éteindre.
+Combien de Gérard reste-t-il en France ? Tapez un prénom : l'app estime combien de personnes nées en France le portent encore, à quel rythme elles disparaissent, et vers quelle année partirait la dernière.
 
 POUR CHAQUE PRÉNOM
-• Le nombre de porteurs vivants et leur taux de survie depuis 1900.
-• Un statut : commun, rare, menacé ou en voie d'extinction.
-• Le graphique des naissances par décennie et de la population vivante, le rythme des décès et l'année d'extinction estimée.
+• Le nombre de vivants, et leur part parmi les naissances depuis 1900.
+• Un statut : commun, rare, menacé ou en voie d'extinction.
+• Le solde de l'année : les naissances moins les décès.
+• La courbe des vivants, prolongée jusqu'en 2080 si le prénom n'était plus donné.
 • L'âge médian des porteurs et l'année où le prénom a été le plus donné.
-• Le « quotient de pouvoir » : ce prénom est-il plus fréquent chez les élus que dans la population ?
+• Ses prénoms jumeaux, à la mode les mêmes années, et son opposé.
+• Le département où il est le plus fréquent, s'il s'en détache un, et son origine quand elle est assez sûre.
+• Le « quotient de pouvoir » : ce prénom est-il plus fréquent chez les élus que dans la population ?
 • Des personnalités disparues qui le portaient.
 • Une carte à partager, pour annoncer la nouvelle aux intéressés.
+Les prénoms les plus rares ont une fiche plus courte.
 
 POUR JOUER
-• Le défi du jour : un prénom, une seule tentative pour estimer combien il en reste. Les jours consécutifs forment une série.
+• Le duel : deux prénoms, quatre manches, un verdict. Lequel survivra à l'autre ?
+• Le défi du jour : un prénom, une seule tentative pour estimer combien il en reste. Les jours consécutifs forment une série.
 • Le quiz, seul ou à plusieurs sur le même appareil.
 • Seize trophées à débloquer, dont quelques-uns bien cachés.
-• Un widget « Prénom du jour » pour l'écran d'accueil.
+• Un widget « Prénom du jour » pour l'écran d'accueil.
 
 POUR N'OUBLIER PERSONNE
-• Fêtes de vos contacts : une notification le jour J, avec le nombre de porteurs encore en vie. Vous choisissez l'heure, les personnes à fêter et la date de chaque fête.
-• Un de moins : une annonce quand une personnalité disparaît, et sa place sur la fiche de son prénom.
+• Fêtes de vos contacts : une notification le jour J, avec le nombre de porteurs encore en vie. Vous choisissez l'heure, les personnes à fêter et la date de chaque fête.
+• Un de moins : une annonce quand une personnalité disparaît, et sa place sur la fiche de son prénom.
 Ces deux notifications sont en option, désactivées par défaut.
 
 DES DONNÉES PUBLIQUES
-Les chiffres viennent de quatre jeux de données de l'État, diffusés sous Licence Ouverte 2.0 : le fichier des prénoms et les estimations de population de l'INSEE, le fichier des personnes décédées, et le Répertoire national des élus du ministère de l'Intérieur. Ce n'est pas un recensement : c'est une estimation statistique, expliquée dans l'app.
+Les chiffres viennent de l'Insee (fichier des prénoms, tables de mortalité, fichier des personnes décédées) et du Répertoire national des élus du ministère de l'Intérieur, sous Licence Ouverte 2.0. Les origines viennent du Wiktionnaire (CC BY-SA 4.0). « Tout savoir » s'appuie sur geo.api.gouv.fr pour les communes et sur Wikidata pour les personnalités et les personnages.
+Ce n'est pas un recensement : c'est une estimation, expliquée dans l'app. Le fichier des prénoms ignore les personnes nées à l'étranger. Quand elles sont nombreuses, la fiche le signale.
 
 VOS PRÉNOMS RESTENT CHEZ VOUS
-Pas de compte à créer, pas de publicité, pas d'achat intégré, pas de mesure d'audience. Les prénoms que vous cherchez et ceux de vos contacts ne quittent pas votre appareil. Les statistiques sont dans l'app et se consultent sans connexion ; seules les annonces « Un de moins » passent par iCloud.
+Pas de compte à créer, pas de publicité, pas d'achat intégré, pas de mesure d'audience dans l'app. Vos recherches et les prénoms de vos contacts ne quittent pas votre appareil. Une seule exception : si vous touchez « Tout savoir », l'app envoie à notre serveur le prénom de la fiche, sans identifiant ni cookie. Les annonces « Un de moins », elles, passent par iCloud. Tout le reste fonctionne sans connexion.
 
 Cette app n'est pas un service de l'État. Toute ressemblance avec un Gérard de votre entourage est purement statistique.
