@@ -42,6 +42,18 @@ test('liste de communes complète : pas de « dont », et seulement geo.api.gouv
   assert.equal(simple(r).source, 'Sources : geo.api.gouv.fr (Licence Ouverte). Données du 1er janvier 2027.')
 })
 
+test('rues et entrepreneurs, avec la voie la plus courante si elle est connue', () => {
+  const r = simple(mettreEnForme('VICTOR', { entrepreneurs: { n: 5797 }, rues: { n: 4073, nom: 'Victor Hugo' } }, '2026-12-28', textes))
+  assert.deepEqual(r.lignes.map((l) => [l.cle, l.detail]), [['rues', 'le plus souvent : Victor Hugo'], ['entrepreneurs', null]])
+  assert.match(r.source, /Base Adresse Nationale.*Sirene/)
+  assert.equal(mettreEnForme('X', { rues: { n: 3, nom: null } }, '2026-12-28', textes).lignes[0].detail, null)
+})
+
+test('/api/savoir réunit les deux fichiers', () => {
+  const cles = appeler(serveSavoir, { q: 'Martin' }).corps.lignes.map((l) => l.cle)
+  assert.deepEqual(cles, ['rues', 'communes', 'personnes', 'entrepreneurs', 'personnages'])
+})
+
 test('métier inconnu : pas de détail', () => {
   const r = mettreEnForme('X', { personnes: { n: 10, metier: null } }, '2026-12-28', textes)
   assert.equal(r.lignes[0].detail, null)

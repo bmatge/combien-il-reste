@@ -1,6 +1,6 @@
 /**
  * API `/api/savoir` : ce qu'un prénom a laissé ailleurs que dans l'état civil.
- * Lit `data/savoir.json` (scripts/build_savoir.py) et le met en forme : une nouvelle
+ * Lit `data/savoir.json` (scripts/build_savoir.py) et `data/annuaires.json` (scripts/build_annuaires.py), et les met en forme : une nouvelle
  * source n'exige pas de nouvelle version de l'app.
  */
 import { lireJson } from './_fichiers.js'
@@ -9,6 +9,8 @@ import { normalize } from '../shared/stats/normalize.js'
 
 const GEO = 'geo.api.gouv.fr (Licence Ouverte)'
 const WIKIDATA = 'Wikidata (CC0)'
+const BAN = 'Base Adresse Nationale (Licence Ouverte)'
+const SIRENE = 'Insee, Sirene, noms publics seulement (Licence Ouverte)'
 
 // Comme `formatNumber` du front, absent du conteneur de l'API
 const nombre = (n) => Math.round(n).toLocaleString('fr-FR')
@@ -21,6 +23,7 @@ const enLettres = (date) => new Date(`${date}T12:00:00Z`)
 
 /** Lignes à afficher, dans l'ordre. Chaque clé de `fait` a son libellé dans `textes`. */
 const LIGNES = [
+  { cle: 'rues', source: BAN, detail: ({ nom }, textes) => nom ? remplir(textes.rues_detail, { nom }) : null },
   // « dont » n'a de sens que si la liste est incomplète
   { cle: 'communes', source: GEO, detail: ({ n, exemples }, textes) => {
     const liste = exemples.join(', ')
@@ -28,6 +31,7 @@ const LIGNES = [
   } },
   { cle: 'personnes', source: WIKIDATA, detail: ({ metier }, textes) =>
     metier ? remplir(textes.personnes_detail, { metier }) : null },
+  { cle: 'entrepreneurs', source: SIRENE, detail: () => null },
   { cle: 'personnages', source: WIKIDATA, detail: () => null },
 ]
 
@@ -54,10 +58,14 @@ export default function serveSavoir(req, res) {
     const prenom = normalize(String(req.query.q))
     if (!getStore().getStats(prenom)) return res.status(404).json({ error: 'Prénom non trouvé', prenom })
 
-    const savoir = lireJson('data/savoir.json')
-    if (!savoir) throw new Error('data/savoir.json illisible') // une panne, pas « aucun chiffre »
-    const fait = Object.hasOwn(savoir.prenoms, prenom) ? savoir.prenoms[prenom] : null
-    return res.status(200).json(mettreEnForme(prenom, fait, savoir.date, lireJson('shared/content.fr.json').fiche.savoir))
+    const fichiers = ['data/savoir.json', 'data/annuaires.json'].map((chemin) => {
+      const contenu = lireJson(chemin)
+      if (!contenu) throw new Error(`${chemin} illisible`) // une panne, pas « aucun chiffre »
+      return contenu
+    })
+    const fait = Object.assign({}, ...fichiers.map(({ prenoms }) => Object.hasOwn(prenoms, prenom) ? prenoms[prenom] : null))
+    const date = fichiers.map((f) => f.date).sort()[0] // la plus ancienne
+    return res.status(200).json(mettreEnForme(prenom, fait, date, lireJson('shared/content.fr.json').fiche.savoir))
   } catch (err) {
     console.error(err)
     return res.status(500).json({ error: 'Internal error', message: err.message })
