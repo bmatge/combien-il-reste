@@ -70,7 +70,7 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct Resultat: Decodable, Sendable {
-    public let encore, environ, date, enFrance, nesEnFrance, nesEnFranceF, partager, orthographesProches: String
+    public let aucun, encore, environ, date, enFrance, nesEnFrance, nesEnFranceF, partager, orthographesProches: String
   }
 
   // MARK: Indicateurs
@@ -164,7 +164,7 @@ public struct Content: Decodable, Sendable {
     public let partager, autre, voirFiche: String
     public let partage: Partage
 
-    public struct MancheTextes: Decodable, Sendable { public let titre, note: String; public let noteUn, noteEgalite, nesAilleurs: String? }
+    public struct MancheTextes: Decodable, Sendable { public let titre, note: String; public let noteUn, noteEgalite, noteProche, nesAilleurs: String? }
     public struct Rythme: Decodable, Sendable {
       public let minutes, heures, joursRonds, mois, an, aucun: String
     }
@@ -182,7 +182,7 @@ public struct Content: Decodable, Sendable {
   public struct Graphique: Decodable, Sendable {
     public let titre, titreEnHausse, titreDisparition, titreDepuis, aujourdhui, moitie: String
     public let note, noteF, noteDernier, noteDernierF, noteDebut: String
-    public let resume, resumeSommet, resumeDebut, point, pointProjete: String
+    public let resume, resumeSommet, resumeDebut, resumeSeul, point, pointProjete: String
   }
 
   // MARK: Quotient de Pouvoir

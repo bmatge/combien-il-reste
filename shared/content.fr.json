@@ -125,6 +125,7 @@
   },
 
   "resultat": {
+    "aucun": "Il en reste",
     "encore": "Encore",
     "environ": "Environ",
     "date": "Estimation au 31 décembre {annee}",
@@ -313,6 +314,7 @@
     "resume": "{prenom} vivants : {max} au plus haut vers {annee_max}, {vivants} aujourd'hui.",
     "resume_sommet": "{prenom} en vie : {max} au plus haut vers {annee_max}, {vivants} fin {annee}.",
     "resume_debut": "{prenom} en vie : {depart} en {debut}, {vivants} fin {annee}.",
+    "resume_seul": "{prenom} en vie : {vivants} fin {annee}.",
     "point": "{n} en vie",
     "point_projete": "{n} en vie, sans nouvelles naissances"
   },
@@ -340,7 +342,7 @@
     "point": "Point gagné",
     "egalite": "Égalité",
     "manches": {
-      "vivants": { "titre": "Le plus de vivants", "note": "{prenom} est devant, avec {n} personnes d'écart.", "note_un": "{prenom} est devant, avec 1 personne d'écart.", "note_egalite": "Autant de vivants des deux côtés.", "nes_ailleurs": "Personnes nées en France seulement." },
+      "vivants": { "titre": "Le plus de vivants", "note": "{prenom} est devant, avec {n} personnes d'écart.", "note_un": "{prenom} est devant, avec 1 personne d'écart.", "note_egalite": "Autant de vivants des deux côtés.", "note_proche": "Presque autant de vivants des deux côtés.", "nes_ailleurs": "Personnes nées en France seulement." },
       "solde": { "titre": "Le meilleur solde en {annee}", "note": "Naissances moins décès : le plus haut gagne.", "nes_ailleurs": "Personnes nées en France seulement." },
       "rythme": { "titre": "Les décès les plus espacés", "note": "Temps moyen entre deux décès en {annee}.", "nes_ailleurs": "Quand beaucoup de porteurs sont nés à l'étranger, leurs décès sont comptés aussi." },
       "moitie": { "titre": "La moitié disparue le plus tard", "note": "Si ces prénoms n'étaient plus donnés." }
@@ -438,7 +440,7 @@
         "titre": "Avec quelle précision ?",
         "liste": [
           "Prénom courant : à 3 ou 5 % près. Les vivants sont donc arrondis à trois chiffres.",
-          "Moins de 100 vivants : du simple au double, à 50 % près.",
+          "Moins de 100 vivants : un ordre de grandeur, parfois du simple au double.",
           "Année du dernier : à 10 ou 20 ans près."
         ]
       },
@@ -471,7 +473,7 @@
 
   "partage": {
     "pied": "combien.matge.com",
-    "texte": "Encore {vivants} {prenom} {en_france} !",
+    "texte": "Il reste {vivants} {prenom} {en_france} !",
     "aucun": "Plus aucun {prenom} {en_france} !",
     "aucun_f": "Plus aucune {prenom} {en_france} !"
   },

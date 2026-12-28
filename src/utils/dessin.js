@@ -89,8 +89,10 @@ function courbe(ctx, data, { x0, y0, w, h }) {
 
   const haut = sommet(passe)
   if (haut) {
-    ecrire(ctx, formatVivants(haut.vivants), Math.max(x0 + 60, X(haut.annee)), Y(haut.vivants) - 18,
-      { graisse: 600, taille: 28, couleur: COLORS.gris, align: 'center' })
+    // Sommet récent : étiquette à gauche d'aujourd'hui, au lieu de la recouvrir
+    const recent = X(auj.annee) - X(haut.annee) < 60
+    ecrire(ctx, formatVivants(haut.vivants), recent ? X(auj.annee) + 4 : Math.max(x0 + 60, X(haut.annee)), Y(haut.vivants) - 18,
+      { graisse: 600, taille: 28, couleur: COLORS.gris, align: recent ? 'right' : 'center' })
   }
   rond(ctx, X(auj.annee), Y(auj.vivants), 11, COLORS.noir)
   ecrire(ctx, content.graphique.aujourdhui, X(auj.annee) + 20, Y(auj.vivants) - 8, { graisse: 800, taille: 30 })

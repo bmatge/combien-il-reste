@@ -6,7 +6,7 @@ import { decesDuRythme, duel } from '../../shared/stats/duel.js'
 import { verdict as verdictTexte } from '../../shared/stats/verdict.js'
 import content, { fill } from './content.js'
 import { formatSolde } from './fiche.js'
-import { dePrenom, environ, formatVivants, nomAffiche } from './prenomUtils.js'
+import { arrondi, dePrenom, environ, formatVivants, nomAffiche } from './prenomUtils.js'
 
 const D = content.duel
 const MINUTES_PAR_AN = 365 * 24 * 60
@@ -52,11 +52,14 @@ export function duelTextes(a, b) {
     moitie: (s) => (s.annee_moitie == null ? D.moitie_aucune : String(s.annee_moitie)),
   }
   const ailleurs = [a, b].some((s) => s.nes_ailleurs)
-  const ecart = Math.abs(a.vivants - b.vivants)
+  // Écart des valeurs affichées, pour que la soustraction tombe juste sous les yeux du lecteur
+  const ecart = Math.abs(arrondi(a.vivants) - arrondi(b.vivants))
+  const approche = Math.max(a.vivants, b.vivants) >= 1000
+  const enMots = approche && ecart < 1000 ? `environ ${formatVivants(ecart)}` : environ(ecart)
   const manches = r.manches.map((m) => {
     const t = D.manches[m.cle]
     let { note } = t
-    if (m.cle === 'vivants' && ecart < 2) note = ecart ? t.note_un : t.note_egalite
+    if (m.cle === 'vivants' && ecart < 2) note = ecart ? t.note_un : approche ? t.note_proche : t.note_egalite
     if (ailleurs && t.nes_ailleurs) note += ` ${t.nes_ailleurs}`
     return {
       cle: m.cle,
@@ -64,7 +67,7 @@ export function duelTextes(a, b) {
       valeurs: [a, b].map(valeurs[m.cle]),
       gagnant: m.gagnant,
       part: m.part,
-      note: fill(note, { annee, prenom: noms[m.gagnant ?? 0], n: environ(ecart) }),
+      note: fill(note, { annee, prenom: noms[m.gagnant ?? 0], n: enMots }),
     }
   })
 

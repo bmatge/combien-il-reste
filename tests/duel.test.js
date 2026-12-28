@@ -11,6 +11,18 @@ import { ouvrirCompteur } from '../api/compteur.js'
 const lire = (nom) => JSON.parse(fs.readFileSync(new URL(`../shared/fixtures/${nom}`, import.meta.url), 'utf8'))
 const stats = (p) => lire(`stats/${p}.json`)
 
+test('manche des vivants : jugée et commentée sur les valeurs affichées', () => {
+  const [a, b] = [stats('KEVIN'), stats('GERARD')]
+  const m = (x, y) => duelTextes({ ...a, vivants: x }, { ...b, vivants: y }).manches[0]
+  const proche = m(121_430, 120_600)
+  assert.deepEqual([proche.gagnant, proche.valeurs[0]], [null, proche.valeurs[1]])
+  assert.match(proche.note, /^Presque autant/)
+  assert.match(m(163_457, 197_948).note.replace(/\s/g, ' '), /environ 35 000 personnes/)
+  assert.match(m(10_100, 10_000).note, /environ 100 personnes/)
+  assert.match(m(5, 4).note, /1 personne d'écart/)
+  assert.match(m(5, 5).note, /^Autant/)
+})
+
 test('duels de référence', () => {
   const f = lire('duel.json')
   for (const { input, expected } of f.rythme) assert.equal(rythmeCourt(input), expected)

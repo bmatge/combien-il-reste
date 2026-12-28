@@ -132,7 +132,8 @@ public struct Duel: Codable, Equatable, Sendable {
     let (da, db) = (decesDuRythme(a), decesDuRythme(b))
     let (ma, mb) = (a.anneeMoitie ?? annee, b.anneeMoitie ?? annee)
     return [
-      manche("vivants", a.vivants, b.vivants, part(a.vivants, b.vivants)),
+      // À l'arrondi affiché : deux « 121 000 » sont à égalité
+      manche("vivants", Format.arrondi(Double(a.vivants)), Format.arrondi(Double(b.vivants)), part(a.vivants, b.vivants)),
       manche("solde", a.annee.solde, b.annee.solde, partSolde(a.annee.solde, b.annee.solde)),
       manche("rythme", -da, -db, part(db, da)),
       manche("moitie", ma, mb, part(ma - annee, mb - annee)),
@@ -232,16 +233,19 @@ extension Rules {
       }
     }
     let ailleurs = a.nesAilleurs != nil || b.nesAilleurs != nil
-    let ecart = abs(a.vivants - b.vivants)
+    // Écart des valeurs affichées, pour que la soustraction tombe juste sous les yeux du lecteur
+    let ecart = abs(Format.arrondi(Double(a.vivants)) - Format.arrondi(Double(b.vivants)))
+    let approche = max(a.vivants, b.vivants) >= 1000
+    let enMots = approche && ecart < 1000 ? "environ \(Format.vivants(ecart))" : Format.environ(ecart)
     let manches = d.manches.map { m -> DuelTextes.Manche in
       let textes = t.manches[m.cle]!
       var note = textes.note
-      if m.cle == "vivants", ecart < 2 { note = (ecart == 1 ? textes.noteUn : textes.noteEgalite) ?? note }
+      if m.cle == "vivants", ecart < 2 { note = (ecart == 1 ? textes.noteUn : approche ? textes.noteProche : textes.noteEgalite) ?? note }
       if ailleurs, let precision = textes.nesAilleurs { note += " " + precision }
       return .init(
         cle: m.cle, titre: Format.fill(textes.titre, ["annee": annee]),
         valeurs: [valeur(m.cle, a), valeur(m.cle, b)], gagnant: m.gagnant, part: m.part,
-        note: Format.fill(note, ["annee": annee, "prenom": noms[m.gagnant ?? 0], "n": Format.environ(ecart)])
+        note: Format.fill(note, ["annee": annee, "prenom": noms[m.gagnant ?? 0], "n": enMots])
       )
     }
 
