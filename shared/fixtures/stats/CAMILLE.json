@@ -1,8 +1,8 @@
 {
   "prenom": "CAMILLE",
-  "vivants": 222910,
-  "vivants_h": 35913,
-  "vivants_f": 186997,
+  "vivants": 223316,
+  "vivants_h": 36155,
+  "vivants_f": 187161,
   "total_naissances": 292690,
   "deces_par_an": 707,
   "annee_extinction": 2134,
@@ -12,7 +12,7 @@
   "mixte": true,
   "pic_annee": 1998,
   "pic_naissances": 7965,
-  "age_median": 27,
+  "age_median": 26,
   "age_moyen_deces": 78,
   "age_distrib_deces": [
     {
@@ -60,7 +60,7 @@
       "total": 910
     }
   ],
-  "quotient_pouvoir": 0.28,
+  "quotient_pouvoir": 0.3,
   "qp_par_niveau": {
     "municipal": 0.29,
     "intercommunal": 0.2,
@@ -68,7 +68,7 @@
     "regional": 0.31,
     "national": 0.3
   },
-  "nb_elus_total": 610,
+  "nb_elus_total": 536,
   "annee": {
     "annee": 2025,
     "naissances": 1555,
@@ -79,46 +79,28 @@
   },
   "nes_ailleurs": null,
   "en_hausse": true,
-  "bascule": {
-    "annee": 1984,
-    "sens": "hausse"
-  },
+  "bascule": null,
   "trajectoire": {
-    "debut": 1900,
+    "debut": 1975,
     "pas": 5,
     "passe": [
-      1726,
-      10293,
-      19486,
-      27387,
-      33179,
-      40805,
-      46523,
-      50661,
-      53105,
-      54320,
-      55974,
-      56762,
-      56775,
-      56240,
-      54922,
-      53249,
-      53222,
-      59113,
-      77160,
-      107406,
-      140623,
-      165497,
-      186520,
-      204453,
-      216474,
-      222910
+      64562,
+      63219,
+      67584,
+      84045,
+      112750,
+      144558,
+      168293,
+      188450,
+      205710,
+      217222,
+      223316
     ],
     "sans_naissances": [
-      220078,
-      217485,
-      214935,
-      212200,
+      220270,
+      217555,
+      214952,
+      212202,
       209015,
       204985,
       199588,
@@ -128,10 +110,10 @@
       145217
     ],
     "stable": [
-      227818,
-      232960,
-      238142,
-      243133,
+      228011,
+      233031,
+      238159,
+      243135,
       247658,
       251322,
       253596,
@@ -272,15 +254,18 @@
   "jumeaux": [
     {
       "prenom": "MATHILDE",
-      "score": 96
+      "score": 96,
+      "feminin": true
     },
     {
       "prenom": "CLEMENT",
-      "score": 94
+      "score": 94,
+      "feminin": false
     },
     {
       "prenom": "ANTOINE",
-      "score": 93
+      "score": 93,
+      "feminin": false
     }
   ],
   "decale": {
@@ -289,6 +274,7 @@
     "score": 97
   },
   "oppose": "NELLY",
+  "oppose_feminin": true,
   "vague": {
     "duree": 24,
     "debut": 1986,

@@ -1,18 +1,18 @@
 {
   "prenom": "NAPOLEON",
-  "vivants": 73,
-  "vivants_h": 73,
+  "vivants": 74,
+  "vivants_h": 74,
   "vivants_f": 0,
   "total_naissances": 485,
   "deces_par_an": 3,
   "annee_extinction": 2116,
-  "annee_moitie": 2049,
-  "statut": "🟡 Rare",
+  "annee_moitie": 2048,
+  "statut": "🔴 En voie d'extinction",
   "sexe_majoritaire": "M",
   "mixte": false,
   "pic_annee": 1902,
   "pic_naissances": 25,
-  "age_median": 57,
+  "age_median": 56,
   "age_moyen_deces": 76,
   "age_distrib_deces": [
     {
@@ -44,12 +44,12 @@
       "total": 43
     }
   ],
-  "quotient_pouvoir": 4.24,
+  "quotient_pouvoir": 3.41,
   "qp_par_niveau": {
-    "municipal": 3.21,
-    "intercommunal": 12.87
+    "municipal": 3.19,
+    "intercommunal": 12.76
   },
-  "nb_elus_total": 3,
+  "nb_elus_total": 2,
   "annee": {
     "annee": 2025,
     "naissances": null,
@@ -62,38 +62,23 @@
   "en_hausse": false,
   "bascule": null,
   "trajectoire": {
-    "debut": 1900,
+    "debut": 1975,
     "pas": 5,
     "passe": [
-      4,
-      62,
-      118,
-      183,
-      209,
-      253,
-      284,
-      305,
-      317,
-      318,
-      322,
-      320,
-      325,
-      313,
-      301,
-      294,
-      268,
-      239,
-      208,
-      178,
-      149,
-      124,
-      107,
-      88,
-      81,
-      73
+      362,
+      327,
+      287,
+      246,
+      206,
+      169,
+      137,
+      116,
+      94,
+      85,
+      74
     ],
     "sans_naissances": [
-      62,
+      63,
       54,
       47,
       41,
@@ -106,7 +91,7 @@
       17
     ],
     "stable": [
-      62,
+      63,
       54,
       47,
       41,
@@ -123,6 +108,7 @@
   "jumeaux": [],
   "decale": null,
   "oppose": null,
+  "oppose_feminin": false,
   "vague": {
     "duree": 19,
     "debut": 1900,

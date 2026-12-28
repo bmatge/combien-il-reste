@@ -1,18 +1,18 @@
 {
   "prenom": "LEONTINE",
-  "vivants": 2628,
+  "vivants": 2691,
   "vivants_h": 0,
-  "vivants_f": 2628,
+  "vivants_f": 2691,
   "total_naissances": 24380,
   "deces_par_an": 131,
   "annee_extinction": 2130,
-  "annee_moitie": 2092,
+  "annee_moitie": 2091,
   "statut": "🟡 Rare",
   "sexe_majoritaire": "F",
   "mixte": false,
   "pic_annee": 1904,
   "pic_naissances": 1155,
-  "age_median": 17,
+  "age_median": 16,
   "age_moyen_deces": 84,
   "age_distrib_deces": [
     {
@@ -60,12 +60,12 @@
       "total": 730
     }
   ],
-  "quotient_pouvoir": 0.2,
+  "quotient_pouvoir": 0.19,
   "qp_par_niveau": {
     "municipal": 0.18,
-    "intercommunal": 0.36
+    "intercommunal": 0.35
   },
-  "nb_elus_total": 5,
+  "nb_elus_total": 4,
   "annee": {
     "annee": 2025,
     "naissances": 90,
@@ -78,40 +78,25 @@
   "en_hausse": false,
   "bascule": null,
   "trajectoire": {
-    "debut": 1900,
+    "debut": 1975,
     "pas": 5,
     "passe": [
-      1008,
-      5709,
-      9877,
-      12823,
-      14389,
-      16129,
-      16876,
-      17205,
-      17214,
-      17080,
-      16951,
-      16739,
-      16457,
-      16059,
-      15487,
-      14684,
-      13594,
-      12106,
-      10300,
-      8338,
-      6447,
-      4904,
-      3841,
-      3141,
-      2774,
-      2628
+      18896,
+      17399,
+      15356,
+      12893,
+      10243,
+      7717,
+      5696,
+      4321,
+      3412,
+      2912,
+      2691
     ],
     "sans_naissances": [
-      2285,
-      2079,
-      1954,
+      2311,
+      2088,
+      1957,
       1874,
       1819,
       1779,
@@ -122,10 +107,10 @@
       1573
     ],
     "stable": [
-      2733,
-      2975,
-      3298,
-      3665,
+      2759,
+      2984,
+      3300,
+      3666,
       4058,
       4464,
       4875,
@@ -266,19 +251,23 @@
   "jumeaux": [
     {
       "prenom": "AUGUSTINE",
-      "score": 100
+      "score": 100,
+      "feminin": true
     },
     {
       "prenom": "BLANCHE",
-      "score": 100
+      "score": 100,
+      "feminin": true
     },
     {
       "prenom": "ERNESTINE",
-      "score": 100
+      "score": 100,
+      "feminin": true
     }
   ],
   "decale": null,
   "oppose": "WILLIAM",
+  "oppose_feminin": false,
   "vague": {
     "duree": 12,
     "debut": 1900,

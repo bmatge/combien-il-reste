@@ -1,0 +1,123 @@
+{
+  "prenom": "AGNELLA",
+  "vivants": 1,
+  "vivants_h": 0,
+  "vivants_f": 1,
+  "total_naissances": 5,
+  "deces_par_an": 0,
+  "annee_extinction": 2027,
+  "annee_moitie": 2027,
+  "statut": "🔴 En voie d'extinction",
+  "sexe_majoritaire": "F",
+  "mixte": false,
+  "pic_annee": 1932,
+  "pic_naissances": 5,
+  "age_median": 93,
+  "age_moyen_deces": 78,
+  "age_distrib_deces": [
+    {
+      "tranche": "40-49",
+      "total": 2
+    },
+    {
+      "tranche": "60-69",
+      "total": 2
+    },
+    {
+      "tranche": "70-79",
+      "total": 3
+    },
+    {
+      "tranche": "80-89",
+      "total": 8
+    },
+    {
+      "tranche": "90-99",
+      "total": 3
+    }
+  ],
+  "quotient_pouvoir": null,
+  "qp_par_niveau": {},
+  "nb_elus_total": 0,
+  "annee": {
+    "annee": 2025,
+    "naissances": null,
+    "deces": 1,
+    "solde": -1,
+    "rang_naissances": null,
+    "rang_deces": 3717
+  },
+  "nes_ailleurs": null,
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      3,
+      2,
+      1
+    ],
+    "sans_naissances": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "stable": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "profil": null,
+  "jumeaux": [],
+  "decale": null,
+  "oppose": null,
+  "oppose_feminin": false,
+  "vague": {
+    "duree": 1,
+    "debut": 1932,
+    "caractere": null
+  },
+  "regionalite": null,
+  "celebrites": []
+}

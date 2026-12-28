@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 2013,
   "pic_naissances": 4090,
-  "age_median": 13,
+  "age_median": 12,
   "age_moyen_deces": 2,
   "age_distrib_deces": [
     {
@@ -231,15 +231,18 @@
   "jumeaux": [
     {
       "prenom": "NOLAN",
-      "score": 99
+      "score": 99,
+      "feminin": false
     },
     {
       "prenom": "ETHAN",
-      "score": 97
+      "score": 97,
+      "feminin": false
     },
     {
       "prenom": "LANA",
-      "score": 96
+      "score": 96,
+      "feminin": true
     }
   ],
   "decale": {
@@ -248,6 +251,7 @@
     "score": 99
   },
   "oppose": "ALINE",
+  "oppose_feminin": true,
   "vague": {
     "duree": 7,
     "debut": 2009,

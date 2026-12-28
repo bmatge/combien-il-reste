@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 2009,
   "pic_naissances": 5505,
-  "age_median": 15,
+  "age_median": 14,
   "age_moyen_deces": 4,
   "age_distrib_deces": [
     {
@@ -45,7 +45,7 @@
     "municipal": 0.03,
     "intercommunal": 0.02
   },
-  "nb_elus_total": 27,
+  "nb_elus_total": 25,
   "annee": {
     "annee": 2025,
     "naissances": 2925,
@@ -246,19 +246,23 @@
   "jumeaux": [
     {
       "prenom": "LENA",
-      "score": 99
+      "score": 99,
+      "feminin": true
     },
     {
       "prenom": "RAYAN",
-      "score": 99
+      "score": 99,
+      "feminin": false
     },
     {
       "prenom": "ZOE",
-      "score": 98
+      "score": 98,
+      "feminin": true
     }
   ],
   "decale": null,
   "oppose": "ANNE",
+  "oppose_feminin": true,
   "vague": {
     "duree": 13,
     "debut": 2002,

@@ -1,7 +1,7 @@
 {
   "prenom": "CLAUDIUS",
-  "vivants": 394,
-  "vivants_h": 394,
+  "vivants": 422,
+  "vivants_h": 422,
   "vivants_f": 0,
   "total_naissances": 9965,
   "deces_par_an": 57,
@@ -56,9 +56,9 @@
       "total": 56
     }
   ],
-  "quotient_pouvoir": 0.52,
+  "quotient_pouvoir": 0.6,
   "qp_par_niveau": {
-    "municipal": 0.6
+    "municipal": 0.56
   },
   "nb_elus_total": 2,
   "annee": {
@@ -73,39 +73,24 @@
   "en_hausse": false,
   "bascule": null,
   "trajectoire": {
-    "debut": 1900,
+    "debut": 1975,
     "pas": 5,
     "passe": [
-      274,
-      1638,
-      3097,
-      4415,
-      5178,
-      6259,
-      6964,
-      7336,
-      7445,
-      7383,
-      7334,
-      7207,
-      7015,
-      6738,
-      6345,
-      5837,
-      5212,
-      4509,
-      3793,
-      3084,
-      2413,
-      1833,
-      1350,
-      947,
-      621,
-      394
+      7470,
+      6601,
+      5634,
+      4662,
+      3723,
+      2856,
+      2127,
+      1538,
+      1059,
+      680,
+      422
     ],
     "sans_naissances": [
-      247,
-      156,
+      258,
+      159,
       102,
       69,
       48,
@@ -117,8 +102,8 @@
       2
     ],
     "stable": [
-      247,
-      156,
+      258,
+      159,
       102,
       69,
       48,
@@ -261,19 +246,23 @@
   "jumeaux": [
     {
       "prenom": "ADOLPHE",
-      "score": 100
+      "score": 100,
+      "feminin": false
     },
     {
       "prenom": "PROSPER",
-      "score": 100
+      "score": 100,
+      "feminin": false
     },
     {
       "prenom": "JOANNES",
-      "score": 100
+      "score": 100,
+      "feminin": false
     }
   ],
   "decale": null,
   "oppose": "WILLIAM",
+  "oppose_feminin": false,
   "vague": {
     "duree": 15,
     "debut": 1900,

@@ -254,12 +254,30 @@
       "age_deces": null,
       "age_median": 70,
       "expected": null
+    },
+    {
+      "age_deces": 49,
+      "age_median": 32,
+      "expected": null
+    },
+    {
+      "age_deces": 90,
+      "age_median": 60,
+      "expected": null
+    },
+    {
+      "age_deces": 90,
+      "age_median": 61,
+      "expected": {
+        "text": "Doyen",
+        "couleur": "vert"
+      }
     }
   ],
   "kpis": [
     {
       "prenom": "JEAN",
-      "taux_survie": 34,
+      "taux_survie": 35,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
@@ -271,7 +289,7 @@
     },
     {
       "prenom": "YVETTE",
-      "taux_survie": 35,
+      "taux_survie": 37,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
@@ -283,7 +301,7 @@
     },
     {
       "prenom": "CLAUDE",
-      "taux_survie": 44,
+      "taux_survie": 46,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
@@ -319,7 +337,7 @@
     },
     {
       "prenom": "GERARD",
-      "taux_survie": 51,
+      "taux_survie": 52,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
@@ -331,7 +349,7 @@
     },
     {
       "prenom": "JEAN-PIERRE",
-      "taux_survie": 65,
+      "taux_survie": 66,
       "taux_survie_sous_titre": null,
       "age_median_sous_titre": "Prénom vieillissant"
     },
@@ -381,7 +399,7 @@
       "prenom": "LAURENCIE",
       "taux_survie": 0,
       "taux_survie_sous_titre": "Génération en déclin",
-      "age_median_sous_titre": "Prénom vieillissant"
+      "age_median_sous_titre": null
     },
     {
       "prenom": "TIMEO",
@@ -400,6 +418,60 @@
       "taux_survie": 96,
       "taux_survie_sous_titre": "Quasi tous en vie",
       "age_median_sous_titre": null
+    },
+    {
+      "prenom": "MARIA",
+      "taux_survie": 40,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": null
+    },
+    {
+      "prenom": "MICHAEL",
+      "taux_survie": 94,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": null
+    },
+    {
+      "prenom": "AGNELLA",
+      "taux_survie": 20,
+      "taux_survie_sous_titre": "Génération en déclin",
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "GERMAINE",
+      "taux_survie": 8,
+      "taux_survie_sous_titre": "Génération en déclin",
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "BERTHE",
+      "taux_survie": 7,
+      "taux_survie_sous_titre": "Génération en déclin",
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "MARIE-THERESE",
+      "taux_survie": 59,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": "Prénom vieillissant"
+    },
+    {
+      "prenom": "HUGO",
+      "taux_survie": 99,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": "Prénom jeune"
+    },
+    {
+      "prenom": "HAMZA",
+      "taux_survie": 99,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": "Prénom jeune"
+    },
+    {
+      "prenom": "LUCETTE",
+      "taux_survie": 39,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": "Prénom vieillissant"
     }
   ]
 }

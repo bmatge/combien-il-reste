@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 1991,
   "pic_naissances": 14090,
-  "age_median": 34,
+  "age_median": 33,
   "age_moyen_deces": 15,
   "age_distrib_deces": [
     {
@@ -48,14 +48,14 @@
       "total": 3
     }
   ],
-  "quotient_pouvoir": 0.39,
+  "quotient_pouvoir": 0.44,
   "qp_par_niveau": {
     "municipal": 0.42,
     "intercommunal": 0.14,
     "departemental": 0.28,
     "national": 0.81
   },
-  "nb_elus_total": 611,
+  "nb_elus_total": 575,
   "annee": {
     "annee": 2025,
     "naissances": 90,
@@ -259,15 +259,18 @@
   "jumeaux": [
     {
       "prenom": "MARINE",
-      "score": 97
+      "score": 97,
+      "feminin": true
     },
     {
       "prenom": "MARION",
-      "score": 96
+      "score": 96,
+      "feminin": true
     },
     {
       "prenom": "LAURA",
-      "score": 95
+      "score": 95,
+      "feminin": true
     }
   ],
   "decale": {
@@ -276,6 +279,7 @@
     "score": 99
   },
   "oppose": null,
+  "oppose_feminin": false,
   "vague": {
     "duree": 8,
     "debut": 1986,

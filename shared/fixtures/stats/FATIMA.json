@@ -1,8 +1,8 @@
 {
   "prenom": "FATIMA",
-  "vivants": 29760,
+  "vivants": 29766,
   "vivants_h": 0,
-  "vivants_f": 29760,
+  "vivants_f": 29766,
   "total_naissances": 31025,
   "deces_par_an": 62,
   "annee_extinction": 2133,
@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 1972,
   "pic_naissances": 695,
-  "age_median": 42,
+  "age_median": 41,
   "age_moyen_deces": 35,
   "age_distrib_deces": [
     {
@@ -56,14 +56,14 @@
       "total": 12
     }
   ],
-  "quotient_pouvoir": 0.57,
+  "quotient_pouvoir": 0.58,
   "qp_par_niveau": {
     "municipal": 0.54,
     "intercommunal": 0.73,
-    "departemental": 1.52,
-    "regional": 3.53
+    "departemental": 1.53,
+    "regional": 3.54
   },
-  "nb_elus_total": 165,
+  "nb_elus_total": 136,
   "annee": {
     "annee": 2025,
     "naissances": 445,
@@ -88,30 +88,30 @@
       0,
       0,
       0,
-      28,
-      69,
-      134,
-      455,
-      1202,
-      2480,
-      4547,
-      7388,
-      10619,
-      13577,
-      16603,
-      18884,
-      20357,
-      21326,
-      22410,
-      23714,
-      25430,
-      27524,
-      29760
+      30,
+      75,
+      145,
+      465,
+      1213,
+      2491,
+      4558,
+      7399,
+      10630,
+      13587,
+      16614,
+      18894,
+      20367,
+      21336,
+      22420,
+      23723,
+      25439,
+      27531,
+      29766
     ],
     "sans_naissances": [
-      29404,
-      28877,
-      28099,
+      29408,
+      28879,
+      28100,
       26975,
       25430,
       23434,
@@ -122,8 +122,8 @@
       11179
     ],
     "stable": [
-      31620,
-      33308,
+      31624,
+      33310,
       34744,
       35832,
       36497,
@@ -266,19 +266,23 @@
   "jumeaux": [
     {
       "prenom": "SAID",
-      "score": 92
+      "score": 92,
+      "feminin": false
     },
     {
       "prenom": "MIGUEL",
-      "score": 89
+      "score": 89,
+      "feminin": false
     },
     {
       "prenom": "AHMED",
-      "score": 86
+      "score": 86,
+      "feminin": false
     }
   ],
   "decale": null,
   "oppose": "PIERRE",
+  "oppose_feminin": false,
   "vague": {
     "duree": 27,
     "debut": 1963,

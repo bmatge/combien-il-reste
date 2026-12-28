@@ -11,14 +11,15 @@ const duellistes = { GERARD: lire('fixtures/stats/GERARD.json'), KEVIN: lire('fi
 const store = {
   getStats: (p) => (normalize(p) in duellistes ? duellistes[normalize(p)] : null),
 }
-const page = (chemin) => entete(chemin, { store, textes, verdicts, graphies: { GERARD: 'Gérard' } })
+// Espaces insécables ramenées à des espaces, pour des attendus lisibles
+const page = (chemin) => entete(chemin, { store, textes, verdicts, graphies: { GERARD: 'Gérard' } }).replaceAll('\u00a0', ' ')
 
 test('fiche : titre accentué, adresse unique quelle que soit la graphie', () => {
   for (const chemin of ['/prenom/GERARD', '/prenom/g%C3%A9rard?utm=x&y=1', '/prenom/Gerard/']) {
     const html = page(chemin)
     assert.match(html, /<title>Gérard : combien en reste-t-il en France \?<\/title>/)
     assert.match(html, /canonical" href="https:\/\/combien\.matge\.com\/prenom\/GERARD"/)
-    assert.match(html, /194\u202f150/)
+    assert.match(html, /environ 198\u202f000/)
     assert.match(html, /app-argument=combien:\/\/prenom\/GERARD/)
   }
 })
@@ -42,7 +43,7 @@ test('duel : verdict dans la description, une seule adresse dans les deux sens',
   for (const [chemin, titre] of [['/duel/kevin/gerard', 'Kevin contre Gérard'], ['/duel/G%C3%A9rard/KEVIN?utm=1', 'Gérard contre Kevin']]) {
     const html = page(chemin)
     assert.ok(html.includes(`<title>${titre} : lequel survivra ?</title>`), html)
-    assert.match(html, /Il y aura plus de Kevin que de Gérard en 2030/)
+    assert.match(html, /Il y aura plus de Kevin que de Gérard à partir de 2030/)
     assert.match(html, /canonical" href="https:\/\/combien\.matge\.com\/duel\/gerard\/kevin"/)
     assert.match(html, /app-argument=combien:\/\/duel\/gerard\/kevin"/)
   }

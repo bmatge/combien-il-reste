@@ -1,8 +1,8 @@
 {
   "prenom": "GERARD",
-  "vivants": 194150,
-  "vivants_h": 194050,
-  "vivants_f": 100,
+  "vivants": 197948,
+  "vivants_h": 197845,
+  "vivants_f": 104,
   "total_naissances": 379640,
   "deces_par_an": 6441,
   "annee_extinction": 2121,
@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 1949,
   "pic_naissances": 20010,
-  "age_median": 75,
+  "age_median": 74,
   "age_moyen_deces": 67,
   "age_distrib_deces": [
     {
@@ -60,15 +60,15 @@
       "total": 115
     }
   ],
-  "quotient_pouvoir": 2.55,
+  "quotient_pouvoir": 2.23,
   "qp_par_niveau": {
-    "municipal": 2.43,
-    "intercommunal": 3.6,
-    "departemental": 2.1,
-    "regional": 0.9,
-    "national": 1.02
+    "municipal": 2.4,
+    "intercommunal": 3.55,
+    "departemental": 2.07,
+    "regional": 0.89,
+    "national": 1.01
   },
-  "nb_elus_total": 4800,
+  "nb_elus_total": 3494,
   "annee": {
     "annee": 2025,
     "naissances": 5,
@@ -84,39 +84,39 @@
     "debut": 1900,
     "pas": 5,
     "passe": [
-      119,
-      941,
-      2329,
-      4378,
-      6539,
-      12906,
-      25996,
-      48697,
-      79856,
-      125827,
-      214936,
-      280072,
-      314245,
-      330000,
-      335102,
-      334679,
-      331632,
-      326876,
-      320182,
-      311145,
-      299760,
-      285738,
-      268964,
-      248827,
-      223934,
-      194150
+      135,
+      1135,
+      2815,
+      5320,
+      7930,
+      15260,
+      30270,
+      55715,
+      90695,
+      142325,
+      231255,
+      296259,
+      330261,
+      345782,
+      350572,
+      349741,
+      346163,
+      340731,
+      333232,
+      323257,
+      310784,
+      295563,
+      277492,
+      255924,
+      229410,
+      197948
     ],
     "sans_naissances": [
-      159637,
-      120570,
-      80801,
-      47100,
-      24437,
+      161844,
+      121503,
+      81036,
+      47128,
+      24439,
       11835,
       5589,
       2708,
@@ -125,11 +125,11 @@
       428
     ],
     "stable": [
-      159662,
-      120620,
-      80876,
-      47200,
-      24561,
+      161869,
+      121553,
+      81110,
+      47228,
+      24563,
       11984,
       5762,
       2906,
@@ -269,15 +269,18 @@
   "jumeaux": [
     {
       "prenom": "BERNARD",
-      "score": 98
+      "score": 98,
+      "feminin": false
     },
     {
       "prenom": "DANIEL",
-      "score": 98
+      "score": 98,
+      "feminin": false
     },
     {
       "prenom": "MICHEL",
-      "score": 97
+      "score": 97,
+      "feminin": false
     }
   ],
   "decale": {
@@ -286,6 +289,7 @@
     "score": 96
   },
   "oppose": "ELISE",
+  "oppose_feminin": true,
   "vague": {
     "duree": 12,
     "debut": 1943,

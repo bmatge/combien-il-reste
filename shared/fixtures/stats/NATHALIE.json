@@ -1,8 +1,8 @@
 {
   "prenom": "NATHALIE",
-  "vivants": 356539,
+  "vivants": 356571,
   "vivants_h": 21,
-  "vivants_f": 356518,
+  "vivants_f": 356550,
   "total_naissances": 382985,
   "deces_par_an": 892,
   "annee_extinction": 2127,
@@ -12,7 +12,7 @@
   "mixte": false,
   "pic_annee": 1966,
   "pic_naissances": 31415,
-  "age_median": 57,
+  "age_median": 56,
   "age_moyen_deces": 45,
   "age_distrib_deces": [
     {
@@ -60,16 +60,16 @@
       "total": 79
     }
   ],
-  "quotient_pouvoir": 1.58,
+  "quotient_pouvoir": 1.67,
   "qp_par_niveau": {
     "municipal": 1.61,
-    "intercommunal": 1.35,
-    "departemental": 1.82,
-    "regional": 2.16,
-    "national": 1.11,
-    "europeen": 2.12
+    "intercommunal": 1.36,
+    "departemental": 1.83,
+    "regional": 2.17,
+    "national": 1.12,
+    "europeen": 2.13
   },
-  "nb_elus_total": 5464,
+  "nb_elus_total": 4723,
   "annee": {
     "annee": 2025,
     "naissances": 10,
@@ -88,37 +88,37 @@
     "debut": 1900,
     "pas": 5,
     "passe": [
-      122,
-      674,
-      1175,
-      1552,
-      1748,
-      2060,
-      2341,
-      2593,
-      2759,
-      2877,
-      3384,
-      4696,
-      11544,
-      87134,
-      227876,
-      309715,
-      343737,
-      361576,
-      367557,
-      368828,
-      368615,
-      367789,
-      366379,
-      364280,
-      361102,
-      356539
+      135,
+      795,
+      1405,
+      1875,
+      2135,
+      2520,
+      2880,
+      3200,
+      3425,
+      3600,
+      4096,
+      5395,
+      12228,
+      87798,
+      228513,
+      310314,
+      344285,
+      362056,
+      367955,
+      369140,
+      368847,
+      367956,
+      366499,
+      364365,
+      361156,
+      356571
     ],
     "sans_naissances": [
-      349772,
-      339946,
-      325803,
+      349789,
+      339952,
+      325805,
       304770,
       271726,
       220972,
@@ -129,9 +129,9 @@
       8652
     ],
     "stable": [
-      349822,
-      340045,
-      325953,
+      349839,
+      340052,
+      325955,
       304969,
       271974,
       221270,
@@ -273,15 +273,18 @@
   "jumeaux": [
     {
       "prenom": "VALERIE",
-      "score": 99
+      "score": 99,
+      "feminin": true
     },
     {
       "prenom": "FRANCK",
-      "score": 98
+      "score": 98,
+      "feminin": false
     },
     {
       "prenom": "LAURENT",
-      "score": 97
+      "score": 97,
+      "feminin": false
     }
   ],
   "decale": {
@@ -290,6 +293,7 @@
     "score": 98
   },
   "oppose": null,
+  "oppose_feminin": false,
   "vague": {
     "duree": 7,
     "debut": 1964,

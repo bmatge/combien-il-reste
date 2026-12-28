@@ -13,7 +13,7 @@
     "prenom": "YVETTE",
     "stats": "YVETTE",
     "expected": {
-      "message": "Alerte espèce en danger critique.",
+      "message": "Moins de 3 naissances par an : prénom à protéger d'urgence.",
       "icon": "🚨",
       "blink": true
     }
@@ -22,7 +22,7 @@
     "prenom": "KEVIN",
     "stats": "KEVIN",
     "expected": {
-      "message": "Les Kevin ont encore 70 ans devant eux. Aucun sénateur pour l'instant. Patience.",
+      "message": "Le prénom Kevin en a encore pour un siècle. Le Sénat peut attendre.",
       "icon": "📱"
     }
   },
@@ -30,7 +30,7 @@
     "prenom": "CLAUDE",
     "stats": "CLAUDE",
     "expected": {
-      "message": "Claude est un prénom épicène — et visiblement immortel. QP : incalculable.",
+      "message": "Claude est un prénom épicène — et visiblement immortel. QP : incalculable.",
       "icon": "🤖"
     }
   },
@@ -51,7 +51,7 @@
     "prenom": "NAPOLEON",
     "stats": "NAPOLEON",
     "expected": {
-      "message": "Il a quand même bien vécu. QP historique : immesurable.",
+      "message": "Il a quand même bien vécu. QP historique : immesurable.",
       "icon": "👑"
     }
   },
@@ -87,7 +87,7 @@
     "prenom": "CLAUDIUS",
     "stats": "CLAUDIUS",
     "expected": {
-      "message": "Prénom en voie d'extinction — signalez-le à l'INSEE.",
+      "message": "Moins de 1 000 en vie. En croiser relève de l'exploit.",
       "icon": "🆘"
     }
   },
@@ -145,6 +145,54 @@
     "expected": null
   },
   {
+    "prenom": "MARIA",
+    "stats": "MARIA",
+    "expected": null
+  },
+  {
+    "prenom": "MICHAEL",
+    "stats": "MICHAEL",
+    "expected": null
+  },
+  {
+    "prenom": "AGNELLA",
+    "stats": "AGNELLA",
+    "expected": {
+      "message": "Moins de 1 000 en vie. En croiser relève de l'exploit.",
+      "icon": "🆘"
+    }
+  },
+  {
+    "prenom": "GERMAINE",
+    "stats": "GERMAINE",
+    "expected": null
+  },
+  {
+    "prenom": "BERTHE",
+    "stats": "BERTHE",
+    "expected": null
+  },
+  {
+    "prenom": "MARIE-THERESE",
+    "stats": "MARIE-THERESE",
+    "expected": null
+  },
+  {
+    "prenom": "HUGO",
+    "stats": "HUGO",
+    "expected": null
+  },
+  {
+    "prenom": "HAMZA",
+    "stats": "HAMZA",
+    "expected": null
+  },
+  {
+    "prenom": "LUCETTE",
+    "stats": "LUCETTE",
+    "expected": null
+  },
+  {
     "prenom": "INCONNU",
     "data": {
       "vivants": 150000,
@@ -153,7 +201,7 @@
       "quotient_pouvoir": null
     },
     "expected": {
-      "message": "150 000+ vivants, 0 élu. La République ne vous a pas encore trouvés.",
+      "message": "150 000 vivants, aucun élu. La République ne les a pas encore trouvés.",
       "icon": "😶"
     }
   },
@@ -166,7 +214,7 @@
       "quotient_pouvoir": null
     },
     "expected": {
-      "message": "1 234 567+ vivants, 0 élu. La République ne vous a pas encore trouvés.",
+      "message": "1 230 000 vivants, aucun élu. La République ne les a pas encore trouvés.",
       "icon": "😶"
     }
   },
@@ -189,7 +237,7 @@
       "quotient_pouvoir": null
     },
     "expected": {
-      "message": "Prénom en voie d'extinction — signalez-le à l'INSEE.",
+      "message": "Moins de 1 000 en vie. En croiser relève de l'exploit.",
       "icon": "🆘"
     }
   },
@@ -258,7 +306,7 @@
       "quotient_pouvoir": null
     },
     "expected": {
-      "message": "Alerte espèce en danger critique.",
+      "message": "Moins de 3 naissances par an : prénom à protéger d'urgence.",
       "icon": "🚨",
       "blink": true
     }

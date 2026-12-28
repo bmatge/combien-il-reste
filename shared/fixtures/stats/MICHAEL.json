@@ -1,0 +1,339 @@
+{
+  "prenom": "MICHAEL",
+  "vivants": 85084,
+  "vivants_h": 85074,
+  "vivants_f": 10,
+  "total_naissances": 90590,
+  "deces_par_an": 185,
+  "annee_extinction": 2128,
+  "annee_moitie": 2064,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "M",
+  "mixte": false,
+  "pic_annee": 1973,
+  "pic_naissances": 4885,
+  "age_median": 45,
+  "age_moyen_deces": 28,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 1218
+    },
+    {
+      "tranche": "10-19",
+      "total": 365
+    },
+    {
+      "tranche": "20-29",
+      "total": 698
+    },
+    {
+      "tranche": "30-39",
+      "total": 778
+    },
+    {
+      "tranche": "40-49",
+      "total": 1032
+    },
+    {
+      "tranche": "50-59",
+      "total": 423
+    },
+    {
+      "tranche": "60-69",
+      "total": 79
+    },
+    {
+      "tranche": "70-79",
+      "total": 60
+    },
+    {
+      "tranche": "80-89",
+      "total": 40
+    },
+    {
+      "tranche": "90-99",
+      "total": 17
+    },
+    {
+      "tranche": "100+",
+      "total": 3
+    }
+  ],
+  "quotient_pouvoir": 1.22,
+  "qp_par_niveau": {
+    "municipal": 1.21,
+    "intercommunal": 0.82,
+    "departemental": 0.54,
+    "regional": 0.83,
+    "national": 1.56
+  },
+  "nb_elus_total": 825,
+  "annee": {
+    "annee": 2025,
+    "naissances": 80,
+    "deces": 223,
+    "solde": -143,
+    "rang_naissances": 1077,
+    "rang_deces": 284
+  },
+  "nes_ailleurs": {
+    "deces": 344
+  },
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      0,
+      10,
+      25,
+      55,
+      75,
+      115,
+      175,
+      220,
+      255,
+      305,
+      431,
+      799,
+      1620,
+      2708,
+      6951,
+      28404,
+      49313,
+      66475,
+      78621,
+      83375,
+      85268,
+      85774,
+      85875,
+      85838,
+      85635,
+      85084
+    ],
+    "sans_naissances": [
+      83623,
+      81478,
+      78359,
+      73982,
+      68076,
+      60269,
+      50159,
+      38051,
+      25766,
+      15602,
+      8580
+    ],
+    "stable": [
+      84022,
+      82274,
+      79553,
+      75573,
+      70063,
+      62651,
+      52935,
+      41218,
+      29321,
+      19542,
+      12898
+    ]
+  },
+  "profil": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    9,
+    9,
+    9,
+    10,
+    9,
+    10,
+    12,
+    15,
+    20,
+    26,
+    37,
+    58,
+    104,
+    158,
+    209,
+    235,
+    248,
+    251,
+    253,
+    255,
+    252,
+    239,
+    222,
+    206,
+    198,
+    201,
+    190,
+    179,
+    167,
+    158,
+    148,
+    120,
+    103,
+    84,
+    70,
+    57,
+    48,
+    42,
+    37,
+    31,
+    27,
+    22,
+    18,
+    15,
+    12,
+    10,
+    9,
+    8,
+    7,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    6,
+    7,
+    6,
+    6,
+    6
+  ],
+  "jumeaux": [
+    {
+      "prenom": "CELINE",
+      "score": 98,
+      "feminin": true
+    },
+    {
+      "prenom": "ARNAUD",
+      "score": 98,
+      "feminin": false
+    },
+    {
+      "prenom": "CYRIL",
+      "score": 98,
+      "feminin": false
+    }
+  ],
+  "decale": {
+    "prenom": "PHILIPPE",
+    "ans": 17,
+    "score": 98
+  },
+  "oppose": "ROSE",
+  "oppose_feminin": true,
+  "vague": {
+    "duree": 11,
+    "debut": 1971,
+    "caractere": null
+  },
+  "regionalite": {
+    "taux": 13,
+    "departement": "57",
+    "rapport": 1.7
+  },
+  "celebrites": [
+    {
+      "nom_complet": "Michael Hübner",
+      "categorie": "Sportif",
+      "annee_naissance": 1959,
+      "annee_deces": 2024,
+      "age_deces": 65,
+      "image": null
+    },
+    {
+      "nom_complet": "Michael Nader",
+      "categorie": "Acteur",
+      "annee_naissance": 1945,
+      "annee_deces": 2021,
+      "age_deces": 76,
+      "image": null
+    },
+    {
+      "nom_complet": "Michael Collins",
+      "categorie": "Astronaute",
+      "annee_naissance": 1931,
+      "annee_deces": 2021,
+      "age_deces": 90,
+      "image": null
+    },
+    {
+      "nom_complet": "Michael Cimino",
+      "categorie": "Réalisateur",
+      "annee_naissance": 1939,
+      "annee_deces": 2016,
+      "age_deces": 77,
+      "image": "michael-cimino.jpg"
+    }
+  ]
+}
