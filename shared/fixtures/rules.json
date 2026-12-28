@@ -360,6 +360,18 @@
       "age_median_sous_titre": "Prénom jeune"
     },
     {
+      "prenom": "LEONTINE",
+      "taux_survie": 11,
+      "taux_survie_sous_titre": "Génération en déclin",
+      "age_median_sous_titre": "Prénom jeune"
+    },
+    {
+      "prenom": "NATHALIE",
+      "taux_survie": 93,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": null
+    },
+    {
       "prenom": "ALEXANE",
       "taux_survie": 99,
       "taux_survie_sous_titre": "Quasi tous en vie",

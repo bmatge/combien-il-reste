@@ -15,6 +15,54 @@ struct Card<Inner: View>: View {
   }
 }
 
+/// Carte titrée de la fiche.
+struct Carte<Inner: View>: View {
+  let titre: String
+  @ViewBuilder var content: Inner
+
+  var body: some View {
+    Card {
+      VStack(alignment: .leading, spacing: 14) {
+        Text(titre)
+          .font(.headline.weight(.heavy))
+          .foregroundStyle(Theme.noir)
+          .accessibilityAddTraits(.isHeader)
+        content
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .padding(18)
+    }
+  }
+}
+
+/// Chiffre clé : étiquette, valeur, précision.
+struct CleView: View {
+  let label: String
+  let valeur: String
+  var detail: String?
+  var couleur = Theme.noir
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 2) {
+      Text(label).font(.footnote).foregroundStyle(Theme.gris).lineLimit(1).minimumScaleFactor(0.7)
+      Text(valeur)
+        .font(.title2.weight(.black))
+        .monospacedDigit()
+        .foregroundStyle(couleur)
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+      if let detail { Text(detail).font(.caption).foregroundStyle(Theme.gris).fixedSize(horizontal: false, vertical: true) }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .accessibilityElement(children: .combine)
+  }
+}
+
+extension Theme {
+  /// Rouge pour une perte, vert pour un gain.
+  static func solde(_ n: Int) -> Color { n < 0 ? rouge : n > 0 ? vert : noir }
+}
+
 /// Titre de section en petites capitales grises.
 struct SectionTitle: View {
   let text: String

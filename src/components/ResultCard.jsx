@@ -1,207 +1,103 @@
 import { useState } from 'react'
-import { titleCase, formatNumber } from '../utils/prenomUtils'
+import { formatNumber, nomAffiche } from '../utils/prenomUtils'
 import { getEasterEgg } from '../utils/easterEggs'
-import { survivalRate as computeSurvivalRate, ageMedianSub, survivalSub } from '../utils/rules'
+import { survivalRate } from '../utils/rules'
+import { ficheTextes } from '../utils/fiche'
 import content, { fill } from '../utils/content'
+import Carte, { Cle, Ligne } from './Carte'
 import StatusBadge from './StatusBadge'
-import ExtinctionChart from './ExtinctionChart'
-import PouvoirMeter from './PouvoirMeter'
-import PouvoirBreakdown from './PouvoirBreakdown'
+import CourbeVivants from './CourbeVivants'
+import Pouvoir from './Pouvoir'
 import EasterEgg from './EasterEgg'
 import Celebrites from './Celebrites'
 import ShareCard from './ShareCard'
-import {
-  IconUsers, IconTrendDown, IconClock, IconBaby,
-  IconCalendar, IconPercent, IconTrendUp, IconMale, IconFemale,
-  IconShare,
-} from './Icons'
+import { IconShare } from './Icons'
 
-const K = content.kpis
+const { resultat: R, fiche: F, kpis: K, graphique: G } = content
 
-function KpiCard({ icon, label, value, sub }) {
-  return (
-    <div className="flex items-start gap-2.5 px-4 py-3">
-      <div className="mt-0.5 text-gris shrink-0">{icon}</div>
-      <div className="min-w-0">
-        <p className="text-xs text-gris leading-tight">{label}</p>
-        <p className="text-sm font-bold text-noir leading-snug">{value}</p>
-        {sub && <p className="text-xs text-gris mt-0.5">{sub}</p>}
-      </div>
-    </div>
-  )
-}
-
-function buildKpis(data, survivalRate) {
-  const kpis = []
-
-  if (data.age_median != null) {
-    kpis.push({
-      icon: <IconCalendar className="w-4 h-4" />,
-      label: K.age_median.label,
-      value: `${data.age_median} ans`,
-      sub: ageMedianSub(data.age_median),
-    })
-  }
-
-  if (data.pic_annee) {
-    kpis.push({
-      icon: <IconTrendUp className="w-4 h-4" />,
-      label: K.pic.label,
-      value: `${data.pic_annee}`,
-      sub: `${formatNumber(data.pic_naissances)}/an`,
-    })
-  }
-
-  if (data.total_naissances > 0) {
-    kpis.push({
-      icon: <IconBaby className="w-4 h-4" />,
-      label: K.naissances.label,
-      value: formatNumber(data.total_naissances),
-    })
-  }
-
-  if (survivalRate != null) {
-    kpis.push({
-      icon: <IconPercent className="w-4 h-4" />,
-      label: K.survie.label,
-      value: `${survivalRate} %`,
-      sub: survivalSub(survivalRate),
-    })
-  }
-
-  if (data.deces_par_an > 0) {
-    kpis.push({
-      icon: <IconTrendDown className="w-4 h-4" />,
-      label: K.deces.label,
-      value: `~${formatNumber(data.deces_par_an)}/an`,
-    })
-  }
-
-  if (data.annee_extinction) {
-    kpis.push({
-      icon: <IconClock className="w-4 h-4" />,
-      label: K.extinction.label,
-      value: `~${data.annee_extinction}`,
-      sub: fill(K.extinction.sous_titre, { annee_moitie: data.annee_moitie }),
-    })
-  }
-
-  if (data.mixte && data.vivants_h > 0 && data.vivants_f > 0) {
-    kpis.push({
-      icon: <IconUsers className="w-4 h-4" />,
-      label: K.repartition.label,
-      value: `${formatNumber(data.vivants_h)} / ${formatNumber(data.vivants_f)}`,
-      sub: (
-        <span className="inline-flex items-center gap-2">
-          <span className="inline-flex items-center gap-0.5"><IconMale className="w-3 h-3" /> H</span>
-          <span className="inline-flex items-center gap-0.5"><IconFemale className="w-3 h-3" /> F</span>
-        </span>
-      ),
-    })
-  }
-
-  return kpis
-}
+const couleurSolde = (n) => (n < 0 ? 'text-rouge' : n > 0 ? 'text-vert' : 'text-noir')
 
 export default function ResultCard({ prenom, data }) {
-  const [showShare, setShowShare] = useState(false)
+  const [partage, setPartage] = useState(false)
   const egg = getEasterEgg(prenom, data)
-  const survivalRate = computeSurvivalRate(data)
-  const kpis = buildKpis(data, survivalRate)
-  const hasPouvoir = data.quotient_pouvoir != null || data.nb_elus_total > 0
-  const hasCelebs = data.celebrites?.length > 0
+  const t = ficheTextes(data)
+  const nom = nomAffiche(data.prenom)
+  const taux = survivalRate(data)
 
+  // Deux colonnes sur grand écran ; sur téléphone, `contents` et `order` remettent
+  // les cartes dans l'ordre de lecture : l'essentiel d'abord.
   return (
-    <div className="mt-6 space-y-px">
-      {/* Header card */}
-      <div className="bg-white rounded-t-3xl shadow-lg border border-gris-clair px-8 md:px-12 py-6 text-center relative">
-        <button
-          onClick={() => setShowShare(true)}
-          className="absolute top-4 right-4 p-2 rounded-full text-gris hover:text-noir hover:bg-gris-clair transition-all cursor-pointer"
-          title={content.resultat.partager}
-        >
-          <IconShare className="w-5 h-5" />
-        </button>
-        <div className="flex items-center justify-center gap-3">
-          <h2 className="text-4xl md:text-5xl font-black text-noir tracking-tight">
-            {titleCase(prenom)}
-          </h2>
-          <StatusBadge statut={data.statut} blink={egg?.blink} />
-        </div>
-        <p className="mt-2 text-lg text-gris">
-          {content.resultat.encore} <span className="text-2xl md:text-3xl font-black text-noir tabular-nums">{formatNumber(data.vivants)}</span> {content.resultat.en_france}
-        </p>
-      </div>
-
-      {/* Data card */}
-      <div className="bg-white rounded-b-3xl shadow-lg border border-t-0 border-gris-clair overflow-hidden">
-
-      {/* Two-column layout on desktop */}
-      <div className="lg:flex">
-        {/* LEFT column: KPIs + Chart */}
-        <div className="lg:flex-1 min-w-0">
-          {/* KPI grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-3">
-            {kpis.map((kpi, i) => (
-              <div
-                key={i}
-                className="border-b border-r border-gris-clair/40 lg:[&:nth-child(3n)]:border-r-0 [&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r"
-              >
-                <KpiCard {...kpi} />
-              </div>
-            ))}
+    <div className="mt-6 flex flex-col gap-3.5 lg:gap-[18px] lg:grid lg:grid-cols-[5fr_3fr] lg:items-start">
+      <div className="contents lg:flex lg:flex-col lg:gap-[18px] lg:min-w-0">
+        <section className="order-1 relative bg-white border border-bordure rounded-3xl px-5 pt-6 pb-5 flex flex-col gap-5">
+          <button
+            onClick={() => setPartage(true)}
+            className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center rounded-full text-gris hover:text-noir hover:bg-gris-clair transition-colors cursor-pointer"
+            aria-label={R.partager}
+            title={R.partager}
+          >
+            <IconShare className="w-5 h-5" />
+          </button>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <h2 className="text-[46px] lg:text-6xl leading-none font-black text-noir tracking-tighter px-10 break-words max-w-full">{nom}</h2>
+            <StatusBadge statut={data.statut} blink={egg?.blink} />
+            <p className="text-[17px] text-gris">
+              {R.encore}{' '}
+              <strong className="text-[32px] lg:text-[38px] font-black tracking-tight text-noir tabular-nums">{formatNumber(data.vivants)}</strong>{' '}
+              {R.en_france}
+            </p>
           </div>
+          <div className="flex gap-3.5 border-t border-bordure pt-4">
+            <Cle {...t.solde} couleur={couleurSolde(data.annee.solde)} />
+            <Cle {...t.dernier} />
+            {taux != null && (
+              <div className="hidden lg:flex flex-1">
+                <Cle label={K.survie.label} valeur={`${taux}\u00a0%`} detail={fill(K.survie.detail, { n: formatNumber(data.total_naissances) })} />
+              </div>
+            )}
+          </div>
+          {egg && <EasterEgg egg={egg} />}
+        </section>
 
-          {/* Easter egg */}
-          {egg && (
-            <div className="px-5 pt-3">
-              <EasterEgg egg={egg} />
-            </div>
-          )}
-
+        <Carte titre={data.en_hausse ? G.titre_en_hausse : G.titre} className="order-3">
+          <CourbeVivants data={data} />
           {data.annee_extinction && (
-            <p className="mx-5 mt-3 text-xs text-gris italic">
-              {content.resultat.note_extinction}
+            <p className="text-[13px] leading-relaxed text-gris">
+              {fill(G.note, { moitie: data.annee_moitie, dernier: data.annee_extinction })}
             </p>
           )}
+        </Carte>
 
-          {/* Chart */}
-          <div className="px-5 pb-5 pt-2">
-            <ExtinctionChart
-              courbe={data.courbe}
-              picAnnee={data.pic_annee}
-              anneeExtinction={data.annee_extinction}
-              mixte={data.mixte}
-            />
-          </div>
-        </div>
-
-        {/* RIGHT column: Pouvoir + Célébrités */}
-        {(hasPouvoir || hasCelebs) && (
-          <div className="lg:w-80 xl:w-96 2xl:w-[28rem] border-t lg:border-t-0 lg:border-l border-gris-clair/60 flex flex-col shrink-0">
-            {hasPouvoir && (
-              <div className="px-5 py-5 border-b border-gris-clair/60">
-                <PouvoirMeter
-                  qp={data.quotient_pouvoir}
-                  nbElus={data.nb_elus_total}
-                />
-                <PouvoirBreakdown qpParNiveau={data.qp_par_niveau} />
-              </div>
-            )}
-
-            {hasCelebs && (
-              <div className="flex-1">
-                <Celebrites celebrites={data.celebrites} ageMedian={data.age_median} />
-              </div>
-            )}
-          </div>
+        {data.celebrites?.length > 0 && (
+          <Carte titre={content.celebrites.titre} className="order-9">
+            <Celebrites celebrites={data.celebrites} ageMedian={data.age_median} />
+          </Carte>
         )}
       </div>
+
+      <div className="contents lg:flex lg:flex-col lg:gap-[18px] lg:min-w-0">
+        <Carte titre={t.annee.titre} className="order-4">
+          <div className="flex gap-3.5">
+            <Cle label={F.annee.rang_deces} {...t.annee.rang_deces} />
+            <Cle label={F.annee.rang_naissances} {...t.annee.rang_naissances} />
+          </div>
+          {t.annee.phrases.length > 0 && (
+            <div className="flex flex-col gap-1 text-sm leading-normal text-gris">
+              {t.annee.phrases.map((p) => <p key={p}>{p}</p>)}
+            </div>
+          )}
+        </Carte>
+
+        <Carte titre={F.reperes} className="order-5">
+          <dl>{t.reperes.map((r) => <Ligne key={r.label} {...r} />)}</dl>
+        </Carte>
+
+        {(data.quotient_pouvoir != null || data.nb_elus_total > 0) && (
+          <Carte titre={content.pouvoir.titre} className="order-8"><Pouvoir data={data} /></Carte>
+        )}
       </div>
 
-      {showShare && (
-        <ShareCard prenom={prenom} data={data} onClose={() => setShowShare(false)} />
-      )}
+      {partage && <ShareCard data={data} onClose={() => setPartage(false)} />}
     </div>
   )
 }

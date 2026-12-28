@@ -70,99 +70,74 @@
     "europeen": 1.88
   },
   "nb_elus_total": 1950,
-  "courbe": [
-    {
-      "decade": "1900s",
-      "naissances": 500005,
-      "naissances_h": 9625,
-      "naissances_f": 490380,
-      "vivants": 260940
-    },
-    {
-      "decade": "1910s",
-      "naissances": 335040,
-      "naissances_h": 5970,
-      "naissances_f": 329070,
-      "vivants": 619582
-    },
-    {
-      "decade": "1920s",
-      "naissances": 326380,
-      "naissances_h": 4040,
-      "naissances_f": 322340,
-      "vivants": 857010
-    },
-    {
-      "decade": "1930s",
-      "naissances": 250045,
-      "naissances_h": 2640,
-      "naissances_f": 247405,
-      "vivants": 1071361
-    },
-    {
-      "decade": "1940s",
-      "naissances": 266685,
-      "naissances_h": 1960,
-      "naissances_f": 264725,
-      "vivants": 1252714
-    },
-    {
-      "decade": "1950s",
-      "naissances": 217575,
-      "naissances_h": 1700,
-      "naissances_f": 215875,
-      "vivants": 1478638
-    },
-    {
-      "decade": "1960s",
-      "naissances": 107920,
-      "naissances_h": 630,
-      "naissances_f": 107290,
-      "vivants": 1579916
-    },
-    {
-      "decade": "1970s",
-      "naissances": 53980,
-      "naissances_h": 125,
-      "naissances_f": 53855,
-      "vivants": 1565594
-    },
-    {
-      "decade": "1980s",
-      "naissances": 74380,
-      "naissances_h": 35,
-      "naissances_f": 74345,
-      "vivants": 1494186
-    },
-    {
-      "decade": "1990s",
-      "naissances": 69700,
-      "naissances_h": 15,
-      "naissances_f": 69685,
-      "vivants": 1359578
-    },
-    {
-      "decade": "2000s",
-      "naissances": 39815,
-      "naissances_h": 15,
-      "naissances_f": 39800,
-      "vivants": 1187514
-    },
-    {
-      "decade": "2010s",
-      "naissances": 11970,
-      "naissances_h": 0,
-      "naissances_f": 11970,
-      "vivants": 1001264
-    },
-    {
-      "decade": "2020s",
-      "naissances": 3480,
-      "naissances_h": 0,
-      "naissances_f": 3480,
-      "vivants": 801374
-    }
-  ],
+  "annee": {
+    "annee": 2025,
+    "naissances": 510,
+    "deces": 20355,
+    "solde": -19845,
+    "rang_naissances": 229,
+    "rang_deces": 2
+  },
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      44961,
+      260940,
+      456758,
+      619582,
+      718036,
+      857010,
+      969987,
+      1071361,
+      1161443,
+      1252714,
+      1382459,
+      1478638,
+      1545009,
+      1579916,
+      1584861,
+      1565594,
+      1536715,
+      1494186,
+      1433727,
+      1359578,
+      1276396,
+      1187514,
+      1097096,
+      1001264,
+      900835,
+      801374
+    ],
+    "sans_naissances": [
+      701362,
+      601013,
+      501667,
+      409338,
+      332667,
+      274038,
+      230168,
+      195762,
+      165154,
+      134555,
+      103832
+    ],
+    "stable": [
+      703902,
+      606091,
+      509282,
+      419489,
+      345352,
+      289252,
+      247909,
+      216024,
+      187929,
+      159830,
+      131586
+    ]
+  },
   "celebrites": [
     {
       "nom_complet": "Marie Laforêt",

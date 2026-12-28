@@ -116,45 +116,104 @@
     "encore": "Encore",
     "en_france": "en France",
     "partager": "Partager",
-    "orthographes_proches": "Orthographes proches",
-    "note_extinction": "* Si le prénom n'était plus donné, avec la mortalité par âge d'aujourd'hui."
+    "orthographes_proches": "Orthographes proches"
   },
 
   "kpis": {
     "age_median": {
       "label": "Âge médian",
+      "ans": "{n} ans",
       "jeune_lt": 25,
       "jeune": "Prénom jeune",
       "vieillissant_gt": 60,
       "vieillissant": "Prénom vieillissant"
     },
-    "pic": { "label": "Pic de naissances" },
+    "pic": { "label": "Pic de naissances", "detail": "{n} cette année-là" },
     "naissances": { "label": "Naissances depuis 1900" },
     "survie": {
-      "label": "Taux de survie",
+      "label": "Encore en vie",
+      "detail": "sur {n} nés depuis 1900",
       "haut_gt": 90,
       "haut": "Quasi tous en vie",
       "bas_lt": 30,
       "bas": "Génération en déclin"
     },
-    "deces": { "label": "Rythme de décès" },
-    "extinction": { "label": "Extinction estimée", "sous_titre": "La moitié vers {annee_moitie}" },
-    "repartition": { "label": "Répartition H/F" }
+    "repartition": { "label": "Hommes / femmes" }
+  },
+
+  "fiche": {
+    "solde": {
+      "label": "Solde {annee}",
+      "detail": "{naissances}, {deces}",
+      "detail_non_publie": "Environ : moins de 3 naissances, {deces}"
+    },
+    "naissances": { "zero": "0 naissance", "un": "1 naissance", "plusieurs": "{n} naissances" },
+    "deces": { "zero": "0 décès", "un": "1 décès", "plusieurs": "{n} décès" },
+    "dernier": {
+      "label_m": "Dernier {prenom}",
+      "label_f": "Dernière {prenom}",
+      "valeur": "~{annee}",
+      "moitie": "La moitié vers {annee}",
+      "aucun": "Déjà parti",
+      "aucun_f": "Déjà partie",
+      "aucun_detail": "Plus aucun en vie, selon notre estimation",
+      "aucun_detail_f": "Plus aucune en vie, selon notre estimation",
+      "en_hausse_label": "Extinction",
+      "en_hausse": "Pas de sitôt",
+      "en_hausse_detail": "Sans nouvelles naissances : ~{annee}",
+      "en_hausse_rang": "{rang} prénom donné en {annee}. "
+    },
+    "rang_affiche_max": 100,
+    "annee": {
+      "titre": "{prenom} en {annee}",
+      "rang_deces": "Rang des décès",
+      "rang_naissances": "Rang des naissances",
+      "non_classe": "Non classé",
+      "non_publie": "Moins de 3 naissances",
+      "perte": "En {annee}, la France a perdu {n} {prenom}.",
+      "gain": "En {annee}, la France a gagné {n} {prenom}.",
+      "rythme_m": "Un {prenom} disparaît {rythme}.",
+      "rythme_f": "Une {prenom} disparaît {rythme}.",
+      "tension": "Pour une naissance, environ {n} décès.",
+      "tension_naissances_min": 20,
+      "baisse": "Ils reculent depuis {annee}.",
+      "baisse_f": "Elles reculent depuis {annee}.",
+      "hausse": "Ils progressent de nouveau depuis {annee}.",
+      "hausse_f": "Elles progressent de nouveau depuis {annee}."
+    },
+    "rythme": {
+      "minutes": "toutes les {n} minutes",
+      "heures": "toutes les {h} h {m}",
+      "jours": "tous les {n} jours",
+      "mois": "tous les {n} mois"
+    },
+    "reperes": "Repères"
   },
 
   "graphique": {
-    "titre": "Naissances par décennie vs population vivante",
-    "naissances": "Naissances",
-    "naissances_h": "Naissances (H)",
-    "naissances_f": "Naissances (F)",
-    "vivants": "Population vivante",
-    "pic": "Pic",
-    "extinction_estimee": "Extinction estimée"
+    "titre": "De 1900 à la disparition",
+    "titre_en_hausse": "Depuis 1900",
+    "aujourdhui": "Aujourd'hui",
+    "moitie": "{annee} : moitié",
+    "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers {moitie}, le dernier vers {dernier}.",
+    "resume": "{prenom} vivants : {max} au plus haut vers {annee_max}, {vivants} aujourd'hui.",
+    "point": "{n} vivants",
+    "point_projete": "{n} vivants, sans nouvelles naissances"
+  },
+
+  "palmares": {
+    "titre": "Le palmarès {annee}",
+    "note": "Naissances moins décès, personnes nées en France.",
+    "pertes": "Ils disparaissent",
+    "hausses": "Ils arrivent"
   },
 
   "pouvoir": {
     "titre": "Quotient de Pouvoir",
-    "description": "Ratio entre la part d'élus portant ce prénom et sa part dans la population. 1x = représentation parfaite.",
+    "plus": "fois plus d'élus que la moyenne",
+    "moins": "fois la part d'élus attendue",
+    "elus": { "zero": "Aucun élu recensé", "un": "1 élu recensé", "plusieurs": "{n} élus recensés" },
+    "detail": "Détail par mandat",
     "barre_max": 5,
     "largeur_min": 0.04,
     "aucun": { "label": "La démocratie vous boude.", "couleur": "gris-clair" },
@@ -201,6 +260,10 @@
         "texte": "Décès par an : moyenne 2020–2025 du fichier des personnes décédées (INSEE), pour les personnes nées en France. Extinction : on fait vieillir les porteurs actuels avec la mortalité d'aujourd'hui, sans nouvelles naissances, jusqu'à ce qu'il en reste moins d'un."
       },
       {
+        "titre": "Solde annuel",
+        "texte": "Naissances moins décès de la dernière année complète, pour les personnes nées en France. Les rangs comparent tous les prénoms du fichier. « Pas de sitôt » : au moins deux naissances pour un décès."
+      },
+      {
         "titre": "Quotient de Pouvoir",
         "texte": "Rapport entre la part d'un prénom parmi les ~500 000 élus du Répertoire National des Élus (Ministère de l'Intérieur, 12/2025) et sa part parmi les vivants estimés. Un QP de 2 signifie que ce prénom est deux fois plus représenté parmi les élus que dans la population."
       },
@@ -208,6 +271,7 @@
         "titre": "Biais connus",
         "liste": [
           "Prénoms rares regroupés par l'INSEE (moins de 3 naissances par an)",
+          "Naissances arrondies par l'INSEE au multiple de 5",
           "Naissances incomplètes avant 1946 : les plus de 80 ans sont sans doute un peu plus nombreux",
           "Départs à l'étranger non pris en compte"
         ]
@@ -218,9 +282,7 @@
   },
 
   "partage": {
-    "surtitre": "COMBIEN IL EN RESTE ?",
-    "en_vie": "en vie en France",
-    "pied": "Combien il en reste ? · Estimation statistique",
+    "pied": "combien.matge.com",
     "texte": "Encore {vivants} {prenom} en France !"
   },
 

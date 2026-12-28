@@ -69,99 +69,77 @@
     "national": 0.93
   },
   "nb_elus_total": 406,
-  "courbe": [
-    {
-      "decade": "1900s",
-      "naissances": 16590,
-      "naissances_h": 16565,
-      "naissances_f": 25,
-      "vivants": 7745
-    },
-    {
-      "decade": "1910s",
-      "naissances": 15085,
-      "naissances_h": 15070,
-      "naissances_f": 15,
-      "vivants": 21977
-    },
-    {
-      "decade": "1920s",
-      "naissances": 18755,
-      "naissances_h": 18755,
-      "naissances_f": 0,
-      "vivants": 35492
-    },
-    {
-      "decade": "1930s",
-      "naissances": 13475,
-      "naissances_h": 13470,
-      "naissances_f": 5,
-      "vivants": 47883
-    },
-    {
-      "decade": "1940s",
-      "naissances": 9245,
-      "naissances_h": 9240,
-      "naissances_f": 5,
-      "vivants": 54753
-    },
-    {
-      "decade": "1950s",
-      "naissances": 6485,
-      "naissances_h": 6485,
-      "naissances_f": 0,
-      "vivants": 60837
-    },
-    {
-      "decade": "1960s",
-      "naissances": 3725,
-      "naissances_h": 3720,
-      "naissances_f": 5,
-      "vivants": 62233
-    },
-    {
-      "decade": "1970s",
-      "naissances": 4140,
-      "naissances_h": 4140,
-      "naissances_f": 0,
-      "vivants": 60094
-    },
-    {
-      "decade": "1980s",
-      "naissances": 6420,
-      "naissances_h": 6420,
-      "naissances_f": 0,
-      "vivants": 57788
-    },
-    {
-      "decade": "1990s",
-      "naissances": 9825,
-      "naissances_h": 9780,
-      "naissances_f": 45,
-      "vivants": 56021
-    },
-    {
-      "decade": "2000s",
-      "naissances": 27925,
-      "naissances_h": 27850,
-      "naissances_f": 75,
-      "vivants": 62859
-    },
-    {
-      "decade": "2010s",
-      "naissances": 52465,
-      "naissances_h": 52460,
-      "naissances_f": 5,
-      "vivants": 100370
-    },
-    {
-      "decade": "2020s",
-      "naissances": 28150,
-      "naissances_h": 28145,
-      "naissances_f": 5,
-      "vivants": 141896
-    }
-  ],
+  "annee": {
+    "annee": 2025,
+    "naissances": 4650,
+    "deces": 719,
+    "solde": 3931,
+    "rang_naissances": 1,
+    "rang_deces": 160
+  },
+  "en_hausse": true,
+  "bascule": {
+    "annee": 2000,
+    "sens": "hausse"
+  },
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      1154,
+      7745,
+      15091,
+      21977,
+      27381,
+      35492,
+      42150,
+      47883,
+      51956,
+      54753,
+      58556,
+      60837,
+      62056,
+      62233,
+      61518,
+      60094,
+      59102,
+      57788,
+      56600,
+      56021,
+      57321,
+      62859,
+      78723,
+      100370,
+      122235,
+      141896
+    ],
+    "sans_naissances": [
+      138268,
+      134839,
+      131587,
+      128516,
+      125591,
+      122590,
+      119205,
+      115100,
+      109949,
+      103483,
+      95482
+    ],
+    "stable": [
+      161407,
+      181100,
+      200959,
+      220977,
+      241083,
+      261040,
+      280525,
+      299175,
+      316616,
+      332503,
+      346491
+    ]
+  },
   "celebrites": [
     {
       "nom_complet": "Gabriel García Márquez",

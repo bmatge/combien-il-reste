@@ -66,98 +66,73 @@
     "intercommunal": 0.61
   },
   "nb_elus_total": 7,
-  "courbe": [
-    {
-      "decade": "1900s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1910s",
-      "naissances": 50,
-      "naissances_h": 50,
-      "naissances_f": 0,
-      "vivants": 17
-    },
-    {
-      "decade": "1920s",
-      "naissances": 180,
-      "naissances_h": 180,
-      "naissances_f": 0,
-      "vivants": 129
-    },
-    {
-      "decade": "1930s",
-      "naissances": 140,
-      "naissances_h": 140,
-      "naissances_f": 0,
-      "vivants": 284
-    },
-    {
-      "decade": "1940s",
-      "naissances": 85,
-      "naissances_h": 85,
-      "naissances_f": 0,
-      "vivants": 358
-    },
-    {
-      "decade": "1950s",
-      "naissances": 150,
-      "naissances_h": 150,
-      "naissances_f": 0,
-      "vivants": 440
-    },
-    {
-      "decade": "1960s",
-      "naissances": 785,
-      "naissances_h": 785,
-      "naissances_f": 0,
-      "vivants": 925
-    },
-    {
-      "decade": "1970s",
-      "naissances": 395,
-      "naissances_h": 395,
-      "naissances_f": 0,
-      "vivants": 1582
-    },
-    {
-      "decade": "1980s",
-      "naissances": 95,
-      "naissances_h": 95,
-      "naissances_f": 0,
-      "vivants": 1673
-    },
-    {
-      "decade": "1990s",
-      "naissances": 45,
-      "naissances_h": 45,
-      "naissances_f": 0,
-      "vivants": 1646
-    },
-    {
-      "decade": "2000s",
-      "naissances": 65,
-      "naissances_h": 65,
-      "naissances_f": 0,
-      "vivants": 1616
-    },
-    {
-      "decade": "2010s",
-      "naissances": 85,
-      "naissances_h": 85,
-      "naissances_f": 0,
-      "vivants": 1583
-    },
-    {
-      "decade": "2020s",
-      "naissances": 45,
-      "naissances_h": 45,
-      "naissances_f": 0,
-      "vivants": 1529
-    }
-  ],
+  "annee": {
+    "annee": 2025,
+    "naissances": 10,
+    "deces": 12,
+    "solde": -2,
+    "rang_naissances": 4251,
+    "rang_deces": 1083
+  },
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      0,
+      0,
+      0,
+      17,
+      55,
+      129,
+      220,
+      284,
+      326,
+      358,
+      396,
+      440,
+      557,
+      925,
+      1350,
+      1582,
+      1643,
+      1673,
+      1673,
+      1646,
+      1638,
+      1616,
+      1602,
+      1583,
+      1566,
+      1529
+    ],
+    "sans_naissances": [
+      1449,
+      1352,
+      1235,
+      1090,
+      912,
+      707,
+      508,
+      359,
+      271,
+      222,
+      189
+    ],
+    "stable": [
+      1499,
+      1452,
+      1384,
+      1289,
+      1160,
+      1004,
+      855,
+      755,
+      716,
+      715,
+      728
+    ]
+  },
   "celebrites": []
 }

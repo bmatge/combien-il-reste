@@ -14,13 +14,13 @@ Résultat : vous tapez **YVETTE**, vous apprenez qu'il en reste 72 000, qu'elles
 
 ## Stack technique
 
-- **Web** : React + Vite + Tailwind CSS + Recharts, API serverless (Vercel) ou conteneur Node
+- **Web** : React + Vite + Tailwind CSS, API serverless (Vercel) ou conteneur Node
 - **iOS** : app native SwiftUI (iOS 17+), statistiques embarquées, annonces par CloudKit — voir [App iOS](#app-ios)
 - **Données** : 4 sources INSEE/Intérieur pré-traitées, puis **statistiques pré-calculées** dans une base SQLite compacte lue par le web **et** par iOS
 
 ## Architecture
 
-Les statistiques de chaque prénom sont calculées **une seule fois, au build**, par `shared/stats/compute.js`, et stockées dans `data/stats.db` (≈ 19 Mo). L'API web et l'app iOS lisent cette même base : il n'y a aucun calcul statistique ailleurs, ni en Swift.
+Les statistiques de chaque prénom sont calculées **une seule fois, au build**, par `shared/stats/compute.js`, et stockées dans `data/stats.db` (≈ 20 Mo). L'API web et l'app iOS lisent cette même base : il n'y a aucun calcul statistique ailleurs, ni en Swift.
 
 ```
 sources INSEE ──build_db.py──▶ data/prenoms.db ──build_app_db.js──▶ data/stats.db ──▶ API web (api/prenom.js)
@@ -174,6 +174,7 @@ python scripts/build_veille.py veille --nb 12   # douze derniers mois complets �
 | Endpoint | Description |
 |----------|-------------|
 | `GET /api/prenom?q=BERNARD` | Stats complètes pour un prénom |
+| `GET /api/palmares` | Plus fortes hausses et pertes de la dernière année |
 | `GET /api/prenom?search=BER` | Autocomplete (8 résultats max) |
 
 L'API ne calcule rien : elle lit `data/stats.db`.
@@ -181,20 +182,23 @@ L'API ne calcule rien : elle lit `data/stats.db`.
 Réponse `?q=` :
 ```json
 {
-  "prenom": "BERNARD",
+  "prenom": "GERARD",
   "vivants": 194150,
-  "total_naissances": 379670,
+  "total_naissances": 379640,
   "deces_par_an": 6441,
   "annee_extinction": 2121,
   "annee_moitie": 2038,
   "statut": "🟢 Commun",
-  "age_median": 72,
-  "age_moyen_deces": 81,
-  "quotient_pouvoir": 2.49,
-  "nb_elus_total": 5821,
-  "qp_par_niveau": { "municipal": 2.3, "national": 3.1, ... },
-  "courbe": [ { "decade": "1900s", "naissances": 1200, "vivants": 1200 }, ... ],
-  "celebrites": [ { "nom_complet": "Bernard Blier", "categorie": "Acteurs", ... } ],
+  "age_median": 75,
+  "age_moyen_deces": 67,
+  "quotient_pouvoir": 2.55,
+  "nb_elus_total": 4800,
+  "qp_par_niveau": { "municipal": 2.43, "national": 1.02, ... },
+  "annee": { "annee": 2025, "naissances": 5, "deces": 6629, "solde": -6624, "rang_naissances": 6002, "rang_deces": 12 },
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": { "debut": 1900, "pas": 5, "passe": [119, 941, ...], "sans_naissances": [...], "stable": [...] },
+  "celebrites": [ { "nom_complet": "Gérard Collomb", "categorie": "Homme politique", ... } ],
   ...
 }
 ```

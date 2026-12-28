@@ -5,8 +5,9 @@ import ResultCard from './components/ResultCard'
 import Methode from './components/Methode'
 import Header from './components/Header'
 import Quiz from './pages/Quiz'
+import Palmares from './components/Palmares'
 import AppStoreLink from './components/AppStoreLink'
-import { normalize, titleCase } from './utils/prenomUtils'
+import { normalize, nomAffiche } from './utils/prenomUtils'
 import content, { fill } from './utils/content'
 
 const A = content.app
@@ -65,7 +66,7 @@ function Home() {
 
   // Titre de l'onglet pendant la navigation ; au chargement, il vient du serveur
   useEffect(() => {
-    if (prenomData) document.title = fill(content.site.prenom.titre, { prenom: titleCase(prenomData.prenom) })
+    if (prenomData) document.title = fill(content.site.prenom.titre, { prenom: nomAffiche(prenomData.prenom) })
     else if (!urlPrenom) document.title = content.site.accueil.titre
   }, [prenomData, urlPrenom])
 
@@ -96,6 +97,7 @@ function Home() {
 
       <main className="max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto px-4 pb-16">
         <SearchBar
+          key={urlPrenom}
           onSelect={handleSelect}
           searchFn={searchFn}
           initialValue={urlPrenom}
@@ -132,6 +134,8 @@ function Home() {
             </p>
           </div>
         )}
+
+        {!selectedPrenom && !loading && <Palmares />}
 
         {!loading && !notFound && <AppStoreLink />}
       </main>

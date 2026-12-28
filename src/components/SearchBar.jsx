@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { titleCase } from '../utils/prenomUtils'
+import { nomAffiche, normalize } from '../utils/prenomUtils'
 import { IconSearch } from './Icons'
 import content from '../utils/content'
 
 export default function SearchBar({ onSelect, searchFn, initialValue }) {
-  const [query, setQuery] = useState(initialValue ? titleCase(initialValue) : '')
+  const [query, setQuery] = useState(initialValue ? nomAffiche(normalize(initialValue)) : '')
   const [suggestions, setSuggestions] = useState([])
   const [showSuggestions, setShowSuggestions] = useState(false)
   const [highlightIndex, setHighlightIndex] = useState(-1)
@@ -43,7 +43,7 @@ export default function SearchBar({ onSelect, searchFn, initialValue }) {
   }
 
   function handleSelect(prenom) {
-    setQuery(titleCase(prenom))
+    setQuery(nomAffiche(prenom))
     setShowSuggestions(false)
     onSelect(prenom)
   }
@@ -104,7 +104,7 @@ export default function SearchBar({ onSelect, searchFn, initialValue }) {
                 i === highlightIndex ? 'bg-bleu-clair text-noir' : 'hover:bg-gris-clair'
               }`}
             >
-              {titleCase(s)}
+              {nomAffiche(s)}
             </li>
           ))}
         </ul>

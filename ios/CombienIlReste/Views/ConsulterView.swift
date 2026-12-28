@@ -43,7 +43,7 @@ struct ConsulterView: View {
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 24)
-        .frame(maxWidth: 760)
+        .frame(maxWidth: model.stats == nil ? 760 : 1100)
         .frame(maxWidth: .infinity)
       }
       .background(Theme.creme)

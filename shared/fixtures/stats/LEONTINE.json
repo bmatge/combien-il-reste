@@ -1,0 +1,138 @@
+{
+  "prenom": "LEONTINE",
+  "vivants": 2628,
+  "vivants_h": 0,
+  "vivants_f": 2628,
+  "total_naissances": 24380,
+  "deces_par_an": 131,
+  "annee_extinction": 2130,
+  "annee_moitie": 2092,
+  "statut": "🟡 Rare",
+  "sexe_majoritaire": "F",
+  "mixte": false,
+  "pic_annee": 1904,
+  "pic_naissances": 1155,
+  "age_median": 17,
+  "age_moyen_deces": 84,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 11
+    },
+    {
+      "tranche": "10-19",
+      "total": 1
+    },
+    {
+      "tranche": "20-29",
+      "total": 5
+    },
+    {
+      "tranche": "30-39",
+      "total": 7
+    },
+    {
+      "tranche": "40-49",
+      "total": 63
+    },
+    {
+      "tranche": "50-59",
+      "total": 329
+    },
+    {
+      "tranche": "60-69",
+      "total": 1399
+    },
+    {
+      "tranche": "70-79",
+      "total": 6010
+    },
+    {
+      "tranche": "80-89",
+      "total": 12651
+    },
+    {
+      "tranche": "90-99",
+      "total": 7720
+    },
+    {
+      "tranche": "100+",
+      "total": 730
+    }
+  ],
+  "quotient_pouvoir": 0.2,
+  "qp_par_niveau": {
+    "municipal": 0.18,
+    "intercommunal": 0.36
+  },
+  "nb_elus_total": 5,
+  "annee": {
+    "annee": 2025,
+    "naissances": 90,
+    "deces": 88,
+    "solde": 2,
+    "rang_naissances": 987,
+    "rang_deces": 419
+  },
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      1008,
+      5709,
+      9877,
+      12823,
+      14389,
+      16129,
+      16876,
+      17205,
+      17214,
+      17080,
+      16951,
+      16739,
+      16457,
+      16059,
+      15487,
+      14684,
+      13594,
+      12106,
+      10300,
+      8338,
+      6447,
+      4904,
+      3841,
+      3141,
+      2774,
+      2628
+    ],
+    "sans_naissances": [
+      2285,
+      2079,
+      1954,
+      1874,
+      1819,
+      1779,
+      1744,
+      1711,
+      1676,
+      1632,
+      1573
+    ],
+    "stable": [
+      2733,
+      2975,
+      3298,
+      3665,
+      4058,
+      4464,
+      4875,
+      5287,
+      5695,
+      6093,
+      6471
+    ]
+  },
+  "celebrites": []
+}

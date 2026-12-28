@@ -7,6 +7,7 @@ struct HomeView: View {
   @Environment(AppModel.self) private var app
   let onSelect: (String) -> Void
   @State private var essais: [String] = []
+  @State private var palmares: Palmares?
 
   var body: some View {
     let texts = app.content.app
@@ -67,10 +68,48 @@ struct HomeView: View {
         .buttonStyle(.bordered)
         .tint(Theme.noir)
       }
+
+      if let palmares { classement(palmares) }
     }
+    .task { palmares = await app.store?.palmares() }
     .onAppear {
       if essais.isEmpty { essais = Array(app.content.samplePrenoms.shuffled().prefix(6)) }
     }
+  }
+
+  /// Plus fortes pertes et plus fortes hausses de l'année.
+  private func classement(_ p: Palmares) -> some View {
+    let t = app.content.palmares
+    return Carte(titre: Format.fill(t.titre, ["annee": "\(p.annee)"])) {
+      HStack(alignment: .top, spacing: 20) {
+        colonne(t.pertes, p.pertes)
+        colonne(t.hausses, p.hausses)
+      }
+      Text(t.note).font(.caption).foregroundStyle(Theme.gris)
+    }
+  }
+
+  private func colonne(_ titre: String, _ lignes: [Palmares.Ligne]) -> some View {
+    VStack(alignment: .leading, spacing: 0) {
+      Text(titre).font(.footnote.weight(.semibold)).foregroundStyle(Theme.gris).padding(.bottom, 6)
+      ForEach(lignes.prefix(5)) { l in
+        Divider()
+        Button { onSelect(l.prenom) } label: {
+          HStack(spacing: 4) {
+            Text(Format.prenom(l.prenom)).fontWeight(.bold).foregroundStyle(Theme.noir)
+            Spacer(minLength: 2)
+            Text(Format.solde(l.solde)).fontWeight(.heavy).monospacedDigit().foregroundStyle(Theme.solde(l.solde))
+          }
+          .font(.subheadline)
+          .lineLimit(1)
+          .minimumScaleFactor(0.7)
+          .frame(minHeight: 44)
+          .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+      }
+    }
+    .frame(maxWidth: .infinity)
   }
 
   private func chips(title: String, prenoms: [String]) -> some View {

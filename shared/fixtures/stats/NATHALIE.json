@@ -1,0 +1,145 @@
+{
+  "prenom": "NATHALIE",
+  "vivants": 356539,
+  "vivants_h": 21,
+  "vivants_f": 356518,
+  "total_naissances": 382985,
+  "deces_par_an": 892,
+  "annee_extinction": 2127,
+  "annee_moitie": 2059,
+  "statut": "🟢 Commun",
+  "sexe_majoritaire": "F",
+  "mixte": false,
+  "pic_annee": 1966,
+  "pic_naissances": 31415,
+  "age_median": 57,
+  "age_moyen_deces": 45,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 2677
+    },
+    {
+      "tranche": "10-19",
+      "total": 989
+    },
+    {
+      "tranche": "20-29",
+      "total": 1644
+    },
+    {
+      "tranche": "30-39",
+      "total": 2093
+    },
+    {
+      "tranche": "40-49",
+      "total": 4304
+    },
+    {
+      "tranche": "50-59",
+      "total": 5627
+    },
+    {
+      "tranche": "60-69",
+      "total": 1120
+    },
+    {
+      "tranche": "70-79",
+      "total": 799
+    },
+    {
+      "tranche": "80-89",
+      "total": 1531
+    },
+    {
+      "tranche": "90-99",
+      "total": 990
+    },
+    {
+      "tranche": "100+",
+      "total": 79
+    }
+  ],
+  "quotient_pouvoir": 1.58,
+  "qp_par_niveau": {
+    "municipal": 1.61,
+    "intercommunal": 1.35,
+    "departemental": 1.82,
+    "regional": 2.16,
+    "national": 1.11,
+    "europeen": 2.12
+  },
+  "nb_elus_total": 5464,
+  "annee": {
+    "annee": 2025,
+    "naissances": 10,
+    "deces": 1003,
+    "solde": -993,
+    "rang_naissances": 4251,
+    "rang_deces": 132
+  },
+  "en_hausse": false,
+  "bascule": {
+    "annee": 1997,
+    "sens": "baisse"
+  },
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      122,
+      674,
+      1175,
+      1552,
+      1748,
+      2060,
+      2341,
+      2593,
+      2759,
+      2877,
+      3384,
+      4696,
+      11544,
+      87134,
+      227876,
+      309715,
+      343737,
+      361576,
+      367557,
+      368828,
+      368615,
+      367789,
+      366379,
+      364280,
+      361102,
+      356539
+    ],
+    "sans_naissances": [
+      349772,
+      339946,
+      325803,
+      304770,
+      271726,
+      220972,
+      154275,
+      88855,
+      43726,
+      19862,
+      8652
+    ],
+    "stable": [
+      349822,
+      340045,
+      325953,
+      304969,
+      271974,
+      221270,
+      154623,
+      89253,
+      44173,
+      20357,
+      9196
+    ]
+  },
+  "celebrites": []
+}

@@ -69,99 +69,74 @@
     "national": 0.51
   },
   "nb_elus_total": 2849,
-  "courbe": [
-    {
-      "decade": "1900s",
-      "naissances": 174655,
-      "naissances_h": 174585,
-      "naissances_f": 70,
-      "vivants": 80432
-    },
-    {
-      "decade": "1910s",
-      "naissances": 175335,
-      "naissances_h": 175290,
-      "naissances_f": 45,
-      "vivants": 240105
-    },
-    {
-      "decade": "1920s",
-      "naissances": 303870,
-      "naissances_h": 303805,
-      "naissances_f": 65,
-      "vivants": 431307
-    },
-    {
-      "decade": "1930s",
-      "naissances": 339780,
-      "naissances_h": 339715,
-      "naissances_f": 65,
-      "vivants": 705561
-    },
-    {
-      "decade": "1940s",
-      "naissances": 420165,
-      "naissances_h": 420070,
-      "naissances_f": 95,
-      "vivants": 1011196
-    },
-    {
-      "decade": "1950s",
-      "naissances": 276160,
-      "naissances_h": 276015,
-      "naissances_f": 145,
-      "vivants": 1341822
-    },
-    {
-      "decade": "1960s",
-      "naissances": 121350,
-      "naissances_h": 121325,
-      "naissances_f": 25,
-      "vivants": 1467395
-    },
-    {
-      "decade": "1970s",
-      "naissances": 37375,
-      "naissances_h": 37365,
-      "naissances_f": 10,
-      "vivants": 1452414
-    },
-    {
-      "decade": "1980s",
-      "naissances": 28305,
-      "naissances_h": 28300,
-      "naissances_f": 5,
-      "vivants": 1368062
-    },
-    {
-      "decade": "1990s",
-      "naissances": 13190,
-      "naissances_h": 13190,
-      "naissances_f": 0,
-      "vivants": 1234415
-    },
-    {
-      "decade": "2000s",
-      "naissances": 9090,
-      "naissances_h": 9085,
-      "naissances_f": 5,
-      "vivants": 1064581
-    },
-    {
-      "decade": "2010s",
-      "naissances": 7990,
-      "naissances_h": 7990,
-      "naissances_f": 0,
-      "vivants": 872909
-    },
-    {
-      "decade": "2020s",
-      "naissances": 3540,
-      "naissances_h": 3540,
-      "naissances_f": 0,
-      "vivants": 650567
-    }
-  ],
+  "annee": {
+    "annee": 2025,
+    "naissances": 580,
+    "deces": 24030,
+    "solde": -23450,
+    "rang_naissances": 199,
+    "rang_deces": 1
+  },
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      12466,
+      80432,
+      159811,
+      240105,
+      307304,
+      431307,
+      565072,
+      705561,
+      852247,
+      1011196,
+      1212366,
+      1341822,
+      1424921,
+      1467395,
+      1475552,
+      1452414,
+      1415776,
+      1368062,
+      1307129,
+      1234415,
+      1152551,
+      1064581,
+      971832,
+      872909,
+      764243,
+      650567
+    ],
+    "sans_naissances": [
+      531503,
+      411905,
+      301841,
+      212206,
+      147291,
+      103136,
+      74139,
+      55291,
+      42175,
+      32032,
+      24101
+    ],
+    "stable": [
+      534389,
+      417675,
+      310494,
+      223739,
+      161697,
+      120405,
+      94260,
+      78251,
+      67952,
+      60597,
+      55410
+    ]
+  },
   "celebrites": [
     {
       "nom_complet": "Jean Pormanove",

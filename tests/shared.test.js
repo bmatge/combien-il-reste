@@ -11,8 +11,10 @@ import Database from 'better-sqlite3'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createCalculator, createStore, createSurvie, normalize } from '../shared/stats/index.js'
+import { createCalculator, createStore, createSurvie, normalize, rangs, trouverBascule } from '../shared/stats/index.js'
 import { formatNumber, titleCase } from '../src/utils/prenomUtils.js'
+import { ficheTextes, formatRang, formatSolde, rythme } from '../src/utils/fiche.js'
+import { arrondi, points, sommet, vivantsEn } from '../src/utils/trajectoire.js'
 import { getEasterEgg } from '../src/utils/easterEggs.js'
 import {
   statusConfig, qpConfig, qpBarColor, longevityLabel,
@@ -86,6 +88,62 @@ test('dates d\'extinction', { skip: skipDb('stats.db') }, () => {
     if (s.annee_extinction === null) continue
     assert.ok(s.annee_moitie >= 2026 && s.annee_moitie <= s.annee_extinction && s.annee_extinction <= 2146, s.prenom)
   }
+})
+
+test('rangs : les ex æquo partagent leur rang', () => {
+  assert.deepEqual([...rangs(new Map([['A', 5], ['B', 9], ['C', 5], ['D', 1]]))], [['B', 1], ['A', 2], ['C', 2], ['D', 4]])
+})
+
+test('bascule', () => {
+  const soldes = (valeurs) => valeurs.map((v, i) => [2000 + i, v])
+  const b = (...v) => trouverBascule(soldes(v))
+  assert.deepEqual(b(50, 50, 50, 50, 50, -10, -30, -40), { annee: 2005, sens: 'baisse' })
+  assert.deepEqual(b(-50, -50, -50, -50, -50, 10, 30, 40), { annee: 2005, sens: 'hausse' })
+  assert.equal(b(50, 50, 50, 50, 50, -10, -30), null, 'trop récent')
+  assert.equal(b(50, 50, 50, 50, 50, -10, -30, -5), null, 'solde trop faible')
+  assert.equal(b(-90, -90, -90, -90, 5, -30, -30, -30), null, 'une seule bonne année ne fait pas une période')
+  assert.equal(b(-90, -90, -90), null, 'toujours en baisse')
+  // Repères connus
+  assert.deepEqual(statsOf('KEVIN').bascule, { annee: 2022, sens: 'baisse' })
+  assert.deepEqual(statsOf('NATHALIE').bascule, { annee: 1997, sens: 'baisse' })
+})
+
+test('solde et trajectoire cohérents', () => {
+  for (const f of statsFiles) {
+    const s = json(`stats/${f}`)
+    assert.equal(s.annee.solde, (s.annee.naissances ?? 0) - s.annee.deces, s.prenom)
+    const t = s.trajectoire
+    assert.equal(t.passe.at(-1), s.vivants, `${s.prenom} : la courbe finit aux vivants affichés`)
+    assert.ok(t.stable.every((v, i) => v >= t.sans_naissances[i]), s.prenom)
+    if (s.annee_moitie && s.annee_moitie < 2080) {
+      const v = vivantsEn(points(t, 'sans_naissances').futur, s.annee_moitie)
+      // L'année de la moitié est la première sous le seuil : au plus un an d'écart
+      assert.ok(Math.abs(v / s.vivants - 0.5) < 0.08 || s.vivants < 50, `${s.prenom} ${v / s.vivants}`)
+    }
+  }
+})
+
+test('palmarès', { skip: skipDb('stats.db') }, () => {
+  const p = createStore(new Database(dbPath('stats.db'), { readonly: true })).getPalmares()
+  assert.equal(p.pertes[0].prenom, 'JEAN')
+  assert.ok(p.pertes.every((l, i) => l.solde < 0 && (!i || l.solde >= p.pertes[i - 1].solde)))
+  assert.ok(p.hausses.every((l, i) => l.solde > 0 && (!i || l.solde <= p.hausses[i - 1].solde)))
+})
+
+test('textes de la fiche', () => {
+  const f = json('fiche.json')
+  for (const { input, expected } of f.solde) assert.equal(formatSolde(input), expected)
+  for (const { input, expected } of f.rang) assert.equal(formatRang(input), expected)
+  for (const { input, expected } of f.rythme) assert.equal(rythme(input), expected)
+  for (const { prenom, expected } of f.prenoms) assert.deepEqual(ficheTextes(statsOf(prenom)), expected, prenom)
+  // Attendus écrits à la main
+  assert.equal(rythme(6629), 'toutes les 1 h 19')
+  assert.equal(rythme(157), 'tous les 2 jours')
+  assert.equal(ficheTextes(statsOf('GERARD')).annee.phrases[0], 'En 2025, la France a perdu 6\u202f624 Gérard.')
+  assert.equal(ficheTextes(statsOf('GABRIEL')).dernier.valeur, 'Pas de sitôt')
+  assert.match(ficheTextes(statsOf('YVETTE')).solde.detail, /moins de 3 naissances/)
+  assert.equal(arrondi(334679), 335000)
+  assert.equal(sommet([{ vivants: 1 }, { vivants: 2 }]), null)
 })
 
 test('aucune photo référencée ne manque', () => {

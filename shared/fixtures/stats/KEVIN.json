@@ -56,98 +56,76 @@
     "national": 0.81
   },
   "nb_elus_total": 611,
-  "courbe": [
-    {
-      "decade": "1900s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1910s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1920s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1930s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1940s",
-      "naissances": 0,
-      "naissances_h": 0,
-      "naissances_f": 0,
-      "vivants": 0
-    },
-    {
-      "decade": "1950s",
-      "naissances": 90,
-      "naissances_h": 90,
-      "naissances_f": 0,
-      "vivants": 19
-    },
-    {
-      "decade": "1960s",
-      "naissances": 130,
-      "naissances_h": 130,
-      "naissances_f": 0,
-      "vivants": 193
-    },
-    {
-      "decade": "1970s",
-      "naissances": 2300,
-      "naissances_h": 2300,
-      "naissances_f": 0,
-      "vivants": 604
-    },
-    {
-      "decade": "1980s",
-      "naissances": 47880,
-      "naissances_h": 47870,
-      "naissances_f": 10,
-      "vivants": 16246
-    },
-    {
-      "decade": "1990s",
-      "naissances": 92035,
-      "naissances_h": 92035,
-      "naissances_f": 0,
-      "vivants": 119647
-    },
-    {
-      "decade": "2000s",
-      "naissances": 20120,
-      "naissances_h": 20120,
-      "naissances_f": 0,
-      "vivants": 156553
-    },
-    {
-      "decade": "2010s",
-      "naissances": 3840,
-      "naissances_h": 3840,
-      "naissances_f": 0,
-      "vivants": 162751
-    },
-    {
-      "decade": "2020s",
-      "naissances": 840,
-      "naissances_h": 840,
-      "naissances_f": 0,
-      "vivants": 163457
-    }
-  ],
+  "annee": {
+    "annee": 2025,
+    "naissances": 90,
+    "deces": 157,
+    "solde": -67,
+    "rang_naissances": 987,
+    "rang_deces": 330
+  },
+  "en_hausse": false,
+  "bascule": {
+    "annee": 2022,
+    "sens": "baisse"
+  },
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      19,
+      106,
+      193,
+      216,
+      604,
+      3699,
+      16246,
+      61860,
+      119647,
+      144842,
+      156553,
+      161073,
+      162751,
+      163528,
+      163457
+    ],
+    "sans_naissances": [
+      162511,
+      161154,
+      159150,
+      156119,
+      151602,
+      145040,
+      135807,
+      123304,
+      106688,
+      85180,
+      59795
+    ],
+    "stable": [
+      162959,
+      162050,
+      160493,
+      157909,
+      153837,
+      147720,
+      138929,
+      126866,
+      110688,
+      89613,
+      64653
+    ]
+  },
   "celebrites": []
 }

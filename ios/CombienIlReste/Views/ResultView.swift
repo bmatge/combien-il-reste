@@ -10,73 +10,134 @@ struct ResultView: View {
   let onSelect: (String) -> Void
 
   var body: some View {
-    let rules = app.rules
-    let content = app.content
-    let egg = rules.easterEgg(prenom: stats.prenom, stats: stats)
+    let egg = app.rules.easterEgg(prenom: stats.prenom, stats: stats)
+    let fiche = app.rules.fiche(stats)
     let disparus = app.annonces.liste.completer(stats)
-    let hasPouvoir = stats.quotientPouvoir != nil || stats.nbElusTotal > 0
 
-    VStack(spacing: 16) {
-      // En-tête : prénom, statut, nombre de vivants
-      Card {
+    // Deux colonnes sur iPad ; sur iPhone, l'ordre de lecture : l'essentiel d'abord.
+    if sizeClass == .regular {
+      HStack(alignment: .top, spacing: 18) {
+        VStack(spacing: 18) {
+          entete(fiche, egg)
+          courbe
+          personnalites(disparus)
+        }
+        VStack(spacing: 18) {
+          annee(fiche.annee)
+          reperes(fiche.reperes)
+          pouvoir
+        }
+        .frame(maxWidth: 360)
+      }
+    } else {
+      VStack(spacing: 14) {
+        entete(fiche, egg)
+        courbe
+        annee(fiche.annee)
+        reperes(fiche.reperes)
+        pouvoir
+        personnalites(disparus)
+      }
+    }
+  }
+
+  private func entete(_ fiche: Fiche, _ egg: Rules.EasterEgg?) -> some View {
+    Card {
+      VStack(spacing: 18) {
         VStack(spacing: 10) {
           Text(Format.prenom(stats.prenom))
-            .font(.system(size: 40, weight: .black))
+            .font(.system(size: 46, weight: .black))
             .foregroundStyle(Theme.noir)
             .minimumScaleFactor(0.5)
             .lineLimit(1)
             .accessibilityAddTraits(.isHeader)
-          StatusBadge(style: rules.statusStyle(stats.statut), blink: egg?.blink ?? false)
+          StatusBadge(style: app.rules.statusStyle(stats.statut), blink: egg?.blink ?? false)
           HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(content.resultat.encore)
+            Text(app.content.resultat.encore)
             Text(Format.number(stats.vivants))
-              .font(.system(size: 30, weight: .black))
+              .font(.system(size: 32, weight: .black))
               .monospacedDigit()
               .foregroundStyle(Theme.noir)
               .accessibilityIdentifier("vivants")
-            Text(content.resultat.enFrance)
+            Text(app.content.resultat.enFrance)
           }
           .font(.title3)
           .foregroundStyle(Theme.gris)
           .accessibilityElement(children: .combine)
-          if !proches.isEmpty { orthographesProches(content.resultat.orthographesProches) }
         }
-        .padding(.vertical, 22)
-        .padding(.horizontal, 16)
-      }
-
-      // Indicateurs, easter egg, graphique
-      Card {
-        VStack(spacing: 14) {
-          LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), alignment: .topLeading), count: sizeClass == .regular ? 3 : 2),
-            alignment: .leading,
-            spacing: 14
-          ) {
-            ForEach(kpis()) { KpiCell(kpi: $0) }
-          }
-
-          if let egg { EasterEggView(egg: egg) }
-
-          if stats.anneeExtinction != nil {
-            Text(content.resultat.noteExtinction)
-              .font(.caption.italic())
-              .foregroundStyle(Theme.gris)
-              .frame(maxWidth: .infinity, alignment: .leading)
-          }
-
-          ExtinctionChartView(stats: stats)
+        Divider()
+        HStack(alignment: .top, spacing: 14) {
+          CleView(label: fiche.solde.label, valeur: fiche.solde.valeur, detail: fiche.solde.detail,
+                  couleur: Theme.solde(stats.annee.solde))
+            .accessibilityIdentifier("solde")
+          CleView(label: fiche.dernier.label, valeur: fiche.dernier.valeur, detail: fiche.dernier.detail)
         }
-        .padding(16)
+        if let egg { EasterEggView(egg: egg) }
+        if !proches.isEmpty { orthographesProches(app.content.resultat.orthographesProches) }
       }
+      .padding(.vertical, 22)
+      .padding(.horizontal, 18)
+    }
+  }
 
-      if hasPouvoir {
-        Card { PouvoirView(stats: stats).padding(16) }
+  private var courbe: some View {
+    let g = app.content.graphique
+    return Carte(titre: stats.enHausse ? g.titreEnHausse : g.titre) {
+      CourbeVivantsView(stats: stats, textes: g).frame(height: sizeClass == .regular ? 270 : 210)
+      if let dernier = stats.anneeExtinction, let moitie = stats.anneeMoitie {
+        Text(Format.fill(g.note, ["moitie": "\(moitie)", "dernier": "\(dernier)"]))
+          .font(.footnote)
+          .foregroundStyle(Theme.gris)
       }
+    }
+  }
 
-      if !disparus.isEmpty {
-        Card { CelebritesView(disparus: disparus, ageMedian: stats.ageMedian).padding(16) }
+  private func annee(_ a: Fiche.Annee) -> some View {
+    let t = app.content.fiche.annee
+    return Carte(titre: a.titre) {
+      HStack(alignment: .top, spacing: 14) {
+        CleView(label: t.rangDeces, valeur: a.rangDeces.valeur, detail: a.rangDeces.detail)
+        CleView(label: t.rangNaissances, valeur: a.rangNaissances.valeur, detail: a.rangNaissances.detail)
       }
+      if !a.phrases.isEmpty {
+        VStack(alignment: .leading, spacing: 5) {
+          ForEach(a.phrases, id: \.self) { Text($0) }
+        }
+        .font(.subheadline)
+        .foregroundStyle(Theme.gris)
+      }
+    }
+  }
+
+  private func reperes(_ lignes: [Fiche.Repere]) -> some View {
+    Carte(titre: app.content.fiche.reperes) {
+      VStack(spacing: 0) {
+        ForEach(lignes) { l in
+          Divider()
+          HStack(alignment: .firstTextBaseline) {
+            Text(l.label).font(.subheadline).foregroundStyle(Theme.gris)
+            Spacer(minLength: 12)
+            VStack(alignment: .trailing, spacing: 1) {
+              Text(l.valeur).font(.subheadline.weight(.heavy)).monospacedDigit().foregroundStyle(Theme.noir)
+              if let detail = l.detail { Text(detail).font(.caption).foregroundStyle(Theme.gris) }
+            }
+          }
+          .padding(.vertical, 11)
+          .accessibilityElement(children: .combine)
+        }
+      }
+    }
+  }
+
+  @ViewBuilder private var pouvoir: some View {
+    if stats.quotientPouvoir != nil || stats.nbElusTotal > 0 {
+      Carte(titre: app.content.pouvoir.titre) { PouvoirView(stats: stats) }
+    }
+  }
+
+  @ViewBuilder private func personnalites(_ disparus: [Disparu]) -> some View {
+    if !disparus.isEmpty {
+      Carte(titre: app.content.celebrites.titre) { CelebritesView(disparus: disparus, ageMedian: stats.ageMedian) }
     }
   }
 
@@ -105,131 +166,49 @@ struct ResultView: View {
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(.top, 10)
   }
-
-  private func kpis() -> [Kpi] {
-    let k = app.content.kpis
-    let rules = app.rules
-    var out: [Kpi] = []
-
-    if let age = stats.ageMedian {
-      out.append(Kpi(icon: "calendar", label: k.ageMedian.label, value: "\(age) ans", sub: rules.ageMedianSub(age)))
-    }
-    if stats.picAnnee != 0 {
-      out.append(Kpi(icon: "chart.line.uptrend.xyaxis", label: k.pic.label, value: "\(stats.picAnnee)",
-                     sub: "\(Format.number(stats.picNaissances))/an"))
-    }
-    if stats.totalNaissances > 0 {
-      out.append(Kpi(icon: "figure.and.child.holdinghands", label: k.naissances.label,
-                     value: Format.number(stats.totalNaissances), sub: nil))
-    }
-    if let rate = Rules.survivalRate(stats) {
-      out.append(Kpi(icon: "percent", label: k.survie.label, value: "\(rate) %", sub: rules.survivalSub(rate)))
-    }
-    if stats.decesParAn > 0 {
-      out.append(Kpi(icon: "chart.line.downtrend.xyaxis", label: k.deces.label,
-                     value: "~\(Format.number(stats.decesParAn))/an", sub: nil))
-    }
-    if let annee = stats.anneeExtinction, let moitie = stats.anneeMoitie {
-      out.append(Kpi(icon: "clock", label: k.extinction.label, value: "~\(annee)",
-                     sub: Format.fill(k.extinction.sousTitre, ["annee_moitie": "\(moitie)"])))
-    }
-    if stats.mixte, stats.vivantsH > 0, stats.vivantsF > 0 {
-      out.append(Kpi(icon: "person.2", label: k.repartition.label,
-                     value: "\(Format.number(stats.vivantsH)) / \(Format.number(stats.vivantsF))", sub: "H / F"))
-    }
-    return out
-  }
 }
 
-struct Kpi: Identifiable {
-  let icon: String
-  let label: String
-  let value: String
-  let sub: String?
-  var id: String { label }
-}
-
-struct KpiCell: View {
-  let kpi: Kpi
-
-  var body: some View {
-    HStack(alignment: .top, spacing: 10) {
-      Image(systemName: kpi.icon)
-        .font(.subheadline)
-        .foregroundStyle(Theme.gris)
-        .frame(width: 20)
-        .accessibilityHidden(true)
-      VStack(alignment: .leading, spacing: 2) {
-        Text(kpi.label).font(.caption).foregroundStyle(Theme.gris)
-        Text(kpi.value).font(.subheadline.weight(.bold)).foregroundStyle(Theme.noir)
-        if let sub = kpi.sub { Text(sub).font(.caption).foregroundStyle(Theme.gris) }
-      }
-    }
-    .frame(maxWidth: .infinity, alignment: .leading)
-    .accessibilityElement(children: .combine)
-  }
-}
-
-/// Quotient de Pouvoir : jauge globale et détail par niveau de mandat.
+/// Quotient de Pouvoir : valeur, commentaire et détail par mandat.
 struct PouvoirView: View {
   @Environment(AppModel.self) private var app
   let stats: PrenomStats
 
   var body: some View {
     let p = app.content.pouvoir
-    let style = app.rules.qpStyle(stats.quotientPouvoir)
     let rows = app.rules.qpBreakdown(stats)
     let maxQP = max(rows.map(\.qp).max() ?? 0, p.barreMax)
-    let n = stats.nbElusTotal
 
-    VStack(alignment: .leading, spacing: 10) {
-      SectionTitle(text: p.titre, systemImage: "building.columns")
-      Text(p.description).font(.caption).foregroundStyle(Theme.gris)
-      Text("\u{201C}\(style.label)\u{201D}")
-        .font(.subheadline.weight(.medium).italic())
-        .foregroundStyle(Theme.noir)
-
-      if let qp = stats.quotientPouvoir {
-        VStack(spacing: 4) {
-          MeterBar(fraction: style.width, color: Theme.color(style.couleur))
-          HStack {
-            Text("0x")
-            Spacer()
-            Text(Format.qp(qp)).fontWeight(.bold).foregroundStyle(Theme.noir)
-            Spacer()
-            Text(Format.qp(p.barreMax))
-          }
-          .font(.caption)
-          .foregroundStyle(Theme.gris)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(p.titre) : \(Format.qp(qp))")
+    if let qp = stats.quotientPouvoir {
+      HStack(alignment: .firstTextBaseline, spacing: 8) {
+        Text(Format.decimal(qp)).font(.system(size: 30, weight: .black)).monospacedDigit().foregroundStyle(Theme.noir)
+        Text(qp >= 1 ? p.plus : p.moins).font(.subheadline).foregroundStyle(Theme.gris)
       }
+      .accessibilityElement(children: .combine)
+    }
+    Text("\(app.rules.qpStyle(stats.quotientPouvoir).label) \(Format.compte(p.elus, stats.nbElusTotal)).")
+      .font(.subheadline)
+      .foregroundStyle(Theme.gris)
 
-      Text("\(Format.number(n)) élu\(n > 1 ? "s" : "") recensé\(n > 1 ? "s" : "")")
-        .font(.caption)
-        .foregroundStyle(Theme.gris)
-
-      if !rows.isEmpty {
-        Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 8) {
+    if !rows.isEmpty {
+      DisclosureGroup(p.detail) {
+        VStack(spacing: 10) {
           ForEach(rows, id: \.niveau) { row in
-            GridRow {
-              Text(row.label)
-                .font(.caption)
-                .foregroundStyle(Theme.gris)
-                .gridColumnAlignment(.trailing)
+            VStack(spacing: 4) {
+              HStack {
+                Text(row.label).foregroundStyle(Theme.gris)
+                Spacer()
+                Text(Format.decimal(row.qp)).fontWeight(.semibold).foregroundStyle(Theme.noir)
+              }
+              .font(.footnote)
               MeterBar(fraction: row.qp / maxQP, color: Theme.color(app.rules.qpBarColor(row.qp)))
-              Text(Format.qp(row.qp))
-                .font(.caption.monospaced().weight(.medium))
-                .foregroundStyle(Theme.noir)
-                .gridColumnAlignment(.trailing)
             }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(row.label) : \(Format.qp(row.qp))")
+            .accessibilityElement(children: .combine)
           }
         }
-        .padding(.top, 4)
+        .padding(.top, 10)
       }
+      .font(.subheadline.weight(.semibold))
+      .tint(Theme.noir)
     }
   }
 }
@@ -246,7 +225,6 @@ struct CelebritesView: View {
     let visible = showAll ? disparus : Array(disparus.prefix(c.visibles))
 
     VStack(alignment: .leading, spacing: 10) {
-      SectionTitle(text: c.titre)
       if let ageMedian {
         Text(Format.fill(c.compare, ["age_median": String(ageMedian)]))
           .font(.caption)

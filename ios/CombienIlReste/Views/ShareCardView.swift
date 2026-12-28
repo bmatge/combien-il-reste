@@ -18,136 +18,85 @@ struct ShareCardView: View {
 
   private typealias F = CombienKit.Format
 
-  private var rows: [(label: String, value: String)] {
-    let k = content.kpis
-    var out: [(String, String)] = []
-    if let age = stats.ageMedian { out.append((k.ageMedian.label, "\(age) ans")) }
-    if stats.picAnnee != 0 { out.append((k.pic.label, "\(stats.picAnnee)")) }
-    if stats.totalNaissances > 0 { out.append((k.naissances.label, F.number(stats.totalNaissances))) }
-    if let rate = Rules.survivalRate(stats) { out.append((k.survie.label, "\(rate) %")) }
-    if stats.decesParAn > 0 { out.append((k.deces.label, "~\(F.number(stats.decesParAn))/an")) }
-    if let annee = stats.anneeExtinction {
-      out.append((k.extinction.label, "~\(annee)"))
-    }
-    return out
-  }
-
   var body: some View {
-    let margin: CGFloat = format == .square ? 60 : 50
-    ZStack {
-      Theme.creme
-      Group {
-        if format == .square { square } else { landscape }
-      }
-      .background(Theme.blanc, in: RoundedRectangle(cornerRadius: 32))
-      .overlay(RoundedRectangle(cornerRadius: 32).stroke(Theme.bordure, lineWidth: 2))
-      .padding(margin)
+    Group {
+      if format == .square { carre } else { paysage }
     }
     .frame(width: format.size.width, height: format.size.height)
+    .background(Theme.creme)
     .environment(\.colorScheme, .light)
   }
 
-  private var badge: some View {
-    let style = rules.statusStyle(stats.statut)
-    return HStack(spacing: 10) {
-      Circle().fill(Theme.color(style.point)).frame(width: 10, height: 10)
-      Text(style.label)
-    }
-    .font(.system(size: 24, weight: .semibold))
-    .foregroundStyle(Theme.color(style.texte))
-    .padding(.horizontal, 20)
-    .padding(.vertical, 6)
-    .background(Theme.color(style.fond), in: Capsule())
-  }
-
-  private func stat(_ row: (label: String, value: String), valueSize: CGFloat) -> some View {
-    VStack(alignment: .leading, spacing: 4) {
-      Text(row.label).font(.system(size: 22, weight: .medium)).foregroundStyle(Theme.gris)
-      Text(row.value).font(.system(size: valueSize, weight: .heavy)).foregroundStyle(Theme.noir)
-    }
-  }
-
-  private var landscape: some View {
-    HStack(spacing: 0) {
-      VStack(alignment: .leading, spacing: 14) {
-        HStack(spacing: 10) {
-          SkullLogo(size: 30, color: Theme.gris)
-          Text(content.partage.surtitre).font(.system(size: 22, weight: .heavy)).foregroundStyle(Theme.gris)
-        }
-        Text(F.prenom(stats.prenom))
-          .font(.system(size: 72, weight: .black))
-          .foregroundStyle(Theme.noir)
-          .minimumScaleFactor(0.4)
-          .lineLimit(1)
-        badge
-        Spacer(minLength: 0)
-        Text(F.number(stats.vivants))
-          .font(.system(size: 100, weight: .black))
-          .foregroundStyle(Theme.noir)
-          .minimumScaleFactor(0.4)
-          .lineLimit(1)
-        Text(content.partage.enVie).font(.system(size: 28, weight: .medium)).foregroundStyle(Theme.gris)
-        Spacer(minLength: 0)
-        Text(content.partage.pied).font(.system(size: 20, weight: .medium)).foregroundStyle(Theme.gris)
-      }
-      .padding(.horizontal, 56)
-      .padding(.vertical, 36)
-      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-
-      Rectangle().fill(Theme.bordure).frame(width: 2).padding(.vertical, 40)
-
-      VStack(alignment: .leading, spacing: 0) {
-        ForEach(Array(rows.prefix(6).enumerated()), id: \.offset) { _, row in
-          stat(row, valueSize: 32).frame(maxHeight: .infinity)
-        }
-      }
-      .padding(.horizontal, 40)
-      .padding(.vertical, 36)
-      .frame(width: 470, alignment: .leading)
-      .frame(maxHeight: .infinity)
-    }
-  }
-
-  private var square: some View {
-    VStack(spacing: 0) {
-      HStack(spacing: 12) {
-        SkullLogo(size: 38, color: Theme.gris)
-        Text(content.partage.surtitre).font(.system(size: 28, weight: .black)).foregroundStyle(Theme.gris)
-      }
-      Spacer(minLength: 0)
+  private func titre(_ taille: CGFloat, _ nombre: CGFloat, _ phrase: CGFloat) -> some View {
+    VStack(alignment: .leading, spacing: 8) {
       Text(F.prenom(stats.prenom))
-        .font(.system(size: 96, weight: .black))
+        .font(.system(size: taille, weight: .black))
         .foregroundStyle(Theme.noir)
         .minimumScaleFactor(0.4)
         .lineLimit(1)
-      badge.padding(.top, 16)
-      Spacer(minLength: 0)
-      Text(F.number(stats.vivants))
-        .font(.system(size: 120, weight: .black))
-        .foregroundStyle(Theme.noir)
-        .minimumScaleFactor(0.4)
-        .lineLimit(1)
-      Text(content.partage.enVie).font(.system(size: 32, weight: .medium)).foregroundStyle(Theme.gris)
-      Spacer(minLength: 0)
-      Rectangle().fill(Theme.bordure).frame(height: 2).padding(.horizontal, 80)
-      HStack(alignment: .top, spacing: 0) {
-        ForEach(Array(rows.prefix(4).enumerated()), id: \.offset) { _, row in
-          VStack(spacing: 6) {
-            Text(row.label).font(.system(size: 22, weight: .medium)).foregroundStyle(Theme.gris)
-            Text(row.value).font(.system(size: 34, weight: .heavy)).foregroundStyle(Theme.noir)
-          }
-          .frame(maxWidth: .infinity)
-          .lineLimit(1)
-          .minimumScaleFactor(0.6)
-        }
+      HStack(alignment: .firstTextBaseline, spacing: phrase * 0.3) {
+        Text(content.resultat.encore)
+        Text(F.number(stats.vivants)).font(.system(size: nombre, weight: .black)).foregroundStyle(Theme.noir)
+        Text(content.resultat.enFrance)
       }
-      .padding(.vertical, 44)
-      Spacer(minLength: 0)
-      Text(content.partage.pied).font(.system(size: 22, weight: .medium)).foregroundStyle(Theme.gris)
+      .font(.system(size: phrase))
+      .foregroundStyle(Theme.gris)
+      .lineLimit(1)
+      .minimumScaleFactor(0.6)
     }
-    .padding(.horizontal, 40)
-    .padding(.vertical, 48)
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
+  }
+
+  private func cle(_ c: Fiche.Cle, _ label: CGFloat, _ valeur: CGFloat, _ couleur: Color) -> some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text(c.label).font(.system(size: label)).foregroundStyle(Theme.gris)
+      Text(c.valeur).font(.system(size: valeur, weight: .black)).foregroundStyle(couleur)
+    }
+    .lineLimit(1)
+    .minimumScaleFactor(0.5)
+    .frame(maxWidth: .infinity, alignment: .leading)
+  }
+
+  private func cles(_ label: CGFloat, _ valeur: CGFloat) -> some View {
+    let fiche = rules.fiche(stats)
+    return HStack(alignment: .top, spacing: 30) {
+      cle(fiche.solde, label, valeur, Theme.solde(stats.annee.solde))
+      cle(fiche.dernier, label, valeur, Theme.noir)
+    }
+  }
+
+  private var pied: some View {
+    HStack(spacing: 14) {
+      SkullLogo(size: 44, color: Theme.noir)
+      Text(content.partage.pied).font(.system(size: 30, weight: .bold)).foregroundStyle(Theme.noir)
+    }
+  }
+
+  private var carre: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      titre(150, 110, 44)
+      Spacer()
+      cles(32, 76)
+      Spacer()
+      CourbeVivantsView(stats: stats, textes: content.graphique, echelle: 2.3).frame(height: 370)
+      Spacer()
+      pied
+    }
+    .padding(80)
+  }
+
+  private var paysage: some View {
+    HStack(spacing: 60) {
+      VStack(alignment: .leading, spacing: 0) {
+        titre(100, 76, 28)
+        Spacer()
+        cles(26, 52)
+        Spacer()
+        pied
+      }
+      .frame(width: 480, alignment: .leading)
+      CourbeVivantsView(stats: stats, textes: content.graphique, echelle: 2.2)
+    }
+    .padding(60)
   }
 }
 
@@ -156,7 +105,7 @@ struct ShareSheetView: View {
   @Environment(AppModel.self) private var app
   @Environment(\.dismiss) private var dismiss
   let stats: PrenomStats
-  @State private var format: ShareCardView.Format = .landscape
+  @State private var format: ShareCardView.Format = .square
   @State private var copied = false
 
   private var card: ShareCardView {

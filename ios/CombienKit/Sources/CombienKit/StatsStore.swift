@@ -123,6 +123,10 @@ public actor StatsStore {
     return out
   }
 
+  public func palmares() -> Palmares? {
+    meta()["palmares"].flatMap { try? decoder.decode(Palmares.self, from: Data($0.utf8)) }
+  }
+
   /// Échappe `%`, `_` et `\` pour un `LIKE … ESCAPE '\'`.
   static func escapeLike(_ s: String) -> String {
     var out = ""
