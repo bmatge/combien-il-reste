@@ -278,7 +278,7 @@
     },
     "etymologie": {
       "titre": "D'où vient {prenom} ?",
-      "aucune": "Origine non affichée : pas de source fiable et consensuelle.",
+      "aucune": "Origine non affichée : pas de source à la fois fiable, claire et consensuelle.",
       "source": "Wiktionnaire, article « {article} », CC BY-SA 4.0",
       "lien": "https://fr.wiktionary.org/wiki/{article}"
     },
