@@ -7,7 +7,7 @@ const P = content.pouvoir
 const decimal = (n) => n.toLocaleString('fr-FR')
 
 /** Quotient de Pouvoir : valeur, commentaire et détail par mandat. */
-export default function Pouvoir({ data }) {
+export default function Pouvoir({ data, explication }) {
   const qp = data.quotient_pouvoir
   const niveaux = Object.entries(data.qp_par_niveau ?? {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])
   const maxi = Math.max(P.barre_max, ...niveaux.map(([, v]) => v))
@@ -21,6 +21,7 @@ export default function Pouvoir({ data }) {
         </p>
       )}
       <p className="text-sm text-gris">{qpConfig(qp).label} {compte(P.elus, data.nb_elus_total)}.</p>
+      {explication && <p className="text-[13px] leading-normal text-gris">{explication}</p>}
       {niveaux.length > 0 && (
         <details>
           <summary className="text-sm font-semibold text-noir cursor-pointer py-1">{P.detail}</summary>
