@@ -1,0 +1,1190 @@
+{
+  "de": [
+    {
+      "input": "Kevin",
+      "expected": "de Kevin"
+    },
+    {
+      "input": "Yvette",
+      "expected": "d'Yvette"
+    },
+    {
+      "input": "Yanis",
+      "expected": "de Yanis"
+    },
+    {
+      "input": "Hélène",
+      "expected": "d'Hélène"
+    },
+    {
+      "input": "Élodie",
+      "expected": "d'Élodie"
+    },
+    {
+      "input": "Yves",
+      "expected": "d'Yves"
+    },
+    {
+      "input": "Ambre",
+      "expected": "d'Ambre"
+    }
+  ],
+  "rythme": [
+    {
+      "input": 0,
+      "expected": "Aucun décès"
+    },
+    {
+      "input": 1,
+      "expected": "1 an"
+    },
+    {
+      "input": 2,
+      "expected": "6 mois"
+    },
+    {
+      "input": 3,
+      "expected": "4 mois"
+    },
+    {
+      "input": 12,
+      "expected": "30 jours"
+    },
+    {
+      "input": 13,
+      "expected": "28 jours"
+    },
+    {
+      "input": 30,
+      "expected": "12 jours"
+    },
+    {
+      "input": 52,
+      "expected": "7 jours"
+    },
+    {
+      "input": 53,
+      "expected": "6 j 21 h"
+    },
+    {
+      "input": 88,
+      "expected": "4 j 4 h"
+    },
+    {
+      "input": 157,
+      "expected": "2 j 8 h"
+    },
+    {
+      "input": 365,
+      "expected": "1 jour"
+    },
+    {
+      "input": 366,
+      "expected": "23 h 56"
+    },
+    {
+      "input": 6629,
+      "expected": "1 h 19"
+    },
+    {
+      "input": 8760,
+      "expected": "1 h 00"
+    },
+    {
+      "input": 8900,
+      "expected": "59 min"
+    },
+    {
+      "input": 24030,
+      "expected": "22 min"
+    }
+  ],
+  "duels": [
+    {
+      "a": "KEVIN",
+      "b": "GERARD",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 1,
+            "part": 46
+          },
+          {
+            "cle": "solde",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 0,
+            "part": 80
+          }
+        ],
+        "score": [
+          3,
+          1
+        ],
+        "depassement": {
+          "type": "futur",
+          "prenom": "KEVIN",
+          "annee": 2030
+        },
+        "ressemblance": {
+          "score": 0,
+          "decalage": {
+            "avant": "GERARD",
+            "apres": "KEVIN",
+            "ans": 45,
+            "score": 92
+          }
+        }
+      },
+      "textes": {
+        "noms": [
+          "Kevin",
+          "Gérard"
+        ],
+        "score": "3 – 1",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "163 457",
+              "194 150"
+            ],
+            "gagnant": 1,
+            "part": 46,
+            "note": "Gérard est devant, avec 30 693 personnes d'écart."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "−67",
+              "−6 624"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "2 j 8 h",
+              "1 h 19"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "2076",
+              "2038"
+            ],
+            "gagnant": 0,
+            "part": 80,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y aura plus de Kevin que de Gérard en 2030",
+        "depassement": {
+          "type": "futur",
+          "prenom": "KEVIN",
+          "annee": 2030
+        },
+        "ressemblance": {
+          "valeur": "0 %",
+          "phrases": [
+            "Mais à 45 ans d'écart, Kevin a suivi la courbe de Gérard à 92 %.",
+            "Le vrai jumeau de Kevin : Marine, à 97 %.",
+            "Le vrai jumeau de Gérard : Bernard, à 98 %."
+          ]
+        },
+        "partage": "Kevin contre Gérard : 3 – 1. Il y aura plus de Kevin que de Gérard en 2030."
+      }
+    },
+    {
+      "a": "GERARD",
+      "b": "KEVIN",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 0,
+            "part": 54
+          },
+          {
+            "cle": "solde",
+            "gagnant": 1,
+            "part": 5
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 1,
+            "part": 5
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 1,
+            "part": 20
+          }
+        ],
+        "score": [
+          1,
+          3
+        ],
+        "depassement": {
+          "type": "futur",
+          "prenom": "KEVIN",
+          "annee": 2030
+        },
+        "ressemblance": {
+          "score": 0,
+          "decalage": {
+            "avant": "GERARD",
+            "apres": "KEVIN",
+            "ans": 45,
+            "score": 92
+          }
+        }
+      },
+      "textes": {
+        "noms": [
+          "Gérard",
+          "Kevin"
+        ],
+        "score": "1 – 3",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "194 150",
+              "163 457"
+            ],
+            "gagnant": 0,
+            "part": 54,
+            "note": "Gérard est devant, avec 30 693 personnes d'écart."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "−6 624",
+              "−67"
+            ],
+            "gagnant": 1,
+            "part": 5,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "1 h 19",
+              "2 j 8 h"
+            ],
+            "gagnant": 1,
+            "part": 5,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "2038",
+              "2076"
+            ],
+            "gagnant": 1,
+            "part": 20,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y aura plus de Kevin que de Gérard en 2030",
+        "depassement": {
+          "type": "futur",
+          "prenom": "KEVIN",
+          "annee": 2030
+        },
+        "ressemblance": {
+          "valeur": "0 %",
+          "phrases": [
+            "Mais à 45 ans d'écart, Kevin a suivi la courbe de Gérard à 92 %.",
+            "Le vrai jumeau de Gérard : Bernard, à 98 %.",
+            "Le vrai jumeau de Kevin : Marine, à 97 %."
+          ]
+        },
+        "partage": "Gérard contre Kevin : 1 – 3. Il y aura plus de Kevin que de Gérard en 2030."
+      }
+    },
+    {
+      "a": "JEAN",
+      "b": "MARIE",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 1,
+            "part": 45
+          },
+          {
+            "cle": "solde",
+            "gagnant": 1,
+            "part": 46
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 1,
+            "part": 46
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 1,
+            "part": 40
+          }
+        ],
+        "score": [
+          0,
+          4
+        ],
+        "depassement": {
+          "type": "jamais",
+          "prenom": "MARIE",
+          "annee": null
+        },
+        "ressemblance": {
+          "score": 68,
+          "decalage": null
+        }
+      },
+      "textes": {
+        "noms": [
+          "Jean",
+          "Marie"
+        ],
+        "score": "0 – 4",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "650 567",
+              "801 374"
+            ],
+            "gagnant": 1,
+            "part": 45,
+            "note": "Marie est devant, avec 150 807 personnes d'écart."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "−23 450",
+              "−19 845"
+            ],
+            "gagnant": 1,
+            "part": 46,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "22 min",
+              "26 min"
+            ],
+            "gagnant": 1,
+            "part": 46,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "2039",
+              "2046"
+            ],
+            "gagnant": 1,
+            "part": 40,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y aura toujours plus de Marie que de Jean",
+        "depassement": {
+          "type": "jamais",
+          "prenom": "MARIE",
+          "annee": null
+        },
+        "ressemblance": {
+          "valeur": "68 %",
+          "phrases": [
+            "Le vrai jumeau de Jean : André, à 89 %.",
+            "Le vrai jumeau de Marie : Pierre, à 82 %."
+          ]
+        },
+        "partage": "Jean contre Marie : 0 – 4. Il y aura toujours plus de Marie que de Jean."
+      }
+    },
+    {
+      "a": "LEONTINE",
+      "b": "YVETTE",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 1,
+            "part": 5
+          },
+          {
+            "cle": "solde",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 0,
+            "part": 87
+          }
+        ],
+        "score": [
+          3,
+          1
+        ],
+        "depassement": {
+          "type": "futur",
+          "prenom": "LEONTINE",
+          "annee": 2054
+        },
+        "ressemblance": {
+          "score": 1,
+          "decalage": {
+            "avant": "LEONTINE",
+            "apres": "YVETTE",
+            "ans": 28,
+            "score": 100
+          }
+        }
+      },
+      "textes": {
+        "noms": [
+          "Léontine",
+          "Yvette"
+        ],
+        "score": "3 – 1",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "2 628",
+              "71 768"
+            ],
+            "gagnant": 1,
+            "part": 5,
+            "note": "Yvette est devant, avec 69 140 personnes d'écart."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "+2",
+              "−4 572"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "4 j 4 h",
+              "1 h 55"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "2092",
+              "2035"
+            ],
+            "gagnant": 0,
+            "part": 87,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y aura plus de Léontine que d'Yvette en 2054",
+        "depassement": {
+          "type": "futur",
+          "prenom": "LEONTINE",
+          "annee": 2054
+        },
+        "ressemblance": {
+          "valeur": "1 %",
+          "phrases": [
+            "Mais à 28 ans d'écart, Yvette a suivi la courbe de Léontine à 100 %.",
+            "Le vrai jumeau de Léontine : Augustine, à 100 %.",
+            "Le vrai jumeau d'Yvette : Lucette, à 100 %."
+          ]
+        },
+        "partage": "Léontine contre Yvette : 3 – 1. Il y aura plus de Léontine que d'Yvette en 2054."
+      }
+    },
+    {
+      "a": "GABRIEL",
+      "b": "KEVIN",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 1,
+            "part": 46
+          },
+          {
+            "cle": "solde",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 1,
+            "part": 18
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 0,
+            "part": 57
+          }
+        ],
+        "score": [
+          2,
+          2
+        ],
+        "depassement": {
+          "type": "futur",
+          "prenom": "GABRIEL",
+          "annee": 2031
+        },
+        "ressemblance": {
+          "score": 0,
+          "decalage": null
+        }
+      },
+      "textes": {
+        "noms": [
+          "Gabriel",
+          "Kevin"
+        ],
+        "score": "2 – 2",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "141 896",
+              "163 457"
+            ],
+            "gagnant": 1,
+            "part": 46,
+            "note": "Kevin est devant, avec 21 561 personnes d'écart."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "+3 931",
+              "−67"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "12 h 11",
+              "2 j 8 h"
+            ],
+            "gagnant": 1,
+            "part": 18,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "2092",
+              "2076"
+            ],
+            "gagnant": 0,
+            "part": 57,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y aura plus de Gabriel que de Kevin en 2031",
+        "depassement": {
+          "type": "futur",
+          "prenom": "GABRIEL",
+          "annee": 2031
+        },
+        "ressemblance": {
+          "valeur": "0 %",
+          "phrases": [
+            "Le vrai jumeau de Gabriel : Jules, à 89 %.",
+            "Le vrai jumeau de Kevin : Marine, à 97 %."
+          ]
+        },
+        "partage": "Gabriel contre Kevin : 2 – 2. Il y aura plus de Gabriel que de Kevin en 2031."
+      }
+    },
+    {
+      "a": "JADE",
+      "b": "NATHALIE",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 1,
+            "part": 24
+          },
+          {
+            "cle": "solde",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 0,
+            "part": 69
+          }
+        ],
+        "score": [
+          3,
+          1
+        ],
+        "depassement": {
+          "type": "futur",
+          "prenom": "JADE",
+          "annee": 2057
+        },
+        "ressemblance": {
+          "score": 0,
+          "decalage": null
+        }
+      },
+      "textes": {
+        "noms": [
+          "Jade",
+          "Nathalie"
+        ],
+        "score": "3 – 1",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "110 013",
+              "356 539"
+            ],
+            "gagnant": 1,
+            "part": 24,
+            "note": "Nathalie est devant, avec 246 526 personnes d'écart."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "+2 906",
+              "−993"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "19 jours",
+              "8 h 44"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "2099",
+              "2059"
+            ],
+            "gagnant": 0,
+            "part": 69,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y aura plus de Jade que de Nathalie en 2057",
+        "depassement": {
+          "type": "futur",
+          "prenom": "JADE",
+          "annee": 2057
+        },
+        "ressemblance": {
+          "valeur": "0 %",
+          "phrases": [
+            "Le vrai jumeau de Jade : Léna, à 99 %.",
+            "Le vrai jumeau de Nathalie : Valérie, à 99 %."
+          ]
+        },
+        "partage": "Jade contre Nathalie : 3 – 1. Il y aura plus de Jade que de Nathalie en 2057."
+      }
+    },
+    {
+      "a": "LAURENCIE",
+      "b": "ADOLPHE",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 1,
+            "part": 5
+          },
+          {
+            "cle": "solde",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 1,
+            "part": 5
+          }
+        ],
+        "score": [
+          2,
+          2
+        ],
+        "depassement": {
+          "type": "jamais",
+          "prenom": "ADOLPHE",
+          "annee": null
+        },
+        "ressemblance": null
+      },
+      "textes": {
+        "noms": [
+          "Laurencie",
+          "Adolphe"
+        ],
+        "score": "2 – 2",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "0",
+              "1 247"
+            ],
+            "gagnant": 1,
+            "part": 5,
+            "note": "Adolphe est devant, avec 1 247 personnes d'écart."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "0",
+              "−57"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "Aucun décès",
+              "6 j 10 h"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "Déjà fait",
+              "2037"
+            ],
+            "gagnant": 1,
+            "part": 5,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y aura toujours plus d'Adolphe que de Laurencie",
+        "depassement": {
+          "type": "jamais",
+          "prenom": "ADOLPHE",
+          "annee": null
+        },
+        "ressemblance": null,
+        "partage": "Laurencie contre Adolphe : 2 – 2. Il y aura toujours plus d'Adolphe que de Laurencie."
+      }
+    },
+    {
+      "a": "ALEXANE",
+      "b": "NAPOLEON",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "solde",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 0,
+            "part": 95
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 0,
+            "part": 73
+          }
+        ],
+        "score": [
+          4,
+          0
+        ],
+        "depassement": {
+          "type": "passe",
+          "prenom": "ALEXANE",
+          "annee": 1990
+        },
+        "ressemblance": null
+      },
+      "textes": {
+        "noms": [
+          "Alexane",
+          "Napoleon"
+        ],
+        "score": "4 – 0",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "3 687",
+              "73"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Alexane est devant, avec 3 614 personnes d'écart."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "+10",
+              "−4"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "Aucun décès",
+              "3 mois"
+            ],
+            "gagnant": 0,
+            "part": 95,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "2090",
+              "2049"
+            ],
+            "gagnant": 0,
+            "part": 73,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y a plus d'Alexane que de Napoleon depuis 1990",
+        "depassement": {
+          "type": "passe",
+          "prenom": "ALEXANE",
+          "annee": 1990
+        },
+        "ressemblance": null,
+        "partage": "Alexane contre Napoleon : 4 – 0. Il y a plus d'Alexane que de Napoleon depuis 1990."
+      }
+    },
+    {
+      "a": "ETHAN",
+      "b": "TIMEO",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 0,
+            "part": 61
+          },
+          {
+            "cle": "solde",
+            "gagnant": 0,
+            "part": 63
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 1,
+            "part": 28
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 1,
+            "part": 50
+          }
+        ],
+        "score": [
+          2,
+          2
+        ],
+        "depassement": {
+          "type": "jamais",
+          "prenom": "ETHAN",
+          "annee": null
+        },
+        "ressemblance": {
+          "score": 97,
+          "decalage": null
+        }
+      },
+      "textes": {
+        "noms": [
+          "Ethan",
+          "Timéo"
+        ],
+        "score": "2 – 2",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "75 946",
+              "49 272"
+            ],
+            "gagnant": 0,
+            "part": 61,
+            "note": "Ethan est devant, avec 26 674 personnes d'écart."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "+1 437",
+              "+831"
+            ],
+            "gagnant": 0,
+            "part": 63,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "16 jours",
+              "41 jours"
+            ],
+            "gagnant": 1,
+            "part": 28,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "2096",
+              "2097"
+            ],
+            "gagnant": 1,
+            "part": 50,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y aura toujours plus d'Ethan que de Timéo",
+        "depassement": {
+          "type": "jamais",
+          "prenom": "ETHAN",
+          "annee": null
+        },
+        "ressemblance": {
+          "valeur": "97 %",
+          "phrases": [
+            "Le vrai jumeau d'Ethan : Lana, à 100 %.",
+            "Le vrai jumeau de Timéo : Nolan, à 99 %."
+          ]
+        },
+        "partage": "Ethan contre Timéo : 2 – 2. Il y aura toujours plus d'Ethan que de Timéo."
+      }
+    },
+    {
+      "a": "CLAUDE",
+      "b": "CAMILLE",
+      "calcul": {
+        "manches": [
+          {
+            "cle": "vivants",
+            "gagnant": 1,
+            "part": 48
+          },
+          {
+            "cle": "solde",
+            "gagnant": 1,
+            "part": 5
+          },
+          {
+            "cle": "rythme",
+            "gagnant": 1,
+            "part": 7
+          },
+          {
+            "cle": "moitie",
+            "gagnant": 1,
+            "part": 17
+          }
+        ],
+        "score": [
+          0,
+          4
+        ],
+        "depassement": {
+          "type": "passe",
+          "prenom": "CAMILLE",
+          "annee": 2024
+        },
+        "ressemblance": {
+          "score": 0,
+          "decalage": {
+            "avant": "CLAUDE",
+            "apres": "CAMILLE",
+            "ans": 58,
+            "score": 98
+          }
+        }
+      },
+      "textes": {
+        "noms": [
+          "Claude",
+          "Camille"
+        ],
+        "score": "0 – 4",
+        "manches": [
+          {
+            "cle": "vivants",
+            "titre": "Le plus de vivants",
+            "valeurs": [
+              "208 201",
+              "222 910"
+            ],
+            "gagnant": 1,
+            "part": 48,
+            "note": "Camille est devant, avec 14 709 personnes d'écart."
+          },
+          {
+            "cle": "solde",
+            "titre": "Le meilleur solde en 2025",
+            "valeurs": [
+              "−8 645",
+              "+942"
+            ],
+            "gagnant": 1,
+            "part": 5,
+            "note": "Naissances moins décès : le plus haut gagne."
+          },
+          {
+            "cle": "rythme",
+            "titre": "Le rythme le plus lent",
+            "valeurs": [
+              "1 h 01",
+              "14 h 17"
+            ],
+            "gagnant": 1,
+            "part": 7,
+            "note": "Temps moyen entre deux décès en 2025."
+          },
+          {
+            "cle": "moitie",
+            "titre": "La moitié disparue le plus tard",
+            "valeurs": [
+              "2038",
+              "2087"
+            ],
+            "gagnant": 1,
+            "part": 17,
+            "note": "Si ces prénoms n'étaient plus donnés."
+          }
+        ],
+        "verdict": "Il y a plus de Camille que de Claude depuis 2024",
+        "depassement": {
+          "type": "passe",
+          "prenom": "CAMILLE",
+          "annee": 2024
+        },
+        "ressemblance": {
+          "valeur": "0 %",
+          "phrases": [
+            "Mais à 58 ans d'écart, Camille a suivi la courbe de Claude à 98 %.",
+            "Le vrai jumeau de Claude : Colette, à 99 %.",
+            "Le vrai jumeau de Camille : Mathilde, à 96 %."
+          ]
+        },
+        "partage": "Claude contre Camille : 0 – 4. Il y a plus de Camille que de Claude depuis 2024."
+      }
+    }
+  ]
+}

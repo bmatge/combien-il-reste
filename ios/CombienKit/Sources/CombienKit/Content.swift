@@ -11,6 +11,7 @@ public struct Content: Decodable, Sendable {
   public let kpis: Kpis
   public let fiche: FicheTextes
   public let graphique: Graphique
+  public let duel: DuelContent
   public let palmares: PalmaresTextes
   public let pouvoir: Pouvoir
   public let celebrites: CelebritesContent
@@ -32,9 +33,9 @@ public struct Content: Decodable, Sendable {
     public let titre, accrocheAvant, accrocheApres, recherchePlaceholder, chargement: String
     public let videTitre: String
     public let videLignes: [String]
-    public let introuvableTitre, introuvableDetail, piedMethode, piedSources: String
+    public let introuvableTitre, introuvableDetail, indisponible, piedMethode, piedSources: String
     public let onglets: Onglets
-    public struct Onglets: Decodable, Sendable { public let consulter, quiz: String }
+    public struct Onglets: Decodable, Sendable { public let consulter, duel, quiz: String }
   }
 
   public struct StatutStyle: Decodable, Equatable, Sendable {
@@ -121,6 +122,31 @@ public struct Content: Decodable, Sendable {
       public let tensionNaissancesMin: Int
     }
     public struct Rythme: Decodable, Sendable { public let minutes, heures, jours, mois: String }
+  }
+
+  public struct DuelContent: Decodable, Sendable {
+    public let titre, premier, second, contre, lancer, lancerAvec, hasard: String
+    public let exemplesTitre: String
+    public let exemples: [[String]]
+    public let exemple, adversairesTitre, adversaireJumeau, adversaireDecale, adversaireOppose: String
+    public let identiques, inconnu, point, egalite: String
+    public let manches: [String: MancheTextes]
+    public let rythme: Rythme
+    public let moitieAucune: String
+    public let verdict: Verdict
+    public let ressemblance: Ressemblance
+    public let partager, autre, voirFiche: String
+    public let partage: Partage
+
+    public struct MancheTextes: Decodable, Sendable { public let titre, note: String; public let noteEgalite: String? }
+    public struct Rythme: Decodable, Sendable {
+      public let minutes, heures, jours, jour, joursRonds, mois, an, aucun: String
+    }
+    public struct Verdict: Decodable, Sendable { public let futur, passe, jamais, egalite, note, resume: String }
+    public struct Ressemblance: Decodable, Sendable {
+      public let titre, valeur, detail, decalage, jumeau, tropRare: String
+    }
+    public struct Partage: Decodable, Sendable { public let texte: String }
   }
 
   public struct PalmaresTextes: Decodable, Sendable { public let titre, note, pertes, hausses: String }

@@ -2,21 +2,20 @@ import CombienKit
 import SwiftUI
 import UIKit
 
+/// Format des images partagées, en pixels.
+enum FormatImage: String, CaseIterable, Identifiable {
+  case landscape, square
+  var id: String { rawValue }
+  var size: CGSize { self == .square ? CGSize(width: 1080, height: 1080) : CGSize(width: 1200, height: 630) }
+  var label: String { self == .square ? "Carré 1080×1080" : "Paysage 1200×630" }
+}
+
 /// Carte de partage, rendue en image (équivalent du canvas de `ShareCard.jsx`).
 struct ShareCardView: View {
-  enum Format: String, CaseIterable, Identifiable {
-    case landscape, square
-    var id: String { rawValue }
-    var size: CGSize { self == .square ? CGSize(width: 1080, height: 1080) : CGSize(width: 1200, height: 630) }
-    var label: String { self == .square ? "Carré 1080×1080" : "Paysage 1200×630" }
-  }
-
   let stats: PrenomStats
   let content: Content
   let rules: Rules
-  let format: Format
-
-  private typealias F = CombienKit.Format
+  let format: FormatImage
 
   var body: some View {
     Group {
@@ -29,14 +28,14 @@ struct ShareCardView: View {
 
   private func titre(_ taille: CGFloat, _ nombre: CGFloat, _ phrase: CGFloat) -> some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text(F.prenom(stats.prenom))
+      Text(Format.prenom(stats.prenom))
         .font(.system(size: taille, weight: .black))
         .foregroundStyle(Theme.noir)
         .minimumScaleFactor(0.4)
         .lineLimit(1)
       HStack(alignment: .firstTextBaseline, spacing: phrase * 0.3) {
         Text(content.resultat.encore)
-        Text(F.number(stats.vivants)).font(.system(size: nombre, weight: .black)).foregroundStyle(Theme.noir)
+        Text(Format.number(stats.vivants)).font(.system(size: nombre, weight: .black)).foregroundStyle(Theme.noir)
         Text(content.resultat.enFrance)
       }
       .font(.system(size: phrase))
@@ -100,39 +99,51 @@ struct ShareCardView: View {
   }
 }
 
-/// Feuille « Partager » : choix du format, aperçu, partage natif et copie.
+/// Feuille « Partager » d'une fiche.
 struct ShareSheetView: View {
   @Environment(AppModel.self) private var app
-  @Environment(\.dismiss) private var dismiss
   let stats: PrenomStats
-  @State private var format: ShareCardView.Format = .square
-  @State private var copied = false
 
-  private var card: ShareCardView {
-    ShareCardView(stats: stats, content: app.content, rules: app.rules, format: format)
+  var body: some View {
+    let prenom = Format.prenom(stats.prenom)
+    PartageView(
+      titre: prenom,
+      texte: Format.fill(app.content.partage.texte, ["vivants": Format.number(stats.vivants), "prenom": prenom])
+    ) { ShareCardView(stats: stats, content: app.content, rules: app.rules, format: $0) }
   }
+}
+
+/// Feuille de partage : choix du format, aperçu, partage natif et copie.
+struct PartageView<Carte_: View>: View {
+  @Environment(AppModel.self) private var app
+  @Environment(\.dismiss) private var dismiss
+  let titre: String
+  let texte: String
+  /// Adresse ajoutée au message.
+  var lien: URL?
+  @ViewBuilder let carte: (FormatImage) -> Carte_
+  @State private var format = FormatImage.square
+  @State private var copied = false
 
   /// Image à la taille exacte du format (scale 1 : 1200×630 ou 1080×1080 pixels).
   private var rendered: UIImage? {
-    let renderer = ImageRenderer(content: card)
+    let renderer = ImageRenderer(content: carte(format))
     renderer.scale = 1
     return renderer.uiImage
   }
 
   var body: some View {
-    let prenom = Format.prenom(stats.prenom)
-    let texte = Format.fill(app.content.partage.texte, ["vivants": Format.number(stats.vivants), "prenom": prenom])
-
+    let sujet = "\(titre) — \(app.content.app.titre)"
     NavigationStack {
       VStack(spacing: 16) {
         Picker("Format", selection: $format) {
-          ForEach(ShareCardView.Format.allCases) { Text($0.label).tag($0) }
+          ForEach(FormatImage.allCases) { Text($0.label).tag($0) }
         }
         .pickerStyle(.segmented)
 
         GeometryReader { geo in
           let scale = min(geo.size.width / format.size.width, geo.size.height / format.size.height)
-          card
+          carte(format)
             .scaleEffect(scale)
             .frame(width: format.size.width * scale, height: format.size.height * scale)
             .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -156,9 +167,9 @@ struct ShareSheetView: View {
 
             ShareLink(
               item: shareImage,
-              subject: Text("\(prenom) — \(app.content.app.titre)"),
-              message: Text(texte),
-              preview: SharePreview("\(prenom) — \(app.content.app.titre)", image: shareImage)
+              subject: Text(sujet),
+              message: Text([texte, lien?.absoluteString].compactMap { $0 }.joined(separator: " ")),
+              preview: SharePreview(sujet, image: shareImage)
             ) {
               Label(app.content.resultat.partager, systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
             }

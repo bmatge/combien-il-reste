@@ -4,6 +4,7 @@ import { getEasterEgg } from '../utils/easterEggs'
 import { survivalRate } from '../utils/rules'
 import { ficheTextes } from '../utils/fiche'
 import content, { fill } from '../utils/content'
+import Bouton from './Bouton'
 import Carte, { Cle, Ligne } from './Carte'
 import StatusBadge from './StatusBadge'
 import CourbeVivants from './CourbeVivants'
@@ -76,6 +77,10 @@ export default function ResultCard({ prenom, data }) {
       </div>
 
       <div className="contents lg:flex lg:flex-col lg:gap-[18px] lg:min-w-0">
+        <Bouton to={`/duel/${encodeURIComponent(data.prenom.toLowerCase())}`} className="order-2">
+          {fill(content.duel.lancer_avec, { prenom: nom })}
+        </Bouton>
+
         <Carte titre={t.annee.titre} className="order-4">
           <div className="flex gap-3.5">
             <Cle label={F.annee.rang_deces} {...t.annee.rang_deces} />

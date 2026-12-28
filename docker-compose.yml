@@ -5,6 +5,7 @@ services:
       target: api
     volumes:
       - ./data/stats.db:/app/data/stats.db:ro
+      - usage:/app/data/usage
     restart: unless-stopped
     deploy:
       resources:
@@ -22,3 +23,6 @@ services:
       resources:
         limits:
           memory: 64M
+
+volumes:
+  usage:

@@ -17,6 +17,7 @@ data/prenoms.zip
 data/prenoms.db-shm
 data/prenoms.db-wal
 data/stats.db.tmp
+data/usage/
 api/_ancien.tmp.js
 
 # Keep these in git:

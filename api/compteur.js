@@ -1,0 +1,64 @@
+/**
+ * Compteur d'usage : un total par jour et par événement, rien d'autre. Ni cookie, ni
+ * identifiant, ni adresse IP, ni prénom consulté. Chiffres : `npm run usage` (non publics).
+ */
+import Database from 'better-sqlite3'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const DEFAUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'usage', 'usage.db')
+
+export const EVENEMENTS = [
+  'page_accueil', 'page_fiche', 'page_duel_choix', 'page_duel', 'page_quiz',
+  'partage_fiche', 'partage_duel', 'tout_savoir', 'app_store',
+]
+const TAILLE_MAX = Math.max(...EVENEMENTS.map((e) => e.length))
+
+/** Jour civil en France, « 2026-12-28 ». */
+const jourFrancais = (date) => date.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })
+
+export function ouvrirCompteur(fichier = process.env.USAGE_DB || DEFAUT) {
+  if (fichier !== ':memory:') fs.mkdirSync(path.dirname(fichier), { recursive: true })
+  const db = new Database(fichier)
+  db.exec('CREATE TABLE IF NOT EXISTS usage (jour TEXT, evenement TEXT, total INTEGER NOT NULL, PRIMARY KEY (jour, evenement)) WITHOUT ROWID')
+  const ajout = db.prepare(`INSERT INTO usage VALUES (?, ?, 1)
+    ON CONFLICT (jour, evenement) DO UPDATE SET total = total + 1`)
+  return {
+    /** false si l'événement n'est pas dans la liste. */
+    compter(evenement, date = new Date()) {
+      if (!EVENEMENTS.includes(evenement)) return false
+      ajout.run(jourFrancais(date), evenement)
+      return true
+    },
+    lire: (jours) => db.prepare(`SELECT * FROM usage
+      WHERE jour IN (SELECT DISTINCT jour FROM usage ORDER BY jour DESC LIMIT ?) ORDER BY jour`).all(jours),
+  }
+}
+
+let compteur
+export function serveCompteur(req, res) {
+  const repondre = (code) => {
+    if (res.headersSent) return
+    res.writeHead(code)
+    res.end()
+  }
+  if (req.method !== 'POST') return repondre(405)
+  let corps = ''
+  req.on('data', (d) => {
+    corps += d
+    if (corps.length > TAILLE_MAX) {
+      repondre(413)
+      req.destroy()
+    }
+  })
+  req.on('end', () => {
+    try {
+      compteur ??= ouvrirCompteur()
+      repondre(compteur.compter(corps) ? 204 : 400)
+    } catch (err) {
+      console.error('Compteur :', err.message)
+      repondre(204) // un compteur en panne ne gêne personne
+    }
+  })
+}

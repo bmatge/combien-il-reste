@@ -8,7 +8,7 @@ import UserNotifications
 @MainActor
 @Observable
 final class AppModel {
-  enum Tab: Hashable { case consulter, quiz, progres }
+  enum Tab: Hashable { case consulter, duel, quiz, progres }
 
   let content: Content
   let rules: Rules
@@ -31,6 +31,9 @@ final class AppModel {
   var tab: Tab = .consulter
   /// Prénom demandé par un lien profond (`combien://prenom/GERARD`), à consommer par l'écran Consulter.
   var pendingPrenom: String?
+  struct DuelDemande: Equatable { let premier: String; let second: String? }
+  /// Duel demandé par une fiche ou un lien, à consommer par l'écran Duel.
+  var duelDemande: DuelDemande?
 
   init(bundle: Bundle = .main) {
     // Les contenus sont embarqués : leur absence est une erreur de build, pas d'exécution.
@@ -80,10 +83,13 @@ final class AppModel {
     // `-onglet quiz` l'onglet Quiz.
     pendingPrenom = UserDefaults.standard.string(forKey: "prenom")
     switch UserDefaults.standard.string(forKey: "onglet") {
+    case "duel": tab = .duel
     case "quiz": tab = .quiz
     case "progres": tab = .progres
     default: break
     }
+    // `-duel KEVIN/GERARD` : un duel.
+    if let duel = UserDefaults.standard.string(forKey: "duel") { open(URL(string: "combien://duel/\(duel)")!) }
     if let genre = UserDefaults.standard.string(forKey: "notification") { simulerNotification(genre) }
     #endif
   }
@@ -115,16 +121,26 @@ final class AppModel {
     pendingPrenom = prenom
   }
 
+  /// Ouvre un duel ; sans second prénom, l'écran de choix prérempli.
+  func lancerDuel(_ premier: String, contre second: String? = nil) {
+    duelDemande = DuelDemande(premier: premier, second: second)
+    tab = .duel
+  }
+
   func presentationVue() {
     presentation = nil
     UserDefaults.standard.set(true, forKey: Self.clePresentation)
   }
 
-  /// `combien://prenom/GERARD`
+  /// `combien://prenom/GERARD` ou `combien://duel/KEVIN/GERARD`
   func open(_ url: URL) {
-    guard url.scheme == "combien", url.host == "prenom" else { return }
-    let prenom = url.lastPathComponent.removingPercentEncoding ?? url.lastPathComponent
-    guard !prenom.isEmpty, prenom != "/" else { return }
-    show(prenom)
+    guard url.scheme == "combien" else { return }
+    let prenoms = url.pathComponents.filter { $0 != "/" }
+    switch (url.host, prenoms.count) {
+    case ("prenom", 1): show(prenoms[0])
+    case ("duel", 1): lancerDuel(prenoms[0])
+    case ("duel", 2): lancerDuel(prenoms[0], contre: prenoms[1])
+    default: break
+    }
   }
 }

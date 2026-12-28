@@ -5,18 +5,20 @@ import fs from 'node:fs'
 import { entete, planDeSite } from '../shared/stats/seo.js'
 import { normalize } from '../shared/stats/normalize.js'
 
-const textes = JSON.parse(fs.readFileSync(new URL('../shared/content.fr.json', import.meta.url), 'utf8')).site
+const lire = (nom) => JSON.parse(fs.readFileSync(new URL(`../shared/${nom}`, import.meta.url), 'utf8'))
+const { site: textes, duel: { verdict: verdicts } } = lire('content.fr.json')
+const duellistes = { GERARD: lire('fixtures/stats/GERARD.json'), KEVIN: lire('fixtures/stats/KEVIN.json') }
 const store = {
-  getStats: (p) => (normalize(p) === 'GERARD' ? { prenom: 'GERARD', vivants: 1234, total_naissances: 5678 } : null),
+  getStats: (p) => (normalize(p) in duellistes ? duellistes[normalize(p)] : null),
 }
-const page = (chemin) => entete(chemin, { store, textes, graphies: { GERARD: 'Gérard' } })
+const page = (chemin) => entete(chemin, { store, textes, verdicts, graphies: { GERARD: 'Gérard' } })
 
 test('fiche : titre accentué, adresse unique quelle que soit la graphie', () => {
   for (const chemin of ['/prenom/GERARD', '/prenom/g%C3%A9rard?utm=x&y=1', '/prenom/Gerard/']) {
     const html = page(chemin)
     assert.match(html, /<title>Gérard : combien en reste-t-il en France \?<\/title>/)
     assert.match(html, /canonical" href="https:\/\/combien\.matge\.com\/prenom\/GERARD"/)
-    assert.match(html, /1\u202f234/)
+    assert.match(html, /194\u202f150/)
     assert.match(html, /app-argument=combien:\/\/prenom\/GERARD/)
   }
 })
@@ -31,11 +33,24 @@ test("prénom inconnu ou adresse piégée : rien de la demande n'est recopié", 
 
 test('autres pages', () => {
   assert.match(page('/quiz'), /<title>Le quiz/)
+  for (const chemin of ['/duel', '/duel/kevin']) assert.match(page(chemin), /<title>Le duel des prénoms/)
+  assert.match(page('/duel/zzz'), /noindex/)
   for (const chemin of ['/', undefined, '/?utm=x']) assert.match(page(chemin), /<title>Combien il en reste/)
+})
+
+test('duel : verdict dans la description, une seule adresse dans les deux sens', () => {
+  for (const [chemin, titre] of [['/duel/kevin/gerard', 'Kevin contre Gérard'], ['/duel/G%C3%A9rard/KEVIN?utm=1', 'Gérard contre Kevin']]) {
+    const html = page(chemin)
+    assert.ok(html.includes(`<title>${titre} : lequel survivra ?</title>`), html)
+    assert.match(html, /Il y aura plus de Kevin que de Gérard en 2030/)
+    assert.match(html, /canonical" href="https:\/\/combien\.matge\.com\/duel\/gerard\/kevin"/)
+    assert.match(html, /app-argument=combien:\/\/duel\/gerard\/kevin"/)
+  }
+  for (const chemin of ['/duel/kevin/kevin', '/duel/kevin/zzz', '/duel/a/b/c']) assert.match(page(chemin), /noindex/)
 })
 
 test('plan de site', () => {
   const xml = planDeSite(['JEAN', "ABD'ALLAH"])
-  assert.equal(xml.match(/<url>/g).length, 4)
+  assert.equal(xml.match(/<url>/g).length, 5)
   assert.match(xml, /\/prenom\/JEAN<\/loc>/)
 })

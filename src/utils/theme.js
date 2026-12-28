@@ -27,3 +27,9 @@ export const TEXT = {
   gris: 'text-gris',
   noir: 'text-noir',
 }
+
+/** Couleurs des deux camps du duel, sur fond clair puis sur fond sombre. */
+export const DUEL_TEXTE = ['text-bleu', 'text-duel']
+export const DUEL_FOND = ['bg-bleu', 'bg-duel']
+export const DUEL_BORD = ['border-bleu', 'border-duel']
+export const DUEL_SOMBRE = ['#7aa5ff', '#fbbf24']

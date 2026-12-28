@@ -43,7 +43,8 @@ function sha256(file) {
 const t0 = Date.now()
 const src = new Database(SRC, { readonly: true, fileMustExist: true })
 src.pragma('cache_size = -64000')
-const calc = createCalculator(src)
+const variantes = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared', 'variantes.json'), 'utf8'))
+const calc = createCalculator(src, variantes)
 
 // Photos réellement présentes : une image référencée mais absente devient null,
 // pour que ni le web ni iOS n'aient à gérer un fichier manquant.

@@ -12,6 +12,7 @@ export default function ShareCard({ data, onClose }) {
       titre={`${prenom} — ${content.app.titre}`}
       texte={fill(content.partage.texte, { vivants: formatNumber(data.vivants), prenom })}
       lien={`${window.location.origin}/prenom/${encodeURIComponent(data.prenom)}`}
+      evenement="partage_fiche"
       onClose={onClose}
     />
   )

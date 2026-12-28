@@ -12,6 +12,14 @@
       "titre": "Le quiz des prénoms | Combien il en reste ?",
       "description": "Devinez combien de Jean, de Monique ou de Kevin sont encore en vie en France."
     },
+    "duel": {
+      "titre": "Le duel des prénoms | Combien il en reste ?",
+      "description": "Deux prénoms, quatre manches : lequel survivra à l'autre ? Essayez avec le vôtre et celui d'un proche."
+    },
+    "duel_resultat": {
+      "titre": "{a} contre {b} : lequel survivra ?",
+      "description": "{verdict}. Le duel en quatre manches : vivants, solde de l'année, rythme et disparition."
+    },
     "introuvable": {
       "titre": "Prénom introuvable | Combien il en reste ?",
       "description": "Ce prénom ne figure pas dans le fichier des prénoms de l'Insee."
@@ -35,9 +43,10 @@
     ],
     "introuvable_titre": "Prénom introuvable.",
     "introuvable_detail": "Les prénoms très rares (moins de 3 naissances par an) sont regroupés par l'INSEE.",
+    "indisponible": "Le serveur ne répond pas. Réessayez dans un instant.",
     "pied_methode": "Estimation statistique — voir la méthode",
     "pied_sources": "Sources : INSEE · Ministère de l'Intérieur · Licence Ouverte v2",
-    "onglets": { "consulter": "Consulter", "quiz": "Quiz" }
+    "onglets": { "consulter": "Consulter", "duel": "Duel", "quiz": "Quiz" }
   },
 
   "sample_prenoms": [
@@ -199,6 +208,57 @@
     "resume": "{prenom} vivants : {max} au plus haut vers {annee_max}, {vivants} aujourd'hui.",
     "point": "{n} vivants",
     "point_projete": "{n} vivants, sans nouvelles naissances"
+  },
+
+  "duel": {
+    "titre": "Lequel survivra à l'autre ?",
+    "premier": "Premier prénom",
+    "second": "Second prénom",
+    "contre": "contre",
+    "lancer": "Lancer le duel",
+    "lancer_avec": "Lancer un duel avec {prenom}",
+    "hasard": "Deux prénoms au hasard",
+    "exemples_titre": "Duels à essayer",
+    "exemples": [["JEAN", "MARIE"], ["GINETTE", "YVETTE"], ["GABRIEL", "LOUIS"]],
+    "exemple": "{a} contre {b}",
+    "adversaires_titre": "Contre qui ?",
+    "adversaire_jumeau": "{prenom}, son jumeau",
+    "adversaire_decale": "{prenom}, même courbe {ans} ans plus tôt",
+    "adversaire_oppose": "{prenom}, son opposé",
+    "identiques": "Choisissez deux prénoms différents.",
+    "inconnu": "{prenom} ne figure pas dans le fichier de l'Insee.",
+    "score": "{a} à {b}",
+    "point": "Point gagné",
+    "egalite": "Égalité",
+    "manches": {
+      "vivants": { "titre": "Le plus de vivants", "note": "{prenom} est devant, avec {n} personnes d'écart.", "note_egalite": "Autant de vivants des deux côtés." },
+      "solde": { "titre": "Le meilleur solde en {annee}", "note": "Naissances moins décès : le plus haut gagne." },
+      "rythme": { "titre": "Le rythme le plus lent", "note": "Temps moyen entre deux décès en {annee}." },
+      "moitie": { "titre": "La moitié disparue le plus tard", "note": "Si ces prénoms n'étaient plus donnés." }
+    },
+    "rythme": { "minutes": "{n} min", "heures": "{h} h {m}", "jours": "{j} j {h} h", "jour": "1 jour", "jours_ronds": "{j} jours", "mois": "{n} mois", "an": "1 an", "aucun": "Aucun décès" },
+    "moitie_aucune": "Déjà fait",
+    "verdict": {
+      "futur": "Il y aura plus {de_devant} que {de_derriere} en {annee}",
+      "passe": "Il y a plus {de_devant} que {de_derriere} depuis {annee}",
+      "jamais": "Il y aura toujours plus {de_devant} que {de_derriere}",
+      "egalite": "Autant {de_devant} que {de_derriere} aujourd'hui",
+      "note": "Projection jusqu'en 2080, si autant d'enfants reçoivent ces prénoms chaque année.",
+      "resume": "Vivants de 1900 à 2080 : {a} et {b}. {verdict}."
+    },
+    "ressemblance": {
+      "titre": "Ont-ils un air de famille ?",
+      "valeur": "{n} %",
+      "detail": "de ressemblance entre leurs courbes de naissances",
+      "decalage": "Mais à {ans} ans d'écart, {apres} a suivi la courbe {de_avant} à {score} %.",
+      "jumeau": "Le vrai jumeau {de_prenom} : {jumeau}, à {score} %.",
+      "trop_rare": "Trop peu de naissances pour comparer leurs courbes."
+    },
+    "partager": "Partager ce duel",
+    "autre": "Un autre duel",
+    "voir_fiche": "La fiche {de_prenom}",
+    "essayer": "Et votre prénom ?",
+    "partage": { "texte": "{a} contre {b} : {score}. {verdict}." }
   },
 
   "palmares": {

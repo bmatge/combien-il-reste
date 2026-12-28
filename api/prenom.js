@@ -57,3 +57,8 @@ export function servePalmares(req, res) {
   res.setHeader('Cache-Control', 'public, max-age=3600')
   res.status(200).json(getStore().getPalmares())
 }
+
+export function serveHasard(req, res) {
+  res.setHeader('Cache-Control', 'no-store')
+  res.status(200).json(getStore().hasard())
+}

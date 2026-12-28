@@ -1,7 +1,7 @@
 import graphies from '../../shared/graphies.json' with { type: 'json' }
 import { titleCase } from '../../shared/stats/normalize.js'
 
-export { normalize, titleCase } from '../../shared/stats/normalize.js'
+export { dePrenom, normalize, titleCase } from '../../shared/stats/normalize.js'
 
 /** Prénom de la base tel qu'on l'affiche : GERARD → Gérard. */
 export function nomAffiche(cle) {

@@ -52,3 +52,52 @@ public struct Trajectoire: Codable, Equatable, Sendable {
     return Int((n / u + 0.5).rounded(.down) * u)
   }
 }
+
+/// Tracé des deux courbes d'un duel (`traceDuel` dans `src/utils/trajectoire.js`) :
+/// fenêtre utile, étiquettes et croisement.
+public struct TraceDuel: Sendable {
+  public typealias Point = Trajectoire.Point
+  public struct Etiquette: Sendable {
+    public let annee: Int
+    public let vivants: Double
+    public let dessus: Bool
+    /// 1, 0 ou -1 : la courbe monte, est presque plate ou descend.
+    public let pente: Int
+  }
+
+  public let debut, fin: Int
+  public let maxi: Double
+  public let passe, futur: [[Point]]
+  public let etiquettes: [Etiquette]
+  public let croisement: Point?
+
+  public init(_ a: PrenomStats, _ b: PrenomStats, _ depassement: Duel.Depassement) {
+    let brutes = [a, b].map { (passe: $0.trajectoire.pointsPasse, futur: $0.trajectoire.suite(stable: true)) }
+    let maxi = max(1, brutes.flatMap { $0.passe + $0.futur }.map(\.vivants).max() ?? 1)
+    let origine = a.trajectoire.debut
+    let visible = brutes.map { s in s.passe.first { $0.vivants > maxi * 0.03 }?.annee ?? origine }
+    let debut = max(origine, min(1950, (visible.min() ?? origine) - a.trajectoire.pas))
+    let fin = brutes[0].futur.last?.annee ?? 2080
+    passe = brutes.map { $0.passe.filter { $0.annee >= debut } }
+    futur = brutes.map(\.futur)
+    let tout = zip(passe, futur).map { $0 + Array($1.dropFirst()) }
+    let marge = Double(fin - debut) * 0.12
+
+    etiquettes = [0, 1].map { i in
+      let (serie, autre) = (tout[i], tout[1 - i])
+      let k = serie.indices
+        .filter { Double(serie[$0].annee) >= Double(debut) + marge && Double(serie[$0].annee) <= Double(fin) - marge }
+        .max { abs(serie[$0].vivants - autre[$0].vivants) * serie[$0].vivants < abs(serie[$1].vivants - autre[$1].vivants) * serie[$1].vivants } ?? 0
+      let pente = serie[min(k + 1, serie.count - 1)].vivants - serie[max(k - 1, 0)].vivants
+      return Etiquette(annee: serie[k].annee, vivants: serie[k].vivants, dessus: serie[k].vivants >= autre[k].vivants,
+                       pente: abs(pente) < maxi * 0.04 ? 0 : pente > 0 ? 1 : -1)
+    }
+    if let annee = depassement.annee, annee >= debut, annee <= fin,
+       let x = Trajectoire.vivants(en: annee, tout[0]), let y = Trajectoire.vivants(en: annee, tout[1]) {
+      croisement = Point(annee: annee, vivants: (x + y) / 2)
+    } else {
+      croisement = nil
+    }
+    (self.debut, self.fin, self.maxi) = (debut, fin, maxi)
+  }
+}

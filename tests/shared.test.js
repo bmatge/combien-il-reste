@@ -43,7 +43,8 @@ test('stats.db contient exactement les fixtures', { skip: skipDb('stats.db') }, 
 })
 
 test('stats.db est à jour par rapport à prenoms.db et au calcul', { skip: skipDb('stats.db') || skipDb('prenoms.db') }, () => {
-  const calc = createCalculator(new Database(dbPath('prenoms.db'), { readonly: true }))
+  const variantes = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared', 'variantes.json'), 'utf8'))
+  const calc = createCalculator(new Database(dbPath('prenoms.db'), { readonly: true }), variantes)
   const images = new Set(fs.readdirSync(path.join(ROOT, 'public', 'celebrites')))
   for (const f of statsFiles) {
     const expected = json(`stats/${f}`)

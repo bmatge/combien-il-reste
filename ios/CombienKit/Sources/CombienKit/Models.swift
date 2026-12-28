@@ -27,6 +27,11 @@ public struct PrenomStats: Codable, Equatable, Sendable, Identifiable {
   public let enHausse: Bool
   public let bascule: Bascule?
   public let trajectoire: Trajectoire
+  /// Courbe des naissances depuis 1900, de 0 à 255 ; nil si le prénom est trop rare pour être comparé.
+  public let profil: [Int]?
+  public let jumeaux: [Jumeau]
+  public let decale: JumeauDecale?
+  public let oppose: String?
   public let celebrites: [Celebrite]
 
   public var id: String { prenom }
@@ -55,6 +60,19 @@ public struct PrenomStats: Codable, Equatable, Sendable, Identifiable {
 public struct AgeTranche: Codable, Equatable, Sendable {
   public let tranche: String
   public let total: Int
+}
+
+/// Prénom donné aux mêmes années, avec sa ressemblance en %.
+public struct Jumeau: Codable, Equatable, Sendable, Identifiable {
+  public let prenom: String
+  public let score: Int
+  public var id: String { prenom }
+}
+
+/// Prénom qui a suivi la même courbe `ans` années plus tôt.
+public struct JumeauDecale: Codable, Equatable, Sendable {
+  public let prenom: String
+  public let ans, score: Int
 }
 
 /// Dernière année complète.

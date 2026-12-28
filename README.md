@@ -50,6 +50,7 @@ combien-il-reste/
 │   ├── widget.json              # 366 prénoms pour le widget iOS
 │   └── …                        # données brutes (.gitignore)
 ├── api/prenom.js                # API : lit stats.db, aucun calcul
+├── api/compteur.js              # compteur d'usage : totaux par jour
 ├── src/                         # front React (textes et couleurs lus dans shared/)
 ├── tests/                       # tests web (node:test) sur shared/fixtures
 ├── public/celebrites/           # photos des personnalités (web seulement)
@@ -117,6 +118,12 @@ QP = (nb_élus_prénom / total_élus) / (vivants_prénom / vivants_tous_prénoms
 ```
 Un QP de 2 = ce prénom est 2× plus représenté chez les élus que dans la population.
 
+### Jumeaux
+Corrélation des courbes de naissances depuis 1900 (`shared/stats/jumeaux.js`), seuils dans `JUMEAUX`. `jumeaux` : les prénoms donnés aux mêmes années ; `decale` : même courbe des années plus tôt ; `oppose` : la courbe la plus différente. Les variantes d'orthographe sont écartées, les prénoms trop rares n'ont pas de jumeau.
+
+### Duel
+Quatre manches : vivants, solde de l'année, rythme des décès, année où la moitié aura disparu. Le verdict est l'année de **dépassement**, lue sur les courbes projetées à naissances stables jusqu'en 2080 (`shared/stats/duel.js`). Calcul et textes sont portés dans `CombienKit/Duel.swift` et vérifiés par `shared/fixtures/duel.json`.
+
 ### Courbe population
 Pour chaque décennie (1900s-2020s), estimation du stock total de porteurs vivants à cette époque avec la même table de survie.
 
@@ -175,6 +182,8 @@ python scripts/build_veille.py veille --nb 12   # douze derniers mois complets �
 |----------|-------------|
 | `GET /api/prenom?q=BERNARD` | Stats complètes pour un prénom |
 | `GET /api/palmares` | Plus fortes hausses et pertes de la dernière année |
+| `GET /api/hasard` | Deux prénoms parmi les 300 plus donnés |
+| `POST /api/compteur` | Ajoute 1 à un événement de la liste (corps : son nom) |
 | `GET /api/prenom?search=BER` | Autocomplete (8 résultats max) |
 
 L'API ne calcule rien : elle lit `data/stats.db`.
@@ -202,6 +211,10 @@ Réponse `?q=` :
   ...
 }
 ```
+
+### Compteur d'usage
+
+Pages vues, duels, partages et clics vers l'App Store : un total par jour et par événement dans `data/usage/usage.db` (volume Docker `usage`). Ni cookie, ni identifiant, ni adresse IP, ni prénom consulté. Aucune adresse ne publie ces chiffres ; sur le serveur : `docker compose exec api node scripts/usage.js 30`.
 
 ## Installation
 
@@ -246,6 +259,7 @@ npm run build:fetes  # shared/fetes/ → shared/fetes.json
 npm run build:variantes  # orthographes proches, après build:appdb → shared/variantes.json
 python scripts/build_graphies.py  # accents affichés par l'app iOS → shared/graphies.json
 npm run gen:tokens   # shared/tokens.json → CSS, JS et Swift
+npm run usage -- 30  # usage du site, 30 derniers jours
 npm run gen:fixtures # régénère shared/fixtures
 npm test             # tests web sur shared/fixtures
 python3 -m pytest tests  # lecture du fichier des décès, veille mensuelle
@@ -275,14 +289,14 @@ open CombienIlReste.xcodeproj
 
 - **Signature** : copier `ios/Config/Local.example.xcconfig` en `Local.xcconfig` (ignoré par git) et y mettre l'identifiant de bundle et l'équipe.
 - **Tests** : `cd ios/CombienKit && swift test` (mêmes fixtures que le web), et le scheme `CombienIlReste` pour les tests d'interface.
-- **Lien profond** : `combien://prenom/GERARD`.
+- **Liens profonds** : `combien://prenom/GERARD`, `combien://duel/KEVIN/GERARD`.
 - **Widget** « Prénom du jour » (petit et moyen) : lit `data/widget.json`.
 - **Jeu** : défi du jour (une estimation par jour, série de jours consécutifs), badges et record solo au quiz. Les règles sont dans `CombienKit/Progression.swift`, les badges et leurs seuils dans `shared/content.fr.json`. La progression reste sur l'appareil (UserDefaults).
 - **Fêtes des contacts** : une notification locale le jour J, désactivée par défaut. Prénoms et surnoms sont lus sur l'appareil et n'en sortent pas. Rapprochement et planification dans `CombienKit/Fetes.swift`. Une variante (Cathy) est annoncée comme fête « approchante » ; un prénom composé sans fête propre est à confirmer.
 - **Un de moins** : annonces de disparitions lues dans la base publique CloudKit de l'app, et notifiées par Apple aux abonnés (`App/AnnoncesModel.swift`). Désactivé par défaut ; l'abonnement demande un compte iCloud. Sans réseau, la dernière liste lue reste affichée.
 - **Présentation** : « Bienvenue » à la première installation, « Du nouveau » après une mise à jour depuis la 1.0, une seule fois (`Views/PresentationView.swift`).
 - **Icône** : `python3 scripts/gen_app_icon.py` (tête de mort du logo, même tracé que le site).
-- En debug, `-prenom GERARD`, `-onglet quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses, `-annonces YES` la base CloudKit par une annonce fictive, et `-nouveautes.1.1 YES` écarte l'écran de présentation.
+- En debug, `-prenom GERARD`, `-duel KEVIN/GERARD`, `-onglet duel|quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses, `-annonces YES` la base CloudKit par une annonce fictive, et `-nouveautes.1.1 YES` écarte l'écran de présentation.
 
 Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleurs), puis les deux interfaces dans la même PR.
 
