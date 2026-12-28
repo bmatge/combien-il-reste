@@ -1,5 +1,5 @@
 import content from './content.js'
-import { formatNumber } from './prenomUtils.js'
+import { formatNumber, formatVivants } from './prenomUtils.js'
 
 const { prenoms, generiques } = content.easter_eggs
 
@@ -22,7 +22,7 @@ function matches(when, data) {
 
 /** Remplace les `{champ}` par la valeur formatée (fr-FR) du champ. */
 function interpolate(message, data) {
-  return message.replace(/\{(\w+)\}/g, (_, field) => formatNumber(data[field]))
+  return message.replace(/\{(\w+)\}/g, (_, field) => (field === 'vivants' ? formatVivants : formatNumber)(data[field]))
 }
 
 export function getEasterEgg(prenom, data) {

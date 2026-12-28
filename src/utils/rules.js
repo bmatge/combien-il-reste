@@ -32,9 +32,19 @@ export function qpBarColor(qp) {
   return (palier ?? content.pouvoir.defaut).couleur
 }
 
-/** Longévité d'une personnalité par rapport à l'âge médian du prénom. */
+/** Statut à afficher, ou null : sans les porteurs nés à l'étranger, Fatima serait « Rare ». */
+export function statutAffiche(s) {
+  return s.nes_ailleurs ? null : s.statut
+}
+
+/** Comparer un âge au décès à celui des vivants n'a de sens que pour un prénom âgé. */
+export function compareLongevite(ageMedian) {
+  return ageMedian != null && ageMedian > content.celebrites.longevite.age_median_gt
+}
+
+/** Longévité d'une personnalité par rapport à l'âge médian du prénom ; null si celui-ci est trop jeune. */
 export function longevityLabel(ageDeces, ageMedian) {
-  if (ageMedian == null || ageDeces == null) return null
+  if (!compareLongevite(ageMedian) || ageDeces == null) return null
   const diff = ageDeces - ageMedian
   const { paliers, defaut } = content.celebrites.longevite
   const palier = paliers.find((p) => (p.lte != null ? diff <= p.lte : diff >= p.gte))

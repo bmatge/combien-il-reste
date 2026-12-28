@@ -1,27 +1,29 @@
 {
   "site": {
     "accueil": {
-      "titre": "Combien il en reste ? Le destin des prénoms français",
-      "description": "Combien de Gérard, d'Yvette ou de Kevin sont encore en vie en France ? Tapez un prénom : estimation à partir des données de l'Insee."
+      "titre": "Combien il en reste ? Le destin des prénoms en France",
+      "description": "Combien de Gérard, d'Yvette ou de Kevin sont encore en vie en France ? Tapez un prénom : estimation à partir des données de l'Insee."
     },
     "prenom": {
-      "titre": "{prenom} : combien en reste-t-il en France ?",
-      "description": "{prenom} : environ {vivants} personnes nées en France encore en vie, pour {naissances} naissances depuis 1900. Âge, pic, disparition : estimation d'après l'Insee."
+      "titre": "{prenom} : combien en reste-t-il en France ?",
+      "description": "{prenom} : environ {vivants} personnes nées en France encore en vie, pour {naissances} naissances depuis 1900. Âge, pic, disparition : estimation d'après l'Insee.",
+      "description_un": "{prenom} : environ une personne née en France encore en vie, pour {naissances} naissances depuis 1900. Âge, pic, disparition : estimation d'après l'Insee.",
+      "description_aucun": "{prenom} : plus personne en vie parmi les personnes nées en France, selon notre estimation, pour {naissances} naissances depuis 1900."
     },
     "quiz": {
-      "titre": "Le quiz des prénoms | Combien il en reste ?",
+      "titre": "Le quiz des prénoms | Combien il en reste ?",
       "description": "Devinez combien de Jean, de Monique ou de Kevin sont encore en vie en France."
     },
     "duel": {
-      "titre": "Le duel des prénoms | Combien il en reste ?",
-      "description": "Deux prénoms, quatre manches : lequel survivra à l'autre ? Essayez avec le vôtre et celui d'un proche."
+      "titre": "Le duel des prénoms | Combien il en reste ?",
+      "description": "Deux prénoms, quatre manches : lequel survivra à l'autre ? Essayez avec le vôtre et celui d'un proche."
     },
     "duel_resultat": {
-      "titre": "{a} contre {b} : lequel survivra ?",
-      "description": "{verdict}. Le duel en quatre manches : vivants, solde de l'année, rythme et disparition."
+      "titre": "{a} contre {b} : lequel survivra ?",
+      "description": "{verdict}. Le duel en quatre manches : vivants, solde de l'année, rythme et disparition."
     },
     "introuvable": {
-      "titre": "Prénom introuvable | Combien il en reste ?",
+      "titre": "Prénom introuvable | Combien il en reste ?",
       "description": "Ce prénom ne figure pas dans le fichier des prénoms de l'Insee."
     },
     "app_store": {
@@ -31,9 +33,10 @@
     }
   },
   "app": {
-    "titre": "Combien il en reste ?",
+    "titre": "Combien il en reste ?",
     "accroche_avant": "Combien de",
-    "accroche_apres": "reste-t-il en France ?",
+    "accroche_debut": "Combien",
+    "accroche_apres": "reste-t-il en France ?",
     "recherche_placeholder": "Tapez un prénom...",
     "chargement": "Chargement...",
     "vide_titre": "Tapez un prénom pour commencer.",
@@ -42,10 +45,10 @@
       "Toute ressemblance avec un Gérard de votre entourage est purement statistique."
     ],
     "introuvable_titre": "Prénom introuvable.",
-    "introuvable_detail": "Les prénoms très rares (moins de 3 naissances par an) sont regroupés par l'INSEE.",
+    "introuvable_detail": "L'Insee ne publie pas les prénoms très rares (moins de 3 naissances par an).",
     "indisponible": "Le serveur ne répond pas. Réessayez dans un instant.",
     "pied_methode": "Estimation statistique — voir la méthode",
-    "pied_sources": "Sources : INSEE · Ministère de l'Intérieur · Licence Ouverte v2",
+    "pied_sources": "Sources : Insee · ministère de l'Intérieur · Wiktionnaire",
     "onglets": { "consulter": "Consulter", "duel": "Duel", "quiz": "Quiz" }
   },
 
@@ -69,7 +72,7 @@
   "easter_eggs": {
     "prenoms": {
       "CLAUDE": {
-        "message": "Claude est un prénom épicène — et visiblement immortel. QP : incalculable.",
+        "message": "Claude est un prénom épicène — et visiblement immortel. QP : incalculable.",
         "icon": "🤖"
       },
       "JESUS": {
@@ -77,16 +80,16 @@
         "icon": "✝️"
       },
       "KEVIN": {
-        "message": "Les Kevin ont encore 70 ans devant eux. Aucun sénateur pour l'instant. Patience.",
+        "message": "Le prénom Kevin en a encore pour un siècle. Le Sénat peut attendre.",
         "icon": "📱"
       },
       "YVETTE": {
-        "message": "Alerte espèce en danger critique.",
+        "message": "Moins de 3 naissances par an : prénom à protéger d'urgence.",
         "icon": "🚨",
         "blink": true
       },
       "NAPOLEON": {
-        "message": "Il a quand même bien vécu. QP historique : immesurable.",
+        "message": "Il a quand même bien vécu. QP historique : immesurable.",
         "icon": "👑"
       },
       "MARINE": {
@@ -105,12 +108,12 @@
     "generiques": [
       {
         "when": [{ "field": "vivants", "lt": 1000 }, { "field": "vivants", "gt": 0 }],
-        "message": "Prénom en voie d'extinction — signalez-le à l'INSEE.",
+        "message": "Moins de 1 000 en vie. En croiser relève de l'exploit.",
         "icon": "🆘"
       },
       {
         "when": [{ "field": "vivants", "gt": 100000 }, { "field": "nb_elus_total", "eq": 0 }],
-        "message": "{vivants}+ vivants, 0 élu. La République ne vous a pas encore trouvés.",
+        "message": "{vivants} vivants, aucun élu. La République ne les a pas encore trouvés.",
         "icon": "😶"
       },
       {
@@ -123,6 +126,8 @@
 
   "resultat": {
     "encore": "Encore",
+    "environ": "Environ",
+    "date": "Estimation au 31 décembre {annee}",
     "en_france": "en France",
     "nes_en_france": "nés en France",
     "nes_en_france_f": "nées en France",
@@ -133,7 +138,10 @@
   "kpis": {
     "age_median": {
       "label": "Âge médian",
+      "detail": "la moitié a plus de {age}",
       "ans": "{n} ans",
+      "un_an": "1 an",
+      "moins_un_an": "Moins d'un an",
       "jeune_lt": 25,
       "jeune": "Prénom jeune",
       "vieillissant_gt": 60,
@@ -143,7 +151,7 @@
     "naissances": { "label": "Naissances depuis 1900" },
     "survie": {
       "label": "Encore en vie",
-      "detail": "sur {n} nés depuis 1900",
+      "detail": "sur {n} naissances depuis 1900",
       "haut_gt": 90,
       "haut": "Quasi tous en vie",
       "bas_lt": 30,
@@ -155,80 +163,89 @@
   "fiche": {
     "solde": {
       "label": "Solde {annee}",
+      "label_nes_en_france": "Solde {annee}, {nes_en_france}",
       "detail": "{naissances}, {deces}",
-      "detail_non_publie": "Environ : moins de 3 naissances, {deces}"
+      "detail_non_publie": "Moins de 3 naissances, {deces}"
     },
     "naissances": { "zero": "0 naissance", "un": "1 naissance", "plusieurs": "{n} naissances" },
     "deces": { "zero": "0 décès", "un": "1 décès", "plusieurs": "{n} décès" },
     "dernier": {
       "label_m": "Dernier {prenom}",
       "label_f": "Dernière {prenom}",
-      "valeur": "~{annee}",
-      "moitie": "La moitié vers {annee}",
+      "valeur": "vers {annee}",
+      "moitie": "Si on ne le donne plus. La moitié vers {annee}",
+      "condition": "Si on ne le donne plus.",
       "aucun": "Déjà parti",
       "aucun_f": "Déjà partie",
       "aucun_detail": "Plus aucun en vie, selon notre estimation",
       "aucun_detail_f": "Plus aucune en vie, selon notre estimation",
       "en_hausse_label": "Extinction",
       "en_hausse": "Pas de sitôt",
-      "en_hausse_detail": "Sans nouvelles naissances : ~{annee}",
-      "en_hausse_rang": "{rang} prénom donné en {annee}. "
+      "en_hausse_detail": "Sans nouvelles naissances : vers {annee}",
+      "en_hausse_rang": "{rang} des naissances en {annee}. "
     },
     "rang_affiche_max": 100,
+    "rang_max": 1000,
     "annee": {
       "titre": "{prenom} en {annee}",
       "rang_deces": "Rang des décès",
       "rang_naissances": "Rang des naissances",
       "non_classe": "Non classé",
+      "au_dela": "Au-delà du {rang}",
       "non_publie": "Moins de 3 naissances",
-      "nes_ailleurs": "En comptant les personnes nées à l'étranger, {n} {prenom} sont {morts} en {annee}.",
+      "nes_ailleurs": "En comptant les personnes nées à l'étranger, {n} {prenom} sont {morts} en {annee}. Leur nombre de vivants n'est pas connu.",
       "morts": "morts",
       "mortes": "mortes",
-      "perte": "En {annee}, la France a perdu {n} {prenom}.",
-      "gain": "En {annee}, la France a gagné {n} {prenom}.",
-      "rythme_m": "Un {prenom} disparaît {rythme}.",
-      "rythme_f": "Une {prenom} disparaît {rythme}.",
+      "perte": "En {annee}, {n} {prenom} de moins : les décès dépassent les naissances.",
+      "perte_nes_en_france": "Parmi ceux nés en France, {n} {prenom} de moins en {annee} : les décès dépassent les naissances.",
+      "perte_nes_en_france_f": "Parmi celles nées en France, {n} {prenom} de moins en {annee} : les décès dépassent les naissances.",
+      "gain": "En {annee}, {n} {prenom} de plus : les naissances dépassent les décès.",
+      "gain_nes_en_france": "Parmi ceux nés en France, {n} {prenom} de plus en {annee} : les naissances dépassent les décès.",
+      "gain_nes_en_france_f": "Parmi celles nées en France, {n} {prenom} de plus en {annee} : les naissances dépassent les décès.",
+      "rythme_m": "En moyenne, un {prenom} disparaît {rythme}.",
+      "rythme_f": "En moyenne, une {prenom} disparaît {rythme}.",
       "tension": "Pour une naissance, environ {n} décès.",
       "tension_naissances_min": 20,
-      "baisse": "Ils reculent depuis {annee}.",
-      "baisse_f": "Elles reculent depuis {annee}.",
-      "hausse": "Ils progressent de nouveau depuis {annee}.",
-      "hausse_f": "Elles progressent de nouveau depuis {annee}."
+      "baisse": "Leur nombre baisse depuis {annee}.",
+      "hausse": "Leur nombre remonte depuis {annee}."
     },
     "rythme": {
       "minutes": "toutes les {n} minutes",
-      "heures": "toutes les {h} h {m}",
+      "heures": "toutes les {h} heures",
       "jours": "tous les {n} jours",
       "mois": "tous les {n} mois"
     },
     "reperes": "Repères",
     "caractere": {
-      "label": "Caractère",
+      "label": "Trajectoire",
       "feu": "Feu de paille",
       "intemporel": "Intemporel",
-      "mohicans": "Derniers Mohicans",
+      "mohicans": "Derniers des Mohicans",
       "detail": "la moitié des naissances en {n} ans",
       "detail_mohicans": "{n} en vie pour {naissances} naissances"
     },
     "jumeaux": {
       "titre": "Ses prénoms jumeaux",
-      "intro": "Donnés aux mêmes années, dans les mêmes proportions.",
+      "intro": "À la mode les mêmes années. 100 % : courbes de naissances identiques.",
       "aucun": "Aucun prénom n'a vraiment suivi la même courbe.",
       "score": "{n} %",
       "decale": "{prenom} a suivi la courbe {de_modele}, {ans} ans plus tard.",
-      "oppose": "Son opposé : {prenom}. Quand l'un monte, l'autre descend."
+      "oppose": "Son opposé : {prenom}. Quand l'un montait, l'autre descendait.",
+      "oppose_f": "Son opposée : {prenom}. Quand l'un montait, l'autre descendait."
     },
     "regions": {
-      "titre": "Où naissent les {prenom} ?",
+      "titre": "Où sont nés les {prenom} ?",
       "niveaux": [
         { "max": 9, "label": "Partout en France" },
         { "max": 24, "label": "Un ancrage local" },
         { "max": 100, "label": "Très localisé" }
       ],
       "rapport_min": 1.5,
-      "phare": "Prénom {n} fois plus donné {ou} qu'en moyenne.",
-      "aucun": "Aucun département ne se détache vraiment.",
-      "taux": "Taux de régionalité : {n} %. C'est la part des naissances à déplacer pour retrouver la répartition moyenne du pays.",
+      "phare": "{n} fois plus fréquent {ou} que dans l'ensemble du pays.",
+      "phare_partout": "Donné partout, mais {n} fois plus fréquent {ou} que dans l'ensemble du pays.",
+      "aucun": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
+      "aucun_ancrage": "Plusieurs départements s'écartent de la moyenne, mais aucun des principaux ne dépasse 1,5 fois cette moyenne.",
+      "taux": "Indice de concentration : {n} %. Il faudrait déplacer {n} % des naissances pour les répartir comme l'ensemble des naissances du pays.",
       "departements": {
         "01": "dans l'Ain", "02": "dans l'Aisne", "03": "dans l'Allier", "04": "dans les Alpes-de-Haute-Provence",
         "05": "dans les Hautes-Alpes", "06": "dans les Alpes-Maritimes", "07": "en Ardèche", "08": "dans les Ardennes",
@@ -259,9 +276,9 @@
       }
     },
     "etymologie": {
-      "titre": "D'où vient {prenom} ?",
-      "aucune": "Origine non affichée : pas de source fiable et consensuelle.",
-      "source": "Wiktionnaire, article « {article} », CC BY-SA 4.0",
+      "titre": "D'où vient {prenom} ?",
+      "aucune": "Origine non affichée : pas de source fiable et consensuelle.",
+      "source": "Wiktionnaire, article « {article} », CC BY-SA 4.0",
       "lien": "https://fr.wiktionary.org/wiki/{article}"
     },
     "savoir": {
@@ -269,14 +286,14 @@
       "accroche": "Communes, personnalités et personnages qui portent ce prénom.",
       "bouton": "Tout savoir",
       "chargement": "Chargement",
-      "hors_ligne": "Pas de connexion. Le reste de la fiche fonctionne sans internet.",
+      "hors_ligne": "Impossible de charger ces informations. Vérifiez votre connexion, ou réessayez plus tard : le serveur est peut-être en panne. Le reste de la fiche n'en dépend pas.",
       "reessayer": "Réessayer",
       "rien": "Rien trouvé ailleurs que dans l'état civil.",
-      "source": "Sources : {sources}. Données du {date}.",
+      "source": "Sources : {sources}. Données du {date}.",
       "communes": "Communes",
       "communes_detail": "dont {exemples}",
       "personnes": "Personnalités",
-      "personnes_detail": "le plus souvent : {metier}",
+      "personnes_detail": "le plus souvent : {metier}",
       "personnages": "Personnages de fiction"
     }
   },
@@ -284,16 +301,24 @@
   "graphique": {
     "titre": "De 1900 à la disparition",
     "titre_en_hausse": "Depuis 1900",
+    "titre_disparition": "De {debut} à la disparition",
+    "titre_depuis": "Depuis {debut}",
     "aujourdhui": "Aujourd'hui",
-    "moitie": "{annee} : moitié",
-    "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers {moitie}, le dernier vers {dernier}.",
-    "resume": "{prenom} vivants : {max} au plus haut vers {annee_max}, {vivants} aujourd'hui.",
-    "point": "{n} vivants",
-    "point_projete": "{n} vivants, sans nouvelles naissances"
+    "moitie": "{annee} : moitié",
+    "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers {moitie}, le dernier vers {dernier}.",
+    "note_f": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers {moitie}, la dernière vers {dernier}.",
+    "note_dernier": "En pointillés, si le prénom n'était plus donné : le dernier disparaît vers {dernier}.",
+    "note_dernier_f": "En pointillés, si le prénom n'était plus donné : la dernière disparaît vers {dernier}.",
+    "note_debut": "La courbe part de {debut} : avant, trop de porteurs étaient nés avant 1900, et le fichier les ignore.",
+    "resume": "{prenom} vivants : {max} au plus haut vers {annee_max}, {vivants} aujourd'hui.",
+    "resume_sommet": "{prenom} en vie : {max} au plus haut vers {annee_max}, {vivants} fin {annee}.",
+    "resume_debut": "{prenom} en vie : {depart} en {debut}, {vivants} fin {annee}.",
+    "point": "{n} en vie",
+    "point_projete": "{n} en vie, sans nouvelles naissances"
   },
 
   "duel": {
-    "titre": "Lequel survivra à l'autre ?",
+    "titre": "Lequel survivra à l'autre ?",
     "premier": "Premier prénom",
     "second": "Second prénom",
     "contre": "contre",
@@ -303,44 +328,51 @@
     "exemples_titre": "Duels à essayer",
     "exemples": [["JEAN", "MARIE"], ["GINETTE", "YVETTE"], ["GABRIEL", "LOUIS"]],
     "exemple": "{a} contre {b}",
-    "adversaires_titre": "Contre qui ?",
+    "adversaires_titre": "Contre qui ?",
     "adversaire_jumeau": "{prenom}, son jumeau",
+    "adversaire_jumeau_f": "{prenom}, sa jumelle",
     "adversaire_decale": "{prenom}, même courbe {ans} ans plus tôt",
     "adversaire_oppose": "{prenom}, son opposé",
+    "adversaire_oppose_f": "{prenom}, son opposée",
     "identiques": "Choisissez deux prénoms différents.",
     "inconnu": "{prenom} ne figure pas dans le fichier de l'Insee.",
     "score": "{a} à {b}",
     "point": "Point gagné",
     "egalite": "Égalité",
     "manches": {
-      "vivants": { "titre": "Le plus de vivants", "note": "{prenom} est devant, avec {n} personnes d'écart.", "note_egalite": "Autant de vivants des deux côtés.", "nes_en_france": "Personnes nées en France seulement." },
-      "solde": { "titre": "Le meilleur solde en {annee}", "note": "Naissances moins décès : le plus haut gagne." },
-      "rythme": { "titre": "Le rythme le plus lent", "note": "Temps moyen entre deux décès en {annee}." },
+      "vivants": { "titre": "Le plus de vivants", "note": "{prenom} est devant, avec {n} personnes d'écart.", "note_un": "{prenom} est devant, avec 1 personne d'écart.", "note_egalite": "Autant de vivants des deux côtés.", "nes_ailleurs": "Personnes nées en France seulement." },
+      "solde": { "titre": "Le meilleur solde en {annee}", "note": "Naissances moins décès : le plus haut gagne.", "nes_ailleurs": "Personnes nées en France seulement." },
+      "rythme": { "titre": "Les décès les plus espacés", "note": "Temps moyen entre deux décès en {annee}.", "nes_ailleurs": "Quand beaucoup de porteurs sont nés à l'étranger, leurs décès sont comptés aussi." },
       "moitie": { "titre": "La moitié disparue le plus tard", "note": "Si ces prénoms n'étaient plus donnés." }
     },
-    "rythme": { "minutes": "{n} min", "heures": "{h} h {m}", "jours": "{j} j {h} h", "jour": "1 jour", "jours_ronds": "{j} jours", "mois": "{n} mois", "an": "1 an", "aucun": "Aucun décès" },
+    "rythme": { "minutes": "{n} min", "heures": "{h} h", "jours_ronds": "{j} jours", "mois": "{n} mois", "an": "1 an", "aucun": "Aucun décès" },
     "moitie_aucune": "Déjà fait",
     "verdict": {
-      "futur": "Il y aura plus {de_devant} que {de_derriere} en {annee}",
+      "futur": "Il y aura plus {de_devant} que {de_derriere} à partir de {annee}",
       "passe": "Il y a plus {de_devant} que {de_derriere} depuis {annee}",
-      "jamais": "Il y aura toujours plus {de_devant} que {de_derriere}",
+      "jamais": "En 2080, il y aura encore plus {de_devant} que {de_derriere}",
+      "eteints": "Il reste plus {de_devant} que {de_derriere}, mais aucun des deux prénoms ne devrait atteindre 2080",
+      "rejoints": "Il y a plus {de_devant} que {de_derriere}, mais il y en aura autant en 2080",
       "egalite": "Autant {de_devant} que {de_derriere} aujourd'hui",
-      "note": "Projection jusqu'en 2080, si autant d'enfants reçoivent ces prénoms chaque année.",
-      "resume": "Vivants de 1900 à 2080 : {a} et {b}. {verdict}."
+      "nes_en_france": ", parmi les personnes nées en France",
+      "note": "Projection jusqu'en 2080, si chaque prénom reste donné autant qu'aujourd'hui.",
+      "jeunesse": "La jeunesse aide : trois manches sur quatre avantagent le prénom dont les porteurs sont les plus jeunes.",
+      "resume": "Vivants jusqu'en 2080 : {a} et {b}. {verdict}."
     },
     "ressemblance": {
-      "titre": "Ont-ils un air de famille ?",
+      "titre": "Ont-ils un air de famille ?",
       "valeur": "{n} %",
       "detail": "de ressemblance entre leurs courbes de naissances",
       "decalage": "Mais à {ans} ans d'écart, {apres} a suivi la courbe {de_avant} à {score} %.",
-      "jumeau": "Le vrai jumeau {de_prenom} : {jumeau}, à {score} %.",
+      "jumeau": "Le vrai jumeau {de_prenom} : {jumeau}, à {score} %.",
+      "jumeau_f": "La vraie jumelle {de_prenom} : {jumeau}, à {score} %.",
       "trop_rare": "Trop peu de naissances pour comparer leurs courbes."
     },
     "partager": "Partager ce duel",
     "autre": "Un autre duel",
     "voir_fiche": "La fiche {de_prenom}",
-    "essayer": "Et votre prénom ?",
-    "partage": { "texte": "{a} contre {b} : {score}. {verdict}." }
+    "essayer": "Et votre prénom ?",
+    "partage": { "texte": "{a} contre {b} : {score}. {verdict}." }
   },
 
   "palmares": {
@@ -352,9 +384,11 @@
 
   "pouvoir": {
     "titre": "Quotient de Pouvoir",
-    "plus": "fois plus d'élus que la moyenne",
+    "plus": "fois plus représenté parmi les élus que dans la population",
     "moins": "fois la part d'élus attendue",
     "elus": { "zero": "Aucun élu recensé", "un": "1 élu recensé", "plusieurs": "{n} élus recensés" },
+    "generation": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo.",
+    "nes_ailleurs": "À lire avec prudence : les élus nés à l'étranger sont comptés, les autres porteurs nés à l'étranger ne le sont pas.",
     "detail": "Détail par mandat",
     "barre_max": 5,
     "largeur_min": 0.04,
@@ -377,9 +411,11 @@
 
   "celebrites": {
     "titre": "Ils nous ont quittés",
-    "compare": "Comparé à l'âge médian des {age_median} ans du prénom.",
+    "compare": "Âge au décès, comparé à l'âge médian des porteurs en vie ({age_median} ans).",
     "visibles": 6,
+    "tout_afficher": "Tout afficher ({n})",
     "longevite": {
+      "age_median_gt": 60,
       "paliers": [
         { "lte": -15, "text": "Parti trop tôt", "couleur": "rouge" },
         { "lte": -5, "text": "Parti tôt", "couleur": "orange" },
@@ -392,40 +428,52 @@
 
   "methode": {
     "titre": "Méthode de calcul",
+    "fermer": "Fermer",
     "sections": [
       {
-        "titre": "Survie estimée",
-        "texte": "Naissances du fichier des prénoms (INSEE, 1900–2025), auxquelles on applique, année après année, la mortalité par âge et par sexe publiée par l'INSEE. Seules les personnes nées en France sont comptées : le fichier des prénoms ignore les autres. Quand beaucoup de porteurs sont nés à l'étranger (Mohamed, Fatima, Maria), la fiche le signale et donne le total des décès. Jusqu'en décembre 2026, nous partions de la population résidente, immigrés compris : les vivants étaient surestimés, d'environ 20 % pour Gérard."
+        "titre": "Combien sont en vie ?",
+        "texte": "On part des naissances de chaque prénom depuis 1900 (fichier des prénoms de l'Insee). On retire, année après année, les décès attendus selon l'âge et le sexe (tables de mortalité de l'Insee). Le résultat est une estimation au 31 décembre 2025. Seules les personnes nées en France sont comptées : le fichier ignore les autres. Quand beaucoup de porteurs sont nés à l'étranger (Mohamed, Fatima, Maria), la fiche écrit « nés en France », donne le total des décès de l'année et n'affiche pas de statut."
       },
       {
-        "titre": "Vitesse d'extinction",
-        "texte": "Décès par an : moyenne 2020–2025 du fichier des personnes décédées (INSEE), pour les personnes nées en France. Extinction : on fait vieillir les porteurs actuels avec la mortalité d'aujourd'hui, sans nouvelles naissances, jusqu'à ce qu'il en reste moins d'un."
+        "titre": "Avec quelle précision ?",
+        "liste": [
+          "Prénom courant : à 3 ou 5 % près. Les vivants sont donc arrondis à trois chiffres.",
+          "Moins de 100 vivants : du simple au double, à 50 % près.",
+          "Année du dernier : à 10 ou 20 ans près."
+        ]
+      },
+      {
+        "titre": "Quand disparaît le dernier ?",
+        "texte": "On fait vieillir les porteurs d'aujourd'hui avec la mortalité actuelle, comme si le prénom n'était plus jamais donné, jusqu'à ce qu'il en reste moins d'un. C'est un scénario, pas une prévision : un prénom peut revenir à la mode, et la mortalité peut encore baisser."
       },
       {
         "titre": "Solde annuel",
-        "texte": "Naissances moins décès de la dernière année complète, pour les personnes nées en France. Les rangs comparent tous les prénoms du fichier. « Pas de sitôt » : au moins deux naissances pour un décès."
+        "texte": "Naissances moins décès de la dernière année complète, pour les personnes nées en France. Les décès viennent du fichier des personnes décédées (Insee). Celui de 2025 est encore incomplet, d'environ 2 % : certains décès sont déclarés tard. Les rangs classent tous les prénoms du fichier, du plus au moins fréquent cette année-là. Au-delà du 1 000e, trop de prénoms sont à égalité pour donner un rang. « Pas de sitôt » : au moins 100 naissances dans l'année et deux fois plus de naissances que de décès."
       },
       {
         "titre": "Quotient de Pouvoir",
-        "texte": "Rapport entre la part d'un prénom parmi les ~500 000 élus du Répertoire National des Élus (Ministère de l'Intérieur, 12/2025) et sa part parmi les vivants estimés. Un QP de 2 signifie que ce prénom est deux fois plus représenté parmi les élus que dans la population."
+        "texte": "On compare la part d'un prénom parmi les quelque 490 000 élus (Répertoire national des élus, ministère de l'Intérieur, décembre 2025) à sa part parmi les vivants estimés. Un élu qui a plusieurs mandats compte une fois. Un quotient de 2 : deux fois plus d'élus qu'attendu. C'est surtout un effet de génération : les élus sont plus âgés que la moyenne, et les prénoms des années 1950 à 1970 partent favoris."
       },
       {
-        "titre": "Biais connus",
+        "titre": "Limites connues",
         "liste": [
-          "Prénoms rares regroupés par l'INSEE (moins de 3 naissances par an)",
-          "Naissances arrondies par l'INSEE au multiple de 5",
-          "Naissances incomplètes avant 1946 : les plus de 80 ans sont sans doute un peu plus nombreux",
-          "Départs à l'étranger non pris en compte"
+          "Prénoms donnés moins de 3 fois dans l'année : non publiés par l'Insee",
+          "Naissances arrondies au multiple de 5 par l'Insee : les chiffres à l'unité près sont des ordres de grandeur",
+          "Avant 1946, le fichier ne contient guère que les personnes encore en vie cette année-là : le total des naissances est sous-estimé pour les prénoms anciens",
+          "Personnes nées avant 1900 : absentes du fichier. La courbe des prénoms déjà donnés à cette époque ne part donc que de 1975, et ses premières années restent un peu basses",
+          "Départs à l'étranger non pris en compte : « en France » veut dire « nés en France »"
         ]
       }
     ],
     "conclusion_titre": "Ce n'est pas un recensement.",
-    "conclusion_texte": "C'est une estimation fun à partir de données officielles libres. Licences : Licence Ouverte v2.0 (Etalab) pour toutes les sources."
+    "conclusion_texte": "C'est une estimation pour le plaisir, à partir de données publiques. Insee et ministère de l'Intérieur : Licence Ouverte 2.0. Étymologies : Wiktionnaire, CC BY-SA 4.0. Communes et personnalités : geo.api.gouv.fr et Wikidata."
   },
 
   "partage": {
     "pied": "combien.matge.com",
-    "texte": "Encore {vivants} {prenom} {en_france} !"
+    "texte": "Encore {vivants} {prenom} {en_france} !",
+    "aucun": "Plus aucun {prenom} {en_france} !",
+    "aucun_f": "Plus aucune {prenom} {en_france} !"
   },
 
   "quiz": {
@@ -447,34 +495,37 @@
       "VIRGINIE", "ELODIE", "CLAUDE", "ODETTE", "LEONTINE", "ARISTIDE"
     ],
     "paliers_score": [
-      { "gte": 900, "text": "Incroyable !", "couleur": "vert" },
+      { "gte": 900, "text": "Incroyable !", "couleur": "vert" },
       { "gte": 700, "text": "Excellent", "couleur": "vert" },
       { "gte": 400, "text": "Pas mal", "couleur": "bleu" },
       { "gte": 150, "text": "Bof", "couleur": "orange" }
     ],
     "score_defaut": { "text": "Aïe", "couleur": "rouge" },
     "textes": {
-      "qui_joue": "Qui joue ?",
+      "qui_joue": "Qui joue ?",
       "consigne": "Entrez les noms des joueurs. Minimum 1.",
       "joueur": "Joueur {n}",
       "ajouter": "+ Ajouter un joueur",
       "demarrer": "C'est parti !",
       "preparation": "Préparation du quiz...",
-      "round": "Round {n}/{total}",
+      "round": "Question {n}/{total}",
       "au_tour_de": "Au tour de {joueur}",
       "estimation": "Votre estimation",
-      "question_combien": "Combien de {prenom} sont encore en vie, parmi les personnes nées en France ?",
-      "question_annee": "En quelle année {nom} est-il/elle décédé(e) ?",
-      "explication_annee": "{nom} est décédé(e) en {annee}, à l'âge de {age} ans.",
+      "question_combien": "Combien de {prenom} sont encore en vie, parmi les personnes nées en France ?",
+      "question_combien_de": "Combien {de_prenom} sont encore en vie, parmi les personnes nées en France ?",
+      "question_annee": "En quelle année {nom} nous a quittés ?",
+      "explication_annee": "Mort de {nom} en {annee}, à {age} ans.",
+      "question_age": "Quel âge avait {nom} à sa mort ?",
+      "explication_age": "{nom} avait {age} ans ({naissance}–{deces}).",
       "en_vie": "en vie",
       "a_dit": "a dit {estimation}",
       "suivante": "Question suivante →",
       "voir_classement": "Voir le classement final",
       "classement": "Classement final",
-      "bilan": "Sur {rounds} questions — score max : {max}",
+      "bilan": "Sur {rounds} questions — score max : {max}",
       "rejouer": "Rejouer",
-      "record": "Record solo : {score}",
-      "nouveau_record": "Nouveau record !"
+      "record": "Record solo : {score}",
+      "nouveau_record": "Nouveau record !"
     }
   },
 
@@ -487,7 +538,8 @@
 
   "defi": {
     "titre": "Défi du jour",
-    "question": "Combien de {prenom} sont encore en vie, parmi les personnes nées en France ?",
+    "question": "Combien de {prenom} sont encore en vie, parmi les personnes nées en France ?",
+    "question_de": "Combien {de_prenom} sont encore en vie, parmi les personnes nées en France ?",
     "consigne": "Une seule tentative par jour.",
     "placeholder": "Votre estimation",
     "valider": "Valider",
@@ -516,10 +568,10 @@
     { "id": "premier", "icone": "magnifyingglass", "titre": "Premier pas", "description": "Consulter un premier prénom.", "type": "consultes", "seuil": 1 },
     { "id": "curieux", "icone": "eyeglasses", "titre": "Curieux", "description": "Consulter 10 prénoms.", "type": "consultes", "seuil": 10 },
     { "id": "demographe", "icone": "chart.bar.xaxis", "titre": "Démographe", "description": "Consulter 50 prénoms.", "type": "consultes", "seuil": 50 },
-    { "id": "insee", "icone": "building.columns", "titre": "Agent de l'INSEE", "description": "Consulter 200 prénoms.", "type": "consultes", "seuil": 200 },
+    { "id": "insee", "icone": "building.columns", "titre": "Agent de l'Insee", "description": "Consulter 200 prénoms.", "type": "consultes", "seuil": 200 },
     { "id": "extinction", "icone": "leaf", "titre": "Naturaliste", "description": "Trouver un prénom en voie d'extinction.", "type": "statut", "valeur": "En voie d'extinction" },
     { "id": "menace", "icone": "exclamationmark.triangle", "titre": "Lanceur d'alerte", "description": "Trouver un prénom menacé.", "type": "statut", "valeur": "Menacé" },
-    { "id": "quatre_statuts", "icone": "square.grid.2x2", "titre": "Tour d'horizon", "description": "Voir les quatre statuts : commun, rare, menacé, en voie d'extinction.", "type": "statuts", "seuil": 4 },
+    { "id": "quatre_statuts", "icone": "square.grid.2x2", "titre": "Tour d'horizon", "description": "Voir les quatre statuts : commun, rare, menacé, en voie d'extinction.", "type": "statuts", "seuil": 4 },
     { "id": "oeuf", "icone": "sparkles", "titre": "Fouineur", "description": "Découvrir un message caché.", "type": "eggs", "seuil": 1 },
     { "id": "oeufs", "icone": "wand.and.stars", "titre": "Archéologue", "description": "Découvrir 5 messages cachés différents.", "type": "eggs", "seuil": 5 },
     { "id": "defi", "icone": "calendar", "titre": "Ponctuel", "description": "Relever un défi du jour.", "type": "defis", "seuil": 1 },
@@ -527,13 +579,13 @@
     { "id": "serie7", "icone": "flame.fill", "titre": "Assidu", "description": "Relever le défi 7 jours de suite.", "type": "serie", "seuil": 7 },
     { "id": "serie30", "icone": "crown", "titre": "Fonctionnaire modèle", "description": "Relever le défi 30 jours de suite.", "type": "serie", "seuil": 30 },
     { "id": "mille", "icone": "scope", "titre": "Dans le mille", "description": "Marquer 900 points ou plus à un défi du jour.", "type": "defi_score", "seuil": 900 },
-    { "id": "quiz4000", "icone": "target", "titre": "Fin limier", "description": "Marquer 4 000 points en solo au quiz.", "type": "quiz_record", "seuil": 4000 },
-    { "id": "quiz5000", "icone": "trophy", "titre": "Statisticien en chef", "description": "Marquer 5 000 points en solo au quiz.", "type": "quiz_record", "seuil": 5000 }
+    { "id": "quiz4000", "icone": "target", "titre": "Fin limier", "description": "Marquer 4 000 points en solo au quiz.", "type": "quiz_record", "seuil": 4000 },
+    { "id": "quiz5000", "icone": "trophy", "titre": "Statisticien en chef", "description": "Marquer 5 000 points en solo au quiz.", "type": "quiz_record", "seuil": 5000 }
   ],
 
   "bienvenue": {
     "titre": "Bienvenue",
-    "intro": "Combien de Gérard reste-t-il en France ? L'État a les chiffres, l'app fait le calcul.",
+    "intro": "Combien de Gérard reste-t-il en France ? L'État a les chiffres, l'app fait le calcul.",
     "lignes": [
       { "icone": "magnifyingglass", "titre": "Cherchez un prénom", "detail": "Combien le portent encore, et en quelle année le dernier pourrait s'éteindre." },
       { "icone": "target", "titre": "Jouez", "detail": "Un défi par jour, un quiz à plusieurs et des trophées à débloquer." },
@@ -541,7 +593,7 @@
     ],
     "choisir": "Choisir mes notifications",
     "plus_tard": "Commencer",
-    "rappel": "Estimations d'après les données publiques de l'INSEE et du ministère de l'Intérieur."
+    "rappel": "Estimations d'après les données publiques de l'Insee et du ministère de l'Intérieur."
   },
   "nouveautes": {
     "titre": "Du nouveau",
@@ -549,7 +601,7 @@
     "lignes": [
       { "icone": "gift.fill", "titre": "Les fêtes de vos contacts", "detail": "Un rappel le jour J, avec le nombre de Philippe qu'il reste à fêter." },
       { "icone": "leaf.fill", "titre": "Un de moins", "detail": "Une annonce quand une personnalité disparaît, et sa place sur la fiche de son prénom." },
-      { "icone": "textformat.abc", "titre": "Les orthographes proches", "detail": "Christelle, Christel, Kristel : passez de l'une à l'autre." }
+      { "icone": "textformat.abc", "titre": "Les orthographes proches", "detail": "Christelle, Christel, Kristel : passez de l'une à l'autre." }
     ],
     "choisir": "Choisir mes notifications",
     "plus_tard": "Plus tard",
@@ -573,7 +625,7 @@
       "echec": "L'abonnement n'a pas abouti. Vérifiez votre connexion, puis réessayez."
     },
     "exemple": "Exemple",
-    "exemple_titre": "Bonne fête aux Philippe !",
+    "exemple_titre": "Bonne fête aux Philippe !",
     "exemple_corps": "Il en reste {n}, dont 2 dans votre téléphone.",
     "confidentialite": "Vos contacts ne quittent jamais votre téléphone. L'app lit seulement leurs prénoms et surnoms.",
     "heure": "Heure",
@@ -593,21 +645,21 @@
     "sans_fete_un": "1 contact sans fête connue",
     "stricte": "Fête du prénom",
     "approchante": "Fête approchante",
-    "approchante_detail": "{prenom} n'a pas sa propre fête dans le calendrier usuel. L'app propose la plus proche : celle des {fete}.",
+    "approchante_detail": "{prenom} n'a pas sa propre fête dans le calendrier usuel. L'app propose la plus proche : celle des {fete}.",
     "date": "Date de la fête",
     "date_usuelle": "date usuelle",
     "contacts": "Contacts",
     "feter_prenom": "Fêter ce prénom",
-    "sources": "Calendrier usuel français. Autres dates : « Les saints et fêtes du calendrier », data.gouv.fr, Licence Ouverte.",
+    "sources": "Calendrier usuel français. Autres dates : « Les saints et fêtes du calendrier », data.gouv.fr, Licence Ouverte.",
     "message": {
-      "titre_un": "Bonne fête aux {a} !",
-      "titre_deux": "Bonne fête aux {a} et aux {b} !",
-      "titre_plus": "Bonne fête aux {a}, aux {b} et à d'autres !",
+      "titre_un": "Bonne fête aux {a} !",
+      "titre_deux": "Bonne fête aux {a} et aux {b} !",
+      "titre_plus": "Bonne fête aux {a}, aux {b} et à d'autres !",
       "titre_approchant": "C'est la fête des {a}",
       "reste": "Il en reste {n}, dont {k} dans votre téléphone.",
-      "reste_nomme": "{a} : il en reste {n}, dont {k} dans votre téléphone.",
+      "reste_nomme": "{a} : il en reste {n}, dont {k} dans votre téléphone.",
       "sans_compte": "Vous en avez {k} dans votre téléphone.",
-      "approchant": "Fête approchante pour {noms} : pas de fête à ce nom, c'est la plus proche.",
+      "approchant": "Fête approchante pour {noms} : pas de fête à ce nom, c'est la plus proche.",
       "reste_approchant": "Il reste {n} {a}.",
       "appel": "Appelez tant qu'il en reste."
     }

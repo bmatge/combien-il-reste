@@ -1,8 +1,8 @@
 /** Dessin des images à partager (canvas), pour la fiche et le duel. */
 import { COLORS } from '../tokens.generated.js'
-import { arrondi, points, sommet, traceDuel, vivantsEn } from './trajectoire.js'
+import { graduations, points, sommet, traceDuel, vivantsEn } from './trajectoire.js'
 import { DUEL_SOMBRE } from './theme.js'
-import { formatNumber, nomAffiche } from './prenomUtils.js'
+import { formatVivants, nomAffiche } from './prenomUtils.js'
 import { ficheTextes } from './fiche.js'
 import content, { fill } from './content.js'
 
@@ -89,7 +89,7 @@ function courbe(ctx, data, { x0, y0, w, h }) {
 
   const haut = sommet(passe)
   if (haut) {
-    ecrire(ctx, formatNumber(arrondi(haut.vivants)), Math.max(x0 + 60, X(haut.annee)), Y(haut.vivants) - 18,
+    ecrire(ctx, formatVivants(haut.vivants), Math.max(x0 + 60, X(haut.annee)), Y(haut.vivants) - 18,
       { graisse: 600, taille: 28, couleur: COLORS.gris, align: 'center' })
   }
   rond(ctx, X(auj.annee), Y(auj.vivants), 11, COLORS.noir)
@@ -101,8 +101,9 @@ function courbe(ctx, data, { x0, y0, w, h }) {
     ecrire(ctx, w > 600 ? fill(content.graphique.moitie, { annee: data.annee_moitie }) : String(data.annee_moitie), x + (droite ? -22 : 22), y + (droite ? 34 : 8),
       { graisse: 600, taille: 28, couleur: COLORS.gris, align: droite ? 'right' : 'left' })
   }
-  for (const a of [1900, 1950, 2000, 2050]) {
-    ecrire(ctx, String(a), X(a), base + 38, { taille: 26, couleur: COLORS.gris, align: a === 1900 ? 'left' : 'center' })
+  const debut = passe[0].annee
+  for (const a of graduations(debut, fin).slice(0, -1)) {
+    ecrire(ctx, String(a), X(a), base + 38, { taille: 26, couleur: COLORS.gris, align: a === debut ? 'left' : 'center' })
   }
 }
 
@@ -117,15 +118,14 @@ export function dessinerFiche(canvas, data, format) {
   ctx.fillRect(0, 0, W, H)
 
   const t = ficheTextes(data)
-  const { encore } = content.resultat
   const L = carre ? W - 2 * M : 480
   const tailles = carre
     ? { nom: 150, y: 190, phrase: 44, nombre: 110, yNombre: 320, cles: 420, cle: 32, valeur: 76 }
     : { nom: 100, y: 140, phrase: 28, nombre: 76, yNombre: 235, cles: 320, cle: 26, valeur: 52 }
 
   ecrire(ctx, nomAffiche(data.prenom), M - 4, tailles.y, { graisse: 900, taille: tailles.nom, max: L })
-  let x = M + ecrire(ctx, `${encore} `, M, tailles.yNombre, { taille: tailles.phrase, couleur: COLORS.gris })
-  x += ecrire(ctx, formatNumber(data.vivants), x, tailles.yNombre, { graisse: 900, taille: tailles.nombre })
+  let x = M + ecrire(ctx, `${t.vivants.avant} `, M, tailles.yNombre, { taille: tailles.phrase, couleur: COLORS.gris })
+  x += ecrire(ctx, t.vivants.valeur, x, tailles.yNombre, { graisse: 900, taille: tailles.nombre })
   ecrire(ctx, ` ${t.en_france}`, x, tailles.yNombre, { taille: tailles.phrase, couleur: COLORS.gris })
 
   const { solde } = data.annee

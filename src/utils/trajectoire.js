@@ -1,3 +1,7 @@
+import { debutCommun } from '../../shared/stats/duel.js'
+
+export { arrondi } from './prenomUtils.js'
+
 /** Points d'une trajectoire (shared/stats/compute.js) pour les courbes de la fiche et du duel. */
 
 /** @param suite 'sans_naissances' (fiche) ou 'stable' (duel) */
@@ -20,16 +24,18 @@ export function vivantsEn(serie, annee) {
   return a.vivants + ((b.vivants - a.vivants) * (annee - a.annee)) / (b.annee - a.annee)
 }
 
-/** Point le plus haut du passé, ou null si c'est aujourd'hui. */
+/**
+ * Point le plus haut du passé. Null si c'est aujourd'hui, ou le premier point : le vrai
+ * sommet est alors peut-être plus ancien que la courbe.
+ */
 export function sommet(serie) {
   const haut = serie.reduce((m, p) => (p.vivants > m.vivants ? p : m))
-  return haut === serie.at(-1) ? null : haut
+  return haut === serie[0] || haut === serie.at(-1) ? null : haut
 }
 
-/** 334679 → 335000 : trois chiffres significatifs, pour les étiquettes. */
-export function arrondi(n) {
-  const u = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 2)
-  return Math.round(n / u) * u
+/** Années à écrire sous la courbe d'une fiche, de la première à la dernière. */
+export function graduations(debut, fin) {
+  return [debut, ...[1950, 2000, 2050].filter((a) => a > debut), fin]
 }
 
 /** Côté où écrire l'étiquette pour qu'une courbe en pente ne la traverse pas. */
@@ -40,12 +46,15 @@ function ancrage({ ecart, pente }, maxi) {
 
 /**
  * Tracé des deux courbes d'un duel : fenêtre utile, étiquettes et croisement.
- * La fenêtre s'ouvre quand le plus ancien prénom devient visible, 1950 au plus tard.
+ * La fenêtre s'ouvre quand le plus ancien prénom devient visible, 1950 au plus tard, ou
+ * dès que les deux courbes sont connues.
  */
 export function traceDuel(a, b, depassement) {
+  const origine = debutCommun(a, b)
   const brutes = [a, b].map((s) => points(s.trajectoire, 'stable'))
+    .map((s) => ({ ...s, passe: s.passe.filter((p) => p.annee >= origine) }))
   const maxi = Math.max(1, ...brutes.flatMap((s) => [...s.passe, ...s.futur].map((p) => p.vivants)))
-  const { debut: origine, pas } = a.trajectoire
+  const { pas } = a.trajectoire
   const visible = brutes.map((s) => s.passe.find((p) => p.vivants > maxi * 0.03)?.annee ?? origine)
   const debut = Math.max(origine, Math.min(1950, Math.min(...visible) - pas))
   const fin = brutes[0].futur.at(-1).annee
