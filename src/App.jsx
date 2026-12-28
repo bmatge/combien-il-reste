@@ -80,8 +80,9 @@ function Home() {
       <Header />
 
       <main className="max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto px-4 pb-16">
+        {/* Clés préfixées : la fiche porte le même prénom, et deux voisins de même clé s'affichent en double */}
         <SearchBar
-          key={urlPrenom}
+          key={`recherche-${urlPrenom}`}
           onSelect={handleSelect}
           searchFn={searchFn}
           initialValue={urlPrenom}
@@ -95,7 +96,7 @@ function Home() {
 
         {prenomData && !loading && (
           <ResultCard
-            key={prenomData.prenom}
+            key={`fiche-${prenomData.prenom}`}
             prenom={normalize(urlPrenom)}
             data={prenomData}
           />
