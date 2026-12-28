@@ -243,14 +243,14 @@ function RevealScreen({ question, players, results, onNext, isLast }) {
   )
 }
 
-function FinalScreen({ players, scores, onRestart }) {
+function FinalScreen({ rounds, players, scores, onRestart }) {
   const ranked = players.map((name, i) => ({ name, score: scores[i] })).sort((a, b) => b.score - a.score)
   const medals = ['🥇', '🥈', '🥉']
 
   return (
     <div className="bg-white rounded-3xl shadow-lg border border-gris-clair p-8 max-w-md mx-auto text-center">
       <h2 className="text-3xl font-black text-noir mb-2">{T.classement}</h2>
-      <p className="text-gris text-sm mb-8">{fill(T.bilan, { rounds: ROUNDS, max: formatNumber(ROUNDS * SCORE_MAX) })}</p>
+      <p className="text-gris text-sm mb-8">{fill(T.bilan, { rounds, max: formatNumber(rounds * SCORE_MAX) })}</p>
       <div className="space-y-3">
         {ranked.map((p, i) => (
           <div key={p.name} className={`flex items-center justify-between p-4 rounded-xl ${i === 0 ? 'bg-vert-clair border border-vert/30' : 'bg-gris-clair'}`}>
@@ -275,6 +275,7 @@ export default function Quiz() {
   const [questions, setQuestions] = useState([])
   const [round, setRound] = useState(0)
   const [roundResults, setRoundResults] = useState(null)
+  const [panne, setPanne] = useState(false)
 
   const buildQuestions = useCallback(async () => {
     setLoading(true)
@@ -331,6 +332,8 @@ export default function Quiz() {
 
   const startGame = async (playerNames) => {
     const qs = await buildQuestions()
+    setPanne(qs.length === 0)
+    if (qs.length === 0) return
     setPlayers(playerNames)
     setScores(playerNames.map(() => 0))
     setQuestions(qs)
@@ -379,6 +382,7 @@ export default function Quiz() {
       <Header />
       <main className="max-w-2xl mx-auto px-4 pb-16">
         {phase === 'setup' && <SetupScreen onStart={startGame} />}
+        {phase === 'setup' && panne && <p role="alert" className="mt-4 text-center text-sm text-rouge">{content.app.indisponible}</p>}
 
         {phase === 'round' && q?.type === 'estimate' && (
           <EstimateRound key={round} question={q} round={round + 1} total={questions.length} players={players} onSubmit={handleRoundSubmit} />
@@ -393,7 +397,7 @@ export default function Quiz() {
         )}
 
         {phase === 'final' && (
-          <FinalScreen players={players} scores={scores} onRestart={restart} />
+          <FinalScreen rounds={questions.length} players={players} scores={scores} onRestart={restart} />
         )}
 
         {(phase === 'round' || phase === 'reveal') && players.length > 1 && (

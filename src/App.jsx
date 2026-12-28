@@ -22,7 +22,7 @@ function Home() {
   const navigate = useNavigate()
   const [prenomData, setPrenomData] = useState(null)
   const [loading, setLoading] = useState(false)
-  const [notFound, setNotFound] = useState(false)
+  const [erreur, setErreur] = useState(null) // 'introuvable' ou 'indisponible'
   const [showMethode, setShowMethode] = useState(false)
 
   // Chaque navigation relance la recherche, même vers la même adresse (nouvel essai après une panne)
@@ -31,17 +31,17 @@ function Home() {
     const c = new AbortController()
     async function charger() {
       setLoading(true)
-      setNotFound(false)
+      setErreur(null)
       setPrenomData(null)
       try {
         const res = await fetch(`${API_BASE}?q=${encodeURIComponent(normalize(urlPrenom))}`, { signal: c.signal })
         const json = res.ok ? await res.json() : null
         if (c.signal.aborted) return
         setPrenomData(json)
-        setNotFound(!json)
+        if (!json) setErreur(res.status === 404 ? 'introuvable' : 'indisponible')
       } catch {
         if (c.signal.aborted) return
-        setNotFound(true)
+        setErreur('indisponible')
       }
       setLoading(false)
     }
@@ -96,12 +96,10 @@ function Home() {
           />
         )}
 
-        {notFound && !loading && (
-          <div className="mt-8 text-center text-gris">
-            <p className="text-xl">{A.introuvable_titre}</p>
-            <p className="text-sm mt-1">
-              {A.introuvable_detail}
-            </p>
+        {erreur && !loading && (
+          <div role="alert" className="mt-8 text-center text-gris">
+            <p className="text-xl">{erreur === 'introuvable' ? A.introuvable_titre : A.indisponible}</p>
+            {erreur === 'introuvable' && <p className="text-sm mt-1">{A.introuvable_detail}</p>}
           </div>
         )}
 
@@ -117,7 +115,7 @@ function Home() {
 
         {!urlPrenom && !loading && <Palmares />}
 
-        {!loading && !notFound && <AppStoreLink />}
+        {!loading && !erreur && <AppStoreLink />}
       </main>
 
       <footer className="text-center py-8 border-t border-gris-clair">
