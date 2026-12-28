@@ -3,7 +3,7 @@ import XCTest
 /// Parcours minimal : rechercher « Yvette », voir le nombre de vivants, ouvrir le partage.
 final class CombienIlResteUITests: XCTestCase {
   /// L'écran de présentation, déjà vu, ne couvre pas le parcours testé.
-  private let dejaVu = ["-nouveautes.1.1", "YES"]
+  private let dejaVu = ["-nouveautes.1.2", "YES"]
 
   override func setUp() {
     continueAfterFailure = false
@@ -21,12 +21,15 @@ final class CombienIlResteUITests: XCTestCase {
     search.typeText("Yvette\n")
 
     // Nombre de vivants de la fiche (fixture shared/fixtures/stats/YVETTE.json)
-    let vivants = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "71\u{202F}768")).firstMatch
+    let vivants = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "75\u{202F}400")).firstMatch
     XCTAssertTrue(vivants.waitForExistence(timeout: 10), "le nombre de vivants de Yvette est affiché")
     XCTAssertTrue(app.staticTexts["Yvette"].exists)
 
     app.buttons["Partager"].firstMatch.tap()
     XCTAssertTrue(app.buttons["partager-image"].waitForExistence(timeout: 10), "la feuille de partage est ouverte")
+    capture(app, "partage-carre")
+    app.buttons["Paysage 1200×630"].tap()
+    capture(app, "partage-paysage")
   }
 
   /// De la fiche au duel : adversaire saisi, verdict, partage, puis retour au choix.
@@ -53,7 +56,7 @@ final class CombienIlResteUITests: XCTestCase {
     second.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "Kevin\n")
 
     XCTAssertTrue(app.descendants(matching: .any)["score-duel"].firstMatch.waitForExistence(timeout: 10))
-    let verdict = app.staticTexts["Il y aura plus de Kevin que de Gérard en 2030"]
+    let verdict = app.staticTexts["Il y aura plus de Kevin que de Gérard à partir de 2030"]
     XCTAssertTrue(verdict.exists)
     app.buttons["Partager ce duel"].firstMatch.tap()
     XCTAssertTrue(app.buttons["partager-image"].waitForExistence(timeout: 10))
@@ -62,11 +65,28 @@ final class CombienIlResteUITests: XCTestCase {
     XCTAssertTrue(app.buttons["lancer-duel"].waitForExistence(timeout: 5))
   }
 
+  /// Après Gérard, un lien vers un duel inconnu propose les adversaires de Kevin, pas ceux de Gérard.
+  @MainActor
+  func testAdversairesDuPrenomAffiche() {
+    let app = XCUIApplication()
+    app.launchArguments = dejaVu + ["-duel", "GERARD"]
+    app.launch()
+    let deGerard = app.buttons["Bernard, son jumeau"]
+    XCTAssertTrue(deGerard.waitForExistence(timeout: 15))
+
+    app.open(URL(string: "combien://duel/KEVIN/ZZZZ")!)
+    XCTAssertTrue(app.staticTexts["Zzzz ne figure pas dans le fichier de l'Insee."].waitForExistence(timeout: 15))
+    XCTAssertEqual(app.textFields["duel-1"].value as? String, "Kevin")
+    XCTAssertTrue(app.buttons["Marine, sa jumelle"].waitForExistence(timeout: 5))
+    XCTAssertFalse(deGerard.exists, "les adversaires de Gérard ont disparu")
+    capture(app, "adversaires-kevin")
+  }
+
   /// « Tout savoir » : rien avant l'appui, échec avec nouvel essai, puis résultat.
   @MainActor
   func testToutSavoir() {
     let app = XCUIApplication()
-    for (genre, attendu) in [("panne", "Pas de connexion. Le reste de la fiche fonctionne sans internet."), ("exemple", "Personnalités")] {
+    for (genre, attendu) in [("panne", "Impossible de charger ces informations."), ("exemple", "Personnalités")] {
       app.launchArguments = dejaVu + ["-prenom", "GERARD", "-savoir", genre]
       app.launch()
       let bouton = app.buttons["tout-savoir"]
@@ -100,7 +120,7 @@ final class CombienIlResteUITests: XCTestCase {
     XCTAssertFalse(app.textFields["joueur-2"].exists)
     joueur1.tap()
     joueur1.typeText("Ana")
-    app.buttons["C'est parti !"].tap()
+    app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "C'est parti")).firstMatch.tap()
 
     let estimation = app.textFields["estimation"]
     let annee = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "^(19|20)[0-9]{2}$")).firstMatch
@@ -108,11 +128,12 @@ final class CombienIlResteUITests: XCTestCase {
     let classement = app.buttons["Voir le classement final"]
 
     for round in 1...6 {
-      XCTAssertTrue(app.staticTexts["Round \(round)/6"].waitForExistence(timeout: 10), "round \(round)")
+      XCTAssertTrue(app.staticTexts["Question \(round)/6"].waitForExistence(timeout: 10), "round \(round)")
       if estimation.exists {
         estimation.tap()
         estimation.typeText("50000")
         app.buttons["OK"].tap()
+        if round < 6, suivante.waitForExistence(timeout: 5) { capture(app, "quiz-reponse") }
       } else {
         XCTAssertTrue(annee.waitForExistence(timeout: 5), "question à choix multiples")
         annee.tap()
@@ -147,6 +168,7 @@ final class CombienIlResteUITests: XCTestCase {
     XCTAssertTrue(points.waitForExistence(timeout: 5), "le score du défi est affiché")
     XCTAssertFalse(champ.exists, "une seule tentative par jour")
     XCTAssertTrue(app.staticTexts["1 jour de suite"].exists, "la série démarre")
+    capture(app, "defi")
 
     // Le badge « Ponctuel » est acquis et visible dans les trophées
     app.tabBars.buttons["Trophées"].tap()
@@ -270,17 +292,17 @@ final class CombienIlResteUITests: XCTestCase {
     XCTAssertFalse(commencer.waitForExistence(timeout: 2), "montré une seule fois")
   }
 
-  /// Mise à jour depuis la 1.0 : « Du nouveau » mène aux notifications, et ne revient pas.
+  /// Mise à jour depuis la 1.1 : « Du nouveau » mène aux notifications, et ne revient pas.
   @MainActor
   func testNouveautes() {
     let app = XCUIApplication()
-    // Une fiche consultée laisse la progression qu'aurait laissée la 1.0
+    // Une fiche consultée laisse la progression qu'aurait laissée la 1.1
     app.launchArguments = dejaVu + ["-prenom", "YVETTE"]
     app.launch()
     XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15))
 
     app.terminate()
-    app.launchArguments = ["-nouveautes.1.1", "NO"]
+    app.launchArguments = ["-nouveautes.1.2", "NO"]
     app.launch()
     let choisir = app.buttons["presentation-choisir"]
     XCTAssertTrue(choisir.waitForExistence(timeout: 15))

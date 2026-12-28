@@ -5,7 +5,7 @@ extension AppModel.Presentation: Identifiable {
   var id: Self { self }
 }
 
-/// « Bienvenue » à la première installation, « Du nouveau » après une mise à jour depuis la 1.0.
+/// « Bienvenue » à la première installation, « Du nouveau » après une mise à jour.
 struct PresentationView: View {
   let genre: AppModel.Presentation
   let choisir: () -> Void
@@ -52,18 +52,16 @@ struct PresentationView: View {
     .safeAreaInset(edge: .bottom) {
       VStack(spacing: 12) {
         Text(t.rappel).font(.footnote).foregroundStyle(Theme.gris).multilineTextAlignment(.center)
-        // À la première ouverture, l'app d'abord ; après une mise à jour, les notifications, qui sont la nouveauté.
-        if genre == .bienvenue {
-          principal(t.plusTard) { dismiss() }
-            .accessibilityIdentifier("presentation-fermer")
-          Button(t.choisir, action: versNotifications)
-            .accessibilityIdentifier("presentation-choisir")
-        } else {
-          principal(t.choisir, action: versNotifications)
-            .accessibilityIdentifier("presentation-choisir")
-          Button(t.plusTard) { dismiss() }
-            .accessibilityIdentifier("presentation-fermer")
+        Button { dismiss() } label: {
+          Text(t.plusTard).fontWeight(.semibold).frame(maxWidth: .infinity).padding(.vertical, 6)
         }
+        .buttonStyle(.borderedProminent)
+        .accessibilityIdentifier("presentation-fermer")
+        Button(t.choisir) {
+          choisir()
+          dismiss()
+        }
+        .accessibilityIdentifier("presentation-choisir")
       }
       .padding(.horizontal, 28)
       .padding(.vertical, 14)
@@ -72,17 +70,5 @@ struct PresentationView: View {
       .background(Theme.creme)
     }
     .background(Theme.creme)
-  }
-
-  private func versNotifications() {
-    choisir()
-    dismiss()
-  }
-
-  private func principal(_ titre: String, action: @escaping () -> Void) -> some View {
-    Button(action: action) {
-      Text(titre).fontWeight(.semibold).frame(maxWidth: .infinity).padding(.vertical, 6)
-    }
-    .buttonStyle(.borderedProminent)
   }
 }

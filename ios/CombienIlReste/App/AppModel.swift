@@ -23,10 +23,10 @@ final class AppModel {
   let annonces = AnnoncesModel()
   private let notificationTaps = NotificationTaps()
 
-  /// Écran de présentation de la 1.1, montré une seule fois.
+  /// Écran de présentation de la 1.2, montré une seule fois.
   enum Presentation { case bienvenue, nouveautes }
   private(set) var presentation: Presentation?
-  private static let clePresentation = "nouveautes.1.1"
+  private static let clePresentation = "nouveautes.1.2"
 
   var tab: Tab = .consulter
   /// Prénom demandé par un lien profond (`combien://prenom/GERARD`), à consommer par l'écran Consulter.
@@ -61,7 +61,7 @@ final class AppModel {
       .flatMap { try? FeteCalendar.load(from: $0) }
       .map { [store] in FetesModel(calendrier: $0, textes: content.notifications, store: store) }
     #if DEBUG
-    // `-reset YES` simule une première installation ; `-nouveautes.1.1 YES` ou `NO` force « déjà vu » ou « à voir ».
+    // `-reset YES` simule une première installation ; `-nouveautes.1.2 YES` ou `NO` force « déjà vu » ou « à voir ».
     if UserDefaults.standard.bool(forKey: "reset") { UserDefaults.standard.removeObject(forKey: Self.clePresentation) }
     #endif
     if !UserDefaults.standard.bool(forKey: Self.clePresentation) {

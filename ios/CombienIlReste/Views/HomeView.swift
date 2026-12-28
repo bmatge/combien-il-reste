@@ -40,7 +40,7 @@ struct HomeView: View {
                   .foregroundStyle(Theme.noir)
               }
               Spacer()
-              StatusBadge(style: app.rules.statusStyle(jour.statut))
+              if let statut = jour.statutAffiche { StatusBadge(style: app.rules.statusStyle(statut)) }
               Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.gris)
             }
             .padding(18)

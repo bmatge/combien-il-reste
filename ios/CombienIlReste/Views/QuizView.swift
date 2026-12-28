@@ -279,7 +279,7 @@ private struct QuizReveal: View {
         case .estimate(let prenom, let actual):
           Text(prenom).font(.title.weight(.black)).foregroundStyle(Theme.noir)
           VStack(spacing: 2) {
-            Text(Format.number(actual)).font(.system(size: 32, weight: .black)).monospacedDigit()
+            Text(Format.vivants(actual)).font(.system(size: 32, weight: .black)).monospacedDigit()
             Text(t.enVie).font(.caption).opacity(0.7)
           }
           .foregroundStyle(.white)

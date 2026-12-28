@@ -104,7 +104,7 @@ struct DuelChoixView: View {
         .buttonStyle(SecondaryButtonStyle())
 
       if let s = model.premier {
-        etiquettes(d.adversairesTitre, adversaires(s))
+        etiquettes(d.adversairesTitre, app.rules.adversaires(s).map { ($0.texte, s.prenom, $0.cle) })
       }
       etiquettes(d.exemplesTitre, d.exemples.map { e in
         (Format.fill(d.exemple, ["a": Format.prenom(e[0]), "b": Format.prenom(e[1])]), e[0], e[1])
@@ -121,18 +121,6 @@ struct DuelChoixView: View {
     champ = nil
     let deux = (app.widgetData?.prenoms.map(\.prenom) ?? app.content.samplePrenoms).shuffled().prefix(2)
     if let a = deux.first, let b = deux.last, a != b { model.lancer(a, b, app) }
-  }
-
-  private func adversaires(_ s: PrenomStats) -> [(String, String, String)] {
-    let d = app.content.duel
-    var out: [(String, String, String)] = []
-    func ajouter(_ gabarit: String, _ p: String, _ ans: Int = 0) {
-      out.append((Format.fill(gabarit, ["prenom": Format.prenom(p), "ans": "\(ans)"]), s.prenom, p))
-    }
-    if let j = s.jumeaux.first { ajouter(d.adversaireJumeau, j.prenom) }
-    if let x = s.decale { ajouter(d.adversaireDecale, x.prenom, x.ans) }
-    if let o = s.oppose { ajouter(d.adversaireOppose, o) }
-    return out
   }
 
   private func saisie(_ i: Int, _ label: String) -> some View {
@@ -275,7 +263,12 @@ struct DuelResultatView: View {
         .frame(height: sizeClass == .regular ? 270 : 210)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Format.fill(d.verdict.resume, ["a": t.noms[0], "b": t.noms[1], "verdict": t.verdict]))
-      Text(d.verdict.note).font(.caption).foregroundStyle(.white.opacity(0.7))
+      VStack(alignment: .leading, spacing: 6) {
+        Text(d.verdict.note)
+        Text(d.verdict.jeunesse)
+      }
+      .font(.caption)
+      .foregroundStyle(.white.opacity(0.7))
     }
     .foregroundStyle(.white)
     .frame(maxWidth: .infinity, alignment: .leading)

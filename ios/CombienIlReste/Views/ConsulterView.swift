@@ -209,7 +209,7 @@ struct ConsulterView: View {
   }
 }
 
-/// « Combien de <prénom qui tourne> reste-t-il en France ? »
+/// « Combien d'Yvette reste-t-il en France ? », avec un prénom qui change.
 struct HeaderView: View {
   @Environment(AppModel.self) private var app
   @State private var start = Int.random(in: 0..<1000)
@@ -222,10 +222,9 @@ struct HeaderView: View {
       let tick = Int(context.date.timeIntervalSinceReferenceDate / 2.5)
       let prenom = prenoms.isEmpty ? "" : Format.prenom(prenoms[(start + tick) % prenoms.count])
       HStack(spacing: 4) {
-        Text(texts.accrocheAvant)
-        Text(prenom)
-          .fontWeight(.semibold)
-          .foregroundStyle(Theme.noir)
+        Text(texts.accrocheDebut)
+        // « de Kevin », « d'Yvette » : seul le prénom est en gras
+        (Text(Format.de(prenom).dropLast(prenom.count)) + Text(prenom).fontWeight(.semibold).foregroundStyle(Theme.noir))
           .id(prenom)
           .transition(.opacity.combined(with: .offset(y: -4)))
         Text(texts.accrocheApres)
@@ -236,6 +235,7 @@ struct HeaderView: View {
     .foregroundStyle(Theme.gris)
     .lineLimit(1)
     .minimumScaleFactor(0.7)
+    .dynamicTypeSize(...DynamicTypeSize.xxLarge) // décor sur une ligne : plus grand, il serait coupé
     .padding(.top, 8)
     .accessibilityHidden(true)
   }
