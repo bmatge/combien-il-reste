@@ -52,6 +52,7 @@ export function duelTextes(a, b) {
   }
   const manches = r.manches.map((m) => {
     const t = D.manches[m.cle]
+    const ailleurs = m.cle === 'vivants' && (a.nes_ailleurs || b.nes_ailleurs) ? ` ${t.nes_en_france}` : ''
     const note = m.cle === 'vivants' && m.gagnant === null ? t.note_egalite : t.note
     return {
       cle: m.cle,
@@ -59,7 +60,7 @@ export function duelTextes(a, b) {
       valeurs: [a, b].map(valeurs[m.cle]),
       gagnant: m.gagnant,
       part: m.part,
-      note: fill(note, { annee, prenom: noms[m.gagnant ?? 0], n: formatNumber(Math.abs(a.vivants - b.vivants)) }),
+      note: fill(note, { annee, prenom: noms[m.gagnant ?? 0], n: formatNumber(Math.abs(a.vivants - b.vivants)) }) + ailleurs,
     }
   })
 

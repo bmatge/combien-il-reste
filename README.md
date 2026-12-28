@@ -100,6 +100,7 @@ vivants(PRENOM) = Σ naissances(PRENOM, génération, sexe) × survie(générati
 - Années non publiées par l'Insee (1914-1919, 1938, 1943-1945) : interpolées âge par âge, la surmortalité de guerre n'est donc pas prise en compte.
 - Après 100 ans : +2 points par an, plafonné à 60 %.
 - Départs à l'étranger ignorés.
+- `nes_ailleurs` : quand beaucoup de porteurs sont nés à l'étranger (Mohamed, Maria), la fiche écrit « nés en France » et donne les décès de l'année tous lieux de naissance confondus (table `deces_tous`). Leur nombre de vivants n'est pas connu. Seuils : `NES_AILLEURS` dans `compute.js`.
 
 La population résidente par génération ne convient pas : elle inclut les personnes nées à l'étranger et surestimait les vivants (Gérard : 231 936 au lieu de 194 150).
 

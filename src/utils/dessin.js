@@ -117,7 +117,7 @@ export function dessinerFiche(canvas, data, format) {
   ctx.fillRect(0, 0, W, H)
 
   const t = ficheTextes(data)
-  const { encore, en_france: enFrance } = content.resultat
+  const { encore } = content.resultat
   const L = carre ? W - 2 * M : 480
   const tailles = carre
     ? { nom: 150, y: 190, phrase: 44, nombre: 110, yNombre: 320, cles: 420, cle: 32, valeur: 76 }
@@ -126,7 +126,7 @@ export function dessinerFiche(canvas, data, format) {
   ecrire(ctx, nomAffiche(data.prenom), M - 4, tailles.y, { graisse: 900, taille: tailles.nom, max: L })
   let x = M + ecrire(ctx, `${encore} `, M, tailles.yNombre, { taille: tailles.phrase, couleur: COLORS.gris })
   x += ecrire(ctx, formatNumber(data.vivants), x, tailles.yNombre, { graisse: 900, taille: tailles.nombre })
-  ecrire(ctx, ` ${enFrance}`, x, tailles.yNombre, { taille: tailles.phrase, couleur: COLORS.gris })
+  ecrire(ctx, ` ${t.en_france}`, x, tailles.yNombre, { taille: tailles.phrase, couleur: COLORS.gris })
 
   const { solde } = data.annee
   const cles = [

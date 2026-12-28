@@ -27,6 +27,8 @@ public struct PrenomStats: Codable, Equatable, Sendable, Identifiable {
   public let enHausse: Bool
   public let bascule: Bascule?
   public let trajectoire: Trajectoire
+  /// Présent quand beaucoup de porteurs sont nés à l'étranger, hors du champ des vivants.
+  public let nesAilleurs: NesAilleurs?
   /// Courbe des naissances depuis 1900, de 0 à 255 ; nil si le prénom est trop rare pour être comparé.
   public let profil: [Int]?
   public let jumeaux: [Jumeau]
@@ -74,6 +76,9 @@ public struct JumeauDecale: Codable, Equatable, Sendable {
   public let prenom: String
   public let ans, score: Int
 }
+
+/// Décès de la dernière année, tous lieux de naissance confondus.
+public struct NesAilleurs: Codable, Equatable, Sendable { public let deces: Int }
 
 /// Dernière année complète.
 public struct AnneeStats: Codable, Equatable, Sendable {

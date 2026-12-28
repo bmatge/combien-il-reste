@@ -51,6 +51,7 @@
     "rang_naissances": null,
     "rang_deces": null
   },
+  "nes_ailleurs": null,
   "en_hausse": false,
   "bascule": null,
   "trajectoire": {

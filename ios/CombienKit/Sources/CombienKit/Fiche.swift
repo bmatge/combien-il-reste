@@ -20,6 +20,8 @@ public struct Fiche: Equatable, Sendable {
     public var id: String { label }
   }
 
+  /// « en France » ou « nés en France »
+  public let enFrance: String
   public let solde, dernier: Cle
   public let annee: Annee
   public let reperes: [Repere]
@@ -64,6 +66,13 @@ extension Rules {
     return Format.fill(t.mois, ["n": "\(Self.arrondi(min / Self.mois))"])
   }
 
+  /// « en France », ou « nés en France » quand beaucoup de porteurs sont nés ailleurs.
+  public func enFrance(_ s: PrenomStats) -> String {
+    let r = content.resultat
+    guard s.nesAilleurs != nil else { return r.enFrance }
+    return s.sexeMajoritaire == "F" && !s.mixte ? r.nesEnFranceF : r.nesEnFrance
+  }
+
   /// Tout ce que la fiche affiche, déjà mis en forme.
   public func fiche(_ s: PrenomStats, prenom: String? = nil) -> Fiche {
     let f = content.fiche
@@ -94,6 +103,11 @@ extension Rules {
     }
 
     var phrases: [String] = []
+    if let ailleurs = s.nesAilleurs {
+      phrases.append(Format.fill(f.annee.nesAilleurs, [
+        "n": Format.number(ailleurs.deces), "prenom": prenom, "annee": an, "morts": feminin ? f.annee.mortes : f.annee.morts,
+      ]))
+    }
     let solde = s.annee.solde
     if solde != 0 {
       phrases.append(Format.fill(solde < 0 ? f.annee.perte : f.annee.gain,
@@ -128,6 +142,7 @@ extension Rules {
     }
 
     return Fiche(
+      enFrance: enFrance(s),
       solde: .init(
         label: Format.fill(f.solde.label, ["annee": an]),
         valeur: Format.solde(solde),

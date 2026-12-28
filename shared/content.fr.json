@@ -6,7 +6,7 @@
     },
     "prenom": {
       "titre": "{prenom} : combien en reste-t-il en France ?",
-      "description": "{prenom} : environ {vivants} personnes encore en vie en France, pour {naissances} naissances depuis 1900. Âge, pic, disparition : estimation d'après l'Insee."
+      "description": "{prenom} : environ {vivants} personnes nées en France encore en vie, pour {naissances} naissances depuis 1900. Âge, pic, disparition : estimation d'après l'Insee."
     },
     "quiz": {
       "titre": "Le quiz des prénoms | Combien il en reste ?",
@@ -124,6 +124,8 @@
   "resultat": {
     "encore": "Encore",
     "en_france": "en France",
+    "nes_en_france": "nés en France",
+    "nes_en_france_f": "nées en France",
     "partager": "Partager",
     "orthographes_proches": "Orthographes proches"
   },
@@ -179,6 +181,9 @@
       "rang_naissances": "Rang des naissances",
       "non_classe": "Non classé",
       "non_publie": "Moins de 3 naissances",
+      "nes_ailleurs": "En comptant les personnes nées à l'étranger, {n} {prenom} sont {morts} en {annee}.",
+      "morts": "morts",
+      "mortes": "mortes",
       "perte": "En {annee}, la France a perdu {n} {prenom}.",
       "gain": "En {annee}, la France a gagné {n} {prenom}.",
       "rythme_m": "Un {prenom} disparaît {rythme}.",
@@ -231,7 +236,7 @@
     "point": "Point gagné",
     "egalite": "Égalité",
     "manches": {
-      "vivants": { "titre": "Le plus de vivants", "note": "{prenom} est devant, avec {n} personnes d'écart.", "note_egalite": "Autant de vivants des deux côtés." },
+      "vivants": { "titre": "Le plus de vivants", "note": "{prenom} est devant, avec {n} personnes d'écart.", "note_egalite": "Autant de vivants des deux côtés.", "nes_en_france": "Personnes nées en France seulement." },
       "solde": { "titre": "Le meilleur solde en {annee}", "note": "Naissances moins décès : le plus haut gagne." },
       "rythme": { "titre": "Le rythme le plus lent", "note": "Temps moyen entre deux décès en {annee}." },
       "moitie": { "titre": "La moitié disparue le plus tard", "note": "Si ces prénoms n'étaient plus donnés." }
@@ -313,7 +318,7 @@
     "sections": [
       {
         "titre": "Survie estimée",
-        "texte": "Naissances du fichier des prénoms (INSEE, 1900–2025), auxquelles on applique, année après année, la mortalité par âge et par sexe publiée par l'INSEE. Seules les personnes nées en France sont comptées. Jusqu'en décembre 2026, nous partions de la population résidente, immigrés compris : les vivants étaient surestimés, d'environ 20 % pour Gérard."
+        "texte": "Naissances du fichier des prénoms (INSEE, 1900–2025), auxquelles on applique, année après année, la mortalité par âge et par sexe publiée par l'INSEE. Seules les personnes nées en France sont comptées : le fichier des prénoms ignore les autres. Quand beaucoup de porteurs sont nés à l'étranger (Mohamed, Fatima, Maria), la fiche le signale et donne le total des décès. Jusqu'en décembre 2026, nous partions de la population résidente, immigrés compris : les vivants étaient surestimés, d'environ 20 % pour Gérard."
       },
       {
         "titre": "Vitesse d'extinction",
@@ -343,7 +348,7 @@
 
   "partage": {
     "pied": "combien.matge.com",
-    "texte": "Encore {vivants} {prenom} en France !"
+    "texte": "Encore {vivants} {prenom} {en_france} !"
   },
 
   "quiz": {
@@ -381,10 +386,10 @@
       "round": "Round {n}/{total}",
       "au_tour_de": "Au tour de {joueur}",
       "estimation": "Votre estimation",
-      "question_combien": "Combien de {prenom} sont encore en vie en France ?",
+      "question_combien": "Combien de {prenom} sont encore en vie, parmi les personnes nées en France ?",
       "question_annee": "En quelle année {nom} est-il/elle décédé(e) ?",
       "explication_annee": "{nom} est décédé(e) en {annee}, à l'âge de {age} ans.",
-      "en_vie": "en vie en France",
+      "en_vie": "en vie",
       "a_dit": "a dit {estimation}",
       "suivante": "Question suivante →",
       "voir_classement": "Voir le classement final",
@@ -405,7 +410,7 @@
 
   "defi": {
     "titre": "Défi du jour",
-    "question": "Combien de {prenom} sont encore en vie en France ?",
+    "question": "Combien de {prenom} sont encore en vie, parmi les personnes nées en France ?",
     "consigne": "Une seule tentative par jour.",
     "placeholder": "Votre estimation",
     "valider": "Valider",

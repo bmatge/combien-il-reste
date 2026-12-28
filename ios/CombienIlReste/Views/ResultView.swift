@@ -67,7 +67,7 @@ struct ResultView: View {
               .monospacedDigit()
               .foregroundStyle(Theme.noir)
               .accessibilityIdentifier("vivants")
-            Text(app.content.resultat.enFrance)
+            Text(fiche.enFrance)
           }
           .font(.title3)
           .foregroundStyle(Theme.gris)

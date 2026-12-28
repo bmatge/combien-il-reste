@@ -388,6 +388,18 @@
       "taux_survie": 99,
       "taux_survie_sous_titre": "Quasi tous en vie",
       "age_median_sous_titre": "Prénom jeune"
+    },
+    {
+      "prenom": "MOHAMED",
+      "taux_survie": 97,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": "Prénom jeune"
+    },
+    {
+      "prenom": "FATIMA",
+      "taux_survie": 96,
+      "taux_survie_sous_titre": "Quasi tous en vie",
+      "age_median_sous_titre": null
     }
   ]
 }

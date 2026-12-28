@@ -9,6 +9,7 @@ Tables créées:
   - mortalite (annee, sexe, age, quotient)
   - deces_par_an (prenom, annee_deces, nombre, somme_ages)
   - deces_par_age (prenom, age_deces, nombre)
+  - deces_tous (prenom, annee_deces, nombre) : nés en France ou ailleurs, depuis 2020
   - elus (prenom, niveau, nombre)
   - celebrites (prenom, nom_complet, categorie, annee_naissance, annee_deces, age_deces, image)
 """
@@ -27,6 +28,7 @@ from deces import lire_deces, ne_en_france, normalize_prenom
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "prenoms.db"
 CURRENT_YEAR = 2026
+DEBUT_DECES_TOUS = 2020
 
 
 def create_tables(conn):
@@ -36,6 +38,7 @@ def create_tables(conn):
         DROP TABLE IF EXISTS mortalite;
         DROP TABLE IF EXISTS deces_par_an;
         DROP TABLE IF EXISTS deces_par_age;
+        DROP TABLE IF EXISTS deces_tous;
         DROP TABLE IF EXISTS elus;
         DROP TABLE IF EXISTS meta;
 
@@ -58,6 +61,12 @@ def create_tables(conn):
             annee_deces INTEGER NOT NULL,
             nombre INTEGER NOT NULL,
             somme_ages REAL NOT NULL
+        );
+
+        CREATE TABLE deces_tous (
+            prenom TEXT NOT NULL,
+            annee_deces INTEGER NOT NULL,
+            nombre INTEGER NOT NULL
         );
 
         CREATE TABLE deces_par_age (
@@ -174,26 +183,35 @@ def load_mortalite(conn):
     print(f"   {len(rows)} quotients")
 
 
-def compter_deces(path: str) -> tuple[dict, dict, int]:
-    """Agrège un fichier annuel : décès par (prénom, année), par (prénom, âge), total."""
+def compter_deces(path: str) -> tuple[dict, dict, dict, int]:
+    """Agrège un fichier annuel : décès par (prénom, année), par (prénom, âge), total.
+
+    `tous` compte aussi les personnes nées à l'étranger : il sert à dire ce que les
+    autres chiffres ne couvrent pas.
+    """
     par_an = {}   # (prenom, annee_deces) -> (nombre, somme_ages)
     par_age = {}  # (prenom, age) -> nombre
+    tous = {}     # (prenom, annee_deces) -> nombre
     total = 0
     with open(path, "r", encoding="utf-8", errors="replace") as f:
         for line in f:
             rec = lire_deces(line)
-            # Même champ que les naissances : les personnes nées en France
-            if rec is None or not ne_en_france(rec.lieu_naissance):
+            if rec is None:
                 continue
             prenom, annee_nais, annee_deces = rec.prenom, rec.annee_naissance, rec.annee_deces
             age = annee_deces - annee_nais
             if age < 0 or age > 130:
                 continue
+            if annee_deces >= DEBUT_DECES_TOUS:
+                tous[(prenom, annee_deces)] = tous.get((prenom, annee_deces), 0) + 1
+            # Même champ que les naissances : les personnes nées en France
+            if not ne_en_france(rec.lieu_naissance):
+                continue
             total += 1
             n, s = par_an.get((prenom, annee_deces), (0, 0))
             par_an[(prenom, annee_deces)] = (n + 1, s + age)
             par_age[(prenom, age)] = par_age.get((prenom, age), 0) + 1
-    return par_an, par_age, total
+    return par_an, par_age, tous, total
 
 
 def load_deces(conn):
@@ -210,11 +228,12 @@ def load_deces(conn):
 
     deces_par_an = {}
     deces_par_age = {}
+    deces_tous = {}
     total_records = 0
     # Un fichier par processus, en laissant deux cœurs libres
     workers = max(1, (os.cpu_count() or 1) - 2)
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for path, (par_an, par_age, total) in zip(files, pool.map(compter_deces, files)):
+        for path, (par_an, par_age, tous, total) in zip(files, pool.map(compter_deces, files)):
             print(f"   {os.path.basename(path)} : {total:,}")
             total_records += total
             for k, (n, s) in par_an.items():
@@ -222,12 +241,17 @@ def load_deces(conn):
                 deces_par_an[k] = (n0 + n, s0 + s)
             for k, n in par_age.items():
                 deces_par_age[k] = deces_par_age.get(k, 0) + n
+            for k, n in tous.items():
+                deces_tous[k] = deces_tous.get(k, 0) + n
 
     print(f"   {total_records:,} décès traités")
 
     rows_an = [(k[0], k[1], v[0], v[1]) for k, v in deces_par_an.items()]
     conn.executemany("INSERT INTO deces_par_an VALUES (?,?,?,?)", rows_an)
     print(f"   {len(rows_an):,} lignes dans deces_par_an")
+
+    conn.executemany("INSERT INTO deces_tous VALUES (?,?,?)", [(*k, n) for k, n in deces_tous.items()])
+    print(f"   {len(deces_tous):,} lignes dans deces_tous")
 
     rows_age = [(k[0], k[1], v) for k, v in deces_par_age.items()]
     conn.executemany("INSERT INTO deces_par_age VALUES (?,?,?)", rows_age)
@@ -434,6 +458,8 @@ def rebuild_table(conn, table_name):
             prenom TEXT NOT NULL, annee_deces INTEGER NOT NULL, nombre INTEGER NOT NULL, somme_ages REAL NOT NULL)""",
         "deces_par_age": """CREATE TABLE IF NOT EXISTS deces_par_age (
             prenom TEXT NOT NULL, age_deces INTEGER NOT NULL, nombre INTEGER NOT NULL)""",
+        "deces_tous": """CREATE TABLE IF NOT EXISTS deces_tous (
+            prenom TEXT NOT NULL, annee_deces INTEGER NOT NULL, nombre INTEGER NOT NULL)""",
         "elus": """CREATE TABLE IF NOT EXISTS elus (
             prenom TEXT NOT NULL, niveau TEXT NOT NULL, nombre INTEGER NOT NULL)""",
         "celebrites": """CREATE TABLE IF NOT EXISTS celebrites (
@@ -446,7 +472,7 @@ def rebuild_table(conn, table_name):
     step_tables = {
         "naissances": ["naissances"],
         "mortalite": ["mortalite"],
-        "deces": ["deces_par_an", "deces_par_age"],
+        "deces": ["deces_par_an", "deces_par_age", "deces_tous"],
         "elus": ["elus"],
         "celebrites": ["celebrites"],
     }
