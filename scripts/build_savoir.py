@@ -32,8 +32,9 @@ AGENT = "build-savoir/1.0 (script de construction, faible cadence)"
 NB_PRENOMS = 3000
 LOT = 30
 PERSONNES_MIN = 10  # seuil d'affichage
-# Mentions administratives, pas des métiers
-PAS_UN_METIER = {"pensionné", "anciens cadres", "ancien militaire", "inconnu", "valeur inconnue"}
+# Mentions administratives, et un métier que la fiche, tout public, laisse de côté
+PAS_UN_METIER = {"pensionné", "anciens cadres", "ancien militaire", "inconnu", "valeur inconnue",
+                 "acteur ou actrice pornographique"}
 
 
 def lire(url: str, accept: str = "application/json", corps: dict | None = None) -> str:
@@ -67,36 +68,89 @@ def memo(nom: str, calcul):
     return json.loads(fichier.read_text())
 
 
+# « Marie-Des » et « Jean-Pierre-Fixte » ne sont pas des saints composés
+PAS_COMPOSE = re.compile(r"[^-]+-(?:des?|du|d'|en|et|la|le|les|sur|sous)(?:-|$)|Jean-Pierre-Fixte", re.I)
+
+
+def saint(commune: str, connus: set[str]) -> str | None:
+    """« Saint-Jean-Baptiste-du-Bois » → JEAN-BAPTISTE s'il existe comme prénom, sinon JEAN."""
+    trouve = re.search(r"(?:^|[- ])Sainte?-(.+)$", commune)
+    if not trouve:
+        return None
+    mots = re.split(r"[- ]", trouve[1])
+    compose = normaliser("-".join(mots[:2]))
+    if len(mots) > 1 and compose in connus and not PAS_COMPOSE.match(trouve[1]):
+        return compose
+    simple = normaliser(mots[0])
+    return simple if simple in connus else None
+
+
 def communes(connus: set[str]) -> dict[str, dict]:
     """Prénom → nombre de communes « Saint-… » et les trois plus peuplées."""
     liste = memo("communes", lambda: json.loads(lire("https://geo.api.gouv.fr/communes?fields=nom,population")))
     trouvees: dict[str, list] = defaultdict(list)
     for c in liste:
-        for suite in re.findall(r"(?:^|[- ])Sainte?-(.+)$", c["nom"]):
-            mots = re.split(r"[- ]", suite)
-            for n in (2, 1):  # Jean-Baptiste avant Jean
-                cle = normaliser("-".join(mots[:n]))
-                if len(mots) >= n and cle in connus:
-                    trouvees[cle].append((c.get("population") or 0, c["nom"]))
-                    break
-    return {k: {"n": len(v), "exemples": [nom for _, nom in sorted(v, reverse=True)[:3]]} for k, v in trouvees.items()}
+        if cle := saint(c["nom"], connus):
+            trouvees[cle].append((c.get("population") or 0, c["nom"]))
+    return {k: {"n": len(v), "exemples": list(dict.fromkeys(nom for _, nom in sorted(v, reverse=True)))[:3]} for k, v in trouvees.items()}
 
 
-def wikidata(cles: list[str]) -> dict[str, dict]:
-    """Prénom → personnes, métier le plus courant, personnages de fiction."""
+def qid(url: str) -> str:
+    return url.rsplit("/", 1)[1]
+
+
+# Une page Wikipédia au moins : sans ce filtre, on compte des milliers de chercheurs importés en masse
+CONNUE = "wikibase:sitelinks ?s. FILTER(?s > 0)"
+
+
+def par_prenom(gabarit: str, lot: list[str]) -> list[dict[str, str]]:
+    """Une requête pour le lot ; trop longue pour Wikidata (erreur 500), on la coupe en deux."""
+    try:
+        return sparql(gabarit.format(f"VALUES ?n {{ {' '.join(f'wd:{q}' for q in lot)} }}", CONNUE))
+    except urllib.error.HTTPError as e:
+        if e.code != 500 or len(lot) == 1:
+            raise
+    print(f"  lot de {len(lot)} coupé en deux", flush=True)
+    milieu = len(lot) // 2
+    return par_prenom(gabarit, lot[:milieu]) + par_prenom(gabarit, lot[milieu:])
+
+
+def compter_fictifs(lot: list[str], fictifs: set[str]) -> dict[str, int]:
+    """Personnages par prénom. Le tri des types se fait ici : trop lent côté Wikidata."""
+    trouves: dict[str, set[str]] = defaultdict(set)
+    for li in par_prenom("SELECT DISTINCT ?n ?p ?t WHERE {{ {} ?p wdt:P735 ?n; wdt:P31 ?t. FILTER(?t != wd:Q5) }}", lot):
+        if qid(li["t"]) in fictifs:
+            trouves[qid(li["n"])].add(li["p"])
+    return {n: len(p) for n, p in trouves.items()}
+
+
+def libelles(metiers: list[str], serie: str) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for i in range(0, len(metiers), 200):
+        valeurs = " ".join(f"wd:{q}" for q in metiers[i : i + 200])
+        out |= memo(f"{serie}libelles-{i:05}", lambda v=valeurs: {qid(li["m"]): li["l"] for li in sparql(
+            f'SELECT ?m ?l WHERE {{ VALUES ?m {{ {v} }} ?m rdfs:label ?l FILTER(LANG(?l) = "fr") }}')})
+    return out
+
+
+def sans_accent(cle: str) -> str:
+    return "-".join(m.capitalize() for m in cle.split("-"))
+
+
+def wikidata(cles: list[str], graphies: dict[str, str], serie: str = "") -> dict[str, dict]:
+    """Prénom → personnes, métier le plus courant, personnages de fiction. `serie` : préfixe du cache."""
     voulus = set(cles)
     elements: dict[str, list[str]] = defaultdict(list)
-    graphies = json.loads((RACINE / "shared" / "graphies.json").read_text())
-    noms = [graphies.get(c) or "-".join(m.capitalize() for m in c.split("-")) for c in cles]
+    noms = [graphies.get(c) or sans_accent(c) for c in cles]
     for i in range(0, len(noms), 150):
-        valeurs = " ".join(f'"{n}"@fr' for n in noms[i : i + 150])
-        # Prénom masculin, féminin, épicène
-        lignes = memo(f"prenoms-{i:05}", lambda v=valeurs: sparql(
+        valeurs = " ".join(f'"{n}"@fr "{n}"@mul' for n in noms[i : i + 150])
+        # Prénom masculin, féminin, épicène. « mul » : libellé commun à toutes les langues
+        lignes = memo(f"{serie}prenoms-{i:05}", lambda v=valeurs: sparql(
             f"SELECT DISTINCT ?i ?l WHERE {{ VALUES ?l {{ {v} }} VALUES ?t {{ wd:Q12308941 wd:Q11879590 wd:Q3409032 }} "
             "?i rdfs:label ?l; wdt:P31 ?t }"))
         for li in lignes:
             if (cle := normaliser(li["l"])) in voulus:
-                elements[cle].append(li["i"].rsplit("/", 1)[1])
+                elements[cle].append(qid(li["i"]))
     print(f"{len(elements)} prénoms dans Wikidata", flush=True)
     prenom_de = {q: cle for cle, qs in elements.items() for q in qs}
     qids = sorted(prenom_de)
@@ -104,26 +158,31 @@ def wikidata(cles: list[str]) -> dict[str, dict]:
     personnes: dict[str, int] = defaultdict(int)
     metiers: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     personnages: dict[str, int] = defaultdict(int)
+    fictifs = set(memo("fictifs", lambda: [qid(li["t"]) for li in sparql("SELECT DISTINCT ?t WHERE { ?t wdt:P279* wd:Q95074 }")]))
     for i in range(0, len(qids), LOT):
-        valeurs = " ".join(f"wd:{q}" for q in qids[i : i + LOT])
-        lot = f"VALUES ?n {{ {valeurs} }} ?p wdt:P735 ?n."
-        for li in memo(f"personnes-{i:05}", lambda lot=lot: sparql(
-                f"SELECT ?n (COUNT(DISTINCT ?p) AS ?c) WHERE {{ {lot} ?p wdt:P31 wd:Q5 }} GROUP BY ?n")):
-            personnes[prenom_de[li["n"].rsplit("/", 1)[1]]] += int(li["c"])
-        for li in memo(f"metiers-{i:05}", lambda lot=lot: sparql(
-                f"SELECT ?n ?m ?ml ?c WHERE {{ {{ SELECT ?n ?m (COUNT(DISTINCT ?p) AS ?c) WHERE {{ {lot} ?p wdt:P31 wd:Q5; wdt:P106 ?m }} "
-                f'GROUP BY ?n ?m HAVING(COUNT(DISTINCT ?p) >= 5) }} ?m rdfs:label ?ml FILTER(LANG(?ml)="fr") }}')):
-            metiers[prenom_de[li["n"].rsplit("/", 1)[1]]][li["ml"]] += int(li["c"])
-        for li in memo(f"personnages-{i:05}", lambda lot=lot: sparql(
-                f"SELECT ?n (COUNT(DISTINCT ?p) AS ?c) WHERE {{ {lot} ?p wdt:P31/wdt:P279* wd:Q95074 }} GROUP BY ?n")):
-            personnages[prenom_de[li["n"].rsplit("/", 1)[1]]] += int(li["c"])
+        lot = qids[i : i + LOT]
+        for li in memo(f"{serie}personnes-{i:05}", lambda lot=lot: par_prenom(
+                "SELECT ?n (COUNT(DISTINCT ?p) AS ?c) WHERE {{ {} ?p wdt:P735 ?n; wdt:P31 wd:Q5; {} }} GROUP BY ?n", lot)):
+            personnes[prenom_de[qid(li["n"])]] += int(li["c"])
+        for li in memo(f"{serie}metiers-{i:05}", lambda lot=lot: par_prenom(
+                "SELECT ?n ?m (COUNT(?p) AS ?c) WHERE {{ {} ?p wdt:P735 ?n; wdt:P31 wd:Q5; wdt:P106 ?m; {} }} "
+                "GROUP BY ?n ?m HAVING(COUNT(?p) >= 5)", lot)):
+            metiers[prenom_de[qid(li["n"])]][qid(li["m"])] += int(li["c"])
+        for n, total in memo(f"{serie}personnages-{i:05}", lambda lot=lot: compter_fictifs(lot, fictifs)).items():
+            personnages[prenom_de[n]] += total
         print(f"  {min(i + LOT, len(qids))} / {len(qids)}", flush=True)
 
+    tetes = {cle: sorted(m, key=lambda q: (-m[q], q))[:4] for cle, m in metiers.items()}
+    noms_metiers = libelles(sorted({q for t in tetes.values() for q in t}), serie)
     out = {}
     for cle in elements:
-        connus = sorted(((c, m) for m, c in metiers[cle].items() if m not in PAS_UN_METIER), reverse=True)
-        out[cle] = {"personnes": personnes[cle], "metier": connus[0][1] if connus else None, "personnages": personnages[cle]}
+        connus = [noms_metiers[q] for q in tetes.get(cle, []) if noms_metiers.get(q, "inconnu") not in PAS_UN_METIER]
+        out[cle] = {"personnes": personnes[cle], "metier": connus[0] if connus else None, "personnages": personnages[cle]}
     return out
+
+
+def presente(w: dict) -> bool:
+    return w.get("personnes", 0) >= PERSONNES_MIN or w.get("personnages", 0) > 0
 
 
 def main() -> None:
@@ -137,7 +196,11 @@ def main() -> None:
         cles = [p for (p,) in db.execute("SELECT prenom FROM naissances GROUP BY prenom ORDER BY SUM(nombre) DESC")]
     date = memo("date", lambda: datetime.date.today().isoformat())
     saints = communes(set(cles))
-    wiki = wikidata(cles[:NB_PRENOMS])
+    graphies = json.loads((RACINE / "shared" / "graphies.json").read_text())
+    wiki = wikidata(cles[:NB_PRENOMS], graphies)
+    # Wikidata range Penelope Cruz à « Penelope » : quand la forme accentuée ne donne rien, on prend l'autre
+    vides = [c for c in cles[:NB_PRENOMS] if graphies.get(c, sans_accent(c)) != sans_accent(c) and not presente(wiki.get(c, {}))]
+    wiki |= wikidata(vides, {}, "sans-accent-")
 
     prenoms: dict[str, dict] = {}
     for cle in sorted(saints.keys() | wiki.keys()):

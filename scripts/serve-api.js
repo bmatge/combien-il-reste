@@ -6,6 +6,7 @@
 import { createServer } from 'node:http'
 import { URL } from 'node:url'
 import handler, { serveHasard, servePalmares } from '../api/prenom.js'
+import serveSavoir from '../api/savoir.js'
 import { serveCompteur } from '../api/compteur.js'
 import { serveEntete, servePlan } from '../api/page.js'
 
@@ -38,6 +39,7 @@ const ROUTES = {
   '/api/prenom': handler,
   '/api/palmares': servePalmares,
   '/api/hasard': serveHasard,
+  '/api/savoir': serveSavoir,
 }
 
 const server = createServer((req, res) => {
