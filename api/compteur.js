@@ -22,21 +22,44 @@ export function ouvrirCompteur(fichier = process.env.USAGE_DB || DEFAUT) {
   if (fichier !== ':memory:') fs.mkdirSync(path.dirname(fichier), { recursive: true })
   const db = new Database(fichier)
   db.exec('CREATE TABLE IF NOT EXISTS usage (jour TEXT, evenement TEXT, total INTEGER NOT NULL, PRIMARY KEY (jour, evenement)) WITHOUT ROWID')
-  const ajout = db.prepare(`INSERT INTO usage VALUES (?, ?, 1)
-    ON CONFLICT (jour, evenement) DO UPDATE SET total = total + 1`)
+  const ajout = db.prepare(`INSERT INTO usage VALUES (?, ?, ?)
+    ON CONFLICT (jour, evenement) DO UPDATE SET total = total + excluded.total`)
+  let attente = new Map() // totaux pas encore écrits
   return {
     /** false si l'événement n'est pas dans la liste. */
     compter(evenement, date = new Date()) {
       if (!EVENEMENTS.includes(evenement)) return false
-      ajout.run(jourFrancais(date), evenement)
+      const cle = `${jourFrancais(date)} ${evenement}`
+      attente.set(cle, (attente.get(cle) || 0) + 1)
       return true
     },
-    lire: (jours) => db.prepare(`SELECT * FROM usage
-      WHERE jour IN (SELECT DISTINCT jour FROM usage ORDER BY jour DESC LIMIT ?) ORDER BY jour`).all(jours),
+    ecrire() {
+      db.transaction(() => attente.forEach((n, cle) => ajout.run(...cle.split(' '), n)))()
+      attente = new Map()
+    },
+    lire(jours) {
+      this.ecrire()
+      return db.prepare(`SELECT * FROM usage
+        WHERE jour IN (SELECT DISTINCT jour FROM usage ORDER BY jour DESC LIMIT ?) ORDER BY jour`).all(jours)
+    },
   }
 }
 
 let compteur
+/** Écrit par paquets : une rafale d'appels ne ralentit pas les pages. */
+function demarrer() {
+  compteur = ouvrirCompteur()
+  const ecrire = () => {
+    try {
+      compteur.ecrire()
+    } catch (err) {
+      console.error('Compteur :', err.message)
+    }
+  }
+  setInterval(ecrire, 10_000).unref()
+  for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => { ecrire(); process.exit(0) })
+}
+
 export function serveCompteur(req, res) {
   const repondre = (code) => {
     if (res.headersSent) return
@@ -54,7 +77,7 @@ export function serveCompteur(req, res) {
   })
   req.on('end', () => {
     try {
-      compteur ??= ouvrirCompteur()
+      if (!compteur) demarrer()
       repondre(compteur.compter(corps) ? 204 : 400)
     } catch (err) {
       console.error('Compteur :', err.message)

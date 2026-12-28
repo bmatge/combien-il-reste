@@ -4,7 +4,7 @@
 
 App web qui répond à la question que personne ne se posait : *combien de porteurs d'un prénom sont encore en vie en France aujourd'hui ?*
 
-Croisement du fichier des naissances INSEE depuis 1900, des tables de mortalité, du fichier des personnes décédées et du Répertoire National des Élus.
+Croisement du fichier des naissances Insee depuis 1900, des tables de mortalité, du fichier des personnes décédées et du Répertoire National des Élus.
 
 Résultat : vous tapez **YVETTE**, vous apprenez qu'il en reste 72 000, qu'elles disparaissent à raison de 5 000 par an, et que la dernière Yvette est attendue vers 2122.
 
@@ -16,14 +16,14 @@ Résultat : vous tapez **YVETTE**, vous apprenez qu'il en reste 72 000, qu'elles
 
 - **Web** : React + Vite + Tailwind CSS, API serverless (Vercel) ou conteneur Node
 - **iOS** : app native SwiftUI (iOS 17+), statistiques embarquées, annonces par CloudKit — voir [App iOS](#app-ios)
-- **Données** : 4 sources INSEE/Intérieur pré-traitées, puis **statistiques pré-calculées** dans une base SQLite compacte lue par le web **et** par iOS
+- **Données** : 4 sources Insee/Intérieur pré-traitées, puis **statistiques pré-calculées** dans une base SQLite compacte lue par le web **et** par iOS
 
 ## Architecture
 
 Les statistiques de chaque prénom sont calculées **une seule fois, au build**, par `shared/stats/compute.js`, et stockées dans `data/stats.db` (≈ 20 Mo). L'API web et l'app iOS lisent cette même base : il n'y a aucun calcul statistique ailleurs, ni en Swift.
 
 ```
-sources INSEE ──build_db.py──▶ data/prenoms.db ──build_app_db.js──▶ data/stats.db ──▶ API web (api/prenom.js)
+sources Insee ──build_db.py──▶ data/prenoms.db ──build_app_db.js──▶ data/stats.db ──▶ API web (api/prenom.js)
                                 (90 Mo, source)   (shared/stats)     (19 Mo)       └─▶ app iOS (ios/)
 ```
 
@@ -84,7 +84,7 @@ Seule l'interface est écrite deux fois (React et SwiftUI).
 | **A** — [Prénoms depuis 1900](https://www.data.gouv.fr/datasets/fichier-des-prenoms-depuis-1900) | Naissances par prénom, sexe, année (1900-2025) | ~16 Mo | Annuelle |
 | **B** — [Fichier des personnes décédées](https://www.data.gouv.fr/datasets/fichier-des-personnes-decedees) | Décès individuels avec prénom, dates, lieu (1970-2025) | ~5 Go | Mensuelle |
 | **C** — [Quotients de mortalité](https://www.insee.fr/fr/statistiques/8999019) | Risque de décès par sexe et âge (1901-2025) | ~200 Ko | Annuelle |
-| **D** — [Répertoire National des Élus](https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1) | ~590 000 élus avec prénom et niveau de mandat | ~75 Mo | Trimestrielle |
+| **D** — [Répertoire National des Élus](https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1) | ~592 000 mandats de ~487 000 élus | ~75 Mo | Trimestrielle |
 | **F** — [Saints et fêtes du calendrier](https://www.data.gouv.fr/datasets/les-saints-et-fetes-du-calendrier) | Autres dates de fête (iOS) ; la date usuelle est saisie à la main dans `shared/fetes/calendrier.txt` | 40 Ko | Fixe |
 | **E** — Personnalités décédées | 1 120 personnalités françaises avec photos (2000-2026) | ~14 Mo | Manuelle |
 
@@ -97,12 +97,14 @@ Champ unique, pour les naissances comme pour les décès : les **personnes nées
 survie(génération, sexe) = Π (1 − quotient_mortalité(année, sexe, âge atteint dans l'année)), jusqu'à fin 2025
 vivants(PRENOM) = Σ naissances(PRENOM, génération, sexe) × survie(génération, sexe)
 ```
+- Avant 1946, le fichier ne contient guère que les personnes encore en vie cette année-là : leur survie ne court qu'à partir de 1946 (`DEBUT_REPERTOIRE`).
+- Affichage arrondi à trois chiffres significatifs, à partir de 1 000 ; les calculs et les comparaisons ne sont pas arrondis.
 - Années non publiées par l'Insee (1914-1919, 1938, 1943-1945) : interpolées âge par âge, la surmortalité de guerre n'est donc pas prise en compte.
 - Après 100 ans : +2 points par an, plafonné à 60 %.
 - Départs à l'étranger ignorés.
-- `nes_ailleurs` : quand beaucoup de porteurs sont nés à l'étranger (Mohamed, Maria), la fiche écrit « nés en France » et donne les décès de l'année tous lieux de naissance confondus (table `deces_tous`). Leur nombre de vivants n'est pas connu. Seuils : `NES_AILLEURS` dans `compute.js`.
+- `nes_ailleurs` : quand beaucoup de porteurs sont nés à l'étranger (Mohamed, Maria), la fiche écrit « nés en France » et donne les décès de l'année tous lieux de naissance confondus (table `deces_tous`). Leur nombre de vivants n'est pas connu : ni pastille de statut, ni comparaison sans réserve. Seul le lieu de naissance des personnes décédées décide, jamais le prénom. Seuils : `NES_AILLEURS` dans `compute.js`.
 
-La population résidente par génération ne convient pas : elle inclut les personnes nées à l'étranger et surestimait les vivants (Gérard : 231 936 au lieu de 194 150).
+La population résidente par génération ne convient pas : elle inclut les personnes nées à l'étranger et surestimait les vivants (Gérard : 231 936 au lieu de 197 948).
 
 ### Décès par an
 Moyenne sur 2020-2025 (fichier des personnes décédées).
@@ -111,22 +113,22 @@ Moyenne sur 2020-2025 (fichier des personnes décédées).
 Les porteurs actuels vieillissent avec la mortalité moyenne de 2023-2025, sans nouvelles naissances. `annee_moitie` : la moitié a disparu. `annee_extinction` : il en reste moins d'un.
 
 ### Contrôle
-`npm test` compare les décès prévus en 2025 aux décès réels de huit prénoms (écart maximal de 10 %). Par génération, le rapport réel/prévu vaut 1,00 pour les naissances des années 1950, et environ 1,05 à 1,15 avant 1946, où les naissances du fichier sont incomplètes : les plus âgés sont un peu sous-estimés.
+`npm test` compare les décès prévus en 2025 aux décès réels de huit prénoms (écart maximal de 10 %). Par génération, le rapport réel/prévu vaut 1,00 pour les naissances des années 1950, et 0,98 à 1,05 pour celles de 1925 à 1945.
 
 ### Quotient de Pouvoir
 ```
 QP = (nb_élus_prénom / total_élus) / (vivants_prénom / vivants_tous_prénoms)
 ```
-Un QP de 2 = ce prénom est 2× plus représenté chez les élus que dans la population.
+Un élu qui a plusieurs mandats compte une fois (table `elus_personnes` : nom, prénom, date de naissance). Un QP de 2 = ce prénom est 2× plus représenté chez les élus que dans la population. Il mesure surtout la génération, et la fiche le dit : à âge et sexe égaux, Gérard serait proche de 1.
 
 ### Jumeaux
 Corrélation des courbes de naissances depuis 1900 (`shared/stats/jumeaux.js`), seuils dans `JUMEAUX`. `jumeaux` : les prénoms donnés aux mêmes années ; `decale` : même courbe des années plus tôt ; `oppose` : la courbe la plus différente. Les variantes d'orthographe sont écartées, les prénoms trop rares n'ont pas de jumeau.
 
-### Caractère
-`vague` : plus courte période réunissant la moitié des naissances. « Feu de paille » jusqu'à 8 ans pour un prénom retombé, « Intemporel » à partir de 35 ans ; « Derniers Mohicans » quand il reste moins de 10 % des porteurs. Seuils : `VAGUE` dans `compute.js`.
+### Trajectoire du prénom
+`vague` : plus courte période réunissant la moitié des naissances. « Feu de paille » jusqu'à 8 ans pour un prénom retombé, « Intemporel » à partir de 35 ans ; « Derniers des Mohicans » quand il reste moins de 10 % des porteurs. Seuils : `VAGUE` dans `compute.js`.
 
 ### Régionalité
-Part des naissances à déplacer pour qu'un prénom soit réparti entre départements comme l'ensemble des naissances des mêmes années ; l'écart dû au hasard est retiré (`scripts/regions.py`). Rien sous 1 000 naissances, ni quand plus de 30 % d'entre elles ne sont pas publiées par département.
+Part des naissances à déplacer pour qu'un prénom soit réparti entre départements comme l'ensemble des naissances des mêmes années ; l'écart dû au hasard est retiré (`scripts/regions.py`). Rien sous 1 000 naissances, ni quand plus de 10 % d'entre elles ne sont pas publiées par département.
 
 ### Étymologie et « Tout savoir »
 - `scripts/build_etymologies.py` → `shared/etymologies.json` : textes du Wiktionnaire, **sous CC BY-SA 4.0** et non sous la licence du code. Une étymologie vide ou creuse est écartée, et la fiche le dit.
@@ -135,8 +137,8 @@ Part des naissances à déplacer pour qu'un prénom soit réparti entre départe
 ### Duel
 Quatre manches : vivants, solde de l'année, rythme des décès, année où la moitié aura disparu. Le verdict est l'année de **dépassement**, lue sur les courbes projetées à naissances stables jusqu'en 2080 (`shared/stats/duel.js`). Calcul et textes sont portés dans `CombienKit/Duel.swift` et vérifiés par `shared/fixtures/duel.json`.
 
-### Courbe population
-Pour chaque décennie (1900s-2020s), estimation du stock total de porteurs vivants à cette époque avec la même table de survie.
+### Courbe des vivants
+Un point tous les cinq ans, avec la même table de survie, puis deux projections jusqu'en 2080. Le fichier ignore les personnes nées avant 1900 : la courbe part de 1900 si le prénom était presque inconnu alors (naissances de 1900-1909 sous 5 % du sommet, en moyenne), de 1975 sinon. Seuils : `TRAJECTOIRE`.
 
 ## Bases SQLite
 
@@ -161,10 +163,13 @@ npm test
 
 Tables :
 - `naissances` (prenom, sexe, annee, nombre)
-- `survie` (annee_naissance, sexe, taux_survie)
+- `mortalite` (annee, sexe, age, quotient)
 - `deces_par_an` (prenom, annee_deces, nombre, somme_ages)
 - `deces_par_age` (prenom, age_deces, nombre)
-- `elus` (prenom, niveau, nombre)
+- `deces_tous` (prenom, annee_deces, nombre) : tous lieux de naissance
+- `elus` (prenom, niveau, nombre) : mandats
+- `elus_personnes` (prenom, nombre) : élus, comptés une fois
+- `regions` (prenom, taux, departement, rapport)
 - `celebrites` (prenom, nom_complet, categorie, annee_naissance, annee_deces, age_deces, image)
 
 Le script `build_db.py` supporte le rebuild incrémental :
@@ -204,21 +209,28 @@ Réponse `?q=` :
 ```json
 {
   "prenom": "GERARD",
-  "vivants": 194150,
+  "vivants": 197948,
   "total_naissances": 379640,
   "deces_par_an": 6441,
   "annee_extinction": 2121,
   "annee_moitie": 2038,
   "statut": "🟢 Commun",
-  "age_median": 75,
+  "age_median": 74,
   "age_moyen_deces": 67,
-  "quotient_pouvoir": 2.55,
-  "nb_elus_total": 4800,
-  "qp_par_niveau": { "municipal": 2.43, "national": 1.02, ... },
+  "quotient_pouvoir": 2.23,
+  "nb_elus_total": 3494,
+  "qp_par_niveau": { "municipal": 2.4, "national": 1.01, ... },
   "annee": { "annee": 2025, "naissances": 5, "deces": 6629, "solde": -6624, "rang_naissances": 6002, "rang_deces": 12 },
   "en_hausse": false,
   "bascule": null,
-  "trajectoire": { "debut": 1900, "pas": 5, "passe": [119, 941, ...], "sans_naissances": [...], "stable": [...] },
+  "nes_ailleurs": null,
+  "vague": { "duree": 12, "debut": 1943, "caractere": null },
+  "regionalite": { "taux": 6, "departement": "75", "rapport": 1.2 },
+  "jumeaux": [ { "prenom": "BERNARD", "score": 98, "feminin": false }, ... ],
+  "decale": { "prenom": "DENISE", "ans": 19, "score": 96 },
+  "oppose": "ELISE",
+  "etymologie": { "article": "Gérard", "texte": "..." },
+  "trajectoire": { "debut": 1900, "pas": 5, "passe": [135, 1135, ...], "sans_naissances": [...], "stable": [...] },
   "celebrites": [ { "nom_complet": "Gérard Collomb", "categorie": "Homme politique", ... } ],
   ...
 }
@@ -226,7 +238,9 @@ Réponse `?q=` :
 
 ### Compteur d'usage
 
-Pages vues, duels, partages et clics vers l'App Store : un total par jour et par événement dans `data/usage/usage.db` (volume Docker `usage`). Ni cookie, ni identifiant, ni adresse IP, ni prénom consulté. Aucune adresse ne publie ces chiffres ; sur le serveur : `docker compose exec api node scripts/usage.js 30`.
+Pages vues, duels, partages et clics vers l'App Store : un total par jour et par événement dans `usage.db` (volume Docker `usage`, `data/usage/` en local). Ni cookie, ni identifiant, ni adresse IP, ni prénom consulté. Les appels s'écrivent par paquets toutes les 10 secondes, et nginx plafonne l'ensemble des visiteurs à 20 par seconde. Aucune adresse ne publie ces chiffres ; sur le serveur : `docker compose exec api node scripts/usage.js 30`.
+
+Le journal de nginx garde l'heure, la page et le code de réponse, sans adresse IP ni navigateur ; `/api/savoir` et `/api/compteur` n'y figurent pas. Un répartiteur placé devant (Traefik en production) a son propre journal.
 
 ## Installation
 
@@ -308,7 +322,7 @@ open CombienIlReste.xcodeproj
 - **Un de moins** : annonces de disparitions lues dans la base publique CloudKit de l'app, et notifiées par Apple aux abonnés (`App/AnnoncesModel.swift`). Désactivé par défaut ; l'abonnement demande un compte iCloud. Sans réseau, la dernière liste lue reste affichée.
 - **Présentation** : « Bienvenue » à la première installation, « Du nouveau » après une mise à jour depuis la 1.0, une seule fois (`Views/PresentationView.swift`).
 - **Icône** : `python3 scripts/gen_app_icon.py` (tête de mort du logo, même tracé que le site).
-- En debug, `-prenom GERARD`, `-duel KEVIN/GERARD`, `-onglet duel|quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses, `-annonces YES` la base CloudKit par une annonce fictive, et `-nouveautes.1.1 YES` écarte l'écran de présentation.
+- En debug, `-prenom GERARD`, `-duel KEVIN/GERARD`, `-onglet duel|quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses, `-annonces YES` la base CloudKit par une annonce fictive, `-savoir exemple|vide|panne|attente` la réponse de « Tout savoir », et `-nouveautes.1.1 YES` écarte l'écran de présentation.
 
 Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleurs), puis les deux interfaces dans la même PR.
 
@@ -326,15 +340,15 @@ Accessible via `/quiz`. Mode multijoueur avec 3 types de questions :
 | Prénom | Réaction |
 |--------|----------|
 | CLAUDE | "Claude est un prénom épicène — et visiblement immortel." |
-| KEVIN | "Les Kevin ont encore 70 ans devant eux. Patience." |
-| YVETTE | Alerte espèce en danger critique (badge clignotant) |
-| Prénom < 1 000 vivants | "Prénom en voie d'extinction — signalez-le à l'INSEE." |
-| Prénom > 100 000 + 0 élu | "La République ne vous a pas encore trouvés." |
+| KEVIN | "Le prénom Kevin en a encore pour un siècle. Le Sénat peut attendre." |
+| YVETTE | "Moins de 3 naissances par an : prénom à protéger d'urgence." (badge clignotant) |
+| Prénom < 1 000 vivants | "Moins de 1 000 en vie. En croiser relève de l'exploit." |
+| Prénom > 100 000 + 0 élu | "La République ne les a pas encore trouvés." |
 | Prénom pic > 2015 | "Il est trop tôt pour s'inquiéter. Revenez en 2090." |
 
 ## Biais et limites
 
-- L'INSEE ne diffuse un prénom que s'il a été donné au moins 3 fois dans l'année, et arrondit les effectifs au multiple de 5
+- L'Insee ne diffuse un prénom que s'il a été donné au moins 3 fois dans l'année, et arrondit les effectifs au multiple de 5
 - L'état civil est partiellement exhaustif avant 1946
 - Les décès à l'étranger sont partiellement couverts
 - Le fichier des naissances ne recense que les naissances en France (pas l'immigration)
