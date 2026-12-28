@@ -60,16 +60,16 @@ final class SharedFixturesTests: XCTestCase {
       let s = try statsFixture(name)
       XCTAssertEqual(s.prenom, name)
       try verifier(s, JSONSerialization.jsonObject(with: data("stats/\(name).json")), name)
-      XCTAssertEqual(s.trajectoire.passe.count, 26, name)
+      XCTAssertEqual(s.trajectoire.passe.count, s.trajectoire.debut == 1900 ? 26 : 11, name)
       XCTAssertEqual(s.trajectoire.suite(stable: false).last?.annee, 2080, name)
     }
     let yvette = try statsFixture("YVETTE")
-    XCTAssertEqual(yvette.vivants, 71768)
+    XCTAssertEqual(yvette.vivants, 75405)
     XCTAssertEqual(yvette.anneeExtinction, 2122)
     XCTAssertEqual(yvette.anneeMoitie, 2035)
     XCTAssertEqual(yvette.sexeMajoritaire, "F")
     let jm = try statsFixture("JEAN-MARIE")
-    XCTAssertEqual(jm.quotientPouvoir, 4.03)
+    XCTAssertEqual(jm.quotientPouvoir, 3.46)
     XCTAssertNotNil(jm.qpParNiveau["municipal"], "les clés de qp_par_niveau ne sont pas transformées")
     XCTAssertNil(try statsFixture("ETHAN").quotientPouvoir)
     XCTAssertEqual(try statsFixture("ALEXANE").anneeExtinction, 2127, "prénom sans décès récent")
@@ -82,13 +82,15 @@ final class SharedFixturesTests: XCTestCase {
     struct Tout: Decodable {
       let solde, rang: [Cas<Int, String>]
       let rythme: [Cas<Int, String?>]
+      let rapport: [Cas<Double, String>]
       let prenoms: [Prenom]
     }
     let graphies = try JSONDecoder().decode(
       [String: String].self, from: Data(contentsOf: Self.root.appendingPathComponent("shared/graphies.json")))
     let t: Tout = try fixture("fiche.json")
     for c in t.solde { XCTAssertEqual(Format.solde(c.input), c.expected) }
-    for c in t.rang { XCTAssertEqual(Format.rang(c.input), c.expected) }
+    for c in t.rang { XCTAssertEqual(rules.rang(c.input), c.expected) }
+    for c in t.rapport { XCTAssertEqual(Format.rapport(c.input), c.expected) }
     for c in t.rythme { XCTAssertEqual(rules.rythme(c.input), c.expected, "\(c.input)") }
     XCTAssertGreaterThanOrEqual(t.prenoms.count, 20)
     let brut = try JSONSerialization.jsonObject(with: data("fiche.json")) as? [String: Any]
@@ -142,12 +144,16 @@ final class SharedFixturesTests: XCTestCase {
     struct Attendu: Decodable {
       let manches: [Duel.Manche]; let score: [Int]; let depassement: Duel.Depassement; let ressemblance: Duel.Ressemblance?
     }
-    struct Tout: Decodable { let de: [Cas<String>]; let rythme: [Cas<Int>]; let duels: [Un] }
+    struct Rivaux: Decodable { let prenom: String; let expected: [Adversaire] }
+    struct Tout: Decodable { let de: [Cas<String>]; let rythme: [Cas<Int>]; let adversaires: [Rivaux]; let duels: [Un] }
     let graphies = try JSONDecoder().decode(
       [String: String].self, from: Data(contentsOf: Self.root.appendingPathComponent("shared/graphies.json")))
     let t: Tout = try fixture("duel.json")
     for c in t.de { XCTAssertEqual(Format.de(c.input), c.expected) }
     for c in t.rythme { XCTAssertEqual(rules.rythmeCourt(c.input), c.expected, "\(c.input)") }
+    for c in t.adversaires {
+      XCTAssertEqual(rules.adversaires(try statsFixture(c.prenom)) { Format.prenom($0, graphies: graphies) }, c.expected, c.prenom)
+    }
     XCTAssertGreaterThanOrEqual(t.duels.count, 10)
     for d in t.duels {
       let (a, b) = (try statsFixture(d.a), try statsFixture(d.b))
@@ -234,6 +240,12 @@ final class SharedFixturesTests: XCTestCase {
       let expected: String
     }
     let formatNumber: [NumberCase]
+    struct VivantsCase: Decodable {
+      let input: Int?
+      let expected: String
+      let phrase: String?
+    }
+    let formatVivants: [VivantsCase]
     let titleCase: [TitleCase]
   }
 
@@ -241,6 +253,10 @@ final class SharedFixturesTests: XCTestCase {
     // Clés en camelCase dans ce fichier : décodeur sans conversion.
     let f = try JSONDecoder().decode(FormatFixture.self, from: data("format.json"))
     for c in f.formatNumber { XCTAssertEqual(Format.number(c.input), c.expected) }
+    for c in f.formatVivants {
+      XCTAssertEqual(Format.vivants(c.input), c.expected)
+      XCTAssertEqual(c.input.map(Format.environ), c.phrase)
+    }
     for c in f.titleCase { XCTAssertEqual(Format.titleCase(c.input), c.expected, c.input) }
     XCTAssertEqual(Format.number(86347), "86\u{202F}347", "espace fine insécable")
     XCTAssertEqual(Format.number(nil as Int?), "—")
@@ -364,6 +380,26 @@ final class SharedFixturesTests: XCTestCase {
     }
     XCTAssertEqual(Rules.statusLabel("🟡 Rare"), "Rare")
     XCTAssertEqual(Rules.statusLabel("🔴 En voie d'extinction"), "En voie d'extinction")
+  }
+
+  /// Une courbe commence en 1900 ou en 1975 : jamais de graduation avant.
+  func testCourbe() throws {
+    typealias P = Trajectoire.Point
+    XCTAssertEqual(Trajectoire.graduations(debut: 1900, fin: 2121), [1900, 1950, 2000, 2050, 2121])
+    XCTAssertEqual(Trajectoire.graduations(debut: 1975, fin: 2133), [1975, 2000, 2050, 2133])
+    XCTAssertNil(Trajectoire.sommet([P(annee: 1975, vivants: 3), P(annee: 1980, vivants: 2)]), "sommet peut-être plus ancien")
+    let (marie, gerard) = (try statsFixture("MARIE"), try statsFixture("GERARD"))
+    let trace = TraceDuel(marie, gerard, Duel(marie, gerard).depassement)
+    XCTAssertEqual(trace.debut, 1975)
+    XCTAssertEqual(trace.passe.map(\.count), [11, 11])
+  }
+
+  func testWidget() throws {
+    let w = try WidgetData.load(from: Self.root.appendingPathComponent("data/widget.json"))
+    let hausse = try XCTUnwrap(w.prenoms.first { $0.enHausse == true })
+    XCTAssertNil(hausse.anneeDernier, "la fiche écrit « Pas de sitôt »")
+    XCTAssertNotNil(hausse.anneeExtinction)
+    for p in w.prenoms where p.nesEnFrance != nil { XCTAssertNil(p.statutAffiche, p.prenom) }
   }
 
   func testQPBreakdown() throws {

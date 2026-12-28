@@ -30,7 +30,7 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct AppTexts: Decodable, Sendable {
-    public let titre, accrocheAvant, accrocheApres, recherchePlaceholder, chargement: String
+    public let titre, accrocheAvant, accrocheDebut, accrocheApres, recherchePlaceholder, chargement: String
     public let videTitre: String
     public let videLignes: [String]
     public let introuvableTitre, introuvableDetail, indisponible, piedMethode, piedSources: String
@@ -70,7 +70,7 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct Resultat: Decodable, Sendable {
-    public let encore, enFrance, nesEnFrance, nesEnFranceF, partager, orthographesProches: String
+    public let encore, environ, date, enFrance, nesEnFrance, nesEnFranceF, partager, orthographesProches: String
   }
 
   // MARK: Indicateurs
@@ -84,7 +84,7 @@ public struct Content: Decodable, Sendable {
     public struct Label: Decodable, Sendable { public let label: String }
     public struct LabelDetail: Decodable, Sendable { public let label, detail: String }
     public struct AgeMedian: Decodable, Sendable {
-      public let label, ans: String
+      public let label, detail, ans, unAn, moinsUnAn: String
       public let jeuneLt: Int
       public let jeune: String
       public let vieillissantGt: Int
@@ -106,7 +106,7 @@ public struct Content: Decodable, Sendable {
     public let solde: Solde
     public let naissances, deces: Compte
     public let dernier: Dernier
-    public let rangAfficheMax: Int
+    public let rangAfficheMax, rangMax: Int
     public let annee: Annee
     public let rythme: Rythme
     public let reperes: String
@@ -116,23 +116,24 @@ public struct Content: Decodable, Sendable {
     public let etymologie: Etymologie
     public let savoir: Savoir
 
-    public struct Solde: Decodable, Sendable { public let label, detail, detailNonPublie: String }
+    public struct Solde: Decodable, Sendable { public let label, labelNesEnFrance, detail, detailNonPublie: String }
     public struct Dernier: Decodable, Sendable {
-      public let labelM, labelF, valeur, moitie, aucun, aucunF, aucunDetail, aucunDetailF: String
+      public let labelM, labelF, valeur, moitie, condition, aucun, aucunF, aucunDetail, aucunDetailF: String
       public let enHausseLabel, enHausse, enHausseDetail, enHausseRang: String
     }
     public struct Annee: Decodable, Sendable {
-      public let titre, rangDeces, rangNaissances, nonClasse, nonPublie, perte, gain, nesAilleurs, morts, mortes: String
-      public let rythmeM, rythmeF, tension, baisse, baisseF, hausse, hausseF: String
+      public let titre, rangDeces, rangNaissances, nonClasse, auDela, nonPublie, nesAilleurs, morts, mortes: String
+      public let perte, perteNesEnFrance, perteNesEnFranceF, gain, gainNesEnFrance, gainNesEnFranceF: String
+      public let rythmeM, rythmeF, tension, baisse, hausse: String
       public let tensionNaissancesMin: Int
     }
     public struct Rythme: Decodable, Sendable { public let minutes, heures, jours, mois: String }
     public struct Caractere: Decodable, Sendable {
       public let label, feu, intemporel, mohicans, detail, detailMohicans: String
     }
-    public struct Jumeaux: Decodable, Sendable { public let titre, intro, aucun, score, decale, oppose: String }
+    public struct Jumeaux: Decodable, Sendable { public let titre, intro, aucun, score, decale, oppose, opposeF: String }
     public struct Regions: Decodable, Sendable {
-      public let titre, phare, aucun, taux: String
+      public let titre, phare, pharePartout, aucun, aucunAncrage, taux: String
       public let niveaux: [Niveau]
       public let rapportMin: Double
       /// « 2A » → « en Corse-du-Sud »
@@ -152,7 +153,8 @@ public struct Content: Decodable, Sendable {
     public let titre, premier, second, contre, lancer, lancerAvec, hasard: String
     public let exemplesTitre: String
     public let exemples: [[String]]
-    public let exemple, adversairesTitre, adversaireJumeau, adversaireDecale, adversaireOppose: String
+    public let exemple, adversairesTitre, adversaireDecale: String
+    public let adversaireJumeau, adversaireJumeauF, adversaireOppose, adversaireOpposeF: String
     public let identiques, inconnu, point, egalite: String
     public let manches: [String: MancheTextes]
     public let rythme: Rythme
@@ -162,13 +164,15 @@ public struct Content: Decodable, Sendable {
     public let partager, autre, voirFiche: String
     public let partage: Partage
 
-    public struct MancheTextes: Decodable, Sendable { public let titre, note: String; public let noteEgalite, nesEnFrance: String? }
+    public struct MancheTextes: Decodable, Sendable { public let titre, note: String; public let noteUn, noteEgalite, nesAilleurs: String? }
     public struct Rythme: Decodable, Sendable {
-      public let minutes, heures, jours, jour, joursRonds, mois, an, aucun: String
+      public let minutes, heures, joursRonds, mois, an, aucun: String
     }
-    public struct Verdict: Decodable, Sendable { public let futur, passe, jamais, egalite, note, resume: String }
+    public struct Verdict: Decodable, Sendable {
+      public let futur, passe, jamais, eteints, rejoints, egalite, nesEnFrance, note, jeunesse, resume: String
+    }
     public struct Ressemblance: Decodable, Sendable {
-      public let titre, valeur, detail, decalage, jumeau, tropRare: String
+      public let titre, valeur, detail, decalage, jumeau, jumeauF, tropRare: String
     }
     public struct Partage: Decodable, Sendable { public let texte: String }
   }
@@ -176,13 +180,15 @@ public struct Content: Decodable, Sendable {
   public struct PalmaresTextes: Decodable, Sendable { public let titre, note, pertes, hausses: String }
 
   public struct Graphique: Decodable, Sendable {
-    public let titre, titreEnHausse, aujourdhui, moitie, note, resume, point, pointProjete: String
+    public let titre, titreEnHausse, titreDisparition, titreDepuis, aujourdhui, moitie: String
+    public let note, noteF, noteDernier, noteDernierF, noteDebut: String
+    public let resume, resumeSommet, resumeDebut, point, pointProjete: String
   }
 
   // MARK: Quotient de Pouvoir
 
   public struct Pouvoir: Decodable, Sendable {
-    public let titre, plus, moins, detail: String
+    public let titre, plus, moins, generation, nesAilleurs, detail: String
     public let elus: Compte
     public let barreMax: Double
     public let largeurMin: Double
@@ -201,11 +207,12 @@ public struct Content: Decodable, Sendable {
   // MARK: Personnalités
 
   public struct CelebritesContent: Decodable, Sendable {
-    public let titre, compare: String
+    public let titre, compare, toutAfficher: String
     public let visibles: Int
     public let longevite: Longevite
 
     public struct Longevite: Decodable, Sendable {
+      public let ageMedianGt: Int
       public let paliers: [Palier]
       public let defaut: Tag
     }
@@ -225,7 +232,7 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct Methode: Decodable, Sendable {
-    public let titre: String
+    public let titre, fermer: String
     public let sections: [Section]
     public let conclusionTitre, conclusionTexte: String
     public struct Section: Decodable, Sendable, Identifiable {
@@ -237,7 +244,7 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct Partage: Decodable, Sendable {
-    public let pied, texte: String
+    public let pied, texte, aucun, aucunF: String
   }
 
   // MARK: Quiz
@@ -255,7 +262,8 @@ public struct Content: Decodable, Sendable {
     }
     public struct Textes: Decodable, Sendable {
       public let quiJoue, consigne, joueur, ajouter, demarrer, preparation, round, auTourDe: String
-      public let estimation, questionCombien, questionAnnee, explicationAnnee, enVie, aDit: String
+      public let estimation, questionCombien, questionCombienDe, questionAnnee, explicationAnnee: String
+      public let questionAge, explicationAge, enVie, aDit: String
       public let suivante, voirClassement, classement, bilan, rejouer: String
       public let record, nouveauRecord: String
     }
@@ -268,7 +276,7 @@ public struct Content: Decodable, Sendable {
   }
 
   public struct Defi: Decodable, Sendable {
-    public let titre, question, consigne, placeholder, valider, jouer: String
+    public let titre, question, questionDe, consigne, placeholder, valider, jouer: String
     public let resultat, points, revenir, voirFiche, serieUn, serie: String
   }
 

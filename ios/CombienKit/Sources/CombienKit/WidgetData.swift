@@ -14,6 +14,13 @@ public struct WidgetData: Decodable, Sendable {
     public let anneeExtinction: Int?
     /// « nés en France », quand beaucoup de porteurs sont nés ailleurs.
     public let nesEnFrance: String?
+    /// Absents si faux.
+    public let enHausse, feminin: Bool?
+
+    /// nil quand beaucoup de porteurs sont nés ailleurs, comme sur la fiche.
+    public var statutAffiche: String? { nesEnFrance == nil ? statut : nil }
+    /// Année du dernier porteur ; nil quand la fiche écrit « Pas de sitôt ».
+    public var anneeDernier: Int? { enHausse == true ? nil : anneeExtinction }
   }
 
   public static func load(from url: URL) throws -> WidgetData {

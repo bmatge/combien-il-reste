@@ -39,17 +39,20 @@ public struct Trajectoire: Codable, Equatable, Sendable {
     return a.vivants + (b.vivants - a.vivants) * Double(annee - a.annee) / Double(b.annee - a.annee)
   }
 
-  /// Point le plus haut du passé, ou nil si c'est aujourd'hui.
+  /// Point le plus haut du passé. Nil si c'est aujourd'hui, ou le premier point : le vrai
+  /// sommet est alors peut-être plus ancien que la courbe.
   public static func sommet(_ serie: [Point]) -> Point? {
     guard var haut = serie.first else { return nil }
     for p in serie where p.vivants > haut.vivants { haut = p }
-    return haut == serie.last ? nil : haut
+    return haut == serie.first || haut == serie.last ? nil : haut
   }
 
-  /// 334679 → 335000 : trois chiffres significatifs, pour les étiquettes.
-  public static func arrondi(_ n: Double) -> Int {
-    let u = pow(10, max(0, log10(max(1, n)).rounded(.down) - 2))
-    return Int((n / u + 0.5).rounded(.down) * u)
+  /// Trois chiffres significatifs, pour les étiquettes.
+  public static func arrondi(_ n: Double) -> Int { Format.arrondi(n) }
+
+  /// Années à écrire sous la courbe d'une fiche, de la première à la dernière.
+  public static func graduations(debut: Int, fin: Int) -> [Int] {
+    [debut] + [1950, 2000, 2050].filter { $0 > debut } + [fin]
   }
 }
 
@@ -72,9 +75,12 @@ public struct TraceDuel: Sendable {
   public let croisement: Point?
 
   public init(_ a: PrenomStats, _ b: PrenomStats, _ depassement: Duel.Depassement) {
-    let brutes = [a, b].map { (passe: $0.trajectoire.pointsPasse, futur: $0.trajectoire.suite(stable: true)) }
+    // Les deux courbes ne partent pas toutes de 1900
+    let origine = Duel.debutCommun(a, b)
+    let brutes = [a, b].map { s in
+      (passe: s.trajectoire.pointsPasse.filter { $0.annee >= origine }, futur: s.trajectoire.suite(stable: true))
+    }
     let maxi = max(1, brutes.flatMap { $0.passe + $0.futur }.map(\.vivants).max() ?? 1)
-    let origine = a.trajectoire.debut
     let visible = brutes.map { s in s.passe.first { $0.vivants > maxi * 0.03 }?.annee ?? origine }
     let debut = max(origine, min(1950, (visible.min() ?? origine) - a.trajectoire.pas))
     let fin = brutes[0].futur.last?.annee ?? 2080
