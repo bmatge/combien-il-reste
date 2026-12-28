@@ -293,7 +293,7 @@
       "rien": "Aucun chiffre à afficher. Personnalités et personnages ne sont cherchés que pour les 3 000 prénoms les plus donnés, et il faut au moins 10 personnalités.",
       "source": "Sources : {sources}. Données du {date}.",
       "rues": "Rues et places",
-      "rues_detail": "le plus souvent : {nom}",
+      "rues_detail": "le plus souvent : {nom}",
       "entrepreneurs": "Entrepreneurs individuels",
       "communes": "Communes",
       "communes_detail": "dont {exemples}",
@@ -472,7 +472,7 @@
       }
     ],
     "conclusion_titre": "Ce n'est pas un recensement.",
-    "conclusion_texte": "C'est une estimation pour le plaisir, à partir de données publiques. Insee et ministère de l'Intérieur : Licence Ouverte 2.0. Étymologies : Wiktionnaire, CC BY-SA 4.0. Communes et personnalités : geo.api.gouv.fr et Wikidata."
+    "conclusion_texte": "C'est une estimation pour le plaisir, à partir de données publiques. Insee et ministère de l'Intérieur : Licence Ouverte 2.0. Étymologies : Wiktionnaire, CC BY-SA 4.0. Rues, communes, entrepreneurs et personnalités : Base Adresse Nationale, geo.api.gouv.fr, Sirene et Wikidata."
   },
 
   "partage": {

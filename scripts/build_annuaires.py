@@ -175,7 +175,9 @@ def main() -> None:
     faits = {"rues": rues(choix.ban, naissances), "entrepreneurs": entrepreneurs(choix.sirene, naissances)}
     prenoms = {p: {nom: f[p] for nom, f in faits.items() if p in f} for p in sorted(set().union(*faits.values()))}
     date = datetime.date.fromtimestamp(choix.ban.stat().st_mtime).isoformat()
-    SORTIE.write_text(json.dumps({"date": date, "prenoms": prenoms}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    # Le stock Sirene est arrêté au 1er du mois
+    sirene = datetime.date.fromtimestamp(choix.sirene.stat().st_mtime).replace(day=1).isoformat()
+    SORTIE.write_text(json.dumps({"date": date, "sirene": sirene, "prenoms": prenoms}, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"✓ data/annuaires.json : {len(prenoms)} prénoms, {SORTIE.stat().st_size // 1024} Ko")
 
 

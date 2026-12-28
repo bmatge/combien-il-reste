@@ -26,7 +26,7 @@ POUR N'OUBLIER PERSONNE
 Ces deux notifications sont en option, désactivées par défaut.
 
 DES DONNÉES PUBLIQUES
-Les chiffres viennent de l'Insee (fichier des prénoms, tables de mortalité, fichier des personnes décédées) et du Répertoire national des élus du ministère de l'Intérieur, sous Licence Ouverte 2.0. Les origines viennent du Wiktionnaire (CC BY-SA 4.0). « Tout savoir » s'appuie sur geo.api.gouv.fr pour les communes et sur Wikidata pour les personnalités et les personnages.
+Les chiffres viennent de l'Insee (fichier des prénoms, tables de mortalité, fichier des personnes décédées) et du Répertoire national des élus du ministère de l'Intérieur, sous Licence Ouverte 2.0. Les origines viennent du Wiktionnaire (CC BY-SA 4.0). « Tout savoir » s'appuie sur la Base Adresse Nationale pour les rues, geo.api.gouv.fr pour les communes, Sirene (Insee) pour les entrepreneurs et Wikidata pour les personnalités et les personnages.
 Ce n'est pas un recensement : c'est une estimation, expliquée dans l'app. Le fichier des prénoms ignore les personnes nées à l'étranger. Quand elles sont nombreuses, la fiche le signale.
 
 VOS PRÉNOMS RESTENT CHEZ VOUS

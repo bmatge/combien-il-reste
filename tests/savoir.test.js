@@ -24,7 +24,7 @@ test('les lignes sont prêtes à afficher, avec leurs seules sources', () => {
     communes: { n: 1250, exemples: ['Saint-Martin-d\'Hères', 'Saint-Martin'] },
     personnes: { n: 8234, metier: 'acteur ou actrice' },
     personnages: { n: 12 },
-  }, '2026-12-28', textes)
+  }, { date: '2026-12-28' }, textes)
   assert.deepEqual(simple(r), {
     prenom: 'MARTIN',
     lignes: [
@@ -37,16 +37,16 @@ test('les lignes sont prêtes à afficher, avec leurs seules sources', () => {
 })
 
 test('liste de communes complète : pas de « dont », et seulement geo.api.gouv.fr en source', () => {
-  const r = mettreEnForme('X', { communes: { n: 1, exemples: ['Saint-X'] } }, '2027-01-01', textes)
+  const r = mettreEnForme('X', { communes: { n: 1, exemples: ['Saint-X'] } }, { date: '2027-01-01' }, textes)
   assert.equal(r.lignes[0].detail, 'Saint-X')
   assert.equal(simple(r).source, 'Sources : geo.api.gouv.fr (Licence Ouverte). Données du 1er janvier 2027.')
 })
 
 test('rues et entrepreneurs, avec la voie la plus courante si elle est connue', () => {
-  const r = simple(mettreEnForme('VICTOR', { entrepreneurs: { n: 5797 }, rues: { n: 4073, nom: 'Victor Hugo' } }, '2026-12-28', textes))
+  const r = simple(mettreEnForme('VICTOR', { entrepreneurs: { n: 5797 }, rues: { n: 4073, nom: 'Victor Hugo' } }, { date: '2026-12-28', sirene: '2026-12-01' }, textes))
   assert.deepEqual(r.lignes.map((l) => [l.cle, l.detail]), [['rues', 'le plus souvent : Victor Hugo'], ['entrepreneurs', null]])
-  assert.match(r.source, /Base Adresse Nationale.*Sirene/)
-  assert.equal(mettreEnForme('X', { rues: { n: 3, nom: null } }, '2026-12-28', textes).lignes[0].detail, null)
+  assert.match(r.source, /Base Adresse Nationale.*Sirene au 1er décembre 2026,.*Données du 28 décembre 2026/)
+  assert.equal(mettreEnForme('X', { rues: { n: 3, nom: null } }, { date: '2026-12-28' }, textes).lignes[0].detail, null)
 })
 
 test('/api/savoir réunit les deux fichiers', () => {
@@ -55,12 +55,12 @@ test('/api/savoir réunit les deux fichiers', () => {
 })
 
 test('métier inconnu : pas de détail', () => {
-  const r = mettreEnForme('X', { personnes: { n: 10, metier: null } }, '2026-12-28', textes)
+  const r = mettreEnForme('X', { personnes: { n: 10, metier: null } }, { date: '2026-12-28' }, textes)
   assert.equal(r.lignes[0].detail, null)
 })
 
 test('prénom sans rien : 200 et aucune ligne', () => {
-  assert.deepEqual(mettreEnForme('X', null, undefined, textes), { prenom: 'X', lignes: [], source: '' })
+  assert.deepEqual(mettreEnForme('X', null, {}, textes), { prenom: 'X', lignes: [], source: '' })
 })
 
 test('/api/savoir : prénom avec accent, inconnu, absent', () => {
