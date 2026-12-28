@@ -36,14 +36,14 @@ final class StoreScreenshots: XCTestCase {
     XCTAssertTrue(app.staticTexts["1 jour de suite"].waitForExistence(timeout: 5))
 
     // Quelques fiches consultées, pour peupler les trophées
-    for prenom in ["KEVIN", "YVETTE", "ADOLPHE", "CLAUDE", "BERNARD"] {
+    for prenom in ["KEVIN", "YVETTE", "ADOLPHE", "CLAUDE", "PHILIPPE"] {
       app.terminate()
       app.launchArguments = jour + ["-prenom", prenom]
       app.launch()
       XCTAssertTrue(app.staticTexts["vivants"].waitForExistence(timeout: 15), prenom)
     }
 
-    // 1. Fiche de Bernard
+    // 1. Fiche de Philippe
     sleep(4) // le bandeau de badge se retire
     try shoot("01-fiche")
 
@@ -89,7 +89,7 @@ final class StoreScreenshots: XCTestCase {
 
     // 5. Carte à partager
     app.terminate()
-    app.launchArguments = jour + ["-prenom", "BERNARD", "-partage", "YES"]
+    app.launchArguments = jour + ["-prenom", "PHILIPPE", "-partage", "YES"]
     app.launch()
     XCTAssertTrue(app.buttons["partager-image"].waitForExistence(timeout: 15))
     sleep(1)
