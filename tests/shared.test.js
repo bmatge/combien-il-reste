@@ -20,7 +20,7 @@ import { arrondi, graduations, points, sommet, vivantsEn } from '../src/utils/tr
 import { getEasterEgg } from '../src/utils/easterEggs.js'
 import {
   statusConfig, qpConfig, qpBarColor, longevityLabel,
-  survivalRate, ageMedianSub, survivalSub, statutAffiche, computeScore, scoreLabel,
+  survivalRate, ageMedianSub, survivalSub, statutAffiche,
 } from '../src/utils/rules.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -269,22 +269,6 @@ test('easter eggs', () => {
     '150\u202f000 vivants, aucun élu. La République ne les a pas encore trouvés.'
   )
   assert.equal(getEasterEgg('X', null), null)
-})
-
-test('score du quiz', () => {
-  for (const { guess, actual, score, label } of json('quiz_score.json')) {
-    assert.equal(computeScore(guess, actual), score, `${guess} / ${actual}`)
-    assert.deepEqual(scoreLabel(score), label)
-  }
-  // Attendus écrits à la main
-  assert.equal(computeScore(100, 100), 1000)
-  assert.equal(computeScore(0, 100), 1)
-  assert.equal(computeScore(100, 0), 1)
-  assert.equal(computeScore(1000, 100), 135) // facteur 10 : 1000·e⁻²
-  assert.equal(computeScore(10, 100), 135)
-  assert.equal(computeScore(10000, 100), 18) // facteur 100 : 1000·e⁻⁴
-  assert.equal(scoreLabel(900).text, 'Incroyable\u00a0!')
-  assert.equal(scoreLabel(149).text, 'Aïe')
 })
 
 test('règles de présentation', () => {

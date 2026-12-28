@@ -106,69 +106,88 @@ final class CombienIlResteUITests: XCTestCase {
     }
   }
 
-  /// Une partie complète à un joueur : inscription, 6 questions, classement final.
+  /// Répond à la question affichée, vérifie l'explication, puis passe à la suite.
+  @MainActor
+  private func repondre(_ n: Int, joueurs: Int = 1, in app: XCUIApplication) {
+    XCTAssertTrue(app.staticTexts["Question \(n)/6"].waitForExistence(timeout: 10), "question \(n)")
+    let suite = app.buttons[n < 6 ? "Question suivante →" : "Voir le résultat"]
+    for j in 0..<joueurs {
+      XCTAssertFalse(suite.exists, "rien n'est dévoilé avant la dernière réponse")
+      let choix = app.buttons["choix-\(j % 4)"]
+      XCTAssertTrue(choix.waitForExistence(timeout: 5))
+      choix.tap()
+    }
+    XCTAssertTrue(suite.waitForExistence(timeout: 5))
+    if n == 1 { capture(app, "quiz-reponse-\(joueurs)") }
+    amener(suite, in: app)
+    suite.tap()
+  }
+
+  @MainActor
+  private func amener(_ bouton: XCUIElement, in app: XCUIApplication) {
+    for _ in 0..<5 where !bouton.isHittable { app.swipeUp(velocity: .slow) }
+  }
+
+  /// Partie libre : seul sans rien saisir, puis à deux.
   @MainActor
   func testPartieDeQuizComplete() {
     let app = XCUIApplication()
     app.launchArguments = dejaVu + ["-onglet", "quiz", "-reset", "YES"]
     app.launch()
 
-    let joueur1 = app.textFields["joueur-1"]
-    XCTAssertTrue(joueur1.waitForExistence(timeout: 10))
-    // Retirer le deuxième joueur ne doit pas faire planter l'écran
-    app.buttons["Retirer le joueur 2"].tap()
-    XCTAssertFalse(app.textFields["joueur-2"].exists)
-    joueur1.tap()
-    joueur1.typeText("Ana")
-    app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "C'est parti")).firstMatch.tap()
-
-    let estimation = app.textFields["estimation"]
-    let annee = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "^(19|20)[0-9]{2}$")).firstMatch
-    let suivante = app.buttons["Question suivante →"]
-    let classement = app.buttons["Voir le classement final"]
-
-    for round in 1...6 {
-      XCTAssertTrue(app.staticTexts["Question \(round)/6"].waitForExistence(timeout: 10), "round \(round)")
-      if estimation.exists {
-        estimation.tap()
-        estimation.typeText("50000")
-        app.buttons["OK"].tap()
-        if round < 6, suivante.waitForExistence(timeout: 5) { capture(app, "quiz-reponse") }
-      } else {
-        XCTAssertTrue(annee.waitForExistence(timeout: 5), "question à choix multiples")
-        annee.tap()
-      }
-      if round < 6 {
-        XCTAssertTrue(suivante.waitForExistence(timeout: 5))
-        suivante.tap()
-      } else {
-        XCTAssertTrue(classement.waitForExistence(timeout: 5))
-        classement.tap()
-      }
-    }
-
-    XCTAssertTrue(app.staticTexts["Classement final"].waitForExistence(timeout: 5))
+    let jouer = app.buttons["Jouer"]
+    XCTAssertTrue(jouer.waitForExistence(timeout: 10))
+    XCTAssertFalse(app.textFields["joueur-1"].exists, "seul par défaut : aucun nom demandé")
+    jouer.tap()
+    for n in 1...6 { repondre(n, in: app) }
+    XCTAssertTrue(app.buttons["Partager mon résultat"].waitForExistence(timeout: 5))
     XCTAssertTrue(app.buttons["Rejouer"].exists)
+    app.buttons["Retour au quiz"].tap()
+
+    app.buttons["Jouer à plusieurs"].tap()
+    app.buttons["+ Ajouter un joueur"].tap()
+    // Retirer un joueur ne doit pas faire planter l'écran
+    app.buttons["Retirer le joueur 3"].tap()
+    XCTAssertFalse(app.textFields["joueur-3"].exists)
+    let joueur1 = app.textFields["joueur-1"]
+    joueur1.tap()
+    joueur1.typeText("Ana\n")
+    amener(jouer, in: app)
+    jouer.tap()
+    XCTAssertTrue(app.staticTexts["À vous, Ana"].waitForExistence(timeout: 5))
+    for n in 1...6 { repondre(n, joueurs: 2, in: app) }
+    XCTAssertTrue(app.staticTexts["Classement final"].waitForExistence(timeout: 5))
+    capture(app, "quiz-classement")
   }
 
-  /// Défi du jour : une estimation, un score, un badge, puis plus de saisie possible.
+  /// Quiz du jour lancé de l'accueil, interrompu, repris : un seul essai, une série, un badge.
   @MainActor
-  func testDefiDuJourEtBadge() {
+  func testQuizDuJourEtBadge() {
     let app = XCUIApplication()
-    app.launchArguments = dejaVu + ["-reset", "YES"]
+    app.launchArguments = dejaVu + ["-reset", "YES", "-jour", "2027-01-05"]
     app.launch()
 
-    let champ = app.textFields["defi-estimation"]
-    XCTAssertTrue(champ.waitForExistence(timeout: 10))
-    champ.tap()
-    champ.typeText("50000")
-    app.buttons["Valider"].tap()
+    let jouer = app.buttons["Jouer le quiz du jour"]
+    XCTAssertTrue(jouer.waitForExistence(timeout: 10))
+    amener(jouer, in: app)
+    jouer.tap()
+    repondre(1, in: app)
+    repondre(2, in: app)
 
-    let points = app.staticTexts.containing(NSPredicate(format: "label ENDSWITH %@", " points")).firstMatch
-    XCTAssertTrue(points.waitForExistence(timeout: 5), "le score du défi est affiché")
-    XCTAssertFalse(champ.exists, "une seule tentative par jour")
+    app.terminate()
+    app.launchArguments = dejaVu + ["-onglet", "quiz", "-jour", "2027-01-05"]
+    app.launch()
+    let reprendre = app.buttons["Reprendre le quiz du jour"]
+    XCTAssertTrue(reprendre.waitForExistence(timeout: 10))
+    reprendre.tap()
+    for n in 3...6 { repondre(n, in: app) }
+    XCTAssertTrue(app.buttons["Partager mon résultat"].waitForExistence(timeout: 5))
+    capture(app, "quiz-du-jour")
+    app.buttons["Retour au quiz"].tap()
+    XCTAssertTrue(app.staticTexts["Prochain quiz demain."].waitForExistence(timeout: 5))
+    XCTAssertFalse(reprendre.exists || jouer.exists, "un seul essai par jour")
     XCTAssertTrue(app.staticTexts["1 jour de suite"].exists, "la série démarre")
-    capture(app, "defi")
+    capture(app, "quiz-accueil")
 
     // Le badge « Ponctuel » est acquis et visible dans les trophées
     app.tabBars.buttons["Trophées"].tap()
@@ -283,7 +302,7 @@ final class CombienIlResteUITests: XCTestCase {
     XCTAssertTrue(app.staticTexts["Bienvenue"].exists)
     capture(app, "bienvenue")
     commencer.tap()
-    XCTAssertTrue(app.textFields["defi-estimation"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["Jouer le quiz du jour"].waitForExistence(timeout: 5))
 
     app.terminate()
     app.launchArguments = []

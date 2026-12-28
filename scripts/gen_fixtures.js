@@ -20,9 +20,10 @@ import { duel } from '../shared/stats/duel.js'
 import { adversaires, duelTextes, rythmeCourt } from '../src/utils/duel.js'
 import { dePrenom, environ, formatNumber, formatVivants, titleCase } from '../src/utils/prenomUtils.js'
 import { getEasterEgg } from '../src/utils/easterEggs.js'
+import { quizDuJour, scorer, textePartage, verdict } from '../src/utils/quiz.js'
 import {
   statusConfig, qpConfig, qpBarColor, longevityLabel,
-  survivalRate, ageMedianSub, survivalSub, computeScore, scoreLabel,
+  survivalRate, ageMedianSub, survivalSub,
 } from '../src/utils/rules.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -86,16 +87,23 @@ write('easter_eggs.json', [
   ...synthetic.map(({ prenom, data }) => ({ prenom, data, expected: getEasterEgg(prenom, data) })),
 ])
 
-// 4. Score du quiz
-const SCORES = [
-  [0, 100], [100, 0], [100, 100], [1000, 100], [10, 100], [10000, 100], [1, 100],
-  [90, 100], [110, 100], [50, 100], [200, 100], [50000, 86347], [85000, 86347],
-  [1, 906883], [200000, 231910], [1000000, 770868], [300, 83], [140, 100], [72, 100],
-]
-write('quiz_score.json', SCORES.map(([guess, actual]) => {
-  const score = computeScore(guess, actual)
-  return { guess, actual, score, label: scoreLabel(score) }
-}))
+// 4. Quiz : jours, points et texte à partager, sur les vraies questions
+const quiz = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared', 'quiz.json'), 'utf8'))
+const [, deuxieme] = quiz.jours
+const questions = quizDuJour(quiz, '2026-12-29')
+/** « 1 » : bonne réponse, « 0 » : mauvaise. */
+const PARTIES = ['', '1', '0', '101101', '111111', '000000', '011110', '110']
+write('quiz.json', {
+  jours: ['2026-12-28', '2026-12-29', '2027-01-01', '2026-12-27', '2027-03-28', '2027-10-31', '2030-02-28'].map((cle) => ({
+    cle, questions: quizDuJour(quiz, cle).map((q) => quiz.questions.indexOf(q)),
+  })),
+  parties: PARTIES.map((p) => {
+    const reponses = [...p].map((c, i) => (c === '1' ? questions[i].bonne : (questions[i].bonne + 1) % 4))
+    const { justes, points, detail } = scorer(questions, reponses)
+    return { questions: deuxieme, reponses, justes, points, bonus: detail.map((d) => d.bonus), verdict: verdict(justes),
+      partage: textePartage({ justes, points, detail }, '2027-01-01') }
+  }),
+})
 
 // 5. Formatage
 write('format.json', {

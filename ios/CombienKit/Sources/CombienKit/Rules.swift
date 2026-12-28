@@ -2,7 +2,7 @@ import Foundation
 
 /// Règles de présentation, à l'identique de `src/utils/rules.js` et
 /// `src/utils/easterEggs.js`. Seuils et libellés viennent de `Content`.
-/// Fixtures : rules.json, easter_eggs.json, quiz_score.json.
+/// Fixtures : rules.json, easter_eggs.json.
 public struct Rules: Sendable {
   public let content: Content
 
@@ -150,20 +150,5 @@ public struct Rules: Sendable {
     if let si = egg.si, hasData, matches(si.when) { message = si.message }
     guard let message, !message.isEmpty else { return nil }
     return EasterEgg(message: message, icon: egg.icon, blink: egg.blink ?? false)
-  }
-
-  // MARK: Quiz
-
-  /// Score : proximité logarithmique, jamais 0.
-  /// `max(1, round(score_max · e^(−2·|log10(estimation / réel)|)))`
-  public func score(guess: Int, actual: Int) -> Int {
-    guard actual > 0, guess > 0 else { return 1 }
-    let error = abs(log10(Double(guess) / Double(actual)))
-    return max(1, Int((Double(content.quiz.scoreMax) * exp(-2 * error)).rounded()))
-  }
-
-  public func scoreLabel(_ score: Int) -> Content.Tag {
-    content.quiz.paliersScore.first { score >= $0.gte }
-      .map { Content.Tag(text: $0.text, couleur: $0.couleur) } ?? content.quiz.scoreDefaut
   }
 }

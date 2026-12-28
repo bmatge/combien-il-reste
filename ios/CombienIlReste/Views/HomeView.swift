@@ -2,7 +2,7 @@ import CombienKit
 import SwiftUI
 
 /// Accueil de l'onglet Consulter, tant qu'aucun prénom n'est affiché :
-/// logo, prénom du jour, défi, prénoms récents et suggestions.
+/// logo, prénom et quiz du jour, prénoms récents et suggestions.
 struct HomeView: View {
   @Environment(AppModel.self) private var app
   let onSelect: (String) -> Void
@@ -50,7 +50,7 @@ struct HomeView: View {
         .accessibilityHint("Ouvre la fiche")
       }
 
-      DefiCard()
+      QuizDuJourCard { app.lancerQuizDuJour() }
 
       if !recents.isEmpty {
         chips(title: a.recents, prenoms: recents)

@@ -71,19 +71,3 @@ export function survivalSub(rate) {
   if (rate < k.bas_lt) return k.bas
   return null
 }
-
-/**
- * Score du quiz : proximité logarithmique, jamais 0.
- * error = |log10(estimation / réel)| → 0 = parfait, 1 = facteur 10
- * score = max(1, round(score_max · e^(−2·error)))
- */
-export function computeScore(guess, actual) {
-  if (actual <= 0 || guess <= 0) return 1
-  const error = Math.abs(Math.log10(guess / actual))
-  return Math.max(1, Math.round(content.quiz.score_max * Math.exp(-2 * error)))
-}
-
-export function scoreLabel(score) {
-  const palier = content.quiz.paliers_score.find((p) => score >= p.gte)
-  return palier ? { text: palier.text, couleur: palier.couleur } : content.quiz.score_defaut
-}

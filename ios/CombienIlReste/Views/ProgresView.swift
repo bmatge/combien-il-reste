@@ -19,7 +19,7 @@ struct ProgresView: View {
             tile(p.serie, "\(progress.streak(today: Horloge.now))", "flame.fill", Theme.orange)
             tile(p.recordSerie, "\(progress.bestStreak())", "crown", Theme.ambre)
             tile(p.consultes, Format.number(progress.consultes.count), "magnifyingglass", Theme.bleu)
-            tile(p.defis, Format.number(progress.defis.count), "calendar", Theme.vert)
+            tile(p.defis, Format.number(progress.joursJoues.count), "calendar", Theme.vert)
           }
           if progress.quizRecord > 0 {
             tile(p.recordQuiz, Format.number(progress.quizRecord), "trophy", Theme.rouge)

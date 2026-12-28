@@ -17,12 +17,14 @@ final class ProgressionTests: XCTestCase {
     content.badges.first { $0.id == id }!
   }
 
-  let result = DefiResult(prenom: "YVETTE", guess: 80000, actual: 86347, score: 936)
+  func jouer(_ p: inout Progression, _ date: Date, justes: Int = 3) {
+    p.recordQuizDuJour([0, 1, 2, 3, 0, 1], justes: justes, on: date, calendar: cal)
+  }
 
   func testBadgesAreWellFormed() {
     XCTAssertGreaterThanOrEqual(content.badges.count, 12)
     XCTAssertEqual(Set(content.badges.map(\.id)).count, content.badges.count, "identifiants uniques")
-    let known: Set = ["consultes", "statut", "statuts", "eggs", "defis", "serie", "defi_score", "quiz_record"]
+    let known: Set = ["consultes", "statut", "statuts", "eggs", "defis", "serie", "sans_faute", "quiz_record"]
     for b in content.badges {
       XCTAssertTrue(known.contains(b.type), "type inconnu : \(b.type)")
       if b.type == "statut" {
@@ -53,31 +55,50 @@ final class ProgressionTests: XCTestCase {
     XCTAssertTrue(p.isUnlocked(badge("curieux")))
   }
 
-  func testDefiOncePerDay() {
+  func testQuizDuJourUnSeulEssai() {
     var p = Progression()
-    XCTAssertTrue(p.recordDefi(result, on: day(2026, 12, 21), calendar: cal))
-    let other = DefiResult(prenom: "YVETTE", guess: 1, actual: 86347, score: 1)
-    XCTAssertFalse(p.recordDefi(other, on: day(2026, 12, 21, hour: 23), calendar: cal), "une seule tentative par jour")
-    XCTAssertEqual(p.defi(on: day(2026, 12, 21), calendar: cal), result)
-    XCTAssertNil(p.defi(on: day(2026, 12, 22), calendar: cal))
+    let d = day(2026, 12, 28)
+    p.recordQuizDuJour([1, 2], justes: nil, on: d, calendar: cal)
+    XCTAssertEqual(p.quizDuJour(on: d, calendar: cal)?.reponses, [1, 2], "interrompu : les réponses restent")
+    XCTAssertFalse(p.isUnlocked(badge("defi"), calendar: cal), "pas encore terminé")
+    jouer(&p, d)
     XCTAssertTrue(p.isUnlocked(badge("defi"), calendar: cal))
+    XCTAssertFalse(p.isUnlocked(badge("mille"), calendar: cal))
+    jouer(&p, day(2026, 12, 28, hour: 23), justes: 6)
+    XCTAssertEqual(p.quizDuJour(on: d, calendar: cal)?.justes, 3, "un seul essai par jour")
+    XCTAssertNil(p.quizDuJour(on: day(2026, 12, 29), calendar: cal))
+    jouer(&p, day(2026, 12, 29), justes: 6)
     XCTAssertTrue(p.isUnlocked(badge("mille"), calendar: cal))
+  }
+
+  /// Progression écrite par la 1.1 : sans `quizJours`, et avec des défis du jour.
+  func testProgressionDeLaVersionPrecedente() throws {
+    let ancienne = """
+    {"consultes":["JEAN","YVETTE"],"statuts":["Commun"],"eggs":["YVETTE"],"quizRecord":4200,
+     "defis":{"2026-12-26":{"prenom":"A","guess":1,"actual":2,"score":936},"2026-12-27":{"prenom":"B","guess":1,"actual":2,"score":10}}}
+    """
+    var p = try JSONDecoder().decode(Progression.self, from: Data(ancienne.utf8))
+    XCTAssertEqual(p.consultes, ["JEAN", "YVETTE"])
+    XCTAssertEqual(p.quizRecord, 4200)
+    XCTAssertTrue(p.isUnlocked(badge("mille"), calendar: cal), "badge acquis avec un défi")
+    jouer(&p, day(2026, 12, 28))
+    XCTAssertEqual(p.streak(today: day(2026, 12, 28), calendar: cal), 3, "la série continue avec le quiz du jour")
   }
 
   func testStreak() {
     var p = Progression()
     XCTAssertEqual(p.streak(today: day(2026, 12, 21), calendar: cal), 0)
-    p.recordDefi(result, on: day(2026, 12, 19), calendar: cal)
-    p.recordDefi(result, on: day(2026, 12, 20), calendar: cal)
+    jouer(&p, day(2026, 12, 19))
+    jouer(&p, day(2026, 12, 20))
     XCTAssertEqual(p.streak(today: day(2026, 12, 21), calendar: cal), 2, "la série tient jusqu'à ce soir")
-    p.recordDefi(result, on: day(2026, 12, 21), calendar: cal)
+    jouer(&p, day(2026, 12, 21))
     XCTAssertEqual(p.streak(today: day(2026, 12, 21), calendar: cal), 3)
     XCTAssertTrue(p.isUnlocked(badge("serie3"), calendar: cal))
     XCTAssertFalse(p.isUnlocked(badge("serie7"), calendar: cal))
 
     // Un jour manqué : la série en cours retombe, la meilleure reste.
     XCTAssertEqual(p.streak(today: day(2026, 12, 23), calendar: cal), 0)
-    p.recordDefi(result, on: day(2026, 12, 23), calendar: cal)
+    jouer(&p, day(2026, 12, 23))
     XCTAssertEqual(p.streak(today: day(2026, 12, 23), calendar: cal), 1)
     XCTAssertEqual(p.bestStreak(calendar: cal), 3)
     XCTAssertTrue(p.isUnlocked(badge("serie3"), calendar: cal), "un badge acquis le reste")
@@ -86,7 +107,7 @@ final class ProgressionTests: XCTestCase {
   func testStreakAcrossYearAndMonth() {
     var p = Progression()
     for d in [day(2026, 12, 30), day(2026, 12, 31), day(2027, 1, 1), day(2027, 1, 2)] {
-      p.recordDefi(result, on: d, calendar: cal)
+      jouer(&p, d)
     }
     XCTAssertEqual(p.streak(today: day(2027, 1, 2), calendar: cal), 4)
     XCTAssertEqual(p.bestStreak(calendar: cal), 4)
@@ -105,17 +126,9 @@ final class ProgressionTests: XCTestCase {
   func testCodableRoundTrip() throws {
     var p = Progression()
     p.recordConsultation(prenom: "YVETTE", statut: "Commun", hasEgg: true)
-    p.recordDefi(result, on: day(2026, 12, 21), calendar: cal)
+    jouer(&p, day(2026, 12, 21))
     p.recordQuiz(score: 4200, players: 1)
     let decoded = try JSONDecoder().decode(Progression.self, from: JSONEncoder().encode(p))
     XCTAssertEqual(decoded, p)
-  }
-
-  func testDefiDiffersFromWidget() throws {
-    let data = try WidgetData.load(from: SharedFixturesTests.root.appendingPathComponent("data/widget.json"))
-    for offset in 0..<366 {
-      let d = cal.date(byAdding: .day, value: offset, to: day(2026, 1, 1))!
-      XCTAssertNotEqual(data.defiDuJour(d, calendar: cal), data.prenomDuJour(d, calendar: cal))
-    }
   }
 }

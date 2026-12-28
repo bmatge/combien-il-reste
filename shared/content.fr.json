@@ -10,27 +10,11 @@
       "description_un": "{prenom} : environ une personne née en France encore en vie, pour {naissances} naissances depuis 1900. Âge, pic, disparition : estimation d'après l'Insee.",
       "description_aucun": "{prenom} : plus personne en vie parmi les personnes nées en France, selon notre estimation, pour {naissances} naissances depuis 1900."
     },
-    "quiz": {
-      "titre": "Le quiz des prénoms | Combien il en reste ?",
-      "description": "Devinez combien de Jean, de Monique ou de Kevin sont encore en vie en France."
-    },
-    "duel": {
-      "titre": "Le duel des prénoms | Combien il en reste ?",
-      "description": "Deux prénoms, quatre manches : lequel survivra à l'autre ? Essayez avec le vôtre et celui d'un proche."
-    },
-    "duel_resultat": {
-      "titre": "{a} contre {b} : lequel survivra ?",
-      "description": "{verdict}. Le duel en quatre manches : vivants, solde de l'année, rythme et disparition."
-    },
-    "introuvable": {
-      "titre": "Prénom introuvable | Combien il en reste ?",
-      "description": "Ce prénom ne figure pas dans le fichier des prénoms de l'Insee."
-    },
-    "app_store": {
-      "url": "https://apps.apple.com/fr/app/combien-il-en-reste/id6850277836",
-      "titre": "L'app iPhone, gratuite",
-      "detail": "Défi du jour, widget et fêtes de vos contacts"
-    }
+    "quiz": { "titre": "Le quiz des prénoms | Combien il en reste ?", "description": "Devinez combien de Jean, de Monique ou de Kevin sont encore en vie en France." },
+    "duel": { "titre": "Le duel des prénoms | Combien il en reste ?", "description": "Deux prénoms, quatre manches : lequel survivra à l'autre ? Essayez avec le vôtre et celui d'un proche." },
+    "duel_resultat": { "titre": "{a} contre {b} : lequel survivra ?", "description": "{verdict}. Le duel en quatre manches : vivants, solde de l'année, rythme et disparition." },
+    "introuvable": { "titre": "Prénom introuvable | Combien il en reste ?", "description": "Ce prénom ne figure pas dans le fichier des prénoms de l'Insee." },
+    "app_store": { "url": "https://apps.apple.com/fr/app/combien-il-en-reste/id6850277836", "titre": "L'app iPhone, gratuite", "detail": "Quiz du jour, widget et fêtes de vos contacts" }
   },
   "app": {
     "titre": "Combien il en reste ?",
@@ -484,54 +468,57 @@
 
   "quiz": {
     "rounds": 6,
-    "score_max": 1000,
-    "nb_communs": 3,
-    "nb_rares": 2,
-    "nb_celebrites": 1,
-    "vivants_min": 50,
-    "ecart_annee_max": 8,
-    "prenoms_communs": [
-      "JEAN", "MARIE", "PIERRE", "PHILIPPE", "NICOLAS", "NATHALIE", "MICHEL",
-      "CHRISTOPHE", "SYLVIE", "PATRICK", "ALAIN", "BERNARD", "GERARD", "KEVIN",
-      "JACQUES", "FRANCOISE", "MONIQUE", "SANDRINE", "THIERRY", "STEPHANIE"
+    "points": [500, 1000, 1500],
+    "bonus_serie": 100,
+    "verdicts": [
+      { "min": 6, "text": "Sans-faute !" },
+      { "min": 5, "text": "L'Insee vous recrute." },
+      { "min": 4, "text": "Bien joué !" },
+      { "min": 2, "text": "Pas mal, il y a de l'idée." },
+      { "min": 0, "text": "Il en reste… à apprendre." }
     ],
-    "prenoms_rares": [
-      "YVETTE", "MARCEL", "RENE", "ALBERT", "SIMONE", "DENISE", "BERTHE",
-      "FERNAND", "GASTON", "LUCIENNE", "COLETTE", "GERMAINE", "RAYMONDE",
-      "VIRGINIE", "ELODIE", "CLAUDE", "ODETTE", "LEONTINE", "ARISTIDE"
-    ],
-    "paliers_score": [
-      { "gte": 900, "text": "Incroyable !", "couleur": "vert" },
-      { "gte": 700, "text": "Excellent", "couleur": "vert" },
-      { "gte": 400, "text": "Pas mal", "couleur": "bleu" },
-      { "gte": 150, "text": "Bof", "couleur": "orange" }
-    ],
-    "score_defaut": { "text": "Aïe", "couleur": "rouge" },
     "textes": {
-      "qui_joue": "Qui joue ?",
-      "consigne": "Entrez les noms des joueurs. Minimum 1.",
+      "jour_titre": "Quiz du jour",
+      "jour_detail": "{total} questions, les mêmes pour tout le monde. Un seul essai.",
+      "jour_jouer": "Jouer le quiz du jour",
+      "jour_reprendre": "Reprendre le quiz du jour",
+      "jour_revenir": "Prochain quiz demain.",
+      "serie_un": "1 jour de suite",
+      "serie": "{n} jours de suite",
+      "libre_titre": "Partie libre",
+      "libre_detail": "{total} questions au hasard, aussi souvent que vous voulez.",
+      "jouer": "Jouer",
+      "a_plusieurs": "Jouer à plusieurs",
+      "seul": "Jouer seul",
+      "consigne": "Passez l'appareil à chaque tour : les réponses restent cachées jusqu'à ce que tout le monde ait joué.",
       "joueur": "Joueur {n}",
       "ajouter": "+ Ajouter un joueur",
-      "demarrer": "C'est parti !",
-      "preparation": "Préparation du quiz...",
+      "retirer": "Retirer le joueur {n}",
+      "preparation": "Préparation du quiz…",
       "round": "Question {n}/{total}",
-      "au_tour_de": "Au tour de {joueur}",
-      "estimation": "Votre estimation",
-      "question_combien": "Combien de {prenom} sont encore en vie, parmi les personnes nées en France ?",
-      "question_combien_de": "Combien {de_prenom} sont encore en vie, parmi les personnes nées en France ?",
-      "question_annee": "En quelle année {nom} nous a quittés ?",
-      "explication_annee": "Mort de {nom} en {annee}, à {age} ans.",
-      "question_age": "Quel âge avait {nom} à sa mort ?",
-      "explication_age": "{nom} avait {age} ans ({naissance}–{deces}).",
-      "en_vie": "en vie",
-      "a_dit": "a dit {estimation}",
+      "valeur": "{n} points",
+      "au_tour_de": "À vous, {joueur}",
+      "juste": "Bonne réponse !",
+      "faux": "Raté !",
+      "gain": "+{n} points",
+      "gain_serie": "+{n} points, dont {bonus} de série",
+      "voir_fiche": "Voir la fiche {de_prenom}",
       "suivante": "Question suivante →",
-      "voir_classement": "Voir le classement final",
+      "voir_resultat": "Voir le résultat",
+      "quitter": "Quitter la partie",
+      "resultat": "Résultat",
       "classement": "Classement final",
-      "bilan": "Sur {rounds} questions — score max : {max}",
+      "bilan": "{justes} sur {total}",
+      "total": "{n} points",
       "rejouer": "Rejouer",
-      "record": "Record solo : {score}",
-      "nouveau_record": "Nouveau record !"
+      "retour": "Retour au quiz",
+      "record": "Record en partie libre : {score}",
+      "nouveau_record": "Nouveau record !",
+      "partager": "Partager mon résultat",
+      "copie": "Résultat copié !",
+      "partage_jour": "Combien il en reste ? Quiz du {date}",
+      "partage_libre": "Combien il en reste ? Le quiz des prénoms",
+      "partage_score": "{justes} sur {total}, {points} points"
     }
   },
 
@@ -542,29 +529,13 @@
     "hasard": "Un prénom au hasard"
   },
 
-  "defi": {
-    "titre": "Défi du jour",
-    "question": "Combien de {prenom} sont encore en vie, parmi les personnes nées en France ?",
-    "question_de": "Combien {de_prenom} sont encore en vie, parmi les personnes nées en France ?",
-    "consigne": "Une seule tentative par jour.",
-    "placeholder": "Votre estimation",
-    "valider": "Valider",
-    "jouer": "Relever le défi",
-    "resultat": "Il en reste {actual}. Vous aviez dit {guess}.",
-    "points": "{score} points",
-    "revenir": "Revenez demain pour un nouveau prénom.",
-    "voir_fiche": "Voir la fiche {de_prenom}",
-    "serie_un": "1 jour de suite",
-    "serie": "{n} jours de suite"
-  },
-
   "progres": {
     "onglet": "Trophées",
     "serie": "Série en cours",
     "record_serie": "Meilleure série",
     "consultes": "Prénoms consultés",
-    "defis": "Défis relevés",
-    "record_quiz": "Record au quiz",
+    "defis": "Quiz du jour joués",
+    "record_quiz": "Record en partie libre",
     "badges": "Badges",
     "debloque": "Badge débloqué",
     "compteur": "{n} / {total}"
@@ -577,16 +548,23 @@
     { "id": "insee", "icone": "building.columns", "titre": "Agent de l'Insee", "description": "Consulter 200 prénoms.", "type": "consultes", "seuil": 200 },
     { "id": "extinction", "icone": "leaf", "titre": "Naturaliste", "description": "Trouver un prénom en voie d'extinction.", "type": "statut", "valeur": "En voie d'extinction" },
     { "id": "menace", "icone": "exclamationmark.triangle", "titre": "Lanceur d'alerte", "description": "Trouver un prénom menacé.", "type": "statut", "valeur": "Menacé" },
-    { "id": "quatre_statuts", "icone": "square.grid.2x2", "titre": "Tour d'horizon", "description": "Voir les quatre statuts : commun, rare, menacé, en voie d'extinction.", "type": "statuts", "seuil": 4 },
+    {
+      "id": "quatre_statuts",
+      "icone": "square.grid.2x2",
+      "titre": "Tour d'horizon",
+      "description": "Voir les quatre statuts : commun, rare, menacé, en voie d'extinction.",
+      "type": "statuts",
+      "seuil": 4
+    },
     { "id": "oeuf", "icone": "sparkles", "titre": "Fouineur", "description": "Découvrir un message caché.", "type": "eggs", "seuil": 1 },
     { "id": "oeufs", "icone": "wand.and.stars", "titre": "Archéologue", "description": "Découvrir 5 messages cachés différents.", "type": "eggs", "seuil": 5 },
-    { "id": "defi", "icone": "calendar", "titre": "Ponctuel", "description": "Relever un défi du jour.", "type": "defis", "seuil": 1 },
-    { "id": "serie3", "icone": "flame", "titre": "Régulier", "description": "Relever le défi 3 jours de suite.", "type": "serie", "seuil": 3 },
-    { "id": "serie7", "icone": "flame.fill", "titre": "Assidu", "description": "Relever le défi 7 jours de suite.", "type": "serie", "seuil": 7 },
-    { "id": "serie30", "icone": "crown", "titre": "Fonctionnaire modèle", "description": "Relever le défi 30 jours de suite.", "type": "serie", "seuil": 30 },
-    { "id": "mille", "icone": "scope", "titre": "Dans le mille", "description": "Marquer 900 points ou plus à un défi du jour.", "type": "defi_score", "seuil": 900 },
-    { "id": "quiz4000", "icone": "target", "titre": "Fin limier", "description": "Marquer 4 000 points en solo au quiz.", "type": "quiz_record", "seuil": 4000 },
-    { "id": "quiz5000", "icone": "trophy", "titre": "Statisticien en chef", "description": "Marquer 5 000 points en solo au quiz.", "type": "quiz_record", "seuil": 5000 }
+    { "id": "defi", "icone": "calendar", "titre": "Ponctuel", "description": "Terminer un quiz du jour.", "type": "defis", "seuil": 1 },
+    { "id": "serie3", "icone": "flame", "titre": "Régulier", "description": "Jouer le quiz du jour 3 jours de suite.", "type": "serie", "seuil": 3 },
+    { "id": "serie7", "icone": "flame.fill", "titre": "Assidu", "description": "Jouer le quiz du jour 7 jours de suite.", "type": "serie", "seuil": 7 },
+    { "id": "serie30", "icone": "crown", "titre": "Fonctionnaire modèle", "description": "Jouer le quiz du jour 30 jours de suite.", "type": "serie", "seuil": 30 },
+    { "id": "mille", "icone": "scope", "titre": "Dans le mille", "description": "Faire un sans-faute au quiz du jour.", "type": "sans_faute", "seuil": 1 },
+    { "id": "quiz4000", "icone": "target", "titre": "Fin limier", "description": "Marquer 4 000 points en partie libre, seul.", "type": "quiz_record", "seuil": 4000 },
+    { "id": "quiz5000", "icone": "trophy", "titre": "Statisticien en chef", "description": "Marquer 5 000 points en partie libre, seul.", "type": "quiz_record", "seuil": 5000 }
   ],
 
   "bienvenue": {
@@ -594,7 +572,7 @@
     "intro": "Combien de Gérard reste-t-il en France ? L'État a les chiffres, l'app fait le calcul.",
     "lignes": [
       { "icone": "magnifyingglass", "titre": "Cherchez un prénom", "detail": "Combien le portent encore, et en quelle année le dernier pourrait s'éteindre." },
-      { "icone": "target", "titre": "Jouez", "detail": "Un défi par jour, un quiz à plusieurs et des trophées à débloquer." },
+      { "icone": "target", "titre": "Jouez", "detail": "Un quiz par jour, des parties à plusieurs et des trophées à débloquer." },
       { "icone": "bell.fill", "titre": "Restez au courant", "detail": "La fête de vos contacts, et les personnalités qui nous quittent. Rien n'est activé sans votre accord." }
     ],
     "choisir": "Choisir mes notifications",
@@ -606,6 +584,7 @@
     "intro": "Les prénoms se battent en duel, et chaque fiche en dit plus long.",
     "lignes": [
       { "icone": "figure.fencing", "titre": "Le duel", "detail": "Kevin contre Gérard : quatre manches pour savoir lequel survivra à l'autre." },
+      { "icone": "target", "titre": "Le quiz fait peau neuve", "detail": "Quatre réponses, des questions sur les rues, les régions et les origines, et un quiz du jour à partager." },
       { "icone": "person.2.fill", "titre": "Une fiche refondue", "detail": "Solde de l'année, prénoms jumeaux, départements et origine." },
       { "icone": "books.vertical.fill", "titre": "Tout savoir", "detail": "Rues, communes, personnalités et entrepreneurs du même prénom. À la demande, avec une connexion." },
       { "icone": "checkmark.seal.fill", "titre": "Des chiffres plus justes", "detail": "Gérard passe d'environ 232 000 à 198 000 : seules les personnes nées en France sont comptées." }
