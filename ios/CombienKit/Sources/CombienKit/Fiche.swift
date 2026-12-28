@@ -174,7 +174,8 @@ extension Rules {
       resume = g.resumeSommet
     } else {
       valeurs["depart"] = Format.environ(s.trajectoire.passe.first ?? 0)
-      resume = g.resumeDebut
+      // 1900 : les seules naissances de l'année, pas les porteurs plus âgés
+      resume = s.trajectoire.debut == Self.origine ? g.resumeSeul : g.resumeDebut
     }
     return .init(
       titre: Format.fill(s.enHausse || s.anneeExtinction == nil ? g.titreDepuis : g.titreDisparition, ["debut": debut]),
@@ -295,7 +296,7 @@ extension Rules {
       statut: s.statutAffiche,
       enFrance: lieu,
       vivants: .init(
-        avant: s.vivants < 1000 ? v.encore : v.environ, valeur: Format.vivants(s.vivants), apres: lieu,
+        avant: s.vivants == 0 ? v.aucun : s.vivants < 1000 ? v.encore : v.environ, valeur: Format.vivants(s.vivants), apres: lieu,
         date: Format.fill(v.date, ["annee": an])
       ),
       partage: Format.fill(partage, ["vivants": Format.environ(s.vivants), "prenom": prenom, "en_france": lieu]),

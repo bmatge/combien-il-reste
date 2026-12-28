@@ -125,6 +125,7 @@
   },
 
   "resultat": {
+    "aucun": "Il en reste",
     "encore": "Encore",
     "environ": "Environ",
     "date": "Estimation au 31 décembre {annee}",
@@ -313,6 +314,7 @@
     "resume": "{prenom} vivants : {max} au plus haut vers {annee_max}, {vivants} aujourd'hui.",
     "resume_sommet": "{prenom} en vie : {max} au plus haut vers {annee_max}, {vivants} fin {annee}.",
     "resume_debut": "{prenom} en vie : {depart} en {debut}, {vivants} fin {annee}.",
+    "resume_seul": "{prenom} en vie : {vivants} fin {annee}.",
     "point": "{n} en vie",
     "point_projete": "{n} en vie, sans nouvelles naissances"
   },
@@ -340,7 +342,7 @@
     "point": "Point gagné",
     "egalite": "Égalité",
     "manches": {
-      "vivants": { "titre": "Le plus de vivants", "note": "{prenom} est devant, avec {n} personnes d'écart.", "note_un": "{prenom} est devant, avec 1 personne d'écart.", "note_egalite": "Autant de vivants des deux côtés.", "nes_ailleurs": "Personnes nées en France seulement." },
+      "vivants": { "titre": "Le plus de vivants", "note": "{prenom} est devant, avec {n} personnes d'écart.", "note_un": "{prenom} est devant, avec 1 personne d'écart.", "note_egalite": "Autant de vivants des deux côtés.", "note_proche": "Presque autant de vivants des deux côtés.", "nes_ailleurs": "Personnes nées en France seulement." },
       "solde": { "titre": "Le meilleur solde en {annee}", "note": "Naissances moins décès : le plus haut gagne.", "nes_ailleurs": "Personnes nées en France seulement." },
       "rythme": { "titre": "Les décès les plus espacés", "note": "Temps moyen entre deux décès en {annee}.", "nes_ailleurs": "Quand beaucoup de porteurs sont nés à l'étranger, leurs décès sont comptés aussi." },
       "moitie": { "titre": "La moitié disparue le plus tard", "note": "Si ces prénoms n'étaient plus donnés." }
@@ -438,7 +440,7 @@
         "titre": "Avec quelle précision ?",
         "liste": [
           "Prénom courant : à 3 ou 5 % près. Les vivants sont donc arrondis à trois chiffres.",
-          "Moins de 100 vivants : du simple au double, à 50 % près.",
+          "Moins de 100 vivants : un ordre de grandeur, parfois du simple au double.",
           "Année du dernier : à 10 ou 20 ans près."
         ]
       },
@@ -471,7 +473,7 @@
 
   "partage": {
     "pied": "combien.matge.com",
-    "texte": "Encore {vivants} {prenom} {en_france} !",
+    "texte": "Il reste {vivants} {prenom} {en_france} !",
     "aucun": "Plus aucun {prenom} {en_france} !",
     "aucun_f": "Plus aucune {prenom} {en_france} !"
   },
@@ -506,7 +508,7 @@
       "consigne": "Entrez les noms des joueurs. Minimum 1.",
       "joueur": "Joueur {n}",
       "ajouter": "+ Ajouter un joueur",
-      "demarrer": "C'est parti !",
+      "demarrer": "C'est parti !",
       "preparation": "Préparation du quiz...",
       "round": "Question {n}/{total}",
       "au_tour_de": "Au tour de {joueur}",
@@ -597,15 +599,16 @@
   },
   "nouveautes": {
     "titre": "Du nouveau",
-    "intro": "L'app peut maintenant vous faire signe. Tout est désactivé tant que vous ne l'avez pas choisi.",
+    "intro": "Les prénoms se battent en duel, et chaque fiche en dit plus long.",
     "lignes": [
-      { "icone": "gift.fill", "titre": "Les fêtes de vos contacts", "detail": "Un rappel le jour J, avec le nombre de Philippe qu'il reste à fêter." },
-      { "icone": "leaf.fill", "titre": "Un de moins", "detail": "Une annonce quand une personnalité disparaît, et sa place sur la fiche de son prénom." },
-      { "icone": "textformat.abc", "titre": "Les orthographes proches", "detail": "Christelle, Christel, Kristel : passez de l'une à l'autre." }
+      { "icone": "figure.fencing", "titre": "Le duel", "detail": "Kevin contre Gérard : quatre manches pour savoir lequel survivra à l'autre." },
+      { "icone": "person.2.fill", "titre": "Une fiche refondue", "detail": "Solde de l'année, prénoms jumeaux, départements et origine." },
+      { "icone": "books.vertical.fill", "titre": "Tout savoir", "detail": "Communes, personnalités et personnages du même prénom. À la demande, avec une connexion." },
+      { "icone": "checkmark.seal.fill", "titre": "Des chiffres plus justes", "detail": "Gérard passe d'environ 232 000 à 198 000 : seules les personnes nées en France sont comptées." }
     ],
     "choisir": "Choisir mes notifications",
-    "plus_tard": "Plus tard",
-    "rappel": "Vous les retrouverez à tout moment avec la cloche, en haut de l'accueil."
+    "plus_tard": "Continuer",
+    "rappel": "Fêtes de vos contacts et annonces restent en option, avec la cloche, en haut de l'accueil."
   },
   "notifications": {
     "titre": "Notifications",
@@ -620,7 +623,7 @@
       "detail": "Quand une personnalité disparaît, son prénom perd un des siens. Quelques annonces par mois, jamais la nuit.",
       "exemple_titre": "Un Gérard de moins",
       "exemple_corps": "Il en reste {n}, prenez-en soin.",
-      "note": "Les annonces passent par iCloud. Vos recherches et vos contacts ne sont jamais envoyés.",
+      "note": "Les annonces passent par iCloud. Elles n'envoient ni vos recherches ni vos contacts.",
       "sans_compte": "Pour recevoir les annonces, connectez cet appareil à iCloud dans les Réglages.",
       "echec": "L'abonnement n'a pas abouti. Vérifiez votre connexion, puis réessayez."
     },
