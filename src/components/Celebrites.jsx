@@ -3,7 +3,7 @@ import { longevityLabel } from '../utils/rules'
 import { TEXT } from '../utils/theme'
 import content, { fill } from '../utils/content'
 
-const { compare, visibles } = content.celebrites
+const { tout_afficher, visibles } = content.celebrites
 
 /**
  * Photo ronde, ou initiale si la personnalité n'a pas de photo.
@@ -31,7 +31,7 @@ function CelebImage({ src, alt }) {
   )
 }
 
-export default function Celebrites({ celebrites, ageMedian }) {
+export default function Celebrites({ celebrites, ageMedian, longevite }) {
   const [showAll, setShowAll] = useState(false)
   if (!celebrites || celebrites.length === 0) return null
 
@@ -39,12 +39,8 @@ export default function Celebrites({ celebrites, ageMedian }) {
   const hasMore = celebrites.length > visibles
 
   return (
-    <div className="-mt-2">
-      {ageMedian != null && (
-        <p className="text-xs text-gris mb-3">
-          {fill(compare, { age_median: ageMedian })}
-        </p>
-      )}
+    <div className={longevite ? '-mt-2' : ''}>
+      {longevite && <p className="text-xs text-gris mb-3">{longevite}</p>}
       <div className="space-y-2.5">
         {visible.map((c, i) => {
           const label = longevityLabel(c.age_deces, ageMedian)
@@ -78,7 +74,7 @@ export default function Celebrites({ celebrites, ageMedian }) {
           onClick={() => setShowAll(true)}
           className="mt-3 text-xs text-bleu hover:underline cursor-pointer"
         >
-          + {celebrites.length - visibles} autres
+          {fill(tout_afficher, { n: celebrites.length })}
         </button>
       )}
     </div>

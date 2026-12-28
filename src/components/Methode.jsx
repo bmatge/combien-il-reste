@@ -1,22 +1,32 @@
+import { useId, useLayoutEffect, useRef } from 'react'
 import content from '../utils/content'
 
-const { titre, sections, conclusion_titre, conclusion_texte } = content.methode
+const { titre, fermer, sections, conclusion_titre, conclusion_texte } = content.methode
 
 export default function Methode({ onClose }) {
+  const fenetre = useRef(null)
+  const id = useId()
+
+  // Avant le retrait du DOM : close() rend le focus au bouton qui a ouvert la fenêtre
+  useLayoutEffect(() => {
+    const d = fenetre.current
+    d.showModal()
+    return () => d.close()
+  }, [])
+
   return (
-    <div
-      className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
-      onClick={onClose}
+    <dialog
+      ref={fenetre} aria-labelledby={id}
+      onCancel={(e) => { e.preventDefault(); onClose() }}
+      onClick={(e) => e.target === fenetre.current && onClose()}
+      className="m-auto bg-white rounded-2xl max-w-xl lg:max-w-2xl w-[calc(100%-2rem)] max-h-[80vh] overflow-y-auto backdrop:bg-black/50"
     >
-      <div
-        className="bg-white rounded-2xl max-w-xl lg:max-w-2xl w-full max-h-[80vh] overflow-y-auto p-6 lg:p-8"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="p-6 lg:p-8">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-noir">{titre}</h2>
+          <h2 id={id} className="text-xl font-bold text-noir">{titre}</h2>
           <button
-            onClick={onClose}
-            className="text-gris hover:text-noir text-2xl leading-none cursor-pointer"
+            onClick={onClose} aria-label={fermer}
+            className="w-11 h-11 -my-2 -mr-3 text-gris hover:text-noir text-2xl leading-none cursor-pointer"
           >
             ×
           </button>
@@ -41,6 +51,6 @@ export default function Methode({ onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { compter } from '../utils/api'
 import content from '../utils/content'
 
@@ -27,7 +27,8 @@ export default function Partage({ dessiner, fichier, titre, texte, lien, eveneme
     return () => { actif = false }
   }, [dessiner, format])
 
-  useEffect(() => {
+  // Avant le retrait du DOM : close() rend le focus au bouton qui a ouvert la fenêtre
+  useLayoutEffect(() => {
     const d = fenetre.current
     d.showModal()
     return () => d.close()
