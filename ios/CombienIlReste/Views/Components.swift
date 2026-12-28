@@ -35,6 +35,27 @@ struct Carte<Inner: View>: View {
   }
 }
 
+extension VerticalAlignment {
+  private enum ValeurCle: AlignmentID {
+    static func defaultValue(in d: ViewDimensions) -> CGFloat { d[.firstTextBaseline] }
+  }
+  /// Les valeurs de deux chiffres clés restent à la même hauteur, même si une étiquette tient sur deux lignes.
+  static let valeurCle = VerticalAlignment(ValeurCle.self)
+}
+
+/// Deux chiffres clés : côte à côte, ou l'un sous l'autre en très grands caractères.
+struct ClesView<Inner: View>: View {
+  @Environment(\.dynamicTypeSize) private var taille
+  @ViewBuilder var content: Inner
+
+  var body: some View {
+    let disposition = taille.isAccessibilitySize
+      ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
+      : AnyLayout(HStackLayout(alignment: .valeurCle, spacing: 14))
+    disposition { content }
+  }
+}
+
 /// Chiffre clé : étiquette, valeur, précision.
 struct CleView: View {
   let label: String
@@ -44,13 +65,15 @@ struct CleView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 2) {
-      Text(label).font(.footnote).foregroundStyle(Theme.gris).lineLimit(1).minimumScaleFactor(0.7)
+      Text(label).font(.footnote).foregroundStyle(Theme.gris).fixedSize(horizontal: false, vertical: true)
       Text(valeur)
         .font(.title2.weight(.black))
         .monospacedDigit()
         .foregroundStyle(couleur)
-        .lineLimit(1)
+        .lineLimit(2) // « Au-delà du 1 000e »
         .minimumScaleFactor(0.6)
+        .fixedSize(horizontal: false, vertical: true)
+        .alignmentGuide(.valeurCle) { $0[.firstTextBaseline] }
       if let detail { Text(detail).font(.caption).foregroundStyle(Theme.gris).fixedSize(horizontal: false, vertical: true) }
     }
     .frame(maxWidth: .infinity, alignment: .leading)

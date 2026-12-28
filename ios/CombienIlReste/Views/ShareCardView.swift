@@ -17,6 +17,8 @@ struct ShareCardView: View {
   let rules: Rules
   let format: FormatImage
 
+  private var fiche: Fiche { rules.fiche(stats) }
+
   var body: some View {
     Group {
       if format == .square { carre } else { paysage }
@@ -27,16 +29,17 @@ struct ShareCardView: View {
   }
 
   private func titre(_ taille: CGFloat, _ nombre: CGFloat, _ phrase: CGFloat) -> some View {
-    VStack(alignment: .leading, spacing: 8) {
+    let v = fiche.vivants
+    return VStack(alignment: .leading, spacing: 8) {
       Text(Format.prenom(stats.prenom))
         .font(.system(size: taille, weight: .black))
         .foregroundStyle(Theme.noir)
         .minimumScaleFactor(0.4)
         .lineLimit(1)
       HStack(alignment: .firstTextBaseline, spacing: phrase * 0.3) {
-        Text(content.resultat.encore)
-        Text(Format.number(stats.vivants)).font(.system(size: nombre, weight: .black)).foregroundStyle(Theme.noir)
-        Text(rules.enFrance(stats))
+        Text(v.avant)
+        Text(v.valeur).font(.system(size: nombre, weight: .black)).foregroundStyle(Theme.noir)
+        Text(v.apres)
       }
       .font(.system(size: phrase))
       .foregroundStyle(Theme.gris)
@@ -56,7 +59,7 @@ struct ShareCardView: View {
   }
 
   private func cles(_ label: CGFloat, _ valeur: CGFloat) -> some View {
-    let fiche = rules.fiche(stats)
+    let fiche = self.fiche
     return HStack(alignment: .top, spacing: 30) {
       cle(fiche.solde, label, valeur, Theme.solde(stats.annee.solde))
       cle(fiche.dernier, label, valeur, Theme.noir)
@@ -76,7 +79,7 @@ struct ShareCardView: View {
       Spacer()
       cles(32, 76)
       Spacer()
-      CourbeVivantsView(stats: stats, textes: content.graphique, echelle: 2.3).frame(height: 370)
+      CourbeVivantsView(stats: stats, textes: content.graphique, resume: fiche.courbe.resume, echelle: 2.3).frame(height: 370)
       Spacer()
       pied
     }
@@ -93,7 +96,7 @@ struct ShareCardView: View {
         pied
       }
       .frame(width: 480, alignment: .leading)
-      CourbeVivantsView(stats: stats, textes: content.graphique, echelle: 2.2)
+      CourbeVivantsView(stats: stats, textes: content.graphique, resume: fiche.courbe.resume, echelle: 2.2)
     }
     .padding(60)
   }
@@ -105,11 +108,7 @@ struct ShareSheetView: View {
   let stats: PrenomStats
 
   var body: some View {
-    let prenom = Format.prenom(stats.prenom)
-    PartageView(
-      titre: prenom,
-      texte: Format.fill(app.content.partage.texte, ["vivants": Format.number(stats.vivants), "prenom": prenom, "en_france": app.rules.enFrance(stats)])
-    ) { ShareCardView(stats: stats, content: app.content, rules: app.rules, format: $0) }
+    PartageView(titre: Format.prenom(stats.prenom), texte: app.rules.fiche(stats).partage) { ShareCardView(stats: stats, content: app.content, rules: app.rules, format: $0) }
   }
 }
 

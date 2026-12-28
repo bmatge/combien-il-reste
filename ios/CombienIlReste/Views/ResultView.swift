@@ -9,6 +9,7 @@ struct ResultView: View {
   let proches: [ConsulterModel.Proche]
   let onSelect: (String) -> Void
   @ScaledMetric(relativeTo: .subheadline) private var largeurNom = 92.0
+  @ScaledMetric(relativeTo: .title3) private var tailleVivants = 32.0
 
   var body: some View {
     let egg = app.rules.easterEgg(prenom: stats.prenom, stats: stats)
@@ -20,13 +21,13 @@ struct ResultView: View {
       HStack(alignment: .top, spacing: 18) {
         VStack(spacing: 18) {
           entete(fiche, egg)
-          courbe
+          courbe(fiche.courbe)
           // Côte à côte s'il y a la place : pas sur un petit iPad.
           ViewThatFits(in: .horizontal) {
             HStack(alignment: .top, spacing: 18) { origines(fiche, largeur: 240) }
             VStack(spacing: 18) { origines(fiche) }
           }
-          personnalites(disparus)
+          personnalites(disparus, fiche.longevite)
         }
         // Hauteur naturelle : sinon le prénom peut rétrécir pour égaliser les colonnes.
         .fixedSize(horizontal: false, vertical: true)
@@ -35,7 +36,7 @@ struct ResultView: View {
           annee(fiche.annee)
           reperes(fiche.reperes)
           jumeaux(fiche.jumeaux)
-          pouvoir
+          pouvoir(fiche.pouvoir)
           savoir
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -44,15 +45,15 @@ struct ResultView: View {
     } else {
       VStack(spacing: 14) {
         entete(fiche, egg)
-        courbe
+        courbe(fiche.courbe)
         duel
         annee(fiche.annee)
         reperes(fiche.reperes)
         jumeaux(fiche.jumeaux)
         origines(fiche)
         savoir
-        pouvoir
-        personnalites(disparus)
+        pouvoir(fiche.pouvoir)
+        personnalites(disparus, fiche.longevite)
       }
     }
   }
@@ -73,22 +74,15 @@ struct ResultView: View {
             .minimumScaleFactor(0.5)
             .lineLimit(1)
             .accessibilityAddTraits(.isHeader)
-          StatusBadge(style: app.rules.statusStyle(stats.statut), blink: egg?.blink ?? false)
-          HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(app.content.resultat.encore)
-            Text(Format.number(stats.vivants))
-              .font(.system(size: 32, weight: .black))
-              .monospacedDigit()
-              .foregroundStyle(Theme.noir)
-              .accessibilityIdentifier("vivants")
-            Text(fiche.enFrance)
+          if let statut = fiche.statut { StatusBadge(style: app.rules.statusStyle(statut), blink: egg?.blink ?? false) }
+          VStack(spacing: 4) {
+            vivants(fiche.vivants).accessibilityIdentifier("vivants")
+            Text(fiche.vivants.date).font(.footnote).foregroundStyle(Theme.gris)
           }
-          .font(.title3)
-          .foregroundStyle(Theme.gris)
-          .accessibilityElement(children: .combine)
+          .multilineTextAlignment(.center)
         }
         Divider()
-        HStack(alignment: .top, spacing: 14) {
+        ClesView {
           CleView(label: fiche.solde.label, valeur: fiche.solde.valeur, detail: fiche.solde.detail,
                   couleur: Theme.solde(stats.annee.solde))
             .accessibilityIdentifier("solde")
@@ -102,22 +96,27 @@ struct ResultView: View {
     }
   }
 
-  private var courbe: some View {
-    let g = app.content.graphique
-    return Carte(titre: stats.enHausse ? g.titreEnHausse : g.titre) {
-      CourbeVivantsView(stats: stats, textes: g).frame(height: sizeClass == .regular ? 270 : 210)
-      if let dernier = stats.anneeExtinction, let moitie = stats.anneeMoitie {
-        Text(Format.fill(g.note, ["moitie": "\(moitie)", "dernier": "\(dernier)"]))
-          .font(.footnote)
-          .foregroundStyle(Theme.gris)
-      }
+  /// « Environ 198 000 en France » : un seul texte, qui passe à la ligne en grands caractères.
+  private func vivants(_ v: Fiche.Vivants) -> Text {
+    (Text("\(v.avant) ")
+      + Text(v.valeur).font(.system(size: tailleVivants, weight: .black).monospacedDigit()).foregroundStyle(Theme.noir)
+      + Text(" " + v.apres.replacingOccurrences(of: " ", with: "\u{A0}")))
+      .font(.title3)
+      .foregroundStyle(Theme.gris)
+  }
+
+  private func courbe(_ c: Fiche.Courbe) -> some View {
+    Carte(titre: c.titre) {
+      CourbeVivantsView(stats: stats, textes: app.content.graphique, resume: c.resume)
+        .frame(height: sizeClass == .regular ? 270 : 210)
+      if let note = c.note { Text(note).font(.footnote).foregroundStyle(Theme.gris) }
     }
   }
 
   private func annee(_ a: Fiche.Annee) -> some View {
     let t = app.content.fiche.annee
     return Carte(titre: a.titre) {
-      HStack(alignment: .top, spacing: 14) {
+      ClesView {
         CleView(label: t.rangDeces, valeur: a.rangDeces.valeur, detail: a.rangDeces.detail)
         CleView(label: t.rangNaissances, valeur: a.rangNaissances.valeur, detail: a.rangNaissances.detail)
       }
@@ -214,15 +213,15 @@ struct ResultView: View {
     SavoirView(prenom: stats.prenom).id(stats.prenom)
   }
 
-  @ViewBuilder private var pouvoir: some View {
+  @ViewBuilder private func pouvoir(_ explication: String?) -> some View {
     if stats.quotientPouvoir != nil || stats.nbElusTotal > 0 {
-      Carte(titre: app.content.pouvoir.titre) { PouvoirView(stats: stats) }
+      Carte(titre: app.content.pouvoir.titre) { PouvoirView(stats: stats, explication: explication) }
     }
   }
 
-  @ViewBuilder private func personnalites(_ disparus: [Disparu]) -> some View {
+  @ViewBuilder private func personnalites(_ disparus: [Disparu], _ longevite: String?) -> some View {
     if !disparus.isEmpty {
-      Carte(titre: app.content.celebrites.titre) { CelebritesView(disparus: disparus, ageMedian: stats.ageMedian) }
+      Carte(titre: app.content.celebrites.titre) { CelebritesView(disparus: disparus, ageMedian: stats.ageMedian, comparaison: longevite) }
     }
   }
 
@@ -235,7 +234,7 @@ struct ResultView: View {
           Button { onSelect(p.prenom) } label: {
             HStack(spacing: 5) {
               Text(Format.prenom(p.prenom)).fontWeight(.semibold).foregroundStyle(Theme.noir)
-              Text(Format.number(p.vivants)).monospacedDigit().foregroundStyle(Theme.gris)
+              Text(Format.vivants(p.vivants)).monospacedDigit().foregroundStyle(Theme.gris)
             }
             .font(.footnote)
             .padding(.horizontal, 11)
@@ -257,6 +256,8 @@ struct ResultView: View {
 struct PouvoirView: View {
   @Environment(AppModel.self) private var app
   let stats: PrenomStats
+  /// Comment lire le quotient.
+  let explication: String?
 
   var body: some View {
     let p = app.content.pouvoir
@@ -273,6 +274,7 @@ struct PouvoirView: View {
     Text("\(app.rules.qpStyle(stats.quotientPouvoir).label) \(Format.compte(p.elus, stats.nbElusTotal)).")
       .font(.subheadline)
       .foregroundStyle(Theme.gris)
+    if let explication { Text(explication).font(.footnote).foregroundStyle(Theme.gris) }
 
     if !rows.isEmpty {
       DisclosureGroup(p.detail) {
@@ -303,6 +305,8 @@ struct CelebritesView: View {
   @Environment(AppModel.self) private var app
   let disparus: [Disparu]
   let ageMedian: Int?
+  /// À quoi l'âge au décès est comparé ; nil : pas d'étiquette de longévité.
+  let comparaison: String?
   @State private var showAll = false
 
   var body: some View {
@@ -310,11 +314,7 @@ struct CelebritesView: View {
     let visible = showAll ? disparus : Array(disparus.prefix(c.visibles))
 
     VStack(alignment: .leading, spacing: 10) {
-      if let ageMedian {
-        Text(Format.fill(c.compare, ["age_median": String(ageMedian)]))
-          .font(.caption)
-          .foregroundStyle(Theme.gris)
-      }
+      if let comparaison { Text(comparaison).font(.caption).foregroundStyle(Theme.gris) }
 
       ForEach(Array(visible.enumerated()), id: \.offset) { _, d in
         if let lien = d.lien {
@@ -327,7 +327,7 @@ struct CelebritesView: View {
       }
 
       if disparus.count > c.visibles, !showAll {
-        Button("+ \(disparus.count - c.visibles) autres") {
+        Button(Format.fill(c.toutAfficher, ["n": Format.number(disparus.count)])) {
           withAnimation { showAll = true }
         }
         .font(.caption)
@@ -351,10 +351,10 @@ struct CelebritesView: View {
               .accessibilityHidden(true)
           }
         }
-        Text(detail(celeb)).font(.caption).foregroundStyle(Theme.gris).lineLimit(1)
+        Text(detail(celeb)).font(.caption).foregroundStyle(Theme.gris).fixedSize(horizontal: false, vertical: true)
       }
       Spacer(minLength: 4)
-      if let tag = app.rules.longevity(ageDeces: celeb.ageDeces, ageMedian: ageMedian) {
+      if comparaison != nil, let tag = app.rules.longevity(ageDeces: celeb.ageDeces, ageMedian: ageMedian) {
         Text(tag.text)
           .font(.caption.weight(.medium))
           .foregroundStyle(Theme.color(tag.couleur))
