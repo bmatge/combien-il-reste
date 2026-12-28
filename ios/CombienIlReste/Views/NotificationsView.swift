@@ -40,7 +40,7 @@ struct NotificationsView: View {
       .tint(Theme.bleu)
       .accessibilityIdentifier("fetes-actives")
       ApercuNotification(
-        titre: t.exempleTitre, corps: Format.fill(t.exempleCorps, ["n": Format.number(vivants("PHILIPPE"))]))
+        titre: t.exempleTitre, corps: Format.fill(t.exempleCorps, ["n": vivants("PHILIPPE")]))
       if fetes.reglages.active {
         DatePicker(t.heure, selection: heure, displayedComponents: .hourAndMinute)
         if fetes.accesContacts == .complet || fetes.accesContacts == .limite {
@@ -76,7 +76,7 @@ struct NotificationsView: View {
       .disabled(annonces.enCours)
       .accessibilityIdentifier("annonces-actives")
       ApercuNotification(
-        titre: u.exempleTitre, corps: Format.fill(u.exempleCorps, ["n": Format.number(vivants("GERARD"))]))
+        titre: u.exempleTitre, corps: Format.fill(u.exempleCorps, ["n": vivants("GERARD")]))
       switch annonces.probleme {
       case .sansCompte: probleme(u.sansCompte)
       case .echec: probleme(u.echec)
@@ -93,8 +93,9 @@ struct NotificationsView: View {
       .accessibilityIdentifier("annonces-probleme")
   }
 
-  private func vivants(_ prenom: String) -> Int? {
-    app.widgetData?.prenoms.first { $0.prenom == prenom }?.vivants
+  /// « environ 198 000 », comme dans les vraies notifications.
+  private func vivants(_ prenom: String) -> String {
+    app.widgetData?.prenoms.first { $0.prenom == prenom }.map { Format.environ($0.vivants) } ?? "—"
   }
 
   private var heure: Binding<Date> {

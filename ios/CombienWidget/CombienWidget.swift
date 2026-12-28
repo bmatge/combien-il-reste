@@ -49,7 +49,6 @@ struct PrenomWidgetView: View {
 
   @ViewBuilder
   private func content(_ p: WidgetData.Entry) -> some View {
-    let statut = Rules.statusLabel(p.statut)
     VStack(alignment: .leading, spacing: 4) {
       HStack(spacing: 4) {
         SkullLogo(size: 14, color: Theme.gris)
@@ -65,7 +64,7 @@ struct PrenomWidgetView: View {
       Spacer(minLength: 0)
       HStack(alignment: .bottom) {
         VStack(alignment: .leading, spacing: 0) {
-          Text(Format.number(p.vivants))
+          Text(Format.vivants(p.vivants))
             .font(.system(size: family == .systemSmall ? 26 : 34, weight: .black))
             .monospacedDigit()
             .foregroundStyle(Theme.noir)
@@ -76,12 +75,14 @@ struct PrenomWidgetView: View {
         if family != .systemSmall {
           Spacer()
           VStack(alignment: .trailing, spacing: 2) {
-            Text(statut).font(.caption.weight(.semibold)).foregroundStyle(Theme.noir)
+            if let statut = p.statutAffiche {
+              Text(Rules.statusLabel(statut)).font(.caption.weight(.semibold)).foregroundStyle(Theme.noir)
+            }
             if p.decesParAn > 0 {
               Text("~\(Format.number(p.decesParAn)) décès/an").font(.caption2).foregroundStyle(Theme.gris)
             }
-            if let annee = p.anneeExtinction {
-              Text("Extinction ~\(annee)")
+            if let annee = p.anneeDernier {
+              Text(verbatim: "\(p.feminin == true ? "Dernière" : "Dernier") vers \(annee)")
                 .font(.caption2)
                 .foregroundStyle(Theme.gris)
             }
