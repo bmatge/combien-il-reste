@@ -16,8 +16,9 @@ from typing import NamedTuple
 from deces import normalize_prenom
 
 NAISSANCES_MIN = 1000
-# Sous 3 naissances par an, un département n'est pas publié : trop de trous, pas de taux
-COUVERTURE_MIN = 0.7
+# Sous 3 naissances par an, un département n'est pas publié : avec trop de trous, le prénom
+# paraît concentré dans les grands départements alors qu'il est partout
+COUVERTURE_MIN = 0.9
 # Département phare : assez de naissances pour ne pas être un accident
 PHARE_MIN = 50
 PHARE_PART_MIN = 0.02

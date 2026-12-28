@@ -21,7 +21,9 @@ def test_national_local_et_ecartes() -> None:
     n["BRETON"] = {(1990, "29"): 2000}
     n["RARE"] = {(1990, "29"): 400}
     n["TROUE"] = {(1990, "29"): 2000}
-    nationales = {"PARTOUT": 2000, "BRETON": 2000, "RARE": 400, "TROUE": 5000}
+    n["PRESQUE"] = {(1990, "29"): 1790}
+    n["PUBLIE"] = {(1990, "29"): 1800}
+    nationales = {"PARTOUT": 2000, "BRETON": 2000, "RARE": 400, "TROUE": 5000, "PRESQUE": 2000, "PUBLIE": 2000}
     r = {x.prenom: x for x in calculer(n, nationales)}
 
     assert r["PARTOUT"].taux == 0
@@ -31,6 +33,8 @@ def test_national_local_et_ecartes() -> None:
     assert 3.8 <= r["BRETON"].rapport <= 4.0
     assert "RARE" not in r, "sous l'effectif minimal"
     assert "TROUE" not in r, "trop de naissances non publiées"
+    assert "PRESQUE" not in r, "sous 90 % de naissances publiées"
+    assert "PUBLIE" in r
 
 
 def test_suit_la_population_des_annees_du_prenom() -> None:
