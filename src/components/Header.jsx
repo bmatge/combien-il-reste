@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useLocation } from 'react-router-dom'
 import NavTabs from './NavTabs'
 import { IconSkull } from './Icons'
-import { nomAffiche } from '../utils/prenomUtils'
+import { dePrenom, nomAffiche } from '../utils/prenomUtils'
 import content from '../utils/content'
 
 const SAMPLE_PRENOMS = content.sample_prenoms
@@ -24,13 +24,16 @@ function RotatingPrenom() {
     return () => clearInterval(id)
   }, [cycle])
 
+  const nom = nomAffiche(SAMPLE_PRENOMS[index])
+
   return (
     <span
-      className={`inline-block font-semibold text-noir transition-all duration-300 ${
+      className={`inline-block transition-all duration-300 ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1'
       }`}
     >
-      {nomAffiche(SAMPLE_PRENOMS[index])}
+      {dePrenom(nom).slice(0, -nom.length)}
+      <span className="font-semibold text-noir">{nom}</span>
     </span>
   )
 }
@@ -48,7 +51,7 @@ export default function Header() {
       </div>
       {accueil && (
         <p className="text-gris text-sm italic">
-          {content.app.accroche_avant} <RotatingPrenom /> {content.app.accroche_apres}
+          {content.app.accroche_debut} <RotatingPrenom /> {content.app.accroche_apres}
         </p>
       )}
     </header>
