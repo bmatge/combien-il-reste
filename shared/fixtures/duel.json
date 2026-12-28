@@ -968,7 +968,7 @@
             "note": "Si ces prénoms n'étaient plus donnés."
           }
         ],
-        "verdict": "En 2080, il y aura encore plus de Marie que de Jean",
+        "verdict": "En 2080, il restera plus de Marie que de Jean",
         "depassement": {
           "type": "jamais",
           "prenom": "MARIE",
@@ -981,7 +981,7 @@
             "Le vrai jumeau de Marie : Pierre, à 82 %."
           ]
         },
-        "partage": "Jean contre Marie : 0 – 4. En 2080, il y aura encore plus de Marie que de Jean."
+        "partage": "Jean contre Marie : 0 – 4. En 2080, il restera plus de Marie que de Jean."
       }
     },
     {
@@ -1403,14 +1403,14 @@
             "note": "Si ces prénoms n'étaient plus donnés."
           }
         ],
-        "verdict": "En 2080, il y aura encore plus d'Adolphe que de Laurencie",
+        "verdict": "En 2080, il restera plus d'Adolphe que de Laurencie",
         "depassement": {
           "type": "jamais",
           "prenom": "ADOLPHE",
           "annee": null
         },
         "ressemblance": null,
-        "partage": "Laurencie contre Adolphe : 2 – 2. En 2080, il y aura encore plus d'Adolphe que de Laurencie."
+        "partage": "Laurencie contre Adolphe : 2 – 2. En 2080, il restera plus d'Adolphe que de Laurencie."
       }
     },
     {
@@ -1604,7 +1604,7 @@
             "note": "Si ces prénoms n'étaient plus donnés."
           }
         ],
-        "verdict": "En 2080, il y aura encore plus d'Ethan que de Timéo",
+        "verdict": "En 2080, il restera plus d'Ethan que de Timéo",
         "depassement": {
           "type": "jamais",
           "prenom": "ETHAN",
@@ -1617,7 +1617,7 @@
             "Le vrai jumeau de Timéo : Nolan, à 99 %."
           ]
         },
-        "partage": "Ethan contre Timéo : 2 – 2. En 2080, il y aura encore plus d'Ethan que de Timéo."
+        "partage": "Ethan contre Timéo : 2 – 2. En 2080, il restera plus d'Ethan que de Timéo."
       }
     },
     {
@@ -2033,7 +2033,7 @@
             "note": "Si ces prénoms n'étaient plus donnés."
           }
         ],
-        "verdict": "En 2080, il y aura encore plus de Maria que de Fatima, parmi les personnes nées en France",
+        "verdict": "En 2080, il restera plus de Maria que de Fatima, parmi les personnes nées en France",
         "depassement": {
           "type": "jamais",
           "prenom": "MARIA",
@@ -2046,7 +2046,7 @@
             "La vraie jumelle de Maria : Berthe, à 96 %."
           ]
         },
-        "partage": "Fatima contre Maria : 3 – 1. En 2080, il y aura encore plus de Maria que de Fatima, parmi les personnes nées en France."
+        "partage": "Fatima contre Maria : 3 – 1. En 2080, il restera plus de Maria que de Fatima, parmi les personnes nées en France."
       }
     },
     {
@@ -2141,7 +2141,7 @@
             "note": "Si ces prénoms n'étaient plus donnés."
           }
         ],
-        "verdict": "En 2080, il y aura encore plus de Germaine que de Berthe",
+        "verdict": "En 2080, il restera plus de Germaine que de Berthe",
         "depassement": {
           "type": "jamais",
           "prenom": "GERMAINE",
@@ -2154,7 +2154,7 @@
             "La vraie jumelle de Berthe : Germaine, à 99 %."
           ]
         },
-        "partage": "Germaine contre Berthe : 1 – 3. En 2080, il y aura encore plus de Germaine que de Berthe."
+        "partage": "Germaine contre Berthe : 1 – 3. En 2080, il restera plus de Germaine que de Berthe."
       }
     },
     {
@@ -2249,7 +2249,7 @@
             "note": "Si ces prénoms n'étaient plus donnés."
           }
         ],
-        "verdict": "En 2080, il y aura encore plus d'Hugo que de Hamza",
+        "verdict": "En 2080, il restera plus d'Hugo que de Hamza",
         "depassement": {
           "type": "jamais",
           "prenom": "HUGO",
@@ -2262,7 +2262,7 @@
             "La vraie jumelle de Hamza : Nina, à 100 %."
           ]
         },
-        "partage": "Hugo contre Hamza : 2 – 2. En 2080, il y aura encore plus d'Hugo que de Hamza."
+        "partage": "Hugo contre Hamza : 2 – 2. En 2080, il restera plus d'Hugo que de Hamza."
       }
     }
   ]

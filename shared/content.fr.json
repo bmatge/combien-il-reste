@@ -350,7 +350,7 @@
     "verdict": {
       "futur": "Il y aura plus {de_devant} que {de_derriere} à partir de {annee}",
       "passe": "Il y a plus {de_devant} que {de_derriere} depuis {annee}",
-      "jamais": "En 2080, il y aura encore plus {de_devant} que {de_derriere}",
+      "jamais": "En 2080, il restera plus {de_devant} que {de_derriere}",
       "eteints": "Il reste plus {de_devant} que {de_derriere}, mais aucun des deux prénoms ne devrait atteindre 2080",
       "rejoints": "Il y a plus {de_devant} que {de_derriere}, mais il y en aura autant en 2080",
       "egalite": "Autant {de_devant} que {de_derriere} aujourd'hui",
