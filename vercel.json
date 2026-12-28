@@ -6,7 +6,10 @@
   ],
   "functions": {
     "api/prenom.js": {
-      "includeFiles": "data/stats.db"
+      "includeFiles": "{data/stats.db,shared/etymologies.json}"
+    },
+    "api/savoir.js": {
+      "includeFiles": "{data/stats.db,data/savoir.json,shared/content.fr.json}"
     }
   }
 }

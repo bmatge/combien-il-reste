@@ -6,6 +6,7 @@
 import Database from 'better-sqlite3'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { lireJson } from './_fichiers.js'
 import { createStore } from '../shared/stats/store.js'
 import { normalize } from '../shared/stats/normalize.js'
 
@@ -21,6 +22,12 @@ export function getStore() {
     console.log(`Database opened successfully`)
   }
   return store
+}
+
+/** `{ article, texte }` tiré du Wiktionnaire, ou null (scripts/build_etymologies.py). */
+export function etymologieDe(prenom) {
+  const prenoms = lireJson('shared/etymologies.json')?.prenoms
+  return prenoms && Object.hasOwn(prenoms, prenom) ? prenoms[prenom] : null
 }
 
 export default function handler(req, res) {
@@ -46,7 +53,7 @@ export default function handler(req, res) {
       return res.status(404).json({ error: 'Prénom non trouvé', prenom })
     }
 
-    return res.status(200).json(stats)
+    return res.status(200).json({ ...stats, etymologie: etymologieDe(prenom) })
   } catch (err) {
     console.error(err)
     return res.status(500).json({ error: 'Internal error', message: err.message })

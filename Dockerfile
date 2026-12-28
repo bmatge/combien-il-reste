@@ -14,7 +14,8 @@ COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev
 COPY api/ ./api/
 COPY shared/stats/ ./shared/stats/
-COPY shared/content.fr.json shared/graphies.json ./shared/
+COPY shared/content.fr.json shared/graphies.json shared/etymologies.json ./shared/
+COPY data/savoir.json ./data/
 COPY scripts/serve-api.js scripts/usage.js ./scripts/
 EXPOSE 3001
 CMD ["node", "scripts/serve-api.js"]
