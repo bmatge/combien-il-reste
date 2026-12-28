@@ -38,7 +38,7 @@ function Home() {
         const json = res.ok ? await res.json() : null
         if (c.signal.aborted) return
         setPrenomData(json)
-        if (!json) setErreur(res.status === 404 ? 'introuvable' : 'indisponible')
+        if (!json) setErreur([400, 404].includes(res.status) ? 'introuvable' : 'indisponible')
       } catch {
         if (c.signal.aborted) return
         setErreur('indisponible')
@@ -57,7 +57,11 @@ function Home() {
     else if (!urlPrenom) document.title = content.site.accueil.titre
   }, [prenomData, urlPrenom])
 
-  const handleSelect = useCallback((prenom) => navigate(`/prenom/${normalize(prenom)}`), [navigate])
+  const handleSelect = useCallback((prenom) => {
+    const cible = normalize(prenom)
+    // Même prénom : on relance la recherche sans empiler une page de plus dans l'historique
+    navigate(`/prenom/${cible}`, { replace: cible === normalize(urlPrenom ?? '') })
+  }, [navigate, urlPrenom])
 
   // Search function for autocomplete — calls API
   const searchFn = useCallback(async (query) => {
@@ -91,6 +95,7 @@ function Home() {
 
         {prenomData && !loading && (
           <ResultCard
+            key={prenomData.prenom}
             prenom={normalize(urlPrenom)}
             data={prenomData}
           />

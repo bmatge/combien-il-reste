@@ -31,8 +31,7 @@ function CelebImage({ src, alt }) {
   )
 }
 
-export default function Celebrites({ celebrites, ageMedian, longevite }) {
-  const [showAll, setShowAll] = useState(false)
+export default function Celebrites({ celebrites, ageMedian, longevite, showAll, onShowAll }) {
   if (!celebrites || celebrites.length === 0) return null
 
   const visible = showAll ? celebrites : celebrites.slice(0, visibles)
@@ -71,7 +70,7 @@ export default function Celebrites({ celebrites, ageMedian, longevite }) {
       </div>
       {hasMore && !showAll && (
         <button
-          onClick={() => setShowAll(true)}
+          onClick={onShowAll}
           className="mt-3 text-xs text-bleu hover:underline cursor-pointer"
         >
           {fill(tout_afficher, { n: celebrites.length })}

@@ -328,7 +328,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Marie ?",
+          "titre": "Où sont nées les Marie ?",
           "niveau": "Un ancrage local",
           "phrase": "6,9 fois plus fréquent à La Réunion que dans l'ensemble du pays.",
           "taux": "Indice de concentration : 24 %. Il faudrait déplacer 24 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -429,7 +429,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Yvette ?",
+          "titre": "Où sont nées les Yvette ?",
           "niveau": "Un ancrage local",
           "phrase": "1,9 fois plus fréquent dans la Sarthe que dans l'ensemble du pays.",
           "taux": "Indice de concentration : 12 %. Il faudrait déplacer 12 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -844,7 +844,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Marine ?",
+          "titre": "Où sont nées les Marine ?",
           "niveau": "Partout en France",
           "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
           "taux": "Indice de concentration : 5 %. Il faudrait déplacer 5 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -1111,7 +1111,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Jade ?",
+          "titre": "Où sont nées les Jade ?",
           "niveau": "Partout en France",
           "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
           "taux": "Indice de concentration : 8 %. Il faudrait déplacer 8 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -1926,7 +1926,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Léontine ?",
+          "titre": "Où sont nées les Léontine ?",
           "niveau": "Très localisé",
           "phrase": "5,1 fois plus fréquent en Corrèze que dans l'ensemble du pays.",
           "taux": "Indice de concentration : 25 %. Il faudrait déplacer 25 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -2032,7 +2032,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Nathalie ?",
+          "titre": "Où sont nées les Nathalie ?",
           "niveau": "Partout en France",
           "phrase": "Aucun de ses principaux départements ne dépasse 1,5 fois la moyenne.",
           "taux": "Indice de concentration : 4 %. Il faudrait déplacer 4 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -2497,7 +2497,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Fatima ?",
+          "titre": "Où sont nées les Fatima ?",
           "niveau": "Très localisé",
           "phrase": "2,8 fois plus fréquent en Seine-Saint-Denis que dans l'ensemble du pays.",
           "taux": "Indice de concentration : 25 %. Il faudrait déplacer 25 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -2599,7 +2599,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Maria ?",
+          "titre": "Où sont nées les Maria ?",
           "niveau": "Un ancrage local",
           "phrase": "5,6 fois plus fréquent en Aveyron que dans l'ensemble du pays.",
           "taux": "Indice de concentration : 21 %. Il faudrait déplacer 21 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -2779,6 +2779,77 @@
       }
     },
     {
+      "prenom": "JOSEFA",
+      "expected": {
+        "statut": null,
+        "en_france": "nées en France",
+        "vivants": {
+          "avant": "Encore",
+          "valeur": "853",
+          "apres": "nées en France",
+          "date": "Estimation au 31 décembre 2025"
+        },
+        "partage": "Il reste 853 Josefa nées en France !",
+        "solde": {
+          "label": "Solde 2025, nées en France",
+          "valeur": "−3",
+          "detail": "5 naissances, 8 décès"
+        },
+        "dernier": {
+          "label": "Dernière Josefa",
+          "valeur": "vers 2124",
+          "detail": "Si on ne le donne plus. La moitié vers 2056"
+        },
+        "courbe": {
+          "titre": "De 1900 à la disparition",
+          "note": "En pointillés, si le prénom n'était plus donné : la moitié disparue vers 2056, la dernière vers 2124.",
+          "resume": "Josefa en vie : environ 1 070 au plus haut vers 1995, 853 fin 2025."
+        },
+        "annee": {
+          "titre": "Josefa en 2025",
+          "rang_deces": {
+            "valeur": "Au-delà du 1 000e",
+            "detail": "8 décès"
+          },
+          "rang_naissances": {
+            "valeur": "Au-delà du 1 000e",
+            "detail": "5 naissances"
+          },
+          "phrases": [
+            "En comptant les personnes nées à l'étranger, 123 Josefa sont mortes en 2025. Leur nombre de vivants n'est pas connu.",
+            "En moyenne, une Josefa disparaît tous les 3 jours.",
+            "Parmi celles nées en France, 3 Josefa de moins en 2025 : les décès dépassent les naissances."
+          ]
+        },
+        "reperes": [
+          {
+            "label": "Âge médian",
+            "valeur": "59 ans",
+            "detail": "la moitié a plus de 59 ans"
+          },
+          {
+            "label": "Pic de naissances",
+            "valeur": "1965",
+            "detail": "75 cette année-là"
+          },
+          {
+            "label": "Naissances depuis 1900",
+            "valeur": "1 220",
+            "detail": null
+          },
+          {
+            "label": "Encore en vie",
+            "valeur": "70 %",
+            "detail": null
+          }
+        ],
+        "jumeaux": null,
+        "regions": null,
+        "pouvoir": "C'est surtout un effet de génération : les élus ont plus souvent l'âge des Gérard que celui des Léo. À lire avec prudence : les élus nés à l'étranger sont comptés, les autres porteurs nés à l'étranger ne le sont pas.",
+        "longevite": null
+      }
+    },
+    {
       "prenom": "GERMAINE",
       "expected": {
         "statut": "🟡 Rare",
@@ -2874,7 +2945,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Germaine ?",
+          "titre": "Où sont nées les Germaine ?",
           "niveau": "Un ancrage local",
           "phrase": "1,7 fois plus fréquent en Ille-et-Vilaine que dans l'ensemble du pays.",
           "taux": "Indice de concentration : 11 %. Il faudrait déplacer 11 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -2979,7 +3050,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Berthe ?",
+          "titre": "Où sont nées les Berthe ?",
           "niveau": "Un ancrage local",
           "phrase": "2,4 fois plus fréquent dans le Bas-Rhin que dans l'ensemble du pays.",
           "taux": "Indice de concentration : 19 %. Il faudrait déplacer 19 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -3080,7 +3151,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Marie-Thérèse ?",
+          "titre": "Où sont nées les Marie-Thérèse ?",
           "niveau": "Un ancrage local",
           "phrase": "2,9 fois plus fréquent dans les Pyrénées-Atlantiques que dans l'ensemble du pays.",
           "taux": "Indice de concentration : 15 %. Il faudrait déplacer 15 % des naissances pour les répartir comme l'ensemble des naissances du pays."
@@ -3382,7 +3453,7 @@
           ]
         },
         "regions": {
-          "titre": "Où sont nés les Lucette ?",
+          "titre": "Où sont nées les Lucette ?",
           "niveau": "Un ancrage local",
           "phrase": "2,3 fois plus fréquent en Charente-Maritime que dans l'ensemble du pays.",
           "taux": "Indice de concentration : 22 %. Il faudrait déplacer 22 % des naissances pour les répartir comme l'ensemble des naissances du pays."

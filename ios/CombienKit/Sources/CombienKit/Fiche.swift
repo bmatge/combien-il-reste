@@ -136,7 +136,7 @@ extension Rules {
     )
   }
 
-  private func regions(_ s: PrenomStats, _ prenom: String) -> Fiche.Regions? {
+  private func regions(_ s: PrenomStats, _ prenom: String, _ feminin: Bool) -> Fiche.Regions? {
     guard let r = s.regionalite else { return nil }
     let t = content.fiche.regions
     let rang = t.niveaux.firstIndex { r.taux <= $0.max } ?? t.niveaux.count - 1
@@ -147,7 +147,7 @@ extension Rules {
       rang == 0 ? t.aucun : t.aucunAncrage
     }
     return .init(
-      titre: Format.fill(t.titre, ["prenom": prenom]),
+      titre: Format.fill(feminin ? t.titreF : t.titre, ["prenom": prenom]),
       niveau: t.niveaux[rang].label,
       phrase: phrase,
       taux: Format.fill(t.taux, ["n": "\(r.taux)"])
@@ -318,7 +318,7 @@ extension Rules {
       ),
       reperes: reperes,
       jumeaux: jumeaux(s, nom),
-      regions: regions(s, prenom),
+      regions: regions(s, prenom, feminin),
       pouvoir: pouvoir,
       longevite: longevite
     )

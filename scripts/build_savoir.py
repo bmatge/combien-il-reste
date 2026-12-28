@@ -32,6 +32,8 @@ AGENT = "build-savoir/1.0 (script de construction, faible cadence)"
 NB_PRENOMS = 3000
 LOT = 30
 PERSONNES_MIN = 10  # seuil d'affichage
+# Prénom masculin, féminin, épicène, sans précision (Patrice), masculin composé (Jean-Michel)
+TYPES = "wd:Q12308941 wd:Q11879590 wd:Q3409032 wd:Q202444 wd:Q140267725"
 # Mentions administratives, et un métier que la fiche, tout public, laisse de côté
 PAS_UN_METIER = {"pensionné", "anciens cadres", "ancien militaire", "inconnu", "valeur inconnue",
                  "acteur ou actrice pornographique"}
@@ -144,9 +146,9 @@ def wikidata(cles: list[str], graphies: dict[str, str], serie: str = "") -> dict
     noms = [graphies.get(c) or sans_accent(c) for c in cles]
     for i in range(0, len(noms), 150):
         valeurs = " ".join(f'"{n}"@fr "{n}"@mul' for n in noms[i : i + 150])
-        # Prénom masculin, féminin, épicène. « mul » : libellé commun à toutes les langues
+        # « mul » : libellé commun à toutes les langues
         lignes = memo(f"{serie}prenoms-{i:05}", lambda v=valeurs: sparql(
-            f"SELECT DISTINCT ?i ?l WHERE {{ VALUES ?l {{ {v} }} VALUES ?t {{ wd:Q12308941 wd:Q11879590 wd:Q3409032 }} "
+            f"SELECT DISTINCT ?i ?l WHERE {{ VALUES ?l {{ {v} }} VALUES ?t {{ {TYPES} }} "
             "?i rdfs:label ?l; wdt:P31 ?t }"))
         for li in lignes:
             if (cle := normaliser(li["l"])) in voulus:

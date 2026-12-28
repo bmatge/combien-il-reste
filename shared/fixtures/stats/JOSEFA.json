@@ -1,0 +1,147 @@
+{
+  "prenom": "JOSEFA",
+  "vivants": 853,
+  "vivants_h": 0,
+  "vivants_f": 853,
+  "total_naissances": 1220,
+  "deces_par_an": 7,
+  "annee_extinction": 2124,
+  "annee_moitie": 2056,
+  "statut": "🟠 Menacé",
+  "sexe_majoritaire": "F",
+  "mixte": false,
+  "pic_annee": 1965,
+  "pic_naissances": 75,
+  "age_median": 59,
+  "age_moyen_deces": 78,
+  "age_distrib_deces": [
+    {
+      "tranche": "0-9",
+      "total": 2
+    },
+    {
+      "tranche": "20-29",
+      "total": 2
+    },
+    {
+      "tranche": "30-39",
+      "total": 4
+    },
+    {
+      "tranche": "40-49",
+      "total": 10
+    },
+    {
+      "tranche": "50-59",
+      "total": 22
+    },
+    {
+      "tranche": "60-69",
+      "total": 18
+    },
+    {
+      "tranche": "70-79",
+      "total": 44
+    },
+    {
+      "tranche": "80-89",
+      "total": 92
+    },
+    {
+      "tranche": "90-99",
+      "total": 61
+    },
+    {
+      "tranche": "100+",
+      "total": 5
+    }
+  ],
+  "quotient_pouvoir": 0.74,
+  "qp_par_niveau": {
+    "municipal": 0.74
+  },
+  "nb_elus_total": 5,
+  "annee": {
+    "annee": 2025,
+    "naissances": 5,
+    "deces": 8,
+    "solde": -3,
+    "rang_naissances": 6002,
+    "rang_deces": 1333
+  },
+  "nes_ailleurs": {
+    "deces": 123
+  },
+  "en_hausse": false,
+  "bascule": null,
+  "trajectoire": {
+    "debut": 1900,
+    "pas": 5,
+    "passe": [
+      0,
+      0,
+      5,
+      20,
+      50,
+      135,
+      230,
+      315,
+      350,
+      375,
+      386,
+      408,
+      469,
+      715,
+      936,
+      1048,
+      1070,
+      1069,
+      1071,
+      1073,
+      1063,
+      1036,
+      999,
+      955,
+      896,
+      853
+    ],
+    "sans_naissances": [
+      799,
+      750,
+      700,
+      638,
+      550,
+      430,
+      295,
+      183,
+      118,
+      88,
+      72
+    ],
+    "stable": [
+      823,
+      800,
+      775,
+      738,
+      675,
+      580,
+      469,
+      382,
+      342,
+      336,
+      344
+    ]
+  },
+  "profil": null,
+  "jumeaux": [],
+  "decale": null,
+  "oppose": null,
+  "oppose_feminin": false,
+  "vague": {
+    "duree": 15,
+    "debut": 1960,
+    "caractere": null
+  },
+  "regionalite": null,
+  "celebrites": []
+}

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { chargerSavoir, compter } from '../utils/api'
+import { useEffect, useRef } from 'react'
+import { compter } from '../utils/api'
 import content, { fill } from '../utils/content'
 import Bouton from './Bouton'
 import Carte, { Ligne } from './Carte'
@@ -18,27 +18,14 @@ function Chargement() {
 }
 
 /** Ce que d'autres sources disent du prénom, demandé seulement à l'appui sur le bouton. */
-export default function ToutSavoir({ cle, prenom, className }) {
-  const [essai, setEssai] = useState(0)
-  const [etat, setEtat] = useState(null)
+export default function ToutSavoir({ savoir: { etat, charger }, prenom, className }) {
   const zone = useRef(null)
+  const enCours = etat?.type === 'chargement'
 
-  function charger() {
-    setEtat({ type: 'chargement' })
-    setEssai((n) => n + 1)
-  }
-
+  // Le bouton pressé vient de disparaître : le focus passe à la zone qui le remplace.
   useEffect(() => {
-    if (!essai) return
-    // Le bouton pressé vient de disparaître : le focus passe à la zone qui le remplace.
-    zone.current?.focus({ preventScroll: true })
-    const c = new AbortController()
-    chargerSavoir(cle, c.signal).then(
-      (savoir) => { if (!c.signal.aborted) setEtat({ type: 'pret', savoir }) },
-      () => { if (!c.signal.aborted) setEtat({ type: 'panne' }) }
-    )
-    return () => c.abort()
-  }, [cle, essai])
+    if (enCours) zone.current?.focus({ preventScroll: true })
+  }, [enCours])
 
   return (
     <Carte titre={fill(S.titre, { prenom })} className={className}>

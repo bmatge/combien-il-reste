@@ -368,7 +368,7 @@ struct CourbesDuelView: View {
     .chartYScale(domain: 0...(t.maxi * 1.02))
     .chartYAxis(.hidden)
     .chartXAxis {
-      AxisMarks(values: [1950, 2000, 2050]) { v in
+      AxisMarks(values: [1950, 2000, 2050].filter { $0 >= t.debut }) { v in
         AxisValueLabel(anchor: .top) {
           if let annee = v.as(Int.self) {
             Text(verbatim: "\(annee)").font(.system(size: 12 * echelle)).foregroundStyle(.white.opacity(0.75))

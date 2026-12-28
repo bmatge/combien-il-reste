@@ -55,8 +55,9 @@ export default function serveSavoir(req, res) {
     if (!getStore().getStats(prenom)) return res.status(404).json({ error: 'Prénom non trouvé', prenom })
 
     const savoir = lireJson('data/savoir.json')
-    const fait = savoir && Object.hasOwn(savoir.prenoms, prenom) ? savoir.prenoms[prenom] : null
-    return res.status(200).json(mettreEnForme(prenom, fait, savoir?.date, lireJson('shared/content.fr.json').fiche.savoir))
+    if (!savoir) throw new Error('data/savoir.json illisible') // une panne, pas « aucun chiffre »
+    const fait = Object.hasOwn(savoir.prenoms, prenom) ? savoir.prenoms[prenom] : null
+    return res.status(200).json(mettreEnForme(prenom, fait, savoir.date, lireJson('shared/content.fr.json').fiche.savoir))
   } catch (err) {
     console.error(err)
     return res.status(500).json({ error: 'Internal error', message: err.message })

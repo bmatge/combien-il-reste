@@ -36,6 +36,7 @@ const PRENOMS = [
   'ETHAN', 'GABRIEL', 'LEONTINE', 'NATHALIE', 'ALEXANE', 'LAURENCIE', 'TIMEO',
   'MOHAMED', 'FATIMA', 'MARIA', 'MICHAEL', // beaucoup de porteurs nés à l'étranger
   'AGNELLA', // un seul vivant : le dernier part avant la moitié
+  'JOSEFA', // moins de 1 000 vivantes nées en France : pas d'annonce de rareté
   'GERMAINE', 'BERTHE', 'MARIE-THERESE', 'HUGO', 'HAMZA', 'LUCETTE',
 ]
 

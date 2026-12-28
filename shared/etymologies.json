@@ -38,7 +38,7 @@
 },
 "ADAMA": {
 "article": "Adama",
-"texte": "De l'hébreu אדמה, adama (« terre, sol, argile »). Prénom mixte apparu en France dans la fin des années 1970, début 1980 avec la vague d'immigration africaine."
+"texte": "De l'hébreu אדמה, adama (« terre, sol, argile »)."
 },
 "ADEL": {
 "article": "Adel",
@@ -155,6 +155,10 @@
 "ALEXANNE": {
 "article": "Alexanne",
 "texte": "Nom composé d'Alex et d'Anne, ou variante d'Alexane et équivalent d'Alexan pour une femme."
+},
+"ALEXEI": {
+"article": "Alexeï",
+"texte": "Nom russe Алексе́й, Alekséj ; équivalent d'Alexis."
 },
 "ALI": {
 "article": "Ali",
@@ -295,6 +299,10 @@
 "ANDRE": {
 "article": "André",
 "texte": "Du bas latin Andreas, issu du grec ancien Ἀνδρέας, Andréas, dérivé de ἀνδρεῖος, andreîos (« masculin »), de ἀνήρ, anếr (« homme »)."
+},
+"ANDREAS": {
+"article": "Andréas",
+"texte": "Dérivé du grec ancien Ἀνδρέας."
 },
 "ANDREE": {
 "article": "Andrée",
@@ -471,10 +479,6 @@
 "AYA": {
 "article": "Aya",
 "texte": "Prénom akan Aya, prénom baoulé Aya ou prénom de langues apparentés. Prénom arabe آية, Āyat, du mot آية, āyat (« verset »). Prénom japonais 綾, Aya."
-},
-"AYLAN": {
-"article": "Aylan",
-"texte": "Déformation du prénom kurde Alan, prénom d'Alan Kurdi, utilisée dans la presse."
 },
 "AYMERIC": {
 "article": "Aymeric",
@@ -1012,6 +1016,10 @@
 "article": "Edwin",
 "texte": "De l'anglais Edwin, issu du vieil anglais Eadwine, de ead (« riche, béni ») et wine (« ami »)."
 },
+"ELAINE": {
+"article": "Élaine",
+"texte": "Variante d'Hélène, du grec ancien Ἑλένη, Helénī."
+},
 "ELEA": {
 "article": "Éléa",
 "texte": "Diminutif d'Éléonor."
@@ -1044,9 +1052,13 @@
 "article": "Éliette",
 "texte": "Dérivé d'Élie, avec le suffixe -ette."
 },
+"ELINA": {
+"article": "Élina",
+"texte": "Variante d'Hélène dans une autre langue européenne, du finnois Elina ou du russe Элина, Elina, par exemple."
+},
 "ELISABETH": {
 "article": "Élisabeth",
-"texte": "Du latin Elisabeth (« Dieu est ma demeure ») dérivé de l'hébreu אלישבע, Elisheva (« Dieu est promesse »)(« Élie ») et בית, beth (« maison »)."
+"texte": "Du latin Elisabeth (« Dieu est ma demeure ») dérivé de l'hébreu אלישבע, Elisheva (« Dieu est promesse »)."
 },
 "ELLIE": {
 "article": "Ellie",
@@ -1108,6 +1120,10 @@
 "article": "Éric",
 "texte": "Du prénom en vieux norrois Eiríkr, de ei (« toujours, éternel ») (moins probablement de einn (« seul »)) et de ríkr (« dirigeant »), apparenté au latin rex et au celte -rix. Littéralement : « dirigeant éternel »."
 },
+"ERICA": {
+"article": "Érica",
+"texte": "Féminin d'Éric."
+},
 "ERNEST": {
 "article": "Ernest",
 "texte": "De l'allemand Ernst, prénom dérivé de ernst (« sérieux »), apparenté à l'anglais earnest."
@@ -1167,6 +1183,10 @@
 "EVAN": {
 "article": "Evan",
 "texte": "Nom anglais Evan, descendant du gallois Ifan, issu du latin Johannes, équivalent du prénom français Jean."
+},
+"EVANGELINE": {
+"article": "Évangéline",
+"texte": "Nom dérivé d'Évangèle, avec le suffixe -ine."
 },
 "EVRARD": {
 "article": "Évrard",
@@ -1464,6 +1484,10 @@
 "article": "Gwenaël",
 "texte": "Nom celtique, notamment du breton Gwenael, composé de gwenn (« blanc, pur, sacré ») et hael (« noble, généreux »)."
 },
+"GUENAELLE": {
+"article": "Gwenaël",
+"texte": "Nom celtique, notamment du breton Gwenael, composé de gwenn (« blanc, pur, sacré ») et hael (« noble, généreux »)."
+},
 "GUILHEM": {
 "article": "Guilhem",
 "texte": "De l'occitan Guilhèm et par delà du latin Gulielmus et peut-être du franc Wilhelm."
@@ -1497,6 +1521,10 @@
 "texte": "Nom celtique, notamment du breton Gwenael, composé de gwenn (« blanc, pur, sacré ») et hael (« noble, généreux »)."
 },
 "GWENAELLE": {
+"article": "Gwenaël",
+"texte": "Nom celtique, notamment du breton Gwenael, composé de gwenn (« blanc, pur, sacré ») et hael (« noble, généreux »)."
+},
+"GWENNAELLE": {
 "article": "Gwenaël",
 "texte": "Nom celtique, notamment du breton Gwenael, composé de gwenn (« blanc, pur, sacré ») et hael (« noble, généreux »)."
 },
@@ -1816,6 +1844,10 @@
 "article": "Joceline",
 "texte": "Variante de Jocelyne."
 },
+"JOE": {
+"article": "Joé",
+"texte": "Francisation de l'anglais Joey, diminutif de Joseph."
+},
 "JOEL": {
 "article": "Joël",
 "texte": "Du latin Joel et, plus avant, de l'hébreu יואל, Yoel (« Yahvé est Dieu »)."
@@ -1984,10 +2016,6 @@
 "article": "Kyra",
 "texte": "Nom anglais Kyra, variante de Kiera, forme anglicisée du gaélique irlandais Ciara."
 },
-"LADISLAS": {
-"article": "Ladislas",
-"texte": "Du polonais Ładysław ou du tchèque Ladislav ; pour la finale en -s."
-},
 "LAETICIA": {
 "article": "Laeticia",
 "texte": "Du latin laetitia (« joie »)."
@@ -1995,6 +2023,10 @@
 "LAETITIA": {
 "article": "Laetitia",
 "texte": "Prénom latin Laetitia, dérivé du mot laetitia (« joie, allégresse »). Qui donnera plus tard les prénoms Lætitia (graphie médiévale) puis Laëtitia (forme contemporaine en français classique)."
+},
+"LAILA": {
+"article": "Leila",
+"texte": "Du proto-sémitique layl-, « nuit »."
 },
 "LALA": {
 "article": "Lala",
@@ -2084,9 +2116,13 @@
 "article": "Léger",
 "texte": "Du vieux-francique Leodegar (« lance du peuple ») (en latin Leodegarius), du germanique Leudgari, de leod (« peuple, gens ») et gar (« lance »)."
 },
+"LEILA": {
+"article": "Leila",
+"texte": "Du proto-sémitique layl-, « nuit »."
+},
 "LENA": {
 "article": "Léna",
-"texte": "Diminutif par apocope de Héléna."
+"texte": "Diminutif par apocope d'Héléna."
 },
 "LENNY": {
 "article": "Lenny",
@@ -2336,6 +2372,10 @@
 "article": "Malo",
 "texte": "Du vieux breton Machlou (« gage brillant ») d'où la variante Maclou."
 },
+"MALOE": {
+"article": "Malo",
+"texte": "Du vieux breton Machlou (« gage brillant ») d'où la variante Maclou."
+},
 "MALOU": {
 "article": "Malo",
 "texte": "Du vieux breton Machlou (« gage brillant ») d'où la variante Maclou."
@@ -2458,7 +2498,7 @@
 },
 "MARTIAL": {
 "article": "Martial",
-"texte": "Du latin Martialis (« de Mars »), fondamentalement, a le même sens."
+"texte": "Du latin Martialis (« de Mars »)."
 },
 "MARTIN": {
 "article": "Martin",
@@ -2535,10 +2575,6 @@
 "MAXIM": {
 "article": "Maxim",
 "texte": "Du latin maximus signifiant le plus grand."
-},
-"MAXIMILIEN": {
-"article": "Maximilien",
-"texte": "Du latin Maximinianus avec dissimilation des deux \\n\\ ; lui-même de Maximinus (« Maximin »)."
 },
 "MAXIMILIENNE": {
 "article": "Maximilienne",
@@ -2629,6 +2665,10 @@
 "texte": "De l'allemand, du néerlandais, du suédois, du norvégien ou du danois Mia, contraction de Maria, en passant par l'anglais Mia."
 },
 "MICAEL": {
+"article": "Michael",
+"texte": "Via le latin Michael, de l'hébreu מיכאל, mikha'él (« qui est comme Dieu »)."
+},
+"MICHAEL": {
 "article": "Michael",
 "texte": "Via le latin Michael, de l'hébreu מיכאל, mikha'él (« qui est comme Dieu »)."
 },
@@ -2773,6 +2813,10 @@
 "texte": "Emprunt au russe Наташа, Natáša, diminutif de Наталия, Natalia, apparenté à Nathalie."
 },
 "NATHANAEL": {
+"article": "Nathanaël",
+"texte": "De l'hébreu נְתַנְאֵל, Netan'el, « cadeau de Dieu »."
+},
+"NATHANAELLE": {
 "article": "Nathanaël",
 "texte": "De l'hébreu נְתַנְאֵל, Netan'el, « cadeau de Dieu »."
 },
@@ -2980,6 +3024,10 @@
 "article": "Raphaël",
 "texte": "Via le latin Raphael, de l'hébreu ancien רָפָאֵל, Rāfāʾēl, composé de רפא, rafá (« guérir ») et de אל, El (« Dieu »), littéralement « Dieu guérit »."
 },
+"RAFAELLE": {
+"article": "Raphaël",
+"texte": "Via le latin Raphael, de l'hébreu ancien רָפָאֵל, Rāfāʾēl, composé de רפא, rafá (« guérir ») et de אל, El (« Dieu »), littéralement « Dieu guérit »."
+},
 "RAILEY": {
 "article": "Raïley",
 "texte": "Variante du nom anglais Riley."
@@ -3015,10 +3063,6 @@
 "REJEANNE": {
 "article": "Réjeanne",
 "texte": "Du latin regina, « reine »."
-},
-"REMI": {
-"article": "Rémi",
-"texte": "Deux origines expliquent ce prénom : Le latin remex, remigis (« rameur ») est la source du prénom latin Remigius que l'on retrouve dans l'espagnol ou l'italien Remigio."
 },
 "RENAN": {
 "article": "Ronan",
@@ -3140,9 +3184,13 @@
 "article": "Sakura",
 "texte": "Transcription de plusieurs noms japonais : 桜 ou 櫻, Sakura, nom de personne et « cerisier » ou « fleur de cerisier » aussi appelé sakura en français. 咲良, Sakura, nom de personne et « floraison »."
 },
+"SALIM": {
+"article": "Salîm",
+"texte": "De l'arabe سَلِيم, salīm (« saint », « parfait »)."
+},
 "SALOME": {
 "article": "Salomé",
-"texte": "Via le latin Salome, de l'hébreu et apparenté à שלום, shalom (« paix »), à Salomon ; pour le sens."
+"texte": "Via le latin Salome, de l'hébreu et apparenté à שלום, shalom (« paix »)."
 },
 "SAMI": {
 "article": "Sami",
@@ -3382,7 +3430,7 @@
 },
 "TANCREDE": {
 "article": "Tancrède",
-"texte": "Forme savante de Tankrad, basée sur le latin Tancredus, formé des éléments germaniques danc (« pensée »)(« conseil »)."
+"texte": "Forme savante de Tankrad, basée sur le latin Tancredus."
 },
 "TANIA": {
 "article": "Tania",
@@ -3395,10 +3443,6 @@
 "TARIQ": {
 "article": "Tariq",
 "texte": "De l'arabe طارق, Ṭāriq (« combattant »)."
-},
-"TATIANA": {
-"article": "Tatiana",
-"texte": "Via le russe Татьяна, Taťiana, du latin Tatiana qui donne régulièrement Tatienne en français, Fabienne."
 },
 "TEDDY": {
 "article": "Teddy",
@@ -3415,6 +3459,10 @@
 "THEO": {
 "article": "Théo",
 "texte": "Diminutif de Théodore, Théophile, Théobald…"
+},
+"THEODOR": {
+"article": "Théodor",
+"texte": "Variante de Théodore."
 },
 "THEODORE": {
 "article": "Théodore",
@@ -3612,10 +3660,6 @@
 "article": "Withney",
 "texte": "Variante de Whitney."
 },
-"XAVIER": {
-"article": "Xavier",
-"texte": "Ce nom basque est lui-même composé de etxe « maison », et berri « neuf », et signifie donc « maison neuve »."
-},
 "YAHYA": {
 "article": "Yahya",
 "texte": "De l'arabe يحيى, Yahya, de l'hébreu יוֹחַנָן, Yōḥānān (« Dieu fait grâce »), composé de la racine Yo, contraction du tétragramme YHWH représentant Dieu dans le judaïsme et le mot חַנָּה (« grâce »). Yahya est l'équivalent arabe du prénom Jean."
@@ -3692,6 +3736,10 @@
 "article": "Zaïn",
 "texte": "Nom arabe زَيْن, Zayn, de l'arabe زَيْن, zayn (« beauté ; beau, charmant »)."
 },
+"ZAINAB": {
+"article": "Zaïnab",
+"texte": "Variante de Zaynab, dont notamment le nom russe Зайнаб, Zainab."
+},
 "ZAKARIA": {
 "article": "Zakaria",
 "texte": "De l'hébreu זָכָר, Zakhar (« mâle »)."
@@ -3711,6 +3759,10 @@
 "ZINA": {
 "article": "Zina",
 "texte": "Variante de Zouïna, dérivé de l'arabe زوين, zwīn (« beau »). Du russe Зина, Zina, apparenté à Zénaïde."
+},
+"ZINEDINE": {
+"article": "Zinedine",
+"texte": "Nom arabe زين الدين, Zīn ad-Dīn, lui-même composé de زين (« beauté ») et de دين (« religion »), littéralement « beauté de la religion »."
 },
 "ZOE": {
 "article": "Zoé",

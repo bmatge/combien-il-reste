@@ -73,7 +73,7 @@ function jumeauxTextes(s, prenom) {
   }
 }
 
-function regionsTextes(s, prenom) {
+function regionsTextes(s, prenom, feminin) {
   if (!s.regionalite) return null
   const R = F.regions
   const { taux, departement, rapport } = s.regionalite
@@ -81,7 +81,7 @@ function regionsTextes(s, prenom) {
   // « Partout en France », puis « 2 fois plus fréquent en Corse » : la phrase fait le lien
   const phare = rang === 0 ? R.phare_partout : R.phare
   return {
-    titre: fill(R.titre, { prenom }),
+    titre: fill(feminin ? R.titre_f : R.titre, { prenom }),
     niveau: R.niveaux[rang].label,
     phrase: rapport >= R.rapport_min
       ? fill(phare, { n: formatRapport(rapport), ou: R.departements[departement] })
@@ -242,7 +242,7 @@ export function ficheTextes(s) {
     },
     reperes,
     jumeaux: jumeauxTextes(s, prenom),
-    regions: regionsTextes(s, prenom),
+    regions: regionsTextes(s, prenom, feminin),
     pouvoir: s.quotient_pouvoir == null ? null : [P.generation, s.nes_ailleurs && P.nes_ailleurs].filter(Boolean).join(' '),
     longevite: compareLongevite(s.age_median) ? fill(content.celebrites.compare, { age_median: s.age_median }) : null,
   }

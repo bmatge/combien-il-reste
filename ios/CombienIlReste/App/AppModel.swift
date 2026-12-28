@@ -62,11 +62,12 @@ final class AppModel {
       .map { [store] in FetesModel(calendrier: $0, textes: content.notifications, store: store) }
     #if DEBUG
     // `-reset YES` simule une première installation ; `-nouveautes.1.2 YES` ou `NO` force « déjà vu » ou « à voir ».
-    if UserDefaults.standard.bool(forKey: "reset") { UserDefaults.standard.removeObject(forKey: Self.clePresentation) }
+    if UserDefaults.standard.bool(forKey: "reset") { [Self.clePresentation, "nouveautes.1.1"].forEach(UserDefaults.standard.removeObject) }
     #endif
     if !UserDefaults.standard.bool(forKey: Self.clePresentation) {
       // Sans progression, l'app n'a jamais servi : rien n'y est « nouveau ».
-      presentation = ProgressStore.existe() ? .nouveautes : .bienvenue
+      let dejaVenu = ProgressStore.existe() || UserDefaults.standard.bool(forKey: "nouveautes.1.1")
+      presentation = dejaVenu ? .nouveautes : .bienvenue
     }
     // Avant la fin du lancement, pour recevoir l'appui qui a ouvert l'app.
     notificationTaps.onPrenom = { [weak self] in self?.show($0) }
