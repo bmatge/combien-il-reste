@@ -84,7 +84,7 @@ struct DefiCard: View {
       .font(.subheadline)
       .foregroundStyle(Theme.gris)
     HStack {
-      Button(Format.fill(d.voirFiche, ["prenom": prenom])) { app.show(result.prenom) }
+      Button(Format.fill(d.voirFiche, ["de_prenom": Format.de(prenom)])) { app.show(result.prenom) }
         .font(.subheadline.weight(.semibold))
       Spacer()
     }

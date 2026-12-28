@@ -14,6 +14,7 @@ import EasterEgg from './EasterEgg'
 import Celebrites from './Celebrites'
 import ShareCard from './ShareCard'
 import ToutSavoir from './ToutSavoir'
+import { useSavoir } from '../utils/useSavoir'
 import { IconShare } from './Icons'
 
 const { resultat: R, fiche: F, kpis: K } = content
@@ -57,6 +58,10 @@ const suivreEcran = (f) => {
 
 export default function ResultCard({ prenom, data }) {
   const [partage, setPartage] = useState(false)
+  // Ici, et non dans les cartes : changer de mise en page les recrée
+  const savoirDemande = useSavoir(data.prenom)
+  const [tousDisparus, setTousDisparus] = useState(false)
+  const [detailPouvoir, setDetailPouvoir] = useState(false)
   const grandEcran = useSyncExternalStore(suivreEcran, () => GRAND_ECRAN.matches)
   const egg = getEasterEgg(prenom, data)
   const t = ficheTextes(data)
@@ -128,12 +133,12 @@ export default function ResultCard({ prenom, data }) {
   const etymologie = <Etymologie prenom={nom} etymologie={data.etymologie} className="lg:flex-1 lg:min-w-0" />
   const regions = t.regions && <Regions textes={t.regions} className="lg:flex-1 lg:min-w-0" />
   const pouvoir = (data.quotient_pouvoir != null || data.nb_elus_total > 0) && (
-    <Carte titre={content.pouvoir.titre}><Pouvoir data={data} explication={t.pouvoir} /></Carte>
+    <Carte titre={content.pouvoir.titre}><Pouvoir data={data} explication={t.pouvoir} detail={detailPouvoir} onDetail={setDetailPouvoir} /></Carte>
   )
-  const savoir = <ToutSavoir key={data.prenom} cle={data.prenom} prenom={nom} />
+  const savoir = <ToutSavoir savoir={savoirDemande} prenom={nom} />
   const celebrites = data.celebrites?.length > 0 && (
     <Carte titre={content.celebrites.titre}>
-      <Celebrites celebrites={data.celebrites} ageMedian={data.age_median} longevite={t.longevite} />
+      <Celebrites celebrites={data.celebrites} ageMedian={data.age_median} longevite={t.longevite} showAll={tousDisparus} onShowAll={() => setTousDisparus(true)} />
     </Carte>
   )
 

@@ -43,7 +43,9 @@ const ROUTES = {
 }
 
 const server = createServer((req, res) => {
-  const url = new URL(req.url, `http://localhost:${PORT}`)
+  const base = `http://localhost:${PORT}`
+  if (!URL.canParse(req.url, base)) return res.writeHead(400).end()
+  const url = new URL(req.url, base)
 
   const route = ROUTES[url.pathname]
   if (route) {

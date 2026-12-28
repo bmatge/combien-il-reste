@@ -236,6 +236,7 @@
     },
     "regions": {
       "titre": "Où sont nés les {prenom} ?",
+      "titre_f": "Où sont nées les {prenom} ?",
       "niveaux": [
         { "max": 9, "label": "Partout en France" },
         { "max": 24, "label": "Un ancrage local" },
@@ -289,7 +290,7 @@
       "chargement": "Chargement",
       "hors_ligne": "Impossible de charger ces informations. Vérifiez votre connexion, ou réessayez plus tard : le serveur est peut-être en panne. Le reste de la fiche n'en dépend pas.",
       "reessayer": "Réessayer",
-      "rien": "Rien trouvé ailleurs que dans l'état civil.",
+      "rien": "Aucun chiffre à afficher. Personnalités et personnages ne sont cherchés que pour les 3 000 prénoms les plus donnés, et il faut au moins 10 personnalités.",
       "source": "Sources : {sources}. Données du {date}.",
       "communes": "Communes",
       "communes_detail": "dont {exemples}",
@@ -549,7 +550,7 @@
     "resultat": "Il en reste {actual}. Vous aviez dit {guess}.",
     "points": "{score} points",
     "revenir": "Revenez demain pour un nouveau prénom.",
-    "voir_fiche": "Voir la fiche de {prenom}",
+    "voir_fiche": "Voir la fiche {de_prenom}",
     "serie_un": "1 jour de suite",
     "serie": "{n} jours de suite"
   },

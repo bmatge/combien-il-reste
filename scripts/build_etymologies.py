@@ -241,7 +241,7 @@ def nettoyer(morceau: str) -> str:
     t = premiere_phrase(re.sub(r"\s{2,}", " ", t).strip())
     t = re.sub(r"\b(en|dès|vers) \((\d{4})\)", r"\1 \2", t)
     # Élision que les modèles du Wiktionnaire ne font pas, et guillemets insécables
-    t = re.sub(r"\b([dD])e (?=[AEIOUÉÈÊÎÔ]|Y[^aeiouaeéè])", r"\1'", t)
+    t = re.sub(r"\b([dD])e (?=[AEIOUÉÈÊÎÔ]|Y[^aeiouaeéè]|H[ée]l[éeè]n)", r"\1'", t)
     t = re.sub(r'"([^"]+)"', r"«\1»", t).replace("….", "…")
     t = re.sub(r"«\s*", "«\u00a0", re.sub(r"\s*»", "\u00a0»", t))
     return t[:1].upper() + t[1:]
@@ -289,8 +289,19 @@ def choisir(titres: list[str], textes: dict[str, str]) -> tuple[str, str] | None
 
 
 # Relecture à la main : lignes étrangères au prénom, et articles trop douteux pour être cités
-RETRAITS = {"Félix": "Du latin felis («\u00a0chat\u00a0»)."}
-ECARTES = {"Anaé", "Cédric", "Léa", "Lucas", "Madie", "Marie-Madeleine", "Marjolaine", "Maïly", "Ombeline", "Rémy", "Sam", "Sofia"}
+RETRAITS = {
+    "Adama": " Prénom mixte apparu en France dans la fin des années 1970, début 1980 avec la vague d'immigration africaine.",
+    "Élisabeth": "(«\u00a0Élie\u00a0») et בית, beth («\u00a0maison\u00a0»)",
+    "Félix": "Du latin felis («\u00a0chat\u00a0»).",
+    "Ladislas": " ; pour la finale en -s",
+    "Martial": ", fondamentalement, a le même sens",
+    "Maximilien": " avec dissimilation des deux \\n\\ ;",
+    "Salomé": ", à Salomon ; pour le sens",
+    "Tancrède": ", formé des éléments germaniques danc («\u00a0pensée\u00a0»)(«\u00a0conseil\u00a0»)",
+    "Tatiana": " qui donne régulièrement Tatienne en français, Fabienne",
+}
+ECARTES = {"Aiko", "Anaé", "Aurèle", "Auréle", "Aylan", "Bélinda", "Cédric", "Léa", "Lucas", "Madie", "Marie-Madeleine", "Marjolaine", "Maïly", "Ombeline", "Rebecca", "Rébecca", "Rémi", "Rémy", "Sam",
+           "Sofia", "Xavier", "Ève"}
 
 
 def assembler(titres: dict[str, list[str]], rendus: dict[str, str], graphies: dict[str, str]) -> dict[str, dict]:
@@ -300,9 +311,9 @@ def assembler(titres: dict[str, list[str]], rendus: dict[str, str], graphies: di
     for cle, noms in sorted(titres.items()):
         # « Clément » a son article : celui de « Clement » parle du prénom anglais
         graphie = graphies.get(cle) or "-".join(m.capitalize() for m in cle.split("-"))
-        noms = [graphie] if graphie in noms else noms
+        noms = [graphie] if graphie in textes else noms
         # À défaut, un article qui dit seulement « voir François » : le texte et le nom de l'article cité
-        cites = [c for t in noms if t in rendus and (c := renvoi(rendus[t]))]
+        cites = [c for t in noms if t in rendus and t not in ECARTES and (c := renvoi(rendus[t]))]
         if choix := choisir(noms, textes) or choisir(cites, textes):
             prenoms[cle] = {"article": choix[0], "texte": choix[1]}
     return prenoms

@@ -6,9 +6,9 @@ App web qui répond à la question que personne ne se posait : *combien de porte
 
 Croisement du fichier des naissances Insee depuis 1900, des tables de mortalité, du fichier des personnes décédées et du Répertoire National des Élus.
 
-Résultat : vous tapez **YVETTE**, vous apprenez qu'il en reste 72 000, qu'elles disparaissent à raison de 5 000 par an, et que la dernière Yvette est attendue vers 2122.
+Résultat : vous tapez **YVETTE**, vous apprenez qu'il en reste environ 75 400, qu'elles disparaissent à raison de 5 000 par an, et que la dernière Yvette est attendue vers 2122.
 
-100% données officielles de la République française. Licence Ouverte v2.
+Les chiffres viennent de données officielles de la République française (Licence Ouverte v2). L'origine des prénoms vient du Wiktionnaire, « Tout savoir » de geo.api.gouv.fr et de Wikidata.
 
 ---
 
@@ -98,7 +98,7 @@ survie(génération, sexe) = Π (1 − quotient_mortalité(année, sexe, âge at
 vivants(PRENOM) = Σ naissances(PRENOM, génération, sexe) × survie(génération, sexe)
 ```
 - Avant 1946, le fichier ne contient guère que les personnes encore en vie cette année-là : leur survie ne court qu'à partir de 1946 (`DEBUT_REPERTOIRE`).
-- Affichage arrondi à trois chiffres significatifs, à partir de 1 000 ; les calculs et les comparaisons ne sont pas arrondis.
+- Affichage arrondi à trois chiffres significatifs, à partir de 1 000 ; les calculs ne sont pas arrondis. Au duel, les vivants se comparent sur les valeurs affichées.
 - Années non publiées par l'Insee (1914-1919, 1938, 1943-1945) : interpolées âge par âge, la surmortalité de guerre n'est donc pas prise en compte.
 - Après 100 ans : +2 points par an, plafonné à 60 %.
 - Départs à l'étranger ignorés.
@@ -203,7 +203,7 @@ python scripts/build_veille.py veille --nb 12   # douze derniers mois complets �
 | `POST /api/compteur` | Ajoute 1 à un événement de la liste (corps : son nom) |
 | `GET /api/prenom?search=BER` | Autocomplete (8 résultats max) |
 
-L'API ne calcule rien : elle lit `data/stats.db`.
+L'API ne calcule rien : elle lit `data/stats.db`, `shared/etymologies.json` et `data/savoir.json`.
 
 Réponse `?q=` :
 ```json
@@ -219,7 +219,7 @@ Réponse `?q=` :
   "age_moyen_deces": 67,
   "quotient_pouvoir": 2.23,
   "nb_elus_total": 3494,
-  "qp_par_niveau": { "municipal": 2.4, "national": 1.01, ... },
+  "qp_par_niveau": { "municipal": 2.23, "national": 1.01, ... },
   "annee": { "annee": 2025, "naissances": 5, "deces": 6629, "solde": -6624, "rang_naissances": 6002, "rang_deces": 12 },
   "en_hausse": false,
   "bascule": null,
@@ -295,8 +295,8 @@ python3 -m pytest tests  # lecture du fichier des décès, veille mensuelle
 
 Le projet est configuré pour Vercel :
 - Le frontend est buildé par Vite
-- `api/prenom.js` est déployé comme serverless function
-- `data/stats.db` est inclus dans le bundle serverless (via `vercel.json`)
+- `api/prenom.js` et `api/savoir.js` sont déployés comme serverless functions
+- `data/stats.db` et les fichiers JSON lus par l'API sont inclus dans le bundle serverless (via `vercel.json`)
 
 ```bash
 vercel deploy
@@ -322,7 +322,7 @@ open CombienIlReste.xcodeproj
 - **Un de moins** : annonces de disparitions lues dans la base publique CloudKit de l'app, et notifiées par Apple aux abonnés (`App/AnnoncesModel.swift`). Désactivé par défaut ; l'abonnement demande un compte iCloud. Sans réseau, la dernière liste lue reste affichée.
 - **Présentation** : « Bienvenue » à la première installation, « Du nouveau » après une mise à jour depuis la 1.0, une seule fois (`Views/PresentationView.swift`).
 - **Icône** : `python3 scripts/gen_app_icon.py` (tête de mort du logo, même tracé que le site).
-- En debug, `-prenom GERARD`, `-duel KEVIN/GERARD`, `-onglet duel|quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses, `-annonces YES` la base CloudKit par une annonce fictive, `-savoir exemple|vide|panne|attente` la réponse de « Tout savoir », et `-nouveautes.1.1 YES` écarte l'écran de présentation.
+- En debug, `-prenom GERARD`, `-duel KEVIN/GERARD`, `-onglet duel|quiz|progres`, `-partage YES` et `-reset YES` (progression vierge) en arguments de lancement ouvrent directement un écran (captures d'écran) ; `-contacts "Philippe,Cathy"` remplace le carnet d'adresses, `-annonces YES` la base CloudKit par une annonce fictive, `-savoir exemple|vide|panne|attente` la réponse de « Tout savoir », et `-nouveautes.1.2 YES` écarte l'écran de présentation.
 
 Une évolution fonctionnelle touche d'abord `shared/` (calcul, contenus, couleurs), puis les deux interfaces dans la même PR.
 
@@ -358,3 +358,5 @@ Accessible via `/quiz`. Mode multijoueur avec 3 types de questions :
 
 - **Code** : MIT
 - **Données** : Licence Ouverte v2.0 (Etalab)
+- **Origine des prénoms** (`shared/etymologies.json`) : extraits du Wiktionnaire, CC BY-SA 4.0
+- **Personnalités et personnages** (`data/savoir.json`) : Wikidata, CC0

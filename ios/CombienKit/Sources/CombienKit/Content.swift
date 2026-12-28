@@ -133,7 +133,7 @@ public struct Content: Decodable, Sendable {
     }
     public struct Jumeaux: Decodable, Sendable { public let titre, intro, aucun, score, decale, oppose, opposeF: String }
     public struct Regions: Decodable, Sendable {
-      public let titre, phare, pharePartout, aucun, aucunAncrage, taux: String
+      public let titre, titreF, phare, pharePartout, aucun, aucunAncrage, taux: String
       public let niveaux: [Niveau]
       public let rapportMin: Double
       /// « 2A » → « en Corse-du-Sud »

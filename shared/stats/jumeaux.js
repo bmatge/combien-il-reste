@@ -95,11 +95,11 @@ export function calculerJumeaux(lignes, derniere, memeNom = () => false) {
   const out = new Map()
   for (const p of P) {
     const proches = []
-    let oppose = null
+    const opposes = []
     for (const q of P) {
       if (q === p) continue
       const r = produit(p.z, q.z)
-      if (q.total >= JUMEAUX.oppose_min && r <= JUMEAUX.score_oppose_max && (!oppose || r < oppose.r)) oppose = { prenom: q.prenom, r }
+      if (q.total >= JUMEAUX.oppose_min && r <= JUMEAUX.score_oppose_max) opposes.push({ prenom: q.prenom, r })
       const rapport = q.total / p.total
       if (pourcent(r) >= JUMEAUX.score_min && rapport <= JUMEAUX.rapport_max && rapport >= 1 / JUMEAUX.rapport_max && !memeNom(p.prenom, q.prenom)) {
         proches.push({ prenom: q.prenom, total: q.total, score: pourcent(r) })
@@ -122,6 +122,10 @@ export function calculerJumeaux(lignes, derniere, memeNom = () => false) {
 
     const seuil = Math.max(0, ...decales.map((d) => d.score)) - JUMEAUX.tolerance
     const [decale = null] = decales.filter((d) => d.score >= seuil).sort((a, b) => b.total - a.total || meilleur(a, b))
+
+    // Un même prénom ne peut pas être à la fois le modèle suivi et l'opposé
+    const oppose = opposes.filter((o) => o.prenom !== decale?.prenom)
+      .reduce((min, o) => (!min || o.r < min.r ? o : min), null)
 
     out.set(p.prenom, {
       profil: p.profil,

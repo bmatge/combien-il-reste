@@ -96,7 +96,7 @@ function courbe(ctx, data, { x0, y0, w, h }) {
   }
   rond(ctx, X(auj.annee), Y(auj.vivants), 11, COLORS.noir)
   ecrire(ctx, content.graphique.aujourdhui, X(auj.annee) + 20, Y(auj.vivants) - 8, { graisse: 800, taille: 30 })
-  if (data.annee_moitie && data.annee_moitie < fin) {
+  if (data.annee_moitie && data.annee_moitie < Math.min(fin, data.annee_extinction ?? fin)) {
     const [x, y] = [X(data.annee_moitie), Y(vivantsEn(futur, data.annee_moitie))]
     const droite = x > x0 + w - (w > 600 ? 200 : 90)
     rond(ctx, x, y, 10, COLORS.creme, COLORS.vert)
@@ -126,9 +126,17 @@ export function dessinerFiche(canvas, data, format) {
     : { nom: 100, y: 140, phrase: 28, nombre: 76, yNombre: 235, cles: 320, cle: 26, valeur: 52 }
 
   ecrire(ctx, nomAffiche(data.prenom), M - 4, tailles.y, { graisse: 900, taille: tailles.nom, max: L })
-  let x = M + ecrire(ctx, `${t.vivants.avant} `, M, tailles.yNombre, { taille: tailles.phrase, couleur: COLORS.gris })
-  x += ecrire(ctx, t.vivants.valeur, x, tailles.yNombre, { graisse: 900, taille: tailles.nombre })
-  ecrire(ctx, ` ${t.en_france}`, x, tailles.yNombre, { taille: tailles.phrase, couleur: COLORS.gris })
+  const phrase = (k) => {
+    let x = M + ecrire(ctx, `${t.vivants.avant} `, M, tailles.yNombre, { taille: tailles.phrase * k, couleur: COLORS.gris })
+    x += ecrire(ctx, t.vivants.valeur, x, tailles.yNombre, { graisse: 900, taille: tailles.nombre * k })
+    return x + ecrire(ctx, ` ${t.en_france}`, x, tailles.yNombre, { taille: tailles.phrase * k, couleur: COLORS.gris }) - M
+  }
+  // Mesurée hors champ, puis réduite si elle déborde sur la courbe
+  ctx.save()
+  ctx.translate(0, -2 * H)
+  const largeur = phrase(1)
+  ctx.restore()
+  phrase(Math.min(1, L / largeur))
 
   const { solde } = data.annee
   const cles = [

@@ -111,7 +111,10 @@ public struct Rules: Sendable {
   }
 
   public func easterEgg(prenom: String, stats: PrenomStats?) -> EasterEgg? {
-    easterEgg(prenom: prenom, hasData: stats != nil) { stats?.number($0) }
+    easterEgg(prenom: prenom, hasData: stats != nil) { champ in
+      // Porteurs souvent nés à l'étranger : leur nombre de vivants n'est pas connu
+      champ == "vivants" && stats?.nesAilleurs != nil ? nil : stats?.number(champ)
+    }
   }
 
   /// `value` renvoie la valeur numérique d'un champ des stats, ou nil.

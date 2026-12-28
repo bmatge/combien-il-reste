@@ -14,7 +14,8 @@ const OPS = {
 /** Toutes les conditions doivent être vraies. Un champ null ne valide rien. */
 function matches(when, data) {
   return when.every(({ field, ...ops }) => {
-    const value = data[field]
+    // Porteurs souvent nés à l'étranger : leur nombre de vivants n'est pas connu
+    const value = field === 'vivants' && data.nes_ailleurs ? null : data[field]
     if (value == null) return false
     return Object.entries(ops).every(([op, ref]) => OPS[op](value, ref))
   })

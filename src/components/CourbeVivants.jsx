@@ -24,7 +24,7 @@ export default function CourbeVivants({ data, resume }) {
   const auj = passe.at(-1)
   const haut = sommet(passe)
   const hautPresDAuj = haut && x(auj.annee) - x(haut.annee) < 25
-  const moitie = data.annee_moitie && data.annee_moitie < fin
+  const moitie = data.annee_moitie && data.annee_moitie < Math.min(fin, data.annee_extinction ?? fin)
     ? { annee: data.annee_moitie, vivants: vivantsEn(futur, data.annee_moitie) } : null
   // Étiquette de la moitié : au-dessus de la courbe, sauf si « Aujourd'hui » occupe déjà la place
   const aGauche = moitie && x(moitie.annee) > w - (w > 400 ? 110 : 45)

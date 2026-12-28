@@ -438,6 +438,12 @@
       "age_median_sous_titre": "Prénom vieillissant"
     },
     {
+      "prenom": "JOSEFA",
+      "taux_survie": 70,
+      "taux_survie_sous_titre": null,
+      "age_median_sous_titre": null
+    },
+    {
       "prenom": "GERMAINE",
       "taux_survie": 8,
       "taux_survie_sous_titre": "Génération en déclin",
