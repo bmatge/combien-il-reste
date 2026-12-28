@@ -10,7 +10,7 @@ import { normalize } from '../shared/stats/normalize.js'
 const GEO = 'geo.api.gouv.fr (Licence Ouverte)'
 const WIKIDATA = 'Wikidata (CC0)'
 const BAN = 'Base Adresse Nationale (Licence Ouverte)'
-const SIRENE = 'Insee, Sirene, noms publics seulement (Licence Ouverte)'
+const SIRENE = 'Insee, Sirene au {sirene}, noms publics seulement (Licence Ouverte)'
 
 // Comme `formatNumber` du front, absent du conteneur de l'API
 const nombre = (n) => Math.round(n).toLocaleString('fr-FR')
@@ -35,7 +35,7 @@ const LIGNES = [
   { cle: 'personnages', source: WIKIDATA, detail: () => null },
 ]
 
-export function mettreEnForme(prenom, fait, date, textes) {
+export function mettreEnForme(prenom, fait, { date, sirene }, textes) {
   const presentes = LIGNES.filter(({ cle }) => fait?.[cle]?.n > 0)
   const sources = [...new Set(presentes.map((l) => l.source))].join(', ')
   return {
@@ -46,7 +46,9 @@ export function mettreEnForme(prenom, fait, date, textes) {
       valeur: nombre(fait[cle].n),
       detail: detail(fait[cle], textes) || null,
     })),
-    source: presentes.length ? remplir(textes.source, { sources, date: enLettres(date) }) : '',
+    source: presentes.length
+      ? remplir(remplir(textes.source, { sources, date: enLettres(date) }), { sirene: sirene && enLettres(sirene) })
+      : '',
   }
 }
 
@@ -65,7 +67,7 @@ export default function serveSavoir(req, res) {
     })
     const fait = Object.assign({}, ...fichiers.map(({ prenoms }) => Object.hasOwn(prenoms, prenom) ? prenoms[prenom] : null))
     const date = fichiers.map((f) => f.date).sort()[0] // la plus ancienne
-    return res.status(200).json(mettreEnForme(prenom, fait, date, lireJson('shared/content.fr.json').fiche.savoir))
+    return res.status(200).json(mettreEnForme(prenom, fait, { date, sirene: fichiers[1].sirene }, lireJson('shared/content.fr.json').fiche.savoir))
   } catch (err) {
     console.error(err)
     return res.status(500).json({ error: 'Internal error', message: err.message })
